@@ -71,11 +71,24 @@ class GuruController extends Controller
         return view('guru.pilih_absensi', compact('guru', 'jadwal', 'pertemuan'));
     }
 
-    public function scanAbsensi($id, $pertemuan_id)
+        public function scanAbsensi($id, $pertemuan_id)
     {
         $guru = Auth::user();
         $jadwal = Jadwal::findOrFail($id);
         $pertemuan = Pertemuan::findOrFail($pertemuan_id);
+
+        // Validasi: Guru hanya bisa mengakses jadwal miliknya
+        if ($jadwal->guru !== $guru->name) {
+            return redirect('/guru/jadwal')->with('error', 'Anda tidak berhak mengakses jadwal ini.');
+        }
+
+        // Validasi: Absensi hanya bisa dilakukan pada tanggal pertemuan
+        $tanggalPertemuan = Carbon::parse($pertemuan->tanggal)->toDateString();
+        $hariIni = Carbon::now()->toDateString();
+
+        if ($tanggalPertemuan !== $hariIni) {
+            return redirect('/guru/jadwal/'.$id.'/pertemuan')->with('error', 'Absensi hanya bisa dilakukan pada tanggal pertemuan (' . $pertemuan->tanggal . ').');
+        }
 
         $santris = Santri::where('kelas', $jadwal->kelas)->get();
         $absensi = AbsensiSantri::where('pertemuan_id', $pertemuan_id)->get();
@@ -83,11 +96,24 @@ class GuruController extends Controller
         return view('guru.scan_absensi', compact('guru', 'jadwal', 'pertemuan', 'santris', 'absensi'));
     }
 
-    public function absensiManual($id, $pertemuan_id)
+        public function absensiManual($id, $pertemuan_id)
     {
         $guru = Auth::user();
         $jadwal = Jadwal::findOrFail($id);
         $pertemuan = Pertemuan::findOrFail($pertemuan_id);
+
+        // Validasi: Guru hanya bisa mengakses jadwal miliknya
+        if ($jadwal->guru !== $guru->name) {
+            return redirect('/guru/jadwal')->with('error', 'Anda tidak berhak mengakses jadwal ini.');
+        }
+
+        // Validasi: Absensi hanya bisa dilakukan pada tanggal pertemuan
+        $tanggalPertemuan = Carbon::parse($pertemuan->tanggal)->toDateString();
+        $hariIni = Carbon::now()->toDateString();
+
+        if ($tanggalPertemuan !== $hariIni) {
+            return redirect('/guru/jadwal/'.$id.'/pertemuan')->with('error', 'Absensi hanya bisa dilakukan pada tanggal pertemuan (' . $pertemuan->tanggal . ').');
+        }
 
         $santris = Santri::where('kelas', $jadwal->kelas)->get();
         $absensi = AbsensiSantri::where('pertemuan_id', $pertemuan_id)->get()->keyBy('santri_id');

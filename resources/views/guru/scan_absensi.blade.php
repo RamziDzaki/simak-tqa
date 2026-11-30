@@ -9,18 +9,14 @@
     .btn-back { background-color: #d1f0e5; color: #0b6b4f; width: 45px; height: 45px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; text-decoration: none; }
 
     .scan-card { background: white; border-radius: 16px; padding: 20px; text-align: center; box-shadow: 0 4px 10px rgba(0,0,0,0.05); border: 1px solid #e2e8f0; }
-    .scan-title { font-weight: 700; font-size: 1.2rem; }
+    .scan-title { font-weight: 700; font-size: 1.2rem; margin-top: 15px; }
     .scan-desc { font-size: 0.85rem; color: #555; }
-    #reader { width: 100%; border-radius: 12px; overflow: hidden; margin-bottom: 15px; }
 
     .table-card { background: white; border-radius: 16px; padding: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); border: 1px solid #e2e8f0; height: 100%; }
     .table thead th { background-color: #f8f9fa; border-bottom: none; font-weight: 700; text-align: center; padding: 10px; }
     .table tbody td { text-align: center; vertical-align: middle; padding: 10px; }
     .badge-status { padding: 5px 10px; border-radius: 20px; font-weight: 600; font-size: 0.75rem; }
 </style>
-
-<!-- Library html5-qrcode untuk kamera -->
-<script src="https://unpkg.com/html5-qrcode"></script>
 
 <div class="header-info">
     <a href="{{ url('/guru/jadwal/'.$jadwal->id.'/absensi/'.$pertemuan->id) }}" class="btn-back"><i class="fa-solid fa-arrow-left"></i></a>
@@ -30,13 +26,13 @@
 </div>
 
 <div class="row">
-    <!-- Kolom Scan QR (KAMERA) -->
+    <!-- Kolom QR Statis -->
     <div class="col-md-4 mb-4">
         <div class="scan-card">
-            <div id="reader"></div>
+            <!-- Gambar QR yang berisi link absensi untuk di-scan HP -->
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data={{ url('/guru/jadwal/'.$jadwal->id.'/absensi/'.$pertemuan->id.'/manual') }}" alt="QR Code Absensi" style="width: 100%; max-width: 250px; border-radius: 12px;">
             <h5 class="scan-title">Scan QR Code</h5>
-            <p class="scan-desc">Arahkan kamera ke Barcode Santri untuk melakukan Absensi</p>
-            <div id="scan-result" class="mt-2"></div>
+            <p class="scan-desc">Scan QR Code ini menggunakan kamera HP untuk melakukan absensi</p>
         </div>
     </div>
 
@@ -84,58 +80,5 @@
         </div>
     </div>
 </div>
-
-@push('scripts')
-<script>
-    let html5QrCode;
-    const pertemuanId = {{ $pertemuan->id }};
-    const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
-
-    document.addEventListener('DOMContentLoaded', function() {
-        html5QrCode = new Html5Qrcode("reader");
-        
-        html5QrCode.start(
-            { facingMode: "environment" },
-            { fps: 10, qrbox: 250 },
-            (decodedText) => {
-                handleScan(decodedText);
-            },
-            (errorMessage) => { /* abaikan */ }
-        ).catch(err => {
-            document.getElementById('reader').innerHTML = '<div class="alert alert-danger">Kamera tidak dapat diakses: ' + err + '</div>';
-        });
-    });
-
-    function handleScan(decodedText) {
-        html5QrCode.pause();
-
-        fetch('{{ url("/guru/absensi/scan") }}', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'X-CSRF-TOKEN': csrfToken
-            },
-            body: JSON.stringify({
-                qr_code: decodedText,
-                pertemuan_id: pertemuanId
-            })
-        })
-        .then(response => response.json())
-        .then(data => {
-            document.getElementById('scan-result').innerHTML = `<div class="alert alert-${data.success ? 'success' : 'danger'}">${data.message}</div>`;
-            setTimeout(() => {
-                html5QrCode.resume();
-                document.getElementById('scan-result').innerHTML = '';
-                // Reload halaman untuk update tabel hadir
-                if (data.success) location.reload();
-            }, 2000);
-        })
-        .catch(err => {
-            console.error(err);
-            html5QrCode.resume();
-        });
-    }
-</script>
-@endpush
 
 @endsection

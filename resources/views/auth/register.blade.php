@@ -9,7 +9,7 @@
     <style>
         body { font-family: 'Poppins', sans-serif; margin: 0; padding: 0; }
         .bg-image {
-            background-image: url('https://images.unsplash.com/photo-1584551246679-0daf3d275d0f?q=80&w=1000&auto=format&fit=crop'); /* Placeholder gambar masjid */
+           background-image: url('/images/masjid.png');
             background-size: cover;
             background-position: center;
             min-height: 100vh;

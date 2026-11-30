@@ -54,7 +54,7 @@ class KelasController extends Controller
     {
         $validated = $request->validate([
             'nama_kelas' => 'required|string|max:255',
-            'ruangan' => 'nullable|exists:ruangans,nama_ruangan',
+            'ruangan' => 'nullable|string|max:255',
             'kapasitas' => 'required|integer|min:1',
             'status' => 'required|string|max:255',
         ]);
