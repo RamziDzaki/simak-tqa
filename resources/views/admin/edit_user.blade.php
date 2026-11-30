@@ -19,12 +19,19 @@
         @if($tab == 'santri')
             <div class="mb-3">
                 <label class="form-label fw-bold">Kelas</label>
-                <select name="kelas" class="form-select" required>
-                    <option value="Mubtadi'" {{ $item->kelas == "Mubtadi'" ? 'selected' : '' }}>Mubtadi'</option>
-                    <option value="Mutawassit A" {{ $item->kelas == 'Mutawassit A' ? 'selected' : '' }}>Mutawassit A</option>
-                    <option value="Mutawassit B" {{ $item->kelas == 'Mutawassit B' ? 'selected' : '' }}>Mutawassit B</option>
-                    <option value="Mutqin" {{ $item->kelas == 'Mutqin' ? 'selected' : '' }}>Mutqin</option>
-                </select>
+                @php
+    $daftarKelas = \App\Models\Kelas::orderBy('nama_kelas')->pluck('nama_kelas');
+@endphp
+<select name="kelas" class="form-select" required>
+    @if($item->kelas && !$daftarKelas->contains($item->kelas))
+        <option value="" disabled selected>-- {{ $item->kelas }} (tidak ada di daftar kelas, pilih ulang) --</option>
+    @endif
+    @foreach($daftarKelas as $namaKelas)
+        <option value="{{ $namaKelas }}" {{ $item->kelas == $namaKelas ? 'selected' : '' }}>
+            {{ $namaKelas }}
+        </option>
+    @endforeach
+</select>
             </div>
         @else
             <div class="mb-3">

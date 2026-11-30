@@ -107,4 +107,23 @@ class UserController extends Controller
 
         return redirect('/admin/user?tab=' . $tab)->with('success', 'Data berhasil dihapus!');
     }
+public function showQr($id)
+{
+    // Cari data santri
+    $santri = Santri::findOrFail($id);
+
+    // Buat kode unik jika belum tersedia
+    if (!$santri->qr_code) {
+        $santri->qr_code = 'SANTRI-' . str_pad($santri->id, 5, '0', STR_PAD_LEFT);
+        $santri->save();
+    }
+
+    // Buat URL publik untuk scan QR
+    $url = url('/absensi/scan/' . $santri->qr_code);
+
+    // Generate QR Code
+    $qrCode = QrCode::size(300)->generate($url);
+
+    return view('admin.qr_santri', compact('santri', 'qrCode'));
+}
 }

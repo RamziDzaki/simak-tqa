@@ -30,7 +30,9 @@
     <div class="col-md-4 mb-4">
         <div class="scan-card">
             <!-- Gambar QR yang berisi link absensi untuk di-scan HP -->
-            <img src="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data={{ url('/guru/jadwal/'.$jadwal->id.'/absensi/'.$pertemuan->id.'/manual') }}" alt="QR Code Absensi" style="width: 100%; max-width: 250px; border-radius: 12px;">
+           <img src="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data={{ urlencode(url('/absensi/scan/'.$pertemuan->qr_token)) }}"
+     alt="QR Code Absensi"
+     style="width: 100%; max-width: 250px; border-radius: 12px;">
             <h5 class="scan-title">Scan QR Code</h5>
             <p class="scan-desc">Scan QR Code ini menggunakan kamera HP untuk melakukan absensi</p>
         </div>

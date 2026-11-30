@@ -1,0 +1,38 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\User;
+use Illuminate\Support\Facades\Auth;
+use Laravel\Socialite\Facades\Socialite;
+
+class GoogleAuthController extends Controller
+{
+    public function redirect()
+    {
+        return Socialite::driver('google')->redirect();
+    }
+
+    public function callback()
+    {
+        try {
+            $google = Socialite::driver('google')->user();
+        } catch (\Exception $e) {
+            return redirect('/login')->withErrors(['email' => 'Login Google gagal, silakan coba lagi.']);
+        }
+
+        $user = User::where('email', $google->getEmail())->first();
+
+        if (!$user) {
+            return redirect('/login')->withErrors(['email' => 'Email Google ini belum terdaftar di SIMAK TQA.']);
+        }
+
+        if (($user->status ?? 'Aktif') !== 'Aktif') {
+            return redirect('/login')->withErrors(['email' => 'Akun Anda tidak aktif.']);
+        }
+
+        Auth::login($user, true);
+
+        return redirect()->intended($user->role === 'admin' ? '/admin/dashboard' : '/guru/dashboard'); // sesuaikan tujuan setelah login
+    }
+}

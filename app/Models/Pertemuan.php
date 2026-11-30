@@ -14,6 +14,7 @@ class Pertemuan extends Model
         'tanggal',
         'pertemuan_ke',
         'sub_materi',
+        'qr_token',
     ];
 
     public function jadwal()

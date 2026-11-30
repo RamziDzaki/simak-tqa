@@ -79,6 +79,9 @@
 
             <form method="POST" action="{{ route('login') }}">
                 @csrf
+                @if($errors->any())
+    <div class="alert alert-danger py-2">{{ $errors->first() }}</div>
+@endif
                 <div class="mb-3">
                     <label for="email" class="form-label">Email</label>
                     <div class="input-group">
@@ -105,11 +108,10 @@
 
             <div class="divider">atau</div>
 
-            <button class="btn-google">
-                <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="Google">
-                Login dengan Google
-            </button>
-
+           <a href="{{ route('google.login') }}" class="btn-google" style="text-decoration: none; color: #333;">
+    <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="Google">
+    Login dengan Google
+</a>
             <p class="text-center mt-4" style="font-size: 0.9rem;">Belum punya Akun? <a href="{{ route('register') }}" style="color: #2563eb; text-decoration: none;">Daftar sekarang</a></p>
 
             <div class="footer-text">

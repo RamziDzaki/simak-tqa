@@ -8,6 +8,7 @@ use App\Http\Controllers\KelasController;
 use App\Http\Controllers\JadwalController;
 use App\Http\Controllers\RuanganController;
 use App\Http\Controllers\AbsensiGuruController;
+use App\Http\Controllers\GoogleAuthController;
 use App\Models\Jadwal;
 use Carbon\Carbon;
 
@@ -19,6 +20,10 @@ Route::get('/', function () {
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
 Route::post('/login', [AuthController::class, 'login']);
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+// RUTE LOGIN GOOGLE
+Route::get('/auth/google', [GoogleAuthController::class, 'redirect'])->name('google.login');
+Route::get('/auth/google/callback', [GoogleAuthController::class, 'callback']);
 
 Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
 Route::post('/register', [AuthController::class, 'register']);
@@ -126,3 +131,9 @@ Route::post('/guru/nilai/{id}/input', [App\Http\Controllers\GuruController::clas
 
 Route::get('/guru/nilai/{jadwal_id}/edit/{santri_id}', [App\Http\Controllers\GuruController::class, 'nilaiEdit'])->middleware('auth');
 Route::post('/guru/nilai/{jadwal_id}/edit/{santri_id}', [App\Http\Controllers\GuruController::class, 'nilaiUpdate'])->middleware('auth');
+
+// RUTE ABSENSI SANTRI (TANPA LOGIN)
+Route::get('/absensi/scan/{qr_code}', [App\Http\Controllers\AbsensiSantriController::class, 'scan'])->name('absensi.scan');
+
+Route::post('/absensi/scan/{qr_code}', [App\Http\Controllers\AbsensiSantriController::class, 'simpan'])
+    ->name('absensi.simpan');
