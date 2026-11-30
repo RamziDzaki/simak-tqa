@@ -83,10 +83,8 @@ Route::get('/admin/laporan', function () {
     return view('admin.laporan');
 })->middleware('auth');
 
-// RUTE ABSENSI SANTRI
-Route::get('/admin/absensi-santri', function () {
-    return view('admin.absensi_santri');
-})->middleware('auth');
+// RUTE ABSENSI SANTRI (ADMIN)
+Route::get('/admin/absensi-santri', [App\Http\Controllers\LaporanController::class, 'absensiSantri'])->middleware('auth');
 
 // RUTE ABSENSI GURU (VERSI BARU: Daftar Guru & Detail)
 Route::get('/admin/absensi-guru', [AbsensiGuruController::class, 'daftarGuru'])->middleware('auth');
@@ -95,10 +93,8 @@ Route::get('/admin/absensi-guru/{id}/export', [AbsensiGuruController::class, 'ex
 Route::get('/admin/absensi-guru/{id}/absen', [AbsensiGuruController::class, 'absenHariIni'])->middleware('auth');
 Route::post('/admin/absensi-guru', [AbsensiGuruController::class, 'store'])->middleware('auth');
 
-// RUTE NILAI
-Route::get('/admin/nilai', function () {
-    return view('admin.nilai');
-})->middleware('auth');
+// RUTE NILAI (ADMIN)
+Route::get('/admin/nilai', [App\Http\Controllers\LaporanController::class, 'nilai'])->middleware('auth');
 
 // RUTE DASHBOARD GURU
 Route::get('/guru/dashboard', [App\Http\Controllers\GuruController::class, 'dashboard'])->middleware('auth');

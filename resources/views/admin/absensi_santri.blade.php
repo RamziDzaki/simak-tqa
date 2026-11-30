@@ -28,47 +28,44 @@
 </div>
 
 <!-- Filter -->
-<div class="filter-card">
-    <div class="row g-3 align-items-end">
-        <div class="col-md-3">
-            <label>Kelas</label>
-            <select class="form-select">
-                <option>Mutawassit A</option>
-                <option>Mutawassit B</option>
-                <option>Mubtadi'</option>
-                <option>Mutqin</option>
-            </select>
-        </div>
-        <div class="col-md-3">
-            <label>Mata Pelajaran</label>
-            <select class="form-select">
-                <option>Tahsin</option>
-                <option>Tafsir</option>
-                <option>Tahfidz</option>
-            </select>
-        </div>
-        <div class="col-md-2">
-            <label>Tahun</label>
-            <input type="number" class="form-control" value="2026">
-        </div>
-        <div class="col-md-2">
-            <label>Semester</label>
-            <select class="form-select">
-                <option>Ganjil</option>
-                <option>Genap</option>
-            </select>
+<form method="GET" action="{{ url('/admin/absensi-santri') }}">
+    <div class="filter-card">
+        <div class="row g-3 align-items-end">
+            <div class="col-md-3">
+                <label>Kelas</label>
+                <select name="kelas" class="form-select">
+                    <option value="">-- Pilih Kelas --</option>
+                    @foreach(\App\Models\Kelas::all() as $k)
+                        <option value="{{ $k->nama_kelas }}" {{ request('kelas') == $k->nama_kelas ? 'selected' : '' }}>{{ $k->nama_kelas }}</option>
+                    @endforeach
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label>Mata Pelajaran</label>
+                <select name="mata_pelajaran" class="form-select">
+                    <option value="">-- Pilih Mapel --</option>
+                    @foreach(\App\Models\MataPelajaran::all() as $m)
+                        <option value="{{ $m->nama ?? $m->nama_mapel }}" {{ request('mata_pelajaran') == ($m->nama ?? $m->nama_mapel) ? 'selected' : '' }}>{{ $m->nama ?? $m->nama_mapel }}</option>
+                    @endforeach
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label>Tahun</label>
+                <input type="number" name="tahun" class="form-control" value="{{ request('tahun', date('Y')) }}">
+            </div>
+            <div class="col-md-2">
+                <label>Semester</label>
+                <select name="semester" class="form-select">
+                    <option value="Ganjil" {{ request('semester') == 'Ganjil' ? 'selected' : '' }}>Ganjil</option>
+                    <option value="Genap" {{ request('semester') == 'Genap' ? 'selected' : '' }}>Genap</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-tampilkan w-100"><i class="fa-solid fa-filter"></i> Tampilkan</button>
+            </div>
         </div>
     </div>
-</div>
-
-<!-- Search & Tampilkan -->
-<div class="d-flex gap-3 mb-4">
-    <div class="input-group" style="max-width: 400px;">
-        <span class="input-group-text bg-white"><i class="fa-solid fa-magnifying-glass"></i></span>
-        <input type="text" class="form-control" placeholder="Cari Nama Santri...">
-    </div>
-    <button class="btn btn-tampilkan"><i class="fa-solid fa-filter"></i> Tampilkan</button>
-</div>
+</form>
 
 <!-- Tabel Absensi -->
 <div class="table-card">
@@ -91,22 +88,22 @@
                 </tr>
             </thead>
             <tbody>
-                <!-- Sementara kosong karena belum ada data absensi -->
-                <tr>
-                    <td colspan="8" class="text-center text-muted py-4">Belum ada data absensi.</td>
-                </tr>
-            </tbody>
+    @forelse($santris as $index => $s)
+        <tr>
+            <td>{{ $index + 1 }}</td>
+            <td>{{ $s->nama }}</td>
+            <td>{{ $s->kelas }}</td>
+            <td>{{ $s->absensiSantri->where('status', 'Hadir')->count() }}</td>
+            <td>{{ $s->absensiSantri->where('status', 'Izin')->count() }}</td>
+            <td>{{ $s->absensiSantri->where('status', 'Sakit')->count() }}</td>
+            <td>{{ $s->absensiSantri->where('status', 'Alfa')->count() }}</td>
+            <td>-</td>
+        </tr>
+    @empty
+        <tr><td colspan="8" class="text-center text-muted">Belum ada data santri.</td></tr>
+    @endforelse
+</tbody>
         </table>
-    </div>
-    <!-- Pagination -->
-    <div class="d-flex justify-content-center mt-3">
-        <nav>
-            <ul class="pagination">
-                <li class="page-item disabled"><a class="page-link" href="#">&lt;</a></li>
-                <li class="page-item active"><a class="page-link" href="#" style="background-color: #0b6b4f; border-color: #0b6b4f;">1</a></li>
-                <li class="page-item disabled"><a class="page-link" href="#">&gt;</a></li>
-            </ul>
-        </nav>
     </div>
 </div>
 @endsection
