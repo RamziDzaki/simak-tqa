@@ -60,6 +60,12 @@
             <div class="user-actions"><i class="fa-regular fa-bell"></i> <span class="fw-bold ms-2">{{ Auth::user()->name }}</span></div>
         </div>
         <div class="content-area">
+            @if (session('akses_ditolak'))
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    {{ session('akses_ditolak') }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            @endif
             @yield('content')
         </div>
     </div>
