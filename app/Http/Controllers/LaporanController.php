@@ -14,21 +14,75 @@ class LaporanController extends Controller
         $kelas = $request->query('kelas');
         $mapel = $request->query('mata_pelajaran');
 
-        $query = Santri::with(['nilais' => function($q) use ($mapel) {
-            if ($mapel) {
-                $q->whereHas('jadwal', function($q2) use ($mapel) {
-                    $q2->where('mata_pelajaran', $mapel);
-                });
+        $santris = $this->ambilNilaiSantri($kelas, $mapel);
+
+        return view('admin.nilai', compact('santris', 'kelas', 'mapel'));
+    }
+
+    // Export Nilai Santri ke CSV (bisa dibuka di Excel)
+    public function exportNilai(Request $request)
+    {
+        $kelas = $request->query('kelas');
+        $mapel = $request->query('mata_pelajaran');
+
+        $santris = $this->ambilNilaiSantri($kelas, $mapel);
+
+        // Kumpulkan semua nama mata pelajaran untuk dijadikan kolom
+        $daftarMapel = $santris
+            ->flatMap(fn ($s) => $s->nilais->map(fn ($n) => $n->jadwal->mata_pelajaran ?? '-'))
+            ->unique()
+            ->sort()
+            ->values();
+
+        $namaFile = 'nilai-santri-' . now()->format('Ymd-His') . '.csv';
+
+        return response()->streamDownload(function () use ($santris, $daftarMapel) {
+            $out = fopen('php://output', 'w');
+
+            // BOM supaya Excel membaca UTF-8 dengan benar
+            fwrite($out, "\xEF\xBB\xBF");
+
+            // Pemisah titik koma supaya langsung rapi di Excel versi Indonesia
+            fputcsv($out, array_merge(['No', 'Nama Santri', 'Kelas'], $daftarMapel->all()), ';');
+
+            foreach ($santris as $index => $s) {
+                $baris = [$index + 1, $s->nama, $s->kelas];
+
+                foreach ($daftarMapel as $namaMapel) {
+                    $nilai = $s->nilais
+                        ->filter(fn ($n) => ($n->jadwal->mata_pelajaran ?? '-') === $namaMapel)
+                        ->pluck('nilai')
+                        ->implode(', ');
+
+                    $baris[] = $nilai;
+                }
+
+                fputcsv($out, $baris, ';');
             }
-        }]);
+
+            fclose($out);
+        }, $namaFile, ['Content-Type' => 'text/csv; charset=UTF-8']);
+    }
+
+    // Query bersama untuk tampilan dan export nilai
+    private function ambilNilaiSantri($kelas, $mapel)
+    {
+        $query = Santri::with([
+            'nilais' => function($q) use ($mapel) {
+                if ($mapel) {
+                    $q->whereHas('jadwal', function($q2) use ($mapel) {
+                        $q2->where('mata_pelajaran', $mapel);
+                    });
+                }
+            },
+            'nilais.jadwal',
+        ]);
 
         if ($kelas) {
             $query->where('kelas', $kelas);
         }
 
-        $santris = $query->get();
-
-        return view('admin.nilai', compact('santris', 'kelas', 'mapel'));
+        return $query->get();
     }
 
     // Method untuk Laporan Absensi Santri

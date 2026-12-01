@@ -96,6 +96,7 @@ Route::post('/admin/absensi-guru', [AbsensiGuruController::class, 'store'])->mid
 
 // RUTE NILAI (ADMIN)
 Route::get('/admin/nilai', [App\Http\Controllers\LaporanController::class, 'nilai'])->middleware('auth');
+Route::get('/admin/nilai/export', [App\Http\Controllers\LaporanController::class, 'exportNilai'])->middleware('auth');
 
 // RUTE DASHBOARD GURU
 Route::get('/guru/dashboard', [App\Http\Controllers\GuruController::class, 'dashboard'])->middleware('auth');
