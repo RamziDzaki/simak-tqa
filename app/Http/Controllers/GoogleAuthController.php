@@ -31,6 +31,11 @@ class GoogleAuthController extends Controller
             return redirect('/login')->withErrors(['email' => 'Akun Anda tidak aktif.']);
         }
 
+        // Hanya role admin dan guru yang boleh login lewat Google.
+        if (! in_array($user->role, ['admin', 'guru'], true)) {
+            return redirect('/login')->withErrors(['email' => 'Akun tidak memiliki hak akses. Silakan hubungi admin.']);
+        }
+
         Auth::login($user, true);
 
         return redirect()->intended($user->role === 'admin' ? '/admin/dashboard' : '/guru/dashboard'); // sesuaikan tujuan setelah login

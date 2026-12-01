@@ -16,7 +16,7 @@ Route::get('/', function () {
     return redirect('/login');
 });
 
-// RUTE LOGIN & REGISTER
+// RUTE LOGIN
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
 Route::post('/login', [AuthController::class, 'login']);
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
@@ -25,8 +25,7 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 Route::get('/auth/google', [GoogleAuthController::class, 'redirect'])->name('google.login');
 Route::get('/auth/google/callback', [GoogleAuthController::class, 'callback']);
 
-Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
-Route::post('/register', [AuthController::class, 'register']);
+// Registrasi publik ditutup. Akun hanya dapat dibuat oleh admin melalui halaman manajemen user.
 
 // RUTE ABSENSI SANTRI (TANPA LOGIN)
 Route::get('/absensi/scan/{qr_code}', [App\Http\Controllers\AbsensiSantriController::class, 'scan'])->name('absensi.scan');

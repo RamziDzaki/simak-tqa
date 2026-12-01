@@ -502,8 +502,7 @@
                 </div>
 
                 <p class="daftar">
-                    Belum punya Akun?
-                    <a href="{{ route('register') }}">Daftar sekarang</a>
+                    Pembuatan akun hanya dapat dilakukan oleh Admin TQA. Silakan hubungi administrator.
                 </p>
 
                 <div class="footer-text">
