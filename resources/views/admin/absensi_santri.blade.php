@@ -71,7 +71,7 @@
 <div class="table-card">
     <div class="d-flex justify-content-between align-items-center mb-3">
         <h5 class="fw-bold m-0">Daftar Absensi Santri</h5>
-        <button class="btn btn-outline-dark"><i class="fa-solid fa-download"></i> Export</button>
+        <a href="{{ url('/admin/absensi-santri/export') }}?{{ http_build_query(request()->only('kelas', 'mata_pelajaran', 'tahun', 'semester')) }}" class="btn btn-outline-dark"><i class="fa-solid fa-download"></i> Export</a>
     </div>
     <div class="table-responsive">
         <table class="table table-bordered">

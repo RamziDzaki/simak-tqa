@@ -85,6 +85,7 @@ Route::get('/admin/laporan', function () {
 
 // RUTE ABSENSI SANTRI (ADMIN)
 Route::get('/admin/absensi-santri', [App\Http\Controllers\LaporanController::class, 'absensiSantri'])->middleware('auth');
+Route::get('/admin/absensi-santri/export', [App\Http\Controllers\LaporanController::class, 'exportAbsensiSantri'])->middleware('auth');
 
 // RUTE ABSENSI GURU (VERSI BARU: Daftar Guru & Detail)
 Route::get('/admin/absensi-guru', [AbsensiGuruController::class, 'daftarGuru'])->middleware('auth');
