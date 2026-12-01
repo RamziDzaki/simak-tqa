@@ -7,6 +7,7 @@ use App\Models\User;
 use App\Models\Santri;
 use App\Models\Kelas;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\Rule;
 use SimpleSoftwareIO\QrCode\Facades\QrCode;
 class UserController extends Controller
 {
@@ -54,10 +55,21 @@ class UserController extends Controller
         $tab = $request->input('tab', 'santri');
 
         if ($tab == 'santri') {
-            $request->validate(['nama' => 'required', 'kelas' => 'required']);
+            $request->validate([
+                'nama'   => 'required|string|max:100',
+                'kelas'  => 'required|exists:kelas,nama_kelas',
+                'status' => ['nullable', Rule::in(config('simak.status'))],
+            ]);
             Santri::create($request->only('nama', 'kelas', 'status'));
         } else {
-            $request->validate(['name' => 'required', 'email' => 'required|email|unique:users', 'password' => 'required']);
+            $request->validate([
+                'name'           => 'required|string|max:100',
+                'email'          => 'required|email|unique:users',
+                'password'       => 'required',
+                'jenis_kelamin'  => ['nullable', Rule::in(array_keys(config('simak.jenis_kelamin')))],
+                'mata_pelajaran' => ['nullable', Rule::in(config('simak.mata_pelajaran'))],
+                'status'         => ['nullable', Rule::in(config('simak.status'))],
+            ]);
             User::create([
                 'name' => $request->name,
                 'email' => $request->email,

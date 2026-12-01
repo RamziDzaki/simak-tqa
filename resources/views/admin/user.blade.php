@@ -58,8 +58,9 @@
     @endif
     <select name="status" class="form-select" style="max-width: 200px;" onchange="this.form.submit()">
         <option value="">Semua Status</option>
-        <option value="Aktif" {{ request('status') == 'Aktif' ? 'selected' : '' }}>Aktif</option>
-        <option value="Nonaktif" {{ request('status') == 'Nonaktif' ? 'selected' : '' }}>Nonaktif</option>
+        @foreach (config('simak.status') as $st)
+            <option value="{{ $st }}" {{ request('status') == $st ? 'selected' : '' }}>{{ $st }}</option>
+        @endforeach
     </select>
     <button type="submit" class="btn-tambah">Cari</button>
     @if(request('q') || request('kelas') || request('status'))
@@ -195,8 +196,9 @@
                   <div class="mb-3">
                       <label class="form-label">Jenis Kelamin</label>
                       <select name="jenis_kelamin" class="form-select">
-                          <option value="laki-laki">Laki-laki</option>
-                          <option value="perempuan">Perempuan</option>
+                          @foreach (config('simak.jenis_kelamin') as $value => $label)
+                              <option value="{{ $value }}">{{ $label }}</option>
+                          @endforeach
                       </select>
                   </div>
                   @if($tab == 'guru')
@@ -207,9 +209,9 @@
                   <div class="mb-3">
                       <label class="form-label">Mata Pelajaran</label>
                       <select name="mata_pelajaran" class="form-select">
-                          <option value="Tahsin">Tahsin</option>
-                          <option value="Tafsir">Tafsir</option>
-                          <option value="Tahfiz">Tahfiz</option>
+                          @foreach (config('simak.mata_pelajaran') as $mapel)
+                              <option value="{{ $mapel }}">{{ $mapel }}</option>
+                          @endforeach
                       </select>
                   </div>
                   @endif
@@ -217,8 +219,9 @@
               <div class="mb-3">
                   <label class="form-label">Status</label>
                   <select name="status" class="form-select">
-                      <option value="Aktif">Aktif</option>
-                      <option value="Nonaktif">Nonaktif</option>
+                      @foreach (config('simak.status') as $st)
+                          <option value="{{ $st }}">{{ $st }}</option>
+                      @endforeach
                   </select>
               </div>
           </div>
