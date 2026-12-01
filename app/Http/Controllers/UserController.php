@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\User;
 use App\Models\Santri;
+use App\Models\Kelas;
 use Illuminate\Support\Facades\Hash;
 use SimpleSoftwareIO\QrCode\Facades\QrCode;
 class UserController extends Controller
@@ -21,7 +22,9 @@ class UserController extends Controller
             $data = User::where('role', 'guru')->get();
         }
 
-        return view('admin.user', compact('data', 'tab'));
+        $kelasList = Kelas::all();
+
+        return view('admin.user', compact('data', 'tab', 'kelasList'));
     }
 
     public function store(Request $request)

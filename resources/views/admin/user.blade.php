@@ -160,11 +160,10 @@
                   <div class="mb-3">
                       <label class="form-label">Kelas</label>
                       <select name="kelas" class="form-select" required>
-                          <option value="Mubtadi'">Mubtadi'</option>
-                          <option value="Mutawassit A">Mutawassit A</option>
-                          <option value="Mutawassit B">Mutawassit B</option>
-                          <option value="Mutqin">Mutqin</option>
-                      </select>
+    @foreach ($kelasList as $kelas)
+        <option value="{{ $kelas->nama_kelas }}">{{ $kelas->nama_kelas }}</option>
+    @endforeach
+</select>
                   </div>
               @else
                   <div class="mb-3">
