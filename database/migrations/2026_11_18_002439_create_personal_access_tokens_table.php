@@ -11,6 +11,13 @@ return new class extends Migration
      */
     public function up(): void
     {
+        // Tabel ini sudah dibuat oleh migration 2026_11_09_132436_create_personal_access_tokens_table.
+        // Tanpa guard ini, `php artisan migrate` di instalasi baru akan gagal karena
+        // mencoba membuat tabel yang sama dua kali. Sengaja tidak mengubah skema/data yang ada.
+        if (Schema::hasTable('personal_access_tokens')) {
+            return;
+        }
+
         Schema::create('personal_access_tokens', function (Blueprint $table) {
             $table->id();
             $table->morphs('tokenable');
@@ -28,6 +35,7 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('personal_access_tokens');
+        // Sengaja tidak menghapus tabel: tabel dimiliki oleh migration
+        // 2026_11_09_132436_create_personal_access_tokens_table.
     }
 };

@@ -111,9 +111,8 @@ Route::get('/guru/jadwal/{id}/absensi/{pertemuan_id}/scan', [App\Http\Controller
 Route::get('/guru/jadwal/{id}/absensi/{pertemuan_id}/manual', [App\Http\Controllers\GuruController::class, 'absensiManual'])->middleware('auth');
 Route::post('/guru/jadwal/{id}/absensi/{pertemuan_id}/manual', [App\Http\Controllers\GuruController::class, 'simpanAbsensiManual'])->middleware('auth');
 
-// RUTE QR CODE SANTRI & SCAN
+// RUTE QR CODE SANTRI
 Route::get('/admin/santri/{id}/qr', [App\Http\Controllers\UserController::class, 'showQr'])->middleware('auth');
-Route::post('/guru/absensi/scan', [App\Http\Controllers\GuruController::class, 'processScan'])->middleware('auth');
 
 // RUTE ABSENSI GURU (VERSI GURU)
 Route::get('/guru/absensi', [App\Http\Controllers\GuruController::class, 'absensiIndex'])->middleware('auth');
