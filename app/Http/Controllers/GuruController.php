@@ -12,6 +12,7 @@ use App\Models\AbsensiSantri;
 use App\Models\Nilai;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
 class GuruController extends Controller
 {
@@ -66,8 +67,9 @@ class GuruController extends Controller
     public function pilihMetodeAbsensi($id, $pertemuan_id)
     {
         $guru = Auth::user();
-        $jadwal = Jadwal::findOrFail($id);
-        $pertemuan = Pertemuan::findOrFail($pertemuan_id);
+        $jadwal = $this->jadwalMilikGuru($id);
+        $pertemuan = $this->pertemuanMilikJadwal($jadwal, $pertemuan_id);
+
         return view('guru.pilih_absensi', compact('guru', 'jadwal', 'pertemuan'));
     }
 
@@ -120,47 +122,50 @@ public function scanAbsensi($id, $pertemuan_id)
         public function absensiManual($id, $pertemuan_id)
     {
         $guru = Auth::user();
-        $jadwal = Jadwal::findOrFail($id);
-        $pertemuan = Pertemuan::findOrFail($pertemuan_id);
-
-        // Validasi: Guru hanya bisa mengakses jadwal miliknya
-        if ($jadwal->guru !== $guru->name) {
-            return redirect('/guru/jadwal')->with('error', 'Anda tidak berhak mengakses jadwal ini.');
-        }
+        $jadwal = $this->jadwalMilikGuru($id);
+        $pertemuan = $this->pertemuanMilikJadwal($jadwal, $pertemuan_id);
 
         // Validasi: Absensi hanya bisa dilakukan pada tanggal pertemuan
         $tanggalPertemuan = Carbon::parse($pertemuan->tanggal)->toDateString();
         $hariIni = Carbon::now()->toDateString();
 
         if ($tanggalPertemuan !== $hariIni) {
-            return redirect('/guru/jadwal/'.$id.'/pertemuan')->with('error', 'Absensi hanya bisa dilakukan pada tanggal pertemuan (' . $pertemuan->tanggal . ').');
+            return redirect('/guru/jadwal/'.$jadwal->id.'/pertemuan')->with('error', 'Absensi hanya bisa dilakukan pada tanggal pertemuan (' . $pertemuan->tanggal . ').');
         }
 
         $santris = Santri::where('kelas', $jadwal->kelas)->get();
-        $absensi = AbsensiSantri::where('pertemuan_id', $pertemuan_id)->get()->keyBy('santri_id');
+        $absensi = AbsensiSantri::where('pertemuan_id', $pertemuan->id)->get()->keyBy('santri_id');
 
         return view('guru.absensi_manual', compact('guru', 'jadwal', 'pertemuan', 'santris', 'absensi'));
     }
 
     public function simpanAbsensiManual(Request $request, $id, $pertemuan_id)
     {
-        $request->validate([
+        $jadwal = $this->jadwalMilikGuru($id);
+        $pertemuan = $this->pertemuanMilikJadwal($jadwal, $pertemuan_id);
+
+        $validated = $request->validate([
             'status' => 'required|array',
             'status.*' => 'in:Hadir,Izin,Sakit,Alfa',
         ]);
 
-        AbsensiSantri::where('pertemuan_id', $pertemuan_id)->delete();
+        // Tolak santri yang bukan anggota kelas jadwal ini.
+        $this->pastikanSantriKelas($jadwal, array_keys($validated['status']));
 
-        foreach ($request->status as $santri_id => $status) {
-            AbsensiSantri::create([
-                'pertemuan_id' => $pertemuan_id,
-                'santri_id' => $santri_id,
-                'status' => $status,
-                'keterangan' => 'Input Manual',
-            ]);
-        }
+        DB::transaction(function () use ($pertemuan, $validated) {
+            AbsensiSantri::where('pertemuan_id', $pertemuan->id)->delete();
 
-        return redirect('/guru/jadwal/'.$id.'/absensi/'.$pertemuan_id.'/manual')
+            foreach ($validated['status'] as $santri_id => $status) {
+                AbsensiSantri::create([
+                    'pertemuan_id' => $pertemuan->id,
+                    'santri_id' => $santri_id,
+                    'status' => $status,
+                    'keterangan' => 'Input Manual',
+                ]);
+            }
+        });
+
+        return redirect('/guru/jadwal/'.$jadwal->id.'/absensi/'.$pertemuan->id.'/manual')
             ->with('success', 'Absensi berhasil disimpan!');
     }
 
@@ -198,10 +203,10 @@ public function scanAbsensi($id, $pertemuan_id)
     public function absenGuru($id)
     {
         $guru = Auth::user();
-        $jadwal = Jadwal::findOrFail($id);
+        $jadwal = $this->jadwalMilikGuru($id);
 
         $cek = AbsensiGuru::where('user_id', $guru->id)
-            ->where('jadwal_id', $id)
+            ->where('jadwal_id', $jadwal->id)
             ->where('tanggal', Carbon::now()->toDateString())
             ->first();
 
@@ -211,7 +216,7 @@ public function scanAbsensi($id, $pertemuan_id)
 
         AbsensiGuru::create([
             'user_id' => $guru->id,
-            'jadwal_id' => $id,
+            'jadwal_id' => $jadwal->id,
             'tanggal' => Carbon::now()->toDateString(),
             'status' => 'Hadir',
             'keterangan' => 'Absen via guru',
@@ -223,10 +228,10 @@ public function scanAbsensi($id, $pertemuan_id)
     public function absensiDetail($id)
     {
         $guru = Auth::user();
-        $jadwal = Jadwal::findOrFail($id);
+        $jadwal = $this->jadwalMilikGuru($id);
 
         $absensi = AbsensiGuru::where('user_id', $guru->id)
-            ->where('jadwal_id', $id)
+            ->where('jadwal_id', $jadwal->id)
             ->where('tanggal', Carbon::now()->toDateString())
             ->first();
 
@@ -246,7 +251,7 @@ public function scanAbsensi($id, $pertemuan_id)
         }
 
         $sudah_absen = $absensi ? true : false;
-        $pertemuans = Pertemuan::where('jadwal_id', $id)->orderBy('pertemuan_ke', 'asc')->get();
+        $pertemuans = Pertemuan::where('jadwal_id', $jadwal->id)->orderBy('pertemuan_ke', 'asc')->get();
 
         return view('guru.absensi_detail', compact('guru', 'jadwal', 'sudah_absen', 'pertemuans'));
     }
@@ -263,26 +268,33 @@ public function scanAbsensi($id, $pertemuan_id)
     public function nilaiInput($id)
     {
         $guru = Auth::user();
-        $jadwal = Jadwal::findOrFail($id);
+        $jadwal = $this->jadwalMilikGuru($id);
         $santris = Santri::where('kelas', $jadwal->kelas)->get();
-        $nilais = Nilai::where('jadwal_id', $id)->get()->keyBy('santri_id');
+        $nilais = Nilai::where('jadwal_id', $jadwal->id)->get()->keyBy('santri_id');
 
         return view('guru.nilai_input', compact('guru', 'jadwal', 'santris', 'nilais'));
     }
 
     public function nilaiSimpan(Request $request, $id)
     {
-        $request->validate([
+        $jadwal = $this->jadwalMilikGuru($id);
+
+        $validated = $request->validate([
             'nilai' => 'required|array',
             'nilai.*' => 'nullable|integer|min:0|max:100',
         ]);
 
-        foreach ($request->nilai as $santri_id => $nilai) {
-            Nilai::updateOrCreate(
-                ['santri_id' => $santri_id, 'jadwal_id' => $id],
-                ['nilai' => $nilai]
-            );
-        }
+        // Tolak santri yang bukan anggota kelas jadwal ini.
+        $this->pastikanSantriKelas($jadwal, array_keys($validated['nilai']));
+
+        DB::transaction(function () use ($jadwal, $validated) {
+            foreach ($validated['nilai'] as $santri_id => $nilai) {
+                Nilai::updateOrCreate(
+                    ['santri_id' => $santri_id, 'jadwal_id' => $jadwal->id],
+                    ['nilai' => $nilai]
+                );
+            }
+        });
 
         return back()->with('success', 'Nilai berhasil disimpan!');
     }
@@ -290,24 +302,89 @@ public function scanAbsensi($id, $pertemuan_id)
     public function nilaiEdit($jadwal_id, $santri_id)
     {
         $guru = Auth::user();
-        $jadwal = Jadwal::findOrFail($jadwal_id);
-        $santri = Santri::findOrFail($santri_id);
-        $nilai = Nilai::where('jadwal_id', $jadwal_id)->where('santri_id', $santri_id)->first();
+        $jadwal = $this->jadwalMilikGuru($jadwal_id);
+        $santri = $this->santriKelas($jadwal, $santri_id);
+        $nilai = Nilai::where('jadwal_id', $jadwal->id)->where('santri_id', $santri->id)->first();
 
         return view('guru.nilai_edit', compact('guru', 'jadwal', 'santri', 'nilai'));
     }
 
     public function nilaiUpdate(Request $request, $jadwal_id, $santri_id)
     {
+        $jadwal = $this->jadwalMilikGuru($jadwal_id);
+        $santri = $this->santriKelas($jadwal, $santri_id);
+
         $request->validate([
             'nilai' => 'required|integer|min:0|max:100',
         ]);
 
         Nilai::updateOrCreate(
-            ['jadwal_id' => $jadwal_id, 'santri_id' => $santri_id],
+            ['jadwal_id' => $jadwal->id, 'santri_id' => $santri->id],
             ['nilai' => $request->nilai]
         );
 
-        return redirect('/guru/nilai/'.$jadwal_id.'/input')->with('success', 'Nilai berhasil diupdate!');
+        return redirect('/guru/nilai/'.$jadwal->id.'/input')->with('success', 'Nilai berhasil diupdate!');
+    }
+
+    // --- HELPER OTORISASI DATA GURU ---
+
+    /**
+     * Pastikan jadwal adalah milik guru yang sedang login.
+     */
+    private function jadwalMilikGuru($id): Jadwal
+    {
+        $jadwal = Jadwal::findOrFail($id);
+
+        abort_unless($jadwal->guru === Auth::user()->name, 403,
+            'Anda tidak berhak mengakses jadwal ini.');
+
+        return $jadwal;
+    }
+
+    /**
+     * Pastikan pertemuan benar-benar bagian dari jadwal tersebut.
+     */
+    private function pertemuanMilikJadwal(Jadwal $jadwal, $pertemuan_id): Pertemuan
+    {
+        $pertemuan = Pertemuan::findOrFail($pertemuan_id);
+
+        abort_unless((int) $pertemuan->jadwal_id === (int) $jadwal->id, 404);
+
+        return $pertemuan;
+    }
+
+    /**
+     * Daftar ID santri (sebagai string) yang berada di kelas jadwal.
+     */
+    private function santriIdsKelas(Jadwal $jadwal): array
+    {
+        return Santri::where('kelas', $jadwal->kelas)
+            ->pluck('id')
+            ->map(fn ($id) => (string) $id)
+            ->all();
+    }
+
+    /**
+     * Tolak (422) jika ada santri di payload yang bukan anggota kelas jadwal.
+     */
+    private function pastikanSantriKelas(Jadwal $jadwal, array $santriIds): void
+    {
+        $allowed = $this->santriIdsKelas($jadwal);
+
+        foreach ($santriIds as $santriId) {
+            if (! in_array((string) $santriId, $allowed, true)) {
+                abort(422, 'Terdapat santri yang bukan anggota kelas jadwal ini.');
+            }
+        }
+    }
+
+    /**
+     * Ambil santri yang berada di kelas jadwal (404 jika tidak sesuai).
+     */
+    private function santriKelas(Jadwal $jadwal, $santri_id): Santri
+    {
+        return Santri::where('id', $santri_id)
+            ->where('kelas', $jadwal->kelas)
+            ->firstOrFail();
     }
 }
