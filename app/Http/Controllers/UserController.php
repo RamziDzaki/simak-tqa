@@ -14,15 +14,37 @@ class UserController extends Controller
     {
         $tab = $request->query('tab', 'santri');
 
+        $q = $request->query('q');
+        $kelas = $request->query('kelas');
+        $status = $request->query('status');
+
         if ($tab == 'santri') {
-            $data = Santri::all();
-        } elseif ($tab == 'admin') {
-            $data = User::where('role', 'admin')->get();
+            $query = Santri::query();
+
+            if ($q) {
+                $query->where('nama', 'like', '%' . $q . '%');
+            }
+            if ($kelas) {
+                $query->where('kelas', $kelas);
+            }
         } else {
-            $data = User::where('role', 'guru')->get();
+            $query = User::where('role', $tab == 'admin' ? 'admin' : 'guru');
+
+            if ($q) {
+                $query->where(function ($sub) use ($q) {
+                    $sub->where('name', 'like', '%' . $q . '%')
+                        ->orWhere('email', 'like', '%' . $q . '%');
+                });
+            }
         }
 
-        $kelasList = Kelas::all();
+        if ($status) {
+            $query->where('status', $status);
+        }
+
+        $data = $query->get();
+
+        $kelasList = Kelas::orderBy('nama_kelas')->get()->unique('nama_kelas');
 
         return view('admin.user', compact('data', 'tab', 'kelasList'));
     }

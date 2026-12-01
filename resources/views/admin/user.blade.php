@@ -42,16 +42,30 @@
     </button>
 </div>
 
-<div class="d-flex gap-3 mb-3">
+<form method="GET" action="{{ url('/admin/user') }}" class="d-flex gap-3 mb-3 flex-wrap">
+    <input type="hidden" name="tab" value="{{ $tab }}">
     <div class="input-group" style="max-width: 400px;">
         <span class="input-group-text bg-white"><i class="fa-solid fa-magnifying-glass"></i></span>
-        <input type="text" class="form-control" placeholder="Cari {{ $tab }}...">
+        <input type="text" name="q" value="{{ request('q') }}" class="form-control" placeholder="Cari {{ $tab }}...">
     </div>
     @if($tab == 'santri')
-        <select class="form-select" style="max-width: 200px;"><option>Semua Kelas</option></select>
+        <select name="kelas" class="form-select" style="max-width: 200px;" onchange="this.form.submit()">
+            <option value="">Semua Kelas</option>
+            @foreach ($kelasList as $kelas)
+                <option value="{{ $kelas->nama_kelas }}" {{ request('kelas') == $kelas->nama_kelas ? 'selected' : '' }}>{{ $kelas->nama_kelas }}</option>
+            @endforeach
+        </select>
     @endif
-    <select class="form-select" style="max-width: 200px;"><option>Semua Status</option></select>
-</div>
+    <select name="status" class="form-select" style="max-width: 200px;" onchange="this.form.submit()">
+        <option value="">Semua Status</option>
+        <option value="Aktif" {{ request('status') == 'Aktif' ? 'selected' : '' }}>Aktif</option>
+        <option value="Nonaktif" {{ request('status') == 'Nonaktif' ? 'selected' : '' }}>Nonaktif</option>
+    </select>
+    <button type="submit" class="btn-tambah">Cari</button>
+    @if(request('q') || request('kelas') || request('status'))
+        <a href="{{ url('/admin/user?tab='.$tab) }}" class="tab-btn inactive">Reset</a>
+    @endif
+</form>
 
 <div class="table-container">
     <table class="table">
@@ -160,10 +174,10 @@
                   <div class="mb-3">
                       <label class="form-label">Kelas</label>
                       <select name="kelas" class="form-select" required>
-    @foreach ($kelasList as $kelas)
-        <option value="{{ $kelas->nama_kelas }}">{{ $kelas->nama_kelas }}</option>
-    @endforeach
-</select>
+                          @foreach ($kelasList as $kelas)
+                              <option value="{{ $kelas->nama_kelas }}">{{ $kelas->nama_kelas }}</option>
+                          @endforeach
+                      </select>
                   </div>
               @else
                   <div class="mb-3">
