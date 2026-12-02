@@ -5,6 +5,8 @@
     <h2>Edit Kelas</h2>
 </div>
 
+@include('partials.alerts')
+
 <div class="table-container" style="max-width: 600px;">
     <form action="{{ url('/admin/kelas/'.$kelas->id) }}" method="POST">
         @csrf
@@ -16,7 +18,14 @@
         </div>
         <div class="mb-3">
             <label class="form-label fw-bold">Ruangan</label>
-            <input type="text" name="ruangan" class="form-control" value="{{ $kelas->ruangan }}" placeholder="Contoh: R1 (Dalam Masjid)">
+            <select name="ruangan" class="form-select">
+                <option value="">-- Tanpa Ruangan --</option>
+                @foreach($ruangans as $ruangan)
+                    <option value="{{ $ruangan->nama_ruangan }}" {{ $kelas->ruangan == $ruangan->nama_ruangan ? 'selected' : '' }}>
+                        {{ $ruangan->nama_ruangan }}
+                    </option>
+                @endforeach
+            </select>
         </div>
         <div class="mb-3">
             <label class="form-label fw-bold">Kapasitas</label>

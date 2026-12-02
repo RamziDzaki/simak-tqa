@@ -29,6 +29,8 @@
     </div>
 </div>
 
+@include('partials.alerts')
+
 <div class="top-actions">
     <div class="search-box">
         <i class="fa-solid fa-magnifying-glass"></i>

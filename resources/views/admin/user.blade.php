@@ -31,6 +31,8 @@
     </div>
 </div>
 
+@include('partials.alerts')
+
 <div class="top-actions">
     <div class="d-flex gap-2">
         <a href="{{ url('/admin/user?tab=santri') }}" class="tab-btn {{ $tab == 'santri' ? 'active' : 'inactive' }}"><i class="fa-solid fa-user-group"></i> Santri</a>

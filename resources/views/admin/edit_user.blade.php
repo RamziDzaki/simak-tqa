@@ -5,6 +5,8 @@
     <h2>Edit Data {{ ucfirst($tab) }}</h2>
 </div>
 
+@include('partials.alerts')
+
 <div class="table-container" style="max-width: 600px;">
     <form action="{{ url('/admin/user/'.$item->id) }}" method="POST">
         @csrf

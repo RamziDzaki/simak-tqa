@@ -33,6 +33,8 @@
     </div>
 </div>
 
+@include('partials.alerts')
+
 <!-- Tabs -->
 <div class="tabs mb-4">
     <a href="{{ url('/admin/kelas') }}" class="tab-btn inactive">Kelas</a>

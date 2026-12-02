@@ -5,6 +5,8 @@
     <h2>Edit Mata Pelajaran</h2>
 </div>
 
+@include('partials.alerts')
+
 <div class="table-container" style="max-width: 600px;">
     <form action="{{ url('/admin/mata-pelajaran/'.$mapel->id) }}" method="POST">
         @csrf

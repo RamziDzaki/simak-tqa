@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Models\User;
 use App\Models\Santri;
 use App\Models\Kelas;
+use App\Models\Jadwal;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rule;
 use SimpleSoftwareIO\QrCode\Facades\QrCode;
@@ -59,6 +60,13 @@ class UserController extends Controller
                 'nama'   => 'required|string|max:100',
                 'kelas'  => 'required|exists:kelas,nama_kelas',
                 'status' => ['nullable', Rule::in(config('simak.status'))],
+            ], [
+                'nama.required' => 'Nama santri wajib diisi.',
+                'nama.string' => 'Nama santri harus berupa teks.',
+                'nama.max' => 'Nama santri maksimal 100 karakter.',
+                'kelas.required' => 'Kelas wajib dipilih.',
+                'kelas.exists' => 'Kelas yang dipilih tidak terdaftar. Pilih kelas yang tersedia.',
+                'status.in' => 'Status tidak valid. Pilih Aktif atau Nonaktif.',
             ]);
             Santri::create($request->only('nama', 'kelas', 'status'));
         } else {
@@ -69,6 +77,17 @@ class UserController extends Controller
                 'jenis_kelamin'  => ['nullable', Rule::in(array_keys(config('simak.jenis_kelamin')))],
                 'mata_pelajaran' => ['nullable', Rule::in(config('simak.mata_pelajaran'))],
                 'status'         => ['nullable', Rule::in(config('simak.status'))],
+            ], [
+                'name.required' => 'Nama lengkap wajib diisi.',
+                'name.string' => 'Nama lengkap harus berupa teks.',
+                'name.max' => 'Nama lengkap maksimal 100 karakter.',
+                'email.required' => 'Email wajib diisi.',
+                'email.email' => 'Format email tidak valid.',
+                'email.unique' => 'Email sudah digunakan oleh pengguna lain.',
+                'password.required' => 'Password wajib diisi.',
+                'jenis_kelamin.in' => 'Jenis kelamin tidak valid.',
+                'mata_pelajaran.in' => 'Mata pelajaran tidak valid.',
+                'status.in' => 'Status tidak valid. Pilih Aktif atau Nonaktif.',
             ]);
             User::create([
                 'name' => $request->name,
@@ -105,29 +124,75 @@ class UserController extends Controller
         $tab = $request->input('tab', 'santri');
 
         if ($tab == 'santri') {
+            $validated = $request->validate([
+                'nama' => ['required', 'string', 'max:100'],
+                'kelas' => ['required', 'exists:kelas,nama_kelas'],
+                'status' => ['required', Rule::in(config('simak.status'))],
+            ], [
+                'nama.required' => 'Nama santri wajib diisi.',
+                'nama.string' => 'Nama santri harus berupa teks.',
+                'nama.max' => 'Nama santri maksimal 100 karakter.',
+                'kelas.required' => 'Kelas wajib dipilih.',
+                'kelas.exists' => 'Kelas yang dipilih tidak terdaftar. Pilih kelas yang tersedia.',
+                'status.required' => 'Status wajib dipilih.',
+                'status.in' => 'Status tidak valid. Pilih Aktif atau Nonaktif.',
+            ]);
+
             $item = Santri::findOrFail($id);
-            $item->update($request->only('nama', 'kelas', 'status'));
+            $item->update($validated);
         } else {
+            $validated = $request->validate([
+                'name' => ['required', 'string', 'max:100'],
+                'email' => ['required', 'email', 'max:255', Rule::unique('users', 'email')->ignore($id)],
+                'jenis_kelamin' => ['nullable', Rule::in(array_keys(config('simak.jenis_kelamin')))],
+                'status' => ['required', Rule::in(config('simak.status'))],
+                'nip_nik' => ['nullable', 'string', 'max:255'],
+                'mata_pelajaran' => ['nullable', Rule::in(config('simak.mata_pelajaran'))],
+                'password' => ['nullable', 'string'],
+            ], [
+                'name.required' => 'Nama lengkap wajib diisi.',
+                'name.string' => 'Nama lengkap harus berupa teks.',
+                'name.max' => 'Nama lengkap maksimal 100 karakter.',
+                'email.required' => 'Email wajib diisi.',
+                'email.email' => 'Format email tidak valid.',
+                'email.max' => 'Email maksimal 255 karakter.',
+                'email.unique' => 'Email sudah digunakan oleh pengguna lain.',
+                'jenis_kelamin.in' => 'Jenis kelamin tidak valid.',
+                'status.required' => 'Status wajib dipilih.',
+                'status.in' => 'Status tidak valid. Pilih Aktif atau Nonaktif.',
+                'nip_nik.max' => 'NIP/NIK maksimal 255 karakter.',
+                'mata_pelajaran.in' => 'Mata pelajaran tidak valid.',
+                'password.string' => 'Password harus berupa teks.',
+            ]);
+
             $item = User::findOrFail($id);
-            
-            $data = [
-                'name' => $request->name,
-                'email' => $request->email,
-                'jenis_kelamin' => $request->jenis_kelamin,
-                'status' => $request->status,
-            ];
+
+            // Nama guru yang masih dipakai jadwal tidak boleh diubah agar referensi tidak yatim.
+            if ($item->role === 'guru' && $validated['name'] !== $item->name) {
+                $jumlahJadwal = Jadwal::where('guru', $item->name)->count();
+
+                if ($jumlahJadwal > 0) {
+                    return back()->with(
+                        'error',
+                        'Nama guru "'.$item->name.'" tidak dapat diubah karena masih digunakan oleh '
+                        .$jumlahJadwal.' jadwal. Ubah data terkait terlebih dahulu.'
+                    );
+                }
+            }
 
             // Update password hanya jika diisi
             if ($request->filled('password')) {
-                $data['password'] = Hash::make($request->password);
+                $validated['password'] = Hash::make($validated['password']);
+            } else {
+                unset($validated['password']);
             }
 
-            if ($tab == 'guru') {
-                $data['nip_nik'] = $request->nip_nik;
-                $data['mata_pelajaran'] = $request->mata_pelajaran;
+            // NIP/NIK dan mata pelajaran hanya relevan untuk guru
+            if ($tab !== 'guru') {
+                unset($validated['nip_nik'], $validated['mata_pelajaran']);
             }
 
-            $item->update($data);
+            $item->update($validated);
         }
 
         return redirect('/admin/user?tab=' . $tab)->with('success', 'Data berhasil diupdate!');
@@ -136,10 +201,22 @@ class UserController extends Controller
     public function destroy($id, Request $request)
     {
         $tab = $request->query('tab', 'santri');
+
         if ($tab == 'santri') {
             Santri::findOrFail($id)->delete();
         } else {
-            User::findOrFail($id)->delete();
+            $user = User::findOrFail($id);
+
+            // Cegah penghapusan guru yang masih memiliki jadwal agar tidak menjadi data yatim.
+            if ($user->role === 'guru' && Jadwal::where('guru', $user->name)->exists()) {
+                return back()->with(
+                    'error',
+                    'Data guru "'.$user->name.'" tidak dapat dihapus karena masih memiliki jadwal. '
+                    .'Hapus atau pindahkan jadwal tersebut terlebih dahulu.'
+                );
+            }
+
+            $user->delete();
         }
 
         return redirect('/admin/user?tab=' . $tab)->with('success', 'Data berhasil dihapus!');
