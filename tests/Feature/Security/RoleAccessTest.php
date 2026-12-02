@@ -38,17 +38,51 @@ class RoleAccessTest extends TestCase
         $this->actingAs($guru)->get('/admin/jadwal')->assertRedirect('/guru/dashboard');
     }
 
-    public function test_admin_cannot_access_guru_area(): void
+    public function test_admin_can_access_admin_dashboard(): void
+    {
+        $admin = $this->user('admin');
+
+        $this->actingAs($admin)
+            ->get('/admin/dashboard')
+            ->assertOk();
+    }
+
+    public function test_admin_can_access_guru_dashboard(): void
     {
         $admin = $this->user('admin');
 
         $this->actingAs($admin)
             ->get('/guru/dashboard')
-            ->assertRedirect('/admin/dashboard')
-            ->assertSessionHas('akses_ditolak');
+            ->assertOk();
+    }
 
-        $this->actingAs($admin)->get('/guru/nilai')->assertRedirect('/admin/dashboard');
-        $this->actingAs($admin)->get('/guru/jadwal')->assertRedirect('/admin/dashboard');
+    public function test_guru_can_access_guru_dashboard(): void
+    {
+        $guru = $this->user('guru');
+
+        $this->actingAs($guru)
+            ->get('/guru/dashboard')
+            ->assertOk();
+    }
+
+    public function test_guru_is_denied_from_admin_dashboard(): void
+    {
+        $guru = $this->user('guru');
+
+        $this->actingAs($guru)
+            ->get('/admin/dashboard')
+            ->assertRedirect('/guru/dashboard')
+            ->assertSessionHas('akses_ditolak');
+    }
+
+    public function test_admin_can_access_guru_area(): void
+    {
+        $admin = $this->user('admin');
+
+        $this->actingAs($admin)->get('/guru/dashboard')->assertOk();
+        $this->actingAs($admin)->get('/guru/nilai')->assertOk();
+        $this->actingAs($admin)->get('/guru/jadwal')->assertOk();
+        $this->actingAs($admin)->get('/guru/absensi')->assertOk();
     }
 
     public function test_admin_can_access_admin_pages(): void
