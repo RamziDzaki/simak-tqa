@@ -11,6 +11,7 @@ use App\Models\Santri;
 use App\Models\AbsensiSantri;
 use App\Models\Nilai;
 use Carbon\Carbon;
+use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
@@ -156,18 +157,28 @@ public function scanAbsensi($id, $pertemuan_id)
         // Tolak santri yang bukan anggota kelas jadwal ini.
         $this->pastikanSantriKelas($jadwal, array_keys($validated['status']));
 
-        DB::transaction(function () use ($pertemuan, $validated) {
-            AbsensiSantri::where('pertemuan_id', $pertemuan->id)->delete();
+        try {
+            DB::transaction(function () use ($pertemuan, $validated) {
+                AbsensiSantri::where('pertemuan_id', $pertemuan->id)->delete();
 
-            foreach ($validated['status'] as $santri_id => $status) {
-                AbsensiSantri::create([
-                    'pertemuan_id' => $pertemuan->id,
-                    'santri_id' => $santri_id,
-                    'status' => $status,
-                    'keterangan' => 'Input Manual',
-                ]);
+                foreach ($validated['status'] as $santri_id => $status) {
+                    AbsensiSantri::create([
+                        'pertemuan_id' => $pertemuan->id,
+                        'santri_id' => $santri_id,
+                        'status' => $status,
+                        'keterangan' => 'Input Manual',
+                    ]);
+                }
+            });
+        } catch (QueryException $e) {
+            // Konflik dengan proses lain (mis. QR menyisip bersamaan).
+            if ((int) ($e->errorInfo[1] ?? 0) === 1062) {
+                return redirect('/guru/jadwal/'.$jadwal->id.'/absensi/'.$pertemuan->id.'/manual')
+                    ->with('error', 'Terjadi konflik absensi. Silakan muat ulang halaman dan coba lagi.');
             }
-        });
+
+            throw $e;
+        }
 
         return redirect('/guru/jadwal/'.$jadwal->id.'/absensi/'.$pertemuan->id.'/manual')
             ->with('success', 'Absensi berhasil disimpan!');

@@ -78,23 +78,20 @@ class AbsensiSantriController extends Controller
             ]);
         }
 
-        $cek = AbsensiSantri::where('pertemuan_id', $pertemuan->id)
-            ->where('santri_id', $santri->id)
-            ->first();
+        // firstOrCreate aman terhadap double-scan: unique index
+        // (pertemuan_id, santri_id) mencegah baris ganda, dan Laravel
+        // mengembalikan baris yang sudah ada tanpa melempar error.
+        $absensi = AbsensiSantri::firstOrCreate(
+            ['pertemuan_id' => $pertemuan->id, 'santri_id' => $santri->id],
+            ['status' => 'Hadir', 'keterangan' => 'Scan QR']
+        );
 
-        if ($cek) {
+        if (! $absensi->wasRecentlyCreated) {
             return view('absensi.hasil', [
                 'status' => 'info',
                 'message' => 'Anda sudah melakukan absensi pada pertemuan ini.'
             ]);
         }
-
-        AbsensiSantri::create([
-            'pertemuan_id' => $pertemuan->id,
-            'santri_id' => $santri->id,
-            'status' => 'Hadir',
-            'keterangan' => 'Scan QR',
-        ]);
 
         return view('absensi.hasil', [
             'status' => 'success',
