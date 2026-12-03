@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 use App\Models\Kelas;
@@ -240,39 +241,44 @@ class JadwalController extends Controller
         $tglSelesai = Carbon::parse($request->tgl_selesai)->startOfDay();
         $jumlahPertemuan = (int) $request->jumlah_pertemuan;
 
-        foreach ($jadwals as $jadwal) {
-            $hariJadwal = strtolower(trim($jadwal->hari));
+        try {
+            DB::transaction(function () use ($jadwals, $tglMulai, $tglSelesai, $jumlahPertemuan) {
+                foreach ($jadwals as $jadwal) {
+                    $hariJadwal = strtolower(trim($jadwal->hari));
 
-            $tanggal = $tglMulai->copy();
-            $count = 0;
+                    $tanggal = $tglMulai->copy();
+                    $count = 0;
 
-            while ($tanggal->lte($tglSelesai) && $count < $jumlahPertemuan) {
+                    while ($tanggal->lte($tglSelesai) && $count < $jumlahPertemuan) {
 
-                $hariTanggal = strtolower($tanggal->copy()->locale('id')->isoFormat('dddd'));
+                        $hariTanggal = strtolower($tanggal->copy()->locale('id')->isoFormat('dddd'));
 
-                if ($hariTanggal === $hariJadwal) {
-                    $count++;
+                        if ($hariTanggal === $hariJadwal) {
+                            $count++;
 
-                    Pertemuan::updateOrCreate(
-                        [
-                            'jadwal_id' => $jadwal->id,
-                            'pertemuan_ke' => $count,
-                        ],
-                        [
-                            'tanggal' => $tanggal->toDateString(),
-                        ]
-                    );
+                            Pertemuan::updateOrCreate(
+                                [
+                                    'jadwal_id' => $jadwal->id,
+                                    'pertemuan_ke' => $count,
+                                ],
+                                [
+                                    'tanggal' => $tanggal->toDateString(),
+                                ]
+                            );
+                        }
+
+                        $tanggal->addDay();
+                    }
+
+                    if ($count < $jumlahPertemuan) {
+                        throw new \RuntimeException(
+                            'Rentang tanggal tidak cukup untuk menghasilkan seluruh pertemuan pada jadwal ' . $jadwal->hari . '.'
+                        );
+                    }
                 }
-
-                $tanggal->addDay();
-            }
-
-            if ($count < $jumlahPertemuan) {
-                return back()->with(
-                    'error',
-                    'Rentang tanggal tidak cukup untuk menghasilkan seluruh pertemuan pada jadwal ' . $jadwal->hari . '.'
-                );
-            }
+            });
+        } catch (\RuntimeException $e) {
+            return back()->with('error', $e->getMessage());
         }
 
         return redirect('/admin/jadwal/' . $id . '/daftar-pertemuan')
