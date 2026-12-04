@@ -47,13 +47,14 @@ class RoleAccessTest extends TestCase
             ->assertOk();
     }
 
-    public function test_admin_can_access_guru_dashboard(): void
+    public function test_admin_cannot_access_guru_dashboard(): void
     {
         $admin = $this->user('admin');
 
         $this->actingAs($admin)
             ->get('/guru/dashboard')
-            ->assertOk();
+            ->assertRedirect('/admin/dashboard')
+            ->assertSessionHas('akses_ditolak');
     }
 
     public function test_guru_can_access_guru_dashboard(): void
@@ -75,14 +76,33 @@ class RoleAccessTest extends TestCase
             ->assertSessionHas('akses_ditolak');
     }
 
-    public function test_admin_can_access_guru_area(): void
+    public function test_admin_cannot_access_guru_area(): void
     {
         $admin = $this->user('admin');
 
-        $this->actingAs($admin)->get('/guru/dashboard')->assertOk();
-        $this->actingAs($admin)->get('/guru/nilai')->assertOk();
-        $this->actingAs($admin)->get('/guru/jadwal')->assertOk();
-        $this->actingAs($admin)->get('/guru/absensi')->assertOk();
+        foreach ([
+            '/guru/dashboard',
+            '/guru/nilai',
+            '/guru/jadwal',
+            '/guru/absensi',
+        ] as $uri) {
+            $this->actingAs($admin)
+                ->get($uri)
+                ->assertRedirect('/admin/dashboard')
+                ->assertSessionHas('akses_ditolak');
+        }
+    }
+
+    public function test_admin_cannot_write_to_guru_area(): void
+    {
+        $admin = $this->user('admin');
+
+        $this->actingAs($admin)
+            ->post('/guru/jadwal/1/absensi/1/manual', [
+                'status' => [1 => 'Hadir'],
+            ])
+            ->assertRedirect('/admin/dashboard')
+            ->assertSessionHas('akses_ditolak');
     }
 
     public function test_admin_can_access_admin_pages(): void

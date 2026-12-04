@@ -21,11 +21,6 @@ class GuruController extends Controller
     {
         $guru = Auth::user();
 
-        // Admin boleh melihat area guru; hanya role tak dikenal yang dialihkan.
-        if (! in_array($guru->role, ['admin', 'guru'], true)) {
-            return redirect('/admin/dashboard');
-        }
-
         $hariIni = Carbon::now()->locale('id')->isoFormat('dddd');
         $jadwalHariIni = Jadwal::where('guru', $guru->name)->where('hari', $hariIni)->get();
 

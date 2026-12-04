@@ -14,10 +14,10 @@ class EnsureRole
      *
      * Pemakaian: ->middleware('role:admin') atau ->middleware('role:admin,guru')
      *
-     * Aturan khusus:
-     * - Admin adalah superuser dan boleh melewati pemeriksaan `role:guru`
-     *   (area guru), tetapi guru tetap tidak boleh masuk area admin.
-     * - Admin tetap harus eksplisit memiliki role `admin` untuk route `role:admin`.
+     * Aturan:
+     * - Setiap area hanya boleh diakses role yang terdaftar pada middleware.
+     * - Area guru (`role:guru`) tidak dapat diakses admin; admin memakai
+     *   halaman admin untuk absensi dan nilai.
      */
     public function handle(Request $request, Closure $next, string ...$roles): Response
     {
@@ -41,13 +41,6 @@ class EnsureRole
                 : redirect('/login')->withErrors([
                     'email' => 'Akun Anda tidak aktif. Hubungi admin.',
                 ]);
-        }
-
-        // Admin boleh mengakses area guru tanpa perlu didaftarkan sebagai guru.
-        // Pemeriksaan ini sengaja hanya untuk `role:guru`; akses guru ke route
-        // `role:admin` tetap ditolak oleh pemeriksaan role di bawah.
-        if ($user->role === 'admin' && in_array('guru', $roles, true)) {
-            return $next($request);
         }
 
         // Role tidak sesuai -> kembalikan ke dashboard miliknya.
