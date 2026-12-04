@@ -7,6 +7,7 @@ use App\Models\User;
 use App\Models\Santri;
 use App\Models\Kelas;
 use App\Models\Jadwal;
+use App\Rules\NamaGuruUnik;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rule;
@@ -56,6 +57,7 @@ class UserController extends Controller
     public function store(Request $request)
     {
         $tab = $request->input('tab', 'santri');
+        $this->pastikanTabValid($tab);
 
         if ($tab == 'santri') {
             $request->validate([
@@ -80,8 +82,14 @@ class UserController extends Controller
                 Santri::create($request->only('nama', 'kelas', 'status'));
             });
         } else {
+            $nameRules = ['required', 'string', 'max:100'];
+
+            if ($tab === 'guru') {
+                $nameRules[] = new NamaGuruUnik();
+            }
+
             $request->validate([
-                'name'           => 'required|string|max:100',
+                'name'           => $nameRules,
                 'email'          => 'required|email|unique:users',
                 'password'       => 'required',
                 'jenis_kelamin'  => ['nullable', Rule::in(array_keys(config('simak.jenis_kelamin')))],
@@ -100,7 +108,7 @@ class UserController extends Controller
                 'status.in' => 'Status tidak valid. Pilih Aktif atau Nonaktif.',
             ]);
             User::create([
-                'name' => $request->name,
+                'name' => $tab === 'guru' ? NamaGuruUnik::rapikan($request->name) : $request->name,
                 'email' => $request->email,
                 'password' => Hash::make($request->password),
                 'role' => $tab,
@@ -132,6 +140,7 @@ class UserController extends Controller
     public function update(Request $request, $id)
     {
         $tab = $request->input('tab', 'santri');
+        $this->pastikanTabValid($tab);
 
         if ($tab == 'santri') {
             $validated = $request->validate([
@@ -164,8 +173,16 @@ class UserController extends Controller
                 });
             }
         } else {
+            $item = User::findOrFail($id);
+
+            $nameRules = ['required', 'string', 'max:100'];
+
+            if ($item->role === 'guru') {
+                $nameRules[] = new NamaGuruUnik($item->id);
+            }
+
             $validated = $request->validate([
-                'name' => ['required', 'string', 'max:100'],
+                'name' => $nameRules,
                 'email' => ['required', 'email', 'max:255', Rule::unique('users', 'email')->ignore($id)],
                 'jenis_kelamin' => ['nullable', Rule::in(array_keys(config('simak.jenis_kelamin')))],
                 'status' => ['required', Rule::in(config('simak.status'))],
@@ -188,18 +205,27 @@ class UserController extends Controller
                 'password.string' => 'Password harus berupa teks.',
             ]);
 
-            $item = User::findOrFail($id);
+            // Nama guru: rapikan spasi hanya saat nama benar-benar berubah.
+            if ($item->role === 'guru') {
+                $namaTersimpan = NamaGuruUnik::normalisasi($item->name);
+                $namaMasuk = NamaGuruUnik::normalisasi($validated['name']);
 
-            // Nama guru yang masih dipakai jadwal tidak boleh diubah agar referensi tidak yatim.
-            if ($item->role === 'guru' && $validated['name'] !== $item->name) {
-                $jumlahJadwal = Jadwal::where('guru', $item->name)->count();
+                if ($namaMasuk === $namaTersimpan) {
+                    // Bukan perubahan nama; jangan sentuh nama yang tersimpan.
+                    $validated['name'] = $item->name;
+                } else {
+                    $validated['name'] = NamaGuruUnik::rapikan($validated['name']);
 
-                if ($jumlahJadwal > 0) {
-                    return back()->with(
-                        'error',
-                        'Nama guru "'.$item->name.'" tidak dapat diubah karena masih digunakan oleh '
-                        .$jumlahJadwal.' jadwal. Ubah data terkait terlebih dahulu.'
-                    );
+                    // Nama guru yang masih dipakai jadwal tidak boleh diubah agar referensi tidak yatim.
+                    $jumlahJadwal = Jadwal::where('guru', $item->name)->count();
+
+                    if ($jumlahJadwal > 0) {
+                        return back()->with(
+                            'error',
+                            'Nama guru "'.$item->name.'" tidak dapat diubah karena masih digunakan oleh '
+                            .$jumlahJadwal.' jadwal. Ubah data terkait terlebih dahulu.'
+                        );
+                    }
                 }
             }
 
@@ -219,6 +245,19 @@ class UserController extends Controller
         }
 
         return redirect('/admin/user?tab=' . $tab)->with('success', 'Data berhasil diupdate!');
+    }
+
+    /**
+     * Tolak tab selain santri/guru/admin agar nilai tab tidak bisa
+     * dipakai untuk membuat role di luar daftar yang diizinkan.
+     */
+    private function pastikanTabValid($tab): void
+    {
+        if (! is_string($tab) || ! in_array($tab, ['santri', 'guru', 'admin'], true)) {
+            throw ValidationException::withMessages([
+                'tab' => 'Jenis data tidak valid. Pilih santri, guru, atau admin.',
+            ]);
+        }
     }
 
     /**
