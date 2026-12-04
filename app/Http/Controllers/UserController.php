@@ -7,8 +7,10 @@ use App\Models\User;
 use App\Models\Santri;
 use App\Models\Kelas;
 use App\Models\Jadwal;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 use SimpleSoftwareIO\QrCode\Facades\QrCode;
 class UserController extends Controller
 {
@@ -68,7 +70,15 @@ class UserController extends Controller
                 'kelas.exists' => 'Kelas yang dipilih tidak terdaftar. Pilih kelas yang tersedia.',
                 'status.in' => 'Status tidak valid. Pilih Aktif atau Nonaktif.',
             ]);
-            Santri::create($request->only('nama', 'kelas', 'status'));
+            DB::transaction(function () use ($request) {
+                $kelas = Kelas::where('nama_kelas', $request->input('kelas'))
+                    ->lockForUpdate()
+                    ->firstOrFail();
+
+                $this->pastikanKapasitasKelas($kelas);
+
+                Santri::create($request->only('nama', 'kelas', 'status'));
+            });
         } else {
             $request->validate([
                 'name'           => 'required|string|max:100',
@@ -139,7 +149,20 @@ class UserController extends Controller
             ]);
 
             $item = Santri::findOrFail($id);
-            $item->update($validated);
+
+            if ($validated['kelas'] === $item->kelas) {
+                $item->update($validated);
+            } else {
+                DB::transaction(function () use ($validated, $item) {
+                    $kelas = Kelas::where('nama_kelas', $validated['kelas'])
+                        ->lockForUpdate()
+                        ->firstOrFail();
+
+                    $this->pastikanKapasitasKelas($kelas);
+
+                    $item->update($validated);
+                });
+            }
         } else {
             $validated = $request->validate([
                 'name' => ['required', 'string', 'max:100'],
@@ -196,6 +219,21 @@ class UserController extends Controller
         }
 
         return redirect('/admin/user?tab=' . $tab)->with('success', 'Data berhasil diupdate!');
+    }
+
+    /**
+     * Pastikan kelas tujuan masih memiliki slot sebelum santri disimpan.
+     */
+    private function pastikanKapasitasKelas(Kelas $kelas): void
+    {
+        $terisi = Santri::where('kelas', $kelas->nama_kelas)->count();
+
+        if ($terisi >= $kelas->kapasitas) {
+            throw ValidationException::withMessages([
+                'kelas' => 'Kelas "'.$kelas->nama_kelas.'" sudah penuh (kapasitas '
+                    .$kelas->kapasitas.' santri). Pilih kelas lain atau tambah kapasitas kelas terlebih dahulu.',
+            ]);
+        }
     }
 
     public function destroy($id, Request $request)
