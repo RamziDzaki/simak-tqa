@@ -98,4 +98,90 @@ class AbsensiSantriController extends Controller
             'message' => 'Absensi berhasil! Anda tercatat hadir.'
         ]);
     }
+
+    public function scanSantri($qr_code)
+    {
+        $santri = Santri::where('qr_code', $qr_code)->first();
+
+        if (!$santri) {
+            return view('absensi.hasil', [
+                'status' => 'error',
+                'message' => 'QR Code santri tidak dikenali.'
+            ]);
+        }
+
+        $pertemuans = Pertemuan::whereHas('jadwal', fn ($q) => $q->where('kelas', $santri->kelas))
+            ->whereDate('tanggal', Carbon::today())
+            ->with('jadwal')
+            ->get();
+
+        if ($pertemuans->isEmpty()) {
+            return view('absensi.hasil', [
+                'status' => 'error',
+                'message' => 'Tidak ada pertemuan hari ini untuk kelas Anda.'
+            ]);
+        }
+
+        return view('absensi.pilih_pertemuan_santri', compact(
+            'santri',
+            'pertemuans',
+            'qr_code'
+        ));
+    }
+
+    public function simpanSantri(Request $request, $qr_code)
+    {
+        $request->validate([
+            'pertemuan_id' => 'required|exists:pertemuans,id',
+        ]);
+
+        $santri = Santri::where('qr_code', $qr_code)->first();
+
+        if (!$santri) {
+            return view('absensi.hasil', [
+                'status' => 'error',
+                'message' => 'QR Code santri tidak dikenali.'
+            ]);
+        }
+
+        $pertemuan = Pertemuan::with('jadwal')->find($request->pertemuan_id);
+
+        if (!$pertemuan) {
+            return view('absensi.hasil', [
+                'status' => 'error',
+                'message' => 'Pertemuan tidak dikenali.'
+            ]);
+        }
+
+        if (Carbon::parse($pertemuan->tanggal)->toDateString() !== Carbon::today()->toDateString()) {
+            return view('absensi.hasil', [
+                'status' => 'error',
+                'message' => 'Absensi hanya dapat dilakukan pada tanggal pertemuan.'
+            ]);
+        }
+
+        if ($santri->kelas !== $pertemuan->jadwal->kelas) {
+            return view('absensi.hasil', [
+                'status' => 'error',
+                'message' => 'Data santri tidak valid untuk pertemuan ini.'
+            ]);
+        }
+
+        $absensi = AbsensiSantri::firstOrCreate(
+            ['pertemuan_id' => $pertemuan->id, 'santri_id' => $santri->id],
+            ['status' => 'Hadir', 'keterangan' => 'Scan QR Santri']
+        );
+
+        if (! $absensi->wasRecentlyCreated) {
+            return view('absensi.hasil', [
+                'status' => 'info',
+                'message' => 'Anda sudah absen di pertemuan ini.'
+            ]);
+        }
+
+        return view('absensi.hasil', [
+            'status' => 'success',
+            'message' => 'Absensi berhasil dicatat.'
+        ]);
+    }
 }

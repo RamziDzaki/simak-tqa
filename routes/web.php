@@ -33,6 +33,12 @@ Route::get('/absensi/scan/{qr_code}', [App\Http\Controllers\AbsensiSantriControl
 Route::post('/absensi/scan/{qr_code}', [App\Http\Controllers\AbsensiSantriController::class, 'simpan'])
     ->name('absensi.simpan');
 
+// RUTE ABSENSI QR SANTRI (TANPA LOGIN)
+Route::get('/absensi/scan/santri/{qr_code}', [App\Http\Controllers\AbsensiSantriController::class, 'scanSantri'])->name('absensi.scan.santri');
+
+Route::post('/absensi/scan/santri/{qr_code}', [App\Http\Controllers\AbsensiSantriController::class, 'simpanSantri'])
+    ->name('absensi.simpan.santri');
+
 // ============================================================
 // AREA ADMIN — hanya untuk role admin
 // ============================================================

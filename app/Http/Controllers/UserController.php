@@ -233,7 +233,7 @@ public function showQr($id)
     }
 
     // Buat URL publik untuk scan QR
-    $url = url('/absensi/scan/' . $santri->qr_code);
+    $url = url('/absensi/scan/santri/' . $santri->qr_code);
 
     // Generate QR Code
     $qrCode = QrCode::size(300)->generate($url);
