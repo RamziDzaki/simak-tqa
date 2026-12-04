@@ -100,9 +100,10 @@ public function scanAbsensi($id, $pertemuan_id)
             ->with('error', 'Absensi hanya bisa dilakukan pada tanggal pertemuan.');
     }
 
-    // Buat token unik jika belum tersedia
-    if (!$pertemuan->qr_token) {
+    // Buat token unik jika belum tersedia atau sudah kedaluwarsa
+    if (!$pertemuan->qr_token || $pertemuan->qr_token_expires_at?->isPast()) {
         $pertemuan->qr_token = bin2hex(random_bytes(32));
+        $pertemuan->qr_token_expires_at = now()->addHour();
         $pertemuan->save();
     }
 

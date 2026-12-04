@@ -27,17 +27,19 @@ Route::get('/auth/google/callback', [GoogleAuthController::class, 'callback']);
 
 // Registrasi publik ditutup. Akun hanya dapat dibuat oleh admin melalui halaman manajemen user.
 
-// RUTE ABSENSI SANTRI (TANPA LOGIN)
-Route::get('/absensi/scan/{qr_code}', [App\Http\Controllers\AbsensiSantriController::class, 'scan'])->name('absensi.scan');
+// RUTE ABSENSI SANTRI (TANPA LOGIN) — dibatasi 30 request per menit
+Route::middleware('throttle:30,1')->group(function () {
+    Route::get('/absensi/scan/{qr_code}', [App\Http\Controllers\AbsensiSantriController::class, 'scan'])->name('absensi.scan');
 
-Route::post('/absensi/scan/{qr_code}', [App\Http\Controllers\AbsensiSantriController::class, 'simpan'])
-    ->name('absensi.simpan');
+    Route::post('/absensi/scan/{qr_code}', [App\Http\Controllers\AbsensiSantriController::class, 'simpan'])
+        ->name('absensi.simpan');
 
-// RUTE ABSENSI QR SANTRI (TANPA LOGIN)
-Route::get('/absensi/scan/santri/{qr_code}', [App\Http\Controllers\AbsensiSantriController::class, 'scanSantri'])->name('absensi.scan.santri');
+    // RUTE ABSENSI QR SANTRI (TANPA LOGIN)
+    Route::get('/absensi/scan/santri/{qr_code}', [App\Http\Controllers\AbsensiSantriController::class, 'scanSantri'])->name('absensi.scan.santri');
 
-Route::post('/absensi/scan/santri/{qr_code}', [App\Http\Controllers\AbsensiSantriController::class, 'simpanSantri'])
-    ->name('absensi.simpan.santri');
+    Route::post('/absensi/scan/santri/{qr_code}', [App\Http\Controllers\AbsensiSantriController::class, 'simpanSantri'])
+        ->name('absensi.simpan.santri');
+});
 
 // ============================================================
 // AREA ADMIN — hanya untuk role admin

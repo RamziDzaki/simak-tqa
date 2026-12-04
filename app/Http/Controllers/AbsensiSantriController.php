@@ -23,6 +23,13 @@ class AbsensiSantriController extends Controller
             ]);
         }
 
+        if ($pertemuan->qr_token_expires_at && $pertemuan->qr_token_expires_at->isPast()) {
+            return view('absensi.hasil', [
+                'status' => 'error',
+                'message' => 'QR Code sudah kedaluwarsa. Minta Guru generate ulang.'
+            ]);
+        }
+
         if (Carbon::parse($pertemuan->tanggal)->toDateString() !== Carbon::today()->toDateString()) {
             return view('absensi.hasil', [
                 'status' => 'error',
@@ -56,6 +63,13 @@ class AbsensiSantriController extends Controller
             return view('absensi.hasil', [
                 'status' => 'error',
                 'message' => 'QR Code pertemuan tidak dikenali.'
+            ]);
+        }
+
+        if ($pertemuan->qr_token_expires_at && $pertemuan->qr_token_expires_at->isPast()) {
+            return view('absensi.hasil', [
+                'status' => 'error',
+                'message' => 'QR Code sudah kedaluwarsa. Minta Guru generate ulang.'
             ]);
         }
 
