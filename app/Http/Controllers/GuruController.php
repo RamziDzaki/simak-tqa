@@ -64,6 +64,46 @@ class GuruController extends Controller
         return view('guru.pertemuan', compact('guru', 'jadwal', 'pertemuans'));
     }
 
+    public function editSubbab($id, $pertemuan_id)
+    {
+        $jadwal = $this->jadwalMilikGuru($id);
+        $pertemuan = $this->pertemuanMilikJadwal($jadwal, $pertemuan_id);
+
+        return view('guru.subbab_edit', compact('jadwal', 'pertemuan'));
+    }
+
+    public function updateSubbab(Request $request, $id, $pertemuan_id)
+    {
+        $jadwal = $this->jadwalMilikGuru($id);
+        $pertemuan = $this->pertemuanMilikJadwal($jadwal, $pertemuan_id);
+
+        $request->merge([
+            'sub_materi' => trim((string) $request->input('sub_materi')),
+        ]);
+
+        $validated = $request->validate([
+            'sub_materi' => [
+                'required',
+                'string',
+                'max:65535',
+                function ($attribute, $value, $fail) {
+                    if (strlen($value) > 65535) {
+                        $fail('Sub materi maksimal 65.535 byte.');
+                    }
+                },
+            ],
+        ], [
+            'sub_materi.required' => 'Sub materi wajib diisi.',
+            'sub_materi.string' => 'Sub materi harus berupa teks.',
+            'sub_materi.max' => 'Sub materi maksimal 65.535 karakter.',
+        ]);
+
+        $pertemuan->update(['sub_materi' => $validated['sub_materi']]);
+
+        return redirect('/guru/jadwal/'.$jadwal->id.'/pertemuan')
+            ->with('success', 'Sub materi berhasil disimpan!');
+    }
+
     public function pilihMetodeAbsensi($id, $pertemuan_id)
     {
         $guru = Auth::user();

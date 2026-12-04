@@ -130,6 +130,8 @@ Route::middleware(['auth', 'role:guru'])->group(function () {
     // RUTE JADWAL MENGAJAR GURU
     Route::get('/guru/jadwal', [App\Http\Controllers\GuruController::class, 'jadwalIndex']);
     Route::get('/guru/jadwal/{id}/pertemuan', [App\Http\Controllers\GuruController::class, 'pertemuanIndex']);
+    Route::get('/guru/jadwal/{id}/pertemuan/{pertemuan_id}/subbab/edit', [App\Http\Controllers\GuruController::class, 'editSubbab']);
+    Route::put('/guru/jadwal/{id}/pertemuan/{pertemuan_id}/subbab', [App\Http\Controllers\GuruController::class, 'updateSubbab']);
     Route::get('/guru/jadwal/{id}/absensi/{pertemuan_id}', [App\Http\Controllers\GuruController::class, 'pilihMetodeAbsensi']);
     Route::get('/guru/jadwal/{id}/absensi/{pertemuan_id}/scan', [App\Http\Controllers\GuruController::class, 'scanAbsensi']);
 

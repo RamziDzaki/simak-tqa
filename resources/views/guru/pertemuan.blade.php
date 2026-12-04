@@ -67,7 +67,7 @@
                     </td>
                     <td>
                         <a href="{{ url('/guru/jadwal/'.$jadwal->id.'/absensi/'.$p->id) }}" class="btn-upload-custom"><i class="fa-solid fa-eye"></i></a>
-                        <button class="btn-edit-custom"><i class="fa-solid fa-pen"></i></button>
+                        <a href="{{ url('/guru/jadwal/'.$jadwal->id.'/pertemuan/'.$p->id.'/subbab/edit') }}" class="btn-edit-custom"><i class="fa-solid fa-pen"></i></a>
                     </td>
                 </tr>
             @empty
