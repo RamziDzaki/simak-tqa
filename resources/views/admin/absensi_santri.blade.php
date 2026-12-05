@@ -31,7 +31,7 @@
 <form method="GET" action="{{ url('/admin/absensi-santri') }}">
     <div class="filter-card">
         <div class="row g-3 align-items-end">
-            <div class="col-md-3">
+            <div class="col-md-4">
                 <label>Kelas</label>
                 <select name="kelas" class="form-select">
                     <option value="">-- Pilih Kelas --</option>
@@ -40,7 +40,7 @@
                     @endforeach
                 </select>
             </div>
-            <div class="col-md-3">
+            <div class="col-md-4">
                 <label>Mata Pelajaran</label>
                 <select name="mata_pelajaran" class="form-select">
                     <option value="">-- Pilih Mapel --</option>
@@ -49,18 +49,7 @@
                     @endforeach
                 </select>
             </div>
-            <div class="col-md-2">
-                <label>Tahun</label>
-                <input type="number" name="tahun" class="form-control" value="{{ request('tahun', date('Y')) }}">
-            </div>
-            <div class="col-md-2">
-                <label>Semester</label>
-                <select name="semester" class="form-select">
-                    <option value="Ganjil" {{ request('semester') == 'Ganjil' ? 'selected' : '' }}>Ganjil</option>
-                    <option value="Genap" {{ request('semester') == 'Genap' ? 'selected' : '' }}>Genap</option>
-                </select>
-            </div>
-            <div class="col-md-2">
+            <div class="col-md-4">
                 <button type="submit" class="btn btn-tampilkan w-100"><i class="fa-solid fa-filter"></i> Tampilkan</button>
             </div>
         </div>
@@ -71,7 +60,14 @@
 <div class="table-card">
     <div class="d-flex justify-content-between align-items-center mb-3">
         <h5 class="fw-bold m-0">Daftar Absensi Santri</h5>
-        <a href="{{ url('/admin/absensi-santri/export') }}?{{ http_build_query(request()->only('kelas', 'mata_pelajaran', 'tahun', 'semester')) }}" class="btn btn-outline-dark"><i class="fa-solid fa-download"></i> Export</a>
+        <div class="d-flex gap-2">
+            <a href="{{ url('/admin/absensi-santri/cetak') }}?{{ http_build_query(request()->only('kelas', 'mata_pelajaran')) }}" target="_blank" class="btn btn-outline-dark">
+                <i class="fa-solid fa-print"></i> Cetak
+            </a>
+            <a href="{{ url('/admin/absensi-santri/export') }}?{{ http_build_query(request()->only('kelas', 'mata_pelajaran')) }}" class="btn btn-outline-dark">
+                <i class="fa-solid fa-download"></i> Export
+            </a>
+        </div>
     </div>
     <div class="table-responsive">
         <table class="table table-bordered">

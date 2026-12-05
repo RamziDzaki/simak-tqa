@@ -7,18 +7,6 @@
     .title-area h2 { margin: 0; font-weight: 700; font-size: 1.5rem; }
     .title-area p { margin: 0; color: #555; font-size: 0.9rem; }
     
-    /* Filter Card */
-    .filter-card { background: white; border-radius: 12px; padding: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); margin-bottom: 20px; display: flex; gap: 15px; flex-wrap: wrap; border: 1px solid #e2e8f0; }
-    .filter-item { flex: 1; min-width: 150px; }
-    .filter-label { font-size: 0.8rem; font-weight: 600; margin-bottom: 5px; display: block; }
-    
-    /* Search bar */
-    .search-wrapper { display: flex; gap: 10px; margin-bottom: 25px; }
-    .search-input { flex: 1; position: relative; }
-    .search-input input { width: 100%; padding: 12px 12px 12px 40px; border-radius: 8px; border: 1px solid #ddd; outline: none; }
-    .search-input .fa-magnifying-glass { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: #888; }
-    .btn-tampilkan { background-color: #0b6b4f; color: white; border: none; padding: 10px 30px; border-radius: 8px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
-    
     /* Guru Card */
     .guru-card-item { background: white; border-radius: 12px; padding: 20px; margin-bottom: 15px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.05); border: 1px solid #e2e8f0; }
     .guru-info { display: flex; align-items: center; gap: 20px; }
@@ -35,44 +23,6 @@
         <h2>Absensi Guru</h2>
         <p>Kelola dan Lihat Data Kehadiran Guru</p>
     </div>
-</div>
-
-<!-- Card Filter -->
-<div class="filter-card">
-    <div class="filter-item">
-        <label class="filter-label">Kelas</label>
-        <select class="form-select">
-            <option>Semua Kelas</option>
-        </select>
-    </div>
-    <div class="filter-item">
-        <label class="filter-label">Mata Pelajaran</label>
-        <select class="form-select">
-            <option>Semua Mapel</option>
-        </select>
-    </div>
-    <div class="filter-item">
-        <label class="filter-label">Hari</label>
-        <select class="form-select">
-            <option>Semua Hari</option>
-        </select>
-    </div>
-    <div class="filter-item">
-        <label class="filter-label">Semester</label>
-        <select class="form-select">
-            <option>Ganjil</option>
-            <option>Genap</option>
-        </select>
-    </div>
-</div>
-
-<!-- Search Bar -->
-<div class="search-wrapper">
-    <div class="search-input">
-        <i class="fa-solid fa-magnifying-glass"></i>
-        <input type="text" placeholder="Cari Nama Guru...">
-    </div>
-    <button class="btn-tampilkan"><i class="fa-solid fa-filter me-2"></i> Tampilkan</button>
 </div>
 
 <!-- Daftar Guru -->

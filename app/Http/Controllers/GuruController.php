@@ -220,6 +220,50 @@ public function scanAbsensi($id, $pertemuan_id)
             ->with('success', 'Absensi berhasil disimpan!');
     }
 
+    /**
+     * Cetak rekap kehadiran santri untuk satu pertemuan.
+     * Hanya jadwal milik guru yang sedang login.
+     */
+    public function cetakAbsensiPertemuan($id, $pertemuan_id)
+    {
+        $guru = Auth::user();
+        $jadwal = $this->jadwalMilikGuru($id);
+        $pertemuan = $this->pertemuanMilikJadwal($jadwal, $pertemuan_id);
+
+        $santris = Santri::where('kelas', $jadwal->kelas)
+            ->orderBy('nama')
+            ->get();
+
+        $absensi = AbsensiSantri::where('pertemuan_id', $pertemuan->id)
+            ->get()
+            ->keyBy('santri_id');
+
+        $rekap = $santris->map(function ($santri) use ($absensi) {
+            return [
+                'nama' => $santri->nama,
+                'status_santri' => $santri->status,
+                'status' => $absensi->get($santri->id)->status ?? 'Belum Absen',
+            ];
+        });
+
+        $ringkasan = [
+            'Hadir' => $rekap->where('status', 'Hadir')->count(),
+            'Izin' => $rekap->where('status', 'Izin')->count(),
+            'Sakit' => $rekap->where('status', 'Sakit')->count(),
+            'Alfa' => $rekap->where('status', 'Alfa')->count(),
+            'Belum Absen' => $rekap->where('status', 'Belum Absen')->count(),
+        ];
+
+        return view('guru.cetak_absensi', [
+            'guru' => $guru,
+            'jadwal' => $jadwal,
+            'pertemuan' => $pertemuan,
+            'rekap' => $rekap,
+            'ringkasan' => $ringkasan,
+            'kembaliUrl' => url('/guru/jadwal/'.$jadwal->id.'/absensi/'.$pertemuan->id.'/manual'),
+        ]);
+    }
+
     public function absensiIndex()
     {
         $guru = Auth::user();
