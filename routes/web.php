@@ -27,19 +27,10 @@ Route::get('/auth/google/callback', [GoogleAuthController::class, 'callback']);
 
 // Registrasi publik ditutup. Akun hanya dapat dibuat oleh admin melalui halaman manajemen user.
 
-// RUTE ABSENSI SANTRI (TANPA LOGIN) — dibatasi 30 request per menit
-Route::middleware('throttle:30,1')->group(function () {
-    Route::get('/absensi/scan/{qr_code}', [App\Http\Controllers\AbsensiSantriController::class, 'scan'])->name('absensi.scan');
-
-    Route::post('/absensi/scan/{qr_code}', [App\Http\Controllers\AbsensiSantriController::class, 'simpan'])
-        ->name('absensi.simpan');
-
-    // RUTE ABSENSI QR SANTRI (TANPA LOGIN)
-    Route::get('/absensi/scan/santri/{qr_code}', [App\Http\Controllers\AbsensiSantriController::class, 'scanSantri'])->name('absensi.scan.santri');
-
-    Route::post('/absensi/scan/santri/{qr_code}', [App\Http\Controllers\AbsensiSantriController::class, 'simpanSantri'])
-        ->name('absensi.simpan.santri');
-});
+// RUTE ABSENSI SANTRI LAMA (TANPA LOGIN) DINONAKTIFKAN.
+// Absensi QR santri kini hanya lewat area guru yang terautentikasi dan
+// memiliki jadwal. Controller AbsensiSantriController dipertahankan agar
+// kode lama tidak hilang, tetapi tidak ada endpoint yang didaftarkan.
 
 // ============================================================
 // AREA ADMIN — hanya untuk role admin
@@ -134,6 +125,13 @@ Route::middleware(['auth', 'role:guru'])->group(function () {
     Route::put('/guru/jadwal/{id}/pertemuan/{pertemuan_id}/subbab', [App\Http\Controllers\GuruController::class, 'updateSubbab']);
     Route::get('/guru/jadwal/{id}/absensi/{pertemuan_id}', [App\Http\Controllers\GuruController::class, 'pilihMetodeAbsensi']);
     Route::get('/guru/jadwal/{id}/absensi/{pertemuan_id}/scan', [App\Http\Controllers\GuruController::class, 'scanAbsensi']);
+    Route::post('/guru/jadwal/{id}/absensi/{pertemuan_id}/scan', [App\Http\Controllers\GuruController::class, 'simpanScanSantri'])
+        ->middleware('throttle:60,1')
+        ->name('guru.absensi.scan.simpan');
+    Route::post('/guru/jadwal/{id}/absensi/{pertemuan_id}/simpan', [App\Http\Controllers\GuruController::class, 'simpanAbsensiPertemuan'])
+        ->name('guru.absensi.simpan');
+    Route::get('/guru/jadwal/{id}/absensi/{pertemuan_id}/export', [App\Http\Controllers\GuruController::class, 'exportAbsensiPertemuan'])
+        ->name('guru.absensi.export');
 
     // RUTE ABSENSI MANUAL
     Route::get('/guru/jadwal/{id}/absensi/{pertemuan_id}/manual', [App\Http\Controllers\GuruController::class, 'absensiManual']);

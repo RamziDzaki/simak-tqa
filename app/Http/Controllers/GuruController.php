@@ -126,24 +126,20 @@ public function scanAbsensi($id, $pertemuan_id)
             ->with('error', 'Anda tidak berhak mengakses jadwal ini.');
     }
 
-    // Pastikan absensi hanya dilakukan pada tanggal pertemuan
+    // Pastikan absensi hanya dilakukan pada tanggal pertemuan (WIB).
     $tanggalPertemuan = Carbon::parse($pertemuan->tanggal)->toDateString();
-    $hariIni = Carbon::now()->toDateString();
+    $hariIni = Carbon::now('Asia/Jakarta')->toDateString();
 
     if ($tanggalPertemuan !== $hariIni) {
         return redirect('/guru/jadwal/'.$id.'/pertemuan')
             ->with('error', 'Absensi hanya bisa dilakukan pada tanggal pertemuan.');
     }
 
-    // Buat token unik jika belum tersedia atau sudah kedaluwarsa
-    if (!$pertemuan->qr_token || $pertemuan->qr_token_expires_at?->isPast()) {
-        $pertemuan->qr_token = bin2hex(random_bytes(32));
-        $pertemuan->qr_token_expires_at = now()->addHour();
-        $pertemuan->save();
-    }
-
-    // Ambil santri dan data absensi
-    $santris = Santri::where('kelas', $jadwal->kelas)->get();
+    // Ambil santri aktif dan data absensi.
+    $santris = Santri::where('kelas', $jadwal->kelas)
+        ->where('status', 'Aktif')
+        ->orderBy('nama')
+        ->get();
 
     $absensi = AbsensiSantri::where('pertemuan_id', $pertemuan_id)
         ->with('santri')
@@ -156,6 +152,230 @@ public function scanAbsensi($id, $pertemuan_id)
         'santris',
         'absensi'
     ));
+}
+
+/**
+ * Simpan absensi dari hasil scan QR santri oleh guru pemilik jadwal.
+ */
+public function simpanScanSantri(Request $request, $id, $pertemuan_id)
+{
+    $jadwal = $this->jadwalMilikGuru($id);
+    $pertemuan = $this->pertemuanMilikJadwal($jadwal, $pertemuan_id);
+
+    $validated = $request->validate([
+        'qr' => ['required', 'string', 'max:2048'],
+    ], [
+        'qr.required' => 'Isi QR tidak terbaca. Coba scan ulang.',
+        'qr.string' => 'Isi QR tidak valid.',
+        'qr.max' => 'Isi QR terlalu panjang.',
+    ]);
+
+    if (Carbon::parse($pertemuan->tanggal)->toDateString() !== Carbon::now('Asia/Jakarta')->toDateString()) {
+        return response()->json([
+            'status' => 'error',
+            'message' => 'Absensi hanya bisa dilakukan pada tanggal pertemuan.',
+        ], 422);
+    }
+
+    $kode = $this->kodeSantriDariQr($validated['qr']);
+
+    if ($kode === '') {
+        return response()->json([
+            'status' => 'error',
+            'message' => 'QR Code santri tidak dikenali.',
+        ], 422);
+    }
+
+    $santri = Santri::where('qr_code', $kode)->first();
+
+    if (! $santri) {
+        return response()->json([
+            'status' => 'error',
+            'message' => 'QR Code santri tidak dikenali.',
+        ], 404);
+    }
+
+    if ($santri->kelas !== $jadwal->kelas) {
+        return response()->json([
+            'status' => 'error',
+            'message' => 'Santri ini bukan anggota kelas '.$jadwal->kelas.'.',
+        ], 422);
+    }
+
+    if ($santri->status !== 'Aktif') {
+        return response()->json([
+            'status' => 'error',
+            'message' => 'Santri '.$santri->nama.' tidak aktif.',
+        ], 422);
+    }
+
+    try {
+        $absensi = AbsensiSantri::firstOrCreate(
+            ['pertemuan_id' => $pertemuan->id, 'santri_id' => $santri->id],
+            ['status' => 'Hadir', 'keterangan' => 'Scan QR Santri']
+        );
+    } catch (QueryException $e) {
+        // Konflik dengan proses lain (mis. scan bersamaan).
+        if ((int) ($e->errorInfo[1] ?? 0) !== 1062) {
+            throw $e;
+        }
+
+        $absensi = AbsensiSantri::where('pertemuan_id', $pertemuan->id)
+            ->where('santri_id', $santri->id)
+            ->first();
+
+        if (! $absensi) {
+            throw $e;
+        }
+    }
+
+    $hadir = AbsensiSantri::where('pertemuan_id', $pertemuan->id)
+        ->where('status', 'Hadir')
+        ->count();
+
+    $total = Santri::where('kelas', $jadwal->kelas)
+        ->where('status', 'Aktif')
+        ->count();
+
+    $dataSantri = [
+        'id' => $santri->id,
+        'nama' => $santri->nama,
+        'kelas' => $santri->kelas,
+    ];
+
+    if (! $absensi->wasRecentlyCreated) {
+        return response()->json([
+            'status' => 'info',
+            'message' => $santri->nama.' sudah tercatat '.$absensi->status.' pada pertemuan ini.',
+            'santri' => $dataSantri,
+            'absensi' => [
+                'status' => $absensi->status,
+                'keterangan' => $absensi->keterangan,
+            ],
+            'hadir' => $hadir,
+            'total' => $total,
+        ]);
+    }
+
+    return response()->json([
+        'status' => 'success',
+        'message' => $santri->nama.' tercatat Hadir.',
+        'santri' => $dataSantri,
+        'absensi' => [
+            'status' => $absensi->status,
+            'keterangan' => $absensi->keterangan,
+        ],
+        'hadir' => $hadir,
+        'total' => $total,
+    ], 201);
+}
+
+/**
+ * Simpan absensi pertemuan: santri aktif yang belum punya data ditandai Alfa.
+ * Data absensi yang sudah ada tidak ditimpa.
+ */
+public function simpanAbsensiPertemuan($id, $pertemuan_id)
+{
+    $jadwal = $this->jadwalMilikGuru($id);
+    $pertemuan = $this->pertemuanMilikJadwal($jadwal, $pertemuan_id);
+
+    if (Carbon::parse($pertemuan->tanggal)->toDateString() !== Carbon::now('Asia/Jakarta')->toDateString()) {
+        return redirect('/guru/jadwal/'.$jadwal->id.'/absensi/'.$pertemuan->id.'/scan')
+            ->with('error', 'Absensi hanya bisa disimpan pada tanggal pertemuan.');
+    }
+
+    $santriIds = Santri::where('kelas', $jadwal->kelas)
+        ->where('status', 'Aktif')
+        ->pluck('id');
+
+    $sudahAbsen = AbsensiSantri::where('pertemuan_id', $pertemuan->id)
+        ->pluck('santri_id')
+        ->map(fn ($santriId) => (int) $santriId)
+        ->all();
+
+    $belumAbsen = $santriIds->reject(
+        fn ($santriId) => in_array((int) $santriId, $sudahAbsen, true)
+    );
+
+    $jumlahDitandai = 0;
+
+    DB::transaction(function () use ($pertemuan, $belumAbsen, &$jumlahDitandai) {
+        foreach ($belumAbsen as $santriId) {
+            $absensi = AbsensiSantri::firstOrCreate(
+                ['pertemuan_id' => $pertemuan->id, 'santri_id' => $santriId],
+                ['status' => 'Alfa', 'keterangan' => 'Finalisasi Absensi']
+            );
+
+            if ($absensi->wasRecentlyCreated) {
+                $jumlahDitandai++;
+            }
+        }
+    });
+
+    $pesan = $jumlahDitandai > 0
+        ? $jumlahDitandai.' santri yang belum absen ditandai Alfa.'
+        : 'Semua santri sudah memiliki data absensi.';
+
+    return redirect('/guru/jadwal/'.$jadwal->id.'/absensi/'.$pertemuan->id.'/scan')
+        ->with('success', $pesan);
+}
+
+/**
+ * Halaman cetak rekap absensi satu pertemuan (bisa disimpan sebagai PDF).
+ * Hanya untuk guru pemilik jadwal.
+ */
+public function exportAbsensiPertemuan($id, $pertemuan_id)
+{
+    $guru = Auth::user();
+    $jadwal = $this->jadwalMilikGuru($id);
+    $pertemuan = $this->pertemuanMilikJadwal($jadwal, $pertemuan_id);
+
+    $santris = Santri::where('kelas', $jadwal->kelas)
+        ->where('status', 'Aktif')
+        ->orderBy('nama')
+        ->get();
+
+    $absensi = AbsensiSantri::where('pertemuan_id', $pertemuan->id)
+        ->get()
+        ->keyBy('santri_id');
+
+    $rekap = $santris->map(function ($santri) use ($absensi) {
+        return [
+            'nama' => $santri->nama,
+            'status' => $absensi->get($santri->id)->status ?? 'Belum Absen',
+        ];
+    });
+
+    $ringkasan = [
+        'Hadir' => $rekap->where('status', 'Hadir')->count(),
+        'Izin' => $rekap->where('status', 'Izin')->count(),
+        'Sakit' => $rekap->where('status', 'Sakit')->count(),
+        'Alfa' => $rekap->where('status', 'Alfa')->count(),
+        'Belum Absen' => $rekap->where('status', 'Belum Absen')->count(),
+    ];
+
+    return view('guru.cetak_absensi', compact(
+        'guru',
+        'jadwal',
+        'pertemuan',
+        'rekap',
+        'ringkasan'
+    ));
+}
+
+/**
+ * Ambil kode santri dari isi QR. QR lama berisi URL, QR baru boleh berisi
+ * kode mentah. Host tidak dipakai agar QR lama tetap terbaca.
+ */
+private function kodeSantriDariQr(string $isi): string
+{
+    $isi = trim($isi);
+
+    if (preg_match('~/absensi/scan/santri/([^/?#]+)~i', $isi, $cocok)) {
+        return trim(urldecode($cocok[1]));
+    }
+
+    return $isi;
 }
 
     

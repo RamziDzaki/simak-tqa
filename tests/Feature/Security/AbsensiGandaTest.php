@@ -7,51 +7,57 @@ use App\Models\Jadwal;
 use App\Models\Pertemuan;
 use App\Models\Santri;
 use App\Models\User;
+use Carbon\Carbon;
 use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Support\Str;
 use Tests\TestCase;
 
 /**
- * Fase 2D-5: unique index (pertemuan_id, santri_id) pada absensi_santris
- * dan penanganan konflik duplikat pada jalur QR maupun manual.
+ * Unique index (pertemuan_id, santri_id) pada absensi_santris dan
+ * penanganan konflik duplikat pada jalur scan guru maupun manual.
  */
 class AbsensiGandaTest extends TestCase
 {
     use RefreshDatabase;
 
+    private function url(Jadwal $jadwal, Pertemuan $pertemuan): string
+    {
+        return '/guru/jadwal/'.$jadwal->id.'/absensi/'.$pertemuan->id.'/scan';
+    }
+
     // ---------------------------------------------------------
-    // 1. QR di-scan dua kali
+    // 1. QR di-scan dua kali lewat endpoint guru
     // ---------------------------------------------------------
 
     public function test_scan_qr_dua_kali_hanya_menyimpan_satu_baris(): void
     {
         [
+            'guru' => $guru,
+            'jadwal' => $jadwal,
             'pertemuan' => $pertemuan,
             'santri1' => $santri1,
         ] = $this->konteks();
 
-        $url = '/absensi/scan/'.$pertemuan->qr_token;
+        $this->actingAs($guru)
+            ->postJson($this->url($jadwal, $pertemuan), ['qr' => $santri1->qr_code])
+            ->assertCreated();
 
-        $this->post($url, ['santri_id' => $santri1->id])
+        $this->actingAs($guru)
+            ->postJson($this->url($jadwal, $pertemuan), ['qr' => $santri1->qr_code])
             ->assertOk()
-            ->assertSee('Absensi berhasil');
-
-        $this->post($url, ['santri_id' => $santri1->id])
-            ->assertOk()
-            ->assertSee('sudah melakukan absensi');
+            ->assertJson(['status' => 'info']);
 
         $this->assertDatabaseCount('absensi_santris', 1);
         $this->assertDatabaseHas('absensi_santris', [
             'pertemuan_id' => $pertemuan->id,
             'santri_id' => $santri1->id,
             'status' => 'Hadir',
-            'keterangan' => 'Scan QR',
+            'keterangan' => 'Scan QR Santri',
         ]);
     }
 
     // ---------------------------------------------------------
-    // 2. Manual lalu QR (simulasi dua jalur berurutan)
+    // 2. Manual lalu QR (dua jalur berurutan)
     // ---------------------------------------------------------
 
     public function test_manual_lalu_qr_tidak_menghasilkan_duplikat_dan_tidak_error_500(): void
@@ -71,11 +77,13 @@ class AbsensiGandaTest extends TestCase
 
         $this->assertDatabaseCount('absensi_santris', 1);
 
-        $this->post('/absensi/scan/'.$pertemuan->qr_token, [
-            'santri_id' => $santri1->id,
-        ])
+        $this->actingAs($guru)
+            ->postJson($this->url($jadwal, $pertemuan), ['qr' => $santri1->qr_code])
             ->assertOk()
-            ->assertSee('sudah melakukan absensi');
+            ->assertJson([
+                'status' => 'info',
+                'absensi' => ['status' => 'Izin'],
+            ]);
 
         $this->assertDatabaseCount('absensi_santris', 1);
         $this->assertDatabaseHas('absensi_santris', [
@@ -95,9 +103,9 @@ class AbsensiGandaTest extends TestCase
             'santri1' => $santri1,
         ] = $this->konteks();
 
-        $this->post('/absensi/scan/'.$pertemuan->qr_token, [
-            'santri_id' => $santri1->id,
-        ])->assertOk()->assertSee('Absensi berhasil');
+        $this->actingAs($guru)
+            ->postJson($this->url($jadwal, $pertemuan), ['qr' => $santri1->qr_code])
+            ->assertCreated();
 
         $this->actingAs($guru)
             ->post('/guru/jadwal/'.$jadwal->id.'/absensi/'.$pertemuan->id.'/manual', [
@@ -166,7 +174,7 @@ class AbsensiGandaTest extends TestCase
             'pertemuan_id' => $pertemuan->id,
             'santri_id' => $santri1->id,
             'status' => 'Hadir',
-            'keterangan' => 'Scan QR',
+            'keterangan' => 'Scan QR Santri',
         ]);
 
         try {
@@ -203,6 +211,7 @@ class AbsensiGandaTest extends TestCase
         $guru = User::factory()->create([
             'role' => 'guru',
             'name' => 'Guru Absensi',
+            'status' => 'Aktif',
         ]);
 
         $jadwal = Jadwal::create([
@@ -216,20 +225,21 @@ class AbsensiGandaTest extends TestCase
 
         $pertemuan = Pertemuan::create([
             'jadwal_id' => $jadwal->id,
-            'tanggal' => now()->toDateString(),
+            'tanggal' => Carbon::now('Asia/Jakarta')->toDateString(),
             'pertemuan_ke' => 1,
-            'qr_token' => Str::random(40),
         ]);
 
         $santri1 = Santri::create([
             'nama' => 'Santri Absensi Satu',
             'kelas' => 'Mubtadi A',
             'status' => 'Aktif',
+            'qr_code' => 'SANTRI-00001',
         ]);
         $santri2 = Santri::create([
             'nama' => 'Santri Absensi Dua',
             'kelas' => 'Mubtadi A',
             'status' => 'Aktif',
+            'qr_code' => 'SANTRI-00002',
         ]);
 
         return compact('guru', 'jadwal', 'pertemuan', 'santri1', 'santri2');

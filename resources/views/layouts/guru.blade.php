@@ -1,3 +1,8 @@
+@php
+    $isScanAbsensi = request()->is('guru/jadwal/*/absensi/*/scan');
+    $iconDashboard = $isScanAbsensi ? 'fa-table-cells-large' : 'fa-border-all';
+    $iconAbsensiGuru = $isScanAbsensi ? 'fa-clipboard-check' : 'fa-user-check';
+@endphp
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -27,15 +32,30 @@
         .btn-ya { background-color: #2563eb; color: white; font-weight: 600; padding: 8px 30px; border-radius: 8px; border: none; }
     </style>
 </head>
-<body>
+<body class="{{ $isScanAbsensi ? 'scan-absensi-page' : '' }}">
+
+    @if($isScanAbsensi)
+        <button type="button" class="sidebar-toggle" id="sidebar-toggle" aria-label="Tampilkan atau sembunyikan menu">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+    @endif
 
     <!-- SIDEBAR GURU -->
     <div class="sidebar">
-        <div class="brand"><i class="fa-solid fa-mosque" style="font-size: 1.5rem;"></i> TQA Darussalam</div>
+        <div class="brand"><i class="fa-solid fa-mosque" style="font-size: 1.5rem;"></i> <span class="brand-text">TQA Darussalam</span></div>
+        @if($isScanAbsensi)
+            <div class="sidebar-profile">
+                <div class="sidebar-avatar"><i class="fa-solid fa-user"></i></div>
+                <div class="sidebar-user">
+                    <div class="sidebar-name">{{ Auth::user()->name }}</div>
+                    <div class="sidebar-email">{{ Auth::user()->email }}</div>
+                </div>
+            </div>
+        @endif
       <ul class="menu">
-    <li><a href="{{ url('/guru/dashboard') }}"><i class="fa-solid fa-border-all"></i> Dashboard</a></li>
-    <li><a href="{{ url('/guru/jadwal') }}"><i class="fa-solid fa-calendar-check"></i> Jadwal Mengajar</a></li>
-<li><a href="{{ url('/guru/absensi') }}"><i class="fa-solid fa-user-check"></i> Absensi Guru</a></li>
+    <li><a href="{{ url('/guru/dashboard') }}"><i class="fa-solid {{ $iconDashboard }}"></i> Dashboard</a></li>
+    <li><a href="{{ url('/guru/jadwal') }}" class="{{ $isScanAbsensi ? 'active' : '' }}"><i class="fa-solid fa-calendar-check"></i> Jadwal Mengajar</a></li>
+<li><a href="{{ url('/guru/absensi') }}"><i class="fa-solid {{ $iconAbsensiGuru }}"></i> Absensi Guru</a></li>
     <li><a href="{{ url('/guru/nilai') }}"><i class="fa-solid fa-file-lines"></i> Kelola Nilai</a></li>
     <li>
         <button type="button" data-bs-toggle="modal" data-bs-target="#logoutModal">
@@ -49,7 +69,31 @@
     <div class="main-content">
         <div class="topbar">
             <div class="date fw-bold">{{ \Carbon\Carbon::now()->locale('id')->isoFormat('dddd, D MMMM Y') }}</div>
-            <div class="user-actions"><i class="fa-regular fa-bell"></i> <span class="fw-bold ms-2">{{ Auth::user()->name }}</span></div>
+            @if($isScanAbsensi)
+                <div class="topbar-actions">
+                    <i class="fa-regular fa-bell topbar-bell"></i>
+                    <div class="dropdown">
+                        <button class="topbar-profile-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <span class="topbar-avatar"><i class="fa-solid fa-user"></i></span>
+                            <span class="topbar-user">
+                                <span class="topbar-name">{{ Auth::user()->name }}</span>
+                                <span class="topbar-email">{{ Auth::user()->email }}</span>
+                            </span>
+                            <i class="fa-solid fa-chevron-down topbar-chevron"></i>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li>
+                                <form action="{{ route('logout') }}" method="POST">
+                                    @csrf
+                                    <button type="submit" class="dropdown-item">Logout</button>
+                                </form>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            @else
+                <div class="user-actions"><i class="fa-regular fa-bell"></i> <span class="fw-bold ms-2">{{ Auth::user()->name }}</span></div>
+            @endif
         </div>
         <div class="content-area">
             @if (session('akses_ditolak'))
@@ -82,6 +126,17 @@
 
      <!-- Bootstrap JS (PENTING) -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        (function () {
+            const toggle = document.getElementById('sidebar-toggle');
+            if (toggle) {
+                toggle.addEventListener('click', function () {
+                    document.body.classList.toggle('sidebar-collapsed');
+                });
+            }
+        })();
+    </script>
     
     <!-- Stack untuk Script Tambahan -->
     @stack('scripts')
