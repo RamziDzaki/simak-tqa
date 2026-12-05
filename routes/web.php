@@ -95,6 +95,7 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     // RUTE ABSENSI SANTRI (ADMIN)
     Route::get('/admin/absensi-santri', [App\Http\Controllers\LaporanController::class, 'absensiSantri']);
     Route::get('/admin/absensi-santri/export', [App\Http\Controllers\LaporanController::class, 'exportAbsensiSantri']);
+    Route::get('/admin/absensi-santri/cetak', [App\Http\Controllers\LaporanController::class, 'cetakAbsensiSantri']);
 
     // RUTE ABSENSI GURU (VERSI BARU: Daftar Guru & Detail)
     Route::get('/admin/absensi-guru', [AbsensiGuruController::class, 'daftarGuru']);
@@ -106,6 +107,7 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     // RUTE NILAI (ADMIN)
     Route::get('/admin/nilai', [App\Http\Controllers\LaporanController::class, 'nilai']);
     Route::get('/admin/nilai/export', [App\Http\Controllers\LaporanController::class, 'exportNilai']);
+    Route::get('/admin/nilai/cetak', [App\Http\Controllers\LaporanController::class, 'cetakNilai']);
 
     // RUTE QR CODE SANTRI
     Route::get('/admin/santri/{id}/qr', [App\Http\Controllers\UserController::class, 'showQr']);
@@ -136,6 +138,9 @@ Route::middleware(['auth', 'role:guru'])->group(function () {
     // RUTE ABSENSI MANUAL
     Route::get('/guru/jadwal/{id}/absensi/{pertemuan_id}/manual', [App\Http\Controllers\GuruController::class, 'absensiManual']);
     Route::post('/guru/jadwal/{id}/absensi/{pertemuan_id}/manual', [App\Http\Controllers\GuruController::class, 'simpanAbsensiManual']);
+
+    // CETAK REKAP ABSENSI SANTRI PER PERTEMUAN
+    Route::get('/guru/jadwal/{id}/absensi/{pertemuan_id}/cetak', [App\Http\Controllers\GuruController::class, 'cetakAbsensiPertemuan']);
 
     // RUTE ABSENSI GURU (VERSI GURU)
     Route::get('/guru/absensi', [App\Http\Controllers\GuruController::class, 'absensiIndex']);

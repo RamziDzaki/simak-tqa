@@ -14,6 +14,7 @@
     .table tbody td { text-align: center; vertical-align: middle; padding: 15px; }
     .btn-edit-custom { background-color: #fef3c7; color: #d97706; border: none; border-radius: 8px; padding: 6px 12px; margin-right: 5px; }
     .btn-upload-custom { background-color: #0b6b4f; color: white; border: none; border-radius: 8px; padding: 6px 12px; }
+    .btn-print-custom { background-color: #e0f2fe; color: #0369a1; border: none; border-radius: 8px; padding: 6px 12px; margin-right: 5px; }
 </style>
 
 <!-- Header Info Jadwal -->
@@ -67,6 +68,7 @@
                     </td>
                     <td>
                         <a href="{{ url('/guru/jadwal/'.$jadwal->id.'/absensi/'.$p->id) }}" class="btn-upload-custom"><i class="fa-solid fa-eye"></i></a>
+                        <a href="{{ url('/guru/jadwal/'.$jadwal->id.'/absensi/'.$p->id.'/cetak') }}" target="_blank" class="btn-print-custom" title="Cetak rekap absensi"><i class="fa-solid fa-print"></i></a>
                         <a href="{{ url('/guru/jadwal/'.$jadwal->id.'/pertemuan/'.$p->id.'/subbab/edit') }}" class="btn-edit-custom"><i class="fa-solid fa-pen"></i></a>
                     </td>
                 </tr>
