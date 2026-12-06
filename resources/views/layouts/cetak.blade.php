@@ -232,5 +232,7 @@
             Dicetak {{ \Carbon\Carbon::now('Asia/Jakarta')->locale('id')->isoFormat('D MMMM YYYY, HH:mm') }} WIB
         </div>
     </div>
+
+    @include('partials.bfcache-reload')
 </body>
 </html>

@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 use App\Models\Kelas;
 use App\Models\Jadwal;
 use App\Models\Santri;
@@ -82,6 +83,16 @@ class KelasController extends Controller
         ]);
 
         $kelas = Kelas::findOrFail($id);
+
+        $jumlahSantri = Santri::where('kelas', $kelas->nama_kelas)->count();
+
+        if ((int) $validated['kapasitas'] < $jumlahSantri) {
+            throw ValidationException::withMessages([
+                'kapasitas' => 'Kapasitas tidak boleh lebih kecil dari jumlah santri saat ini ('
+                    .$jumlahSantri.' santri, termasuk yang berstatus Nonaktif). Pindahkan santri ke kelas lain '
+                    .'terlebih dahulu, lalu ubah kapasitas kelas.',
+            ]);
+        }
 
         // Jangan izinkan rename selama nama lama masih dipakai agar referensi tidak yatim.
         if ($validated['nama_kelas'] !== $kelas->nama_kelas) {

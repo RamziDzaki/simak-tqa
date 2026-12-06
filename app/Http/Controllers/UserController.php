@@ -7,6 +7,9 @@ use App\Models\User;
 use App\Models\Santri;
 use App\Models\Kelas;
 use App\Models\Jadwal;
+use App\Models\AbsensiGuru;
+use App\Models\AbsensiSantri;
+use App\Models\Nilai;
 use App\Rules\NamaGuruUnik;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
@@ -280,7 +283,21 @@ class UserController extends Controller
         $tab = $request->query('tab', 'santri');
 
         if ($tab == 'santri') {
-            Santri::findOrFail($id)->delete();
+            $santri = Santri::findOrFail($id);
+
+            $jumlahAbsensi = AbsensiSantri::where('santri_id', $santri->id)->count();
+            $jumlahNilai = Nilai::where('santri_id', $santri->id)->count();
+
+            if ($jumlahAbsensi > 0 || $jumlahNilai > 0) {
+                return back()->with(
+                    'error',
+                    'Data santri "'.$santri->nama.'" tidak dapat dihapus karena sudah memiliki '
+                    .$jumlahAbsensi.' absensi dan '.$jumlahNilai.' nilai. '
+                    .'Ubah status santri menjadi Nonaktif agar riwayat absensi dan nilainya tetap tersimpan.'
+                );
+            }
+
+            $santri->delete();
         } else {
             $user = User::findOrFail($id);
 
@@ -290,6 +307,17 @@ class UserController extends Controller
                     'error',
                     'Data guru "'.$user->name.'" tidak dapat dihapus karena masih memiliki jadwal. '
                     .'Hapus atau pindahkan jadwal tersebut terlebih dahulu.'
+                );
+            }
+
+            // Absensi guru ikut terhapus jika user dihapus, jadi simpan riwayatnya.
+            $jumlahAbsensiGuru = AbsensiGuru::where('user_id', $user->id)->count();
+
+            if ($jumlahAbsensiGuru > 0) {
+                return back()->with(
+                    'error',
+                    'Data pengguna "'.$user->name.'" tidak dapat dihapus karena sudah memiliki '
+                    .$jumlahAbsensiGuru.' absensi guru. Ubah status menjadi Nonaktif agar riwayatnya tetap tersimpan.'
                 );
             }
 

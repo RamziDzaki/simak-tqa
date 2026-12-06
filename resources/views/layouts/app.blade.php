@@ -92,6 +92,8 @@
     <!-- Bootstrap JS (PENTING) -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     
+    @include('partials.bfcache-reload')
+
     <!-- Stack untuk Script Tambahan per Halaman -->
     @stack('scripts')
 </body>

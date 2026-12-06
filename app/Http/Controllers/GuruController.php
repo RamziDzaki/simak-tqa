@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\User;
 use App\Models\Jadwal;
+use App\Models\Kelas;
 use App\Models\AbsensiGuru;
 use App\Models\Pertemuan;
 use App\Models\Santri;
@@ -61,7 +62,65 @@ class GuruController extends Controller
         }
 
         $pertemuans = Pertemuan::where('jadwal_id', $id)->orderBy('pertemuan_ke', 'asc')->get();
-        return view('guru.pertemuan', compact('guru', 'jadwal', 'pertemuans'));
+
+        $kelas = Kelas::where('nama_kelas', $jadwal->kelas)->first();
+        $ruangan = $kelas?->ruangan;
+        $jumlahSantri = Santri::where('kelas', $jadwal->kelas)->count();
+
+        $sekarang = Carbon::now();
+
+        foreach ($pertemuans as $pertemuan) {
+            [$pertemuan->status, $pertemuan->warna] = $this->statusPertemuan(
+                $pertemuan->tanggal,
+                $jadwal->waktu_mulai,
+                $jadwal->waktu_selesai,
+                $sekarang
+            );
+        }
+
+        $pertemuanHariIni = $pertemuans->first(
+            fn (Pertemuan $pertemuan) => Carbon::parse($pertemuan->tanggal)->isToday()
+        );
+
+        if ($pertemuanHariIni) {
+            $statusHariIni = $pertemuanHariIni->status;
+            $warnaHariIni = $pertemuanHariIni->warna;
+        } else {
+            $statusHariIni = 'Tidak Ada Pertemuan Hari Ini';
+            $warnaHariIni = 'bg-secondary-subtle text-secondary';
+        }
+
+        return view('guru.pertemuan', compact(
+            'guru',
+            'jadwal',
+            'pertemuans',
+            'ruangan',
+            'jumlahSantri',
+            'pertemuanHariIni',
+            'statusHariIni',
+            'warnaHariIni'
+        ));
+    }
+
+    /**
+     * Status pertemuan dihitung dari tanggal pertemuan dan jam jadwal.
+     *
+     * @return array{0: string, 1: string} [label, kelas warna badge]
+     */
+    private function statusPertemuan(string $tanggal, string $mulai, string $selesai, Carbon $sekarang): array
+    {
+        $awal = Carbon::parse($tanggal.' '.$mulai);
+        $akhir = Carbon::parse($tanggal.' '.$selesai);
+
+        if ($sekarang->between($awal, $akhir)) {
+            return ['Sedang Berlangsung', 'bg-success-subtle text-success'];
+        }
+
+        if ($sekarang->lt($awal)) {
+            return ['Belum Dimulai', 'bg-secondary-subtle text-secondary'];
+        }
+
+        return ['Selesai', 'bg-danger-subtle text-danger'];
     }
 
     public function editSubbab($id, $pertemuan_id)

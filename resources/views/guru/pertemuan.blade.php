@@ -9,6 +9,8 @@
     .header-info p { margin: 0; font-size: 0.9rem; color: #555; display: flex; align-items: center; gap: 8px; margin-top: 5px; }
     .badge-status { padding: 5px 15px; border-radius: 20px; font-weight: 600; font-size: 0.8rem; }
     .btn-absensi { background-color: #d1f0e5; color: #0b6b4f; border: 2px solid #0b6b4f; padding: 10px 20px; border-radius: 8px; font-weight: 600; text-decoration: none; display: flex; align-items: center; gap: 8px; }
+    .btn-absensi.disabled { background-color: #e2e8f0; color: #64748b; border-color: #cbd5e1; cursor: not-allowed; }
+    .keterangan-absensi { font-size: 0.78rem; color: #64748b; margin-top: 6px; }
     .table-card { background: white; border-radius: 12px; padding: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); border: 1px solid #e2e8f0; }
     .table thead th { background-color: #f8f9fa; border-bottom: none; font-weight: 700; text-align: center; padding: 15px; }
     .table tbody td { text-align: center; vertical-align: middle; padding: 15px; }
@@ -26,16 +28,24 @@
             <p><i class="fa-solid fa-book"></i> {{ $jadwal->mata_pelajaran }}</p>
             <p><i class="fa-regular fa-clock"></i> {{ $jadwal->hari }}, {{ $jadwal->waktu_mulai }} - {{ $jadwal->waktu_selesai }}</p>
             <p><i class="fa-solid fa-users"></i> Guru: {{ $jadwal->guru }}</p>
-            <p><i class="fa-solid fa-user-graduate"></i> Total Santri: {{ $jadwal->jumlah_santri ?? 20 }}</p>
-            <p><i class="fa-solid fa-door-open"></i> {{ $jadwal->ruangan ?? 'R1 (Dalam Masjid)' }}</p>
+            <p><i class="fa-solid fa-user-graduate"></i> Total Santri: {{ $jumlahSantri }}</p>
+            <p><i class="fa-solid fa-door-open"></i> {{ $ruangan ?: 'Ruangan belum diatur' }}</p>
         </div>
     </div>
     <div class="text-end">
-        <span class="badge-status bg-success-subtle text-success mb-3 d-inline-block">Sedang Berlangsung</span>
+        <span class="badge-status {{ $warnaHariIni }} mb-3 d-inline-block">{{ $statusHariIni }}</span>
         <br>
-        <a href="{{ url('/guru/jadwal/'.$jadwal->id.'/absensi/'.($pertemuans->first()->id ?? 1)) }}" class="btn-absensi">
-            <i class="fa-solid fa-clipboard-check"></i> Lakukan Absensi
-        </a>
+        @if ($pertemuanHariIni)
+            <a href="{{ url('/guru/jadwal/'.$jadwal->id.'/absensi/'.$pertemuanHariIni->id) }}"
+               class="btn-absensi" data-absensi-hari-ini="aktif">
+                <i class="fa-solid fa-clipboard-check"></i> Lakukan Absensi
+            </a>
+        @else
+            <button type="button" class="btn-absensi disabled" disabled data-absensi-hari-ini="kosong">
+                <i class="fa-solid fa-clipboard-check"></i> Lakukan Absensi
+            </button>
+            <div class="keterangan-absensi">Tidak ada pertemuan hari ini.</div>
+        @endif
     </div>
 </div>
 
@@ -58,13 +68,7 @@
                     <td>{{ \Carbon\Carbon::parse($p->tanggal)->isoFormat('D MMM YYYY') }}</td>
                     <td>{{ $p->sub_materi ?? '-' }}</td>
                     <td>
-                        @if(\Carbon\Carbon::parse($p->tanggal)->isToday())
-                            <span class="badge-status bg-success-subtle text-success">Sedang Berlangsung</span>
-                        @elseif(\Carbon\Carbon::parse($p->tanggal)->isPast())
-                            <span class="badge-status bg-danger-subtle text-danger">Selesai</span>
-                        @else
-                            <span class="badge-status bg-secondary-subtle text-secondary">Belum Dimulai</span>
-                        @endif
+                        <span class="badge-status {{ $p->warna }}">{{ $p->status }}</span>
                     </td>
                     <td>
                         <a href="{{ url('/guru/jadwal/'.$jadwal->id.'/absensi/'.$p->id) }}" class="btn-upload-custom"><i class="fa-solid fa-eye"></i></a>

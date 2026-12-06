@@ -138,6 +138,8 @@
         })();
     </script>
     
+    @include('partials.bfcache-reload')
+
     <!-- Stack untuk Script Tambahan -->
     @stack('scripts')
 </body>

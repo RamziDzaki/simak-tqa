@@ -12,6 +12,9 @@ use App\Models\Jadwal;
 use App\Models\MataPelajaran;
 use App\Models\User;
 use App\Models\Pertemuan;
+use App\Models\AbsensiGuru;
+use App\Models\AbsensiSantri;
+use App\Models\Nilai;
 use Carbon\Carbon;
 
 class JadwalController extends Controller
@@ -23,7 +26,8 @@ class JadwalController extends Controller
         $kelas = Kelas::all();
 
         foreach ($kelas as $k) {
-            $k->jumlah_pertemuan = Jadwal::where('kelas', $k->nama_kelas)->count();
+            $jadwalIds = Jadwal::where('kelas', $k->nama_kelas)->pluck('id');
+            $k->jumlah_pertemuan = Pertemuan::whereIn('jadwal_id', $jadwalIds)->count();
         }
 
         return view('admin.jadwal', compact('kelas'));
@@ -63,6 +67,40 @@ class JadwalController extends Controller
         $jadwal = Jadwal::findOrFail($id);
 
         $validated = $this->validateJadwal($request, $jadwal->id, $jadwal->kelas);
+
+        $riwayat = $this->hitungRiwayatJadwal($jadwal->id);
+
+        if ($this->punyaAbsensiAtauNilai($riwayat)) {
+            $fieldBerubah = [];
+
+            if ($validated['hari'] !== $jadwal->hari) {
+                $fieldBerubah[] = 'hari';
+            }
+
+            if ($validated['mata_pelajaran'] !== $jadwal->mata_pelajaran) {
+                $fieldBerubah[] = 'mata pelajaran';
+            }
+
+            if ($validated['guru'] !== $jadwal->guru) {
+                $fieldBerubah[] = 'guru';
+            }
+
+            // Kelas sudah selalu dikunci oleh validateJadwal(), tetapi tetap
+            // dicatat agar pesan konsisten bila aturan itu berubah.
+            if ($validated['kelas'] !== $jadwal->kelas) {
+                $fieldBerubah[] = 'kelas';
+            }
+
+            if (! empty($fieldBerubah)) {
+                return back()->with(
+                    'error',
+                    'Jadwal '.$jadwal->mata_pelajaran.' ('.$jadwal->hari.') sudah memiliki '
+                    .$this->ringkasanRiwayat($riwayat).'. Perubahan pada '
+                    .implode(', ', $fieldBerubah).' tidak diizinkan agar riwayat absensi dan nilai '
+                    .'tidak berubah. Perubahan waktu masih diperbolehkan.'
+                );
+            }
+        }
 
         $jadwal->update($validated);
 
@@ -216,7 +254,19 @@ class JadwalController extends Controller
 
     public function destroy($id)
     {
-        Jadwal::findOrFail($id)->delete();
+        $jadwal = Jadwal::findOrFail($id);
+
+        $riwayat = $this->hitungRiwayatJadwal($jadwal->id);
+
+        if (array_sum($riwayat) > 0) {
+            return back()->with(
+                'error',
+                'Jadwal '.$jadwal->mata_pelajaran.' ('.$jadwal->hari.') tidak dapat dihapus karena sudah memiliki '
+                .$this->ringkasanRiwayat($riwayat).'. Riwayat tersebut harus dipertahankan agar absensi dan nilai tidak hilang.'
+            );
+        }
+
+        $jadwal->delete();
 
         return back()->with('success', 'Jadwal berhasil dihapus!');
     }
@@ -243,37 +293,80 @@ class JadwalController extends Controller
 
         try {
             DB::transaction(function () use ($jadwals, $tglMulai, $tglSelesai, $jumlahPertemuan) {
+                $rencana = [];
+
+                /*
+                 * Susun seluruh perubahan lebih dulu. Dengan begitu, satu
+                 * pertemuan terpakai yang bentrok membatalkan semua perubahan
+                 * tanpa menyisakan baris parsial.
+                 */
                 foreach ($jadwals as $jadwal) {
-                    $hariJadwal = strtolower(trim($jadwal->hari));
+                    $tanggalTarget = $this->tanggalPertemuan(
+                        $jadwal,
+                        $tglMulai,
+                        $tglSelesai,
+                        $jumlahPertemuan
+                    );
 
-                    $tanggal = $tglMulai->copy();
-                    $count = 0;
-
-                    while ($tanggal->lte($tglSelesai) && $count < $jumlahPertemuan) {
-
-                        $hariTanggal = strtolower($tanggal->copy()->locale('id')->isoFormat('dddd'));
-
-                        if ($hariTanggal === $hariJadwal) {
-                            $count++;
-
-                            Pertemuan::updateOrCreate(
-                                [
-                                    'jadwal_id' => $jadwal->id,
-                                    'pertemuan_ke' => $count,
-                                ],
-                                [
-                                    'tanggal' => $tanggal->toDateString(),
-                                ]
-                            );
-                        }
-
-                        $tanggal->addDay();
+                    if (count($tanggalTarget) < $jumlahPertemuan) {
+                        throw new \RuntimeException(
+                            'Rentang tanggal tidak cukup untuk menghasilkan seluruh pertemuan pada jadwal '
+                            .$jadwal->hari.'.'
+                        );
                     }
 
-                    if ($count < $jumlahPertemuan) {
-                        throw new \RuntimeException(
-                            'Rentang tanggal tidak cukup untuk menghasilkan seluruh pertemuan pada jadwal ' . $jadwal->hari . '.'
-                        );
+                    $pertemuanLama = Pertemuan::where('jadwal_id', $jadwal->id)
+                        ->get()
+                        ->keyBy(fn (Pertemuan $pertemuan) => (int) $pertemuan->pertemuan_ke);
+
+                    foreach ($pertemuanLama as $ke => $pertemuan) {
+                        if ($ke > $jumlahPertemuan) {
+                            if ($this->pertemuanTerpakai($pertemuan)) {
+                                throw new \RuntimeException(
+                                    'Generate dibatalkan: pertemuan ke-'.$ke.' pada jadwal '.$jadwal->hari
+                                    .' sudah memiliki absensi atau subbab, sehingga tidak boleh dihapus.'
+                                );
+                            }
+
+                            $rencana[] = ['hapus', $pertemuan];
+
+                            continue;
+                        }
+
+                        $tanggalBaru = $tanggalTarget[$ke - 1];
+                        $tanggalLama = Carbon::parse($pertemuan->tanggal)->toDateString();
+
+                        if ($tanggalLama !== $tanggalBaru) {
+                            if ($this->pertemuanTerpakai($pertemuan)) {
+                                throw new \RuntimeException(
+                                    'Generate dibatalkan: tanggal pertemuan ke-'.$ke.' pada jadwal '
+                                    .$jadwal->hari.' sudah memiliki absensi atau subbab, '
+                                    .'sehingga tanggalnya tidak boleh berubah.'
+                                );
+                            }
+
+                            $rencana[] = ['ubah', $pertemuan, $tanggalBaru];
+                        }
+                    }
+
+                    for ($ke = 1; $ke <= $jumlahPertemuan; $ke++) {
+                        if (! $pertemuanLama->has($ke)) {
+                            $rencana[] = ['buat', $jadwal->id, $ke, $tanggalTarget[$ke - 1]];
+                        }
+                    }
+                }
+
+                foreach ($rencana as $aksi) {
+                    if ($aksi[0] === 'hapus') {
+                        $aksi[1]->delete();
+                    } elseif ($aksi[0] === 'ubah') {
+                        $aksi[1]->update(['tanggal' => $aksi[2]]);
+                    } else {
+                        Pertemuan::create([
+                            'jadwal_id' => $aksi[1],
+                            'pertemuan_ke' => $aksi[2],
+                            'tanggal' => $aksi[3],
+                        ]);
                     }
                 }
             });
@@ -283,6 +376,92 @@ class JadwalController extends Controller
 
         return redirect('/admin/jadwal/' . $id . '/daftar-pertemuan')
             ->with('success', 'Jadwal pertemuan berhasil di-generate!');
+    }
+
+    /**
+     * Hitung seluruh data yang bergantung pada jadwal. Data ini ikut
+     * terhapus melalui foreign key cascade, sehingga harus dijaga.
+     */
+    private function hitungRiwayatJadwal(int $jadwalId): array
+    {
+        return [
+            'absensi_santri' => AbsensiSantri::whereHas('pertemuan', function ($query) use ($jadwalId) {
+                $query->where('jadwal_id', $jadwalId);
+            })->count(),
+            'nilai' => Nilai::where('jadwal_id', $jadwalId)->count(),
+            'absensi_guru' => AbsensiGuru::where('jadwal_id', $jadwalId)->count(),
+            'subbab' => Pertemuan::where('jadwal_id', $jadwalId)
+                ->whereNotNull('sub_materi')
+                ->where('sub_materi', '!=', '')
+                ->count(),
+        ];
+    }
+
+    private function punyaAbsensiAtauNilai(array $riwayat): bool
+    {
+        return $riwayat['absensi_santri'] > 0
+            || $riwayat['nilai'] > 0
+            || $riwayat['absensi_guru'] > 0;
+    }
+
+    private function ringkasanRiwayat(array $riwayat): string
+    {
+        $bagian = [];
+
+        if ($riwayat['absensi_santri'] > 0) {
+            $bagian[] = $riwayat['absensi_santri'].' absensi santri';
+        }
+
+        if ($riwayat['nilai'] > 0) {
+            $bagian[] = $riwayat['nilai'].' nilai';
+        }
+
+        if ($riwayat['absensi_guru'] > 0) {
+            $bagian[] = $riwayat['absensi_guru'].' absensi guru';
+        }
+
+        if ($riwayat['subbab'] > 0) {
+            $bagian[] = $riwayat['subbab'].' subbab pertemuan';
+        }
+
+        return implode(', ', $bagian);
+    }
+
+    /**
+     * Daftar tanggal pertemuan untuk satu jadwal, diurutkan berdasarkan
+     * pertemuan_ke. Panjang array bisa kurang dari $jumlah jika rentang
+     * tanggal tidak mencukupi.
+     */
+    private function tanggalPertemuan(
+        Jadwal $jadwal,
+        Carbon $mulai,
+        Carbon $selesai,
+        int $jumlah
+    ): array {
+        $hariJadwal = strtolower(trim($jadwal->hari));
+        $tanggal = $mulai->copy();
+        $hasil = [];
+
+        while ($tanggal->lte($selesai) && count($hasil) < $jumlah) {
+            $hariTanggal = strtolower($tanggal->copy()->locale('id')->isoFormat('dddd'));
+
+            if ($hariTanggal === $hariJadwal) {
+                $hasil[] = $tanggal->toDateString();
+            }
+
+            $tanggal->addDay();
+        }
+
+        return $hasil;
+    }
+
+    private function pertemuanTerpakai(Pertemuan $pertemuan): bool
+    {
+        if (trim((string) $pertemuan->sub_materi) !== '') {
+            return true;
+        }
+
+        return AbsensiSantri::where('pertemuan_id', $pertemuan->id)->exists();
     }
 
     public function daftarPertemuan($id)
@@ -295,6 +474,21 @@ class JadwalController extends Controller
             ->orderBy('tanggal', 'asc')
             ->get();
 
-        return view('admin.daftar_pertemuan', compact('kelas', 'pertemuans', 'jadwals'));
+        $periodeMulai = $pertemuans->min('tanggal');
+        $periodeSelesai = $pertemuans->max('tanggal');
+        $jumlahPertemuan = $pertemuans->count();
+        $sisaPertemuan = $pertemuans
+            ->filter(fn (Pertemuan $pertemuan) => Carbon::parse($pertemuan->tanggal)->gte(Carbon::today()))
+            ->count();
+
+        return view('admin.daftar_pertemuan', compact(
+            'kelas',
+            'pertemuans',
+            'jadwals',
+            'periodeMulai',
+            'periodeSelesai',
+            'jumlahPertemuan',
+            'sisaPertemuan'
+        ));
     }
 }
