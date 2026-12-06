@@ -337,11 +337,9 @@ public function showQr($id)
         $santri->save();
     }
 
-    // Buat URL publik untuk scan QR
-    $url = url('/absensi/scan/santri/' . $santri->qr_code);
-
-    // Generate QR Code
-    $qrCode = QrCode::size(300)->generate($url);
+    // Isi QR berupa kode mentah (SANTRI-xxxxx). Pemindai guru tetap
+    // menerima QR lama yang berisi URL.
+    $qrCode = QrCode::size(300)->generate($santri->qr_code);
 
     return view('admin.qr_santri', compact('santri', 'qrCode'));
 }
