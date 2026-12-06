@@ -46,16 +46,24 @@
 <div class="periode-card">
     <div class="fw-bold me-3">Periode</div>
     <div>
-        <div style="font-weight: 600;">Senin, 6 Okt 2026 - Jum'at, 5 Des 2026</div>
+        <div style="font-weight: 600;">
+            @if ($periodeMulai && $periodeSelesai)
+                {{ \Carbon\Carbon::parse($periodeMulai)->locale('id')->isoFormat('D MMM YYYY') }}
+                -
+                {{ \Carbon\Carbon::parse($periodeSelesai)->locale('id')->isoFormat('D MMM YYYY') }}
+            @else
+                -
+            @endif
+        </div>
     </div>
     <div class="ms-auto d-flex gap-5">
         <div class="text-center">
             <span class="text-muted" style="font-size: 0.85rem;">Jumlah Pertemuan</span>
-            <h5 class="fw-bold m-0">{{ $pertemuans->count() }}</h5>
+            <h5 class="fw-bold m-0">{{ $jumlahPertemuan }}</h5>
         </div>
         <div class="text-center">
             <span class="text-muted" style="font-size: 0.85rem;">Sisa Pertemuan</span>
-            <h5 class="fw-bold m-0">{{ $pertemuans->count() }}</h5>
+            <h5 class="fw-bold m-0">{{ $sisaPertemuan }}</h5>
         </div>
     </div>
 </div>
@@ -72,7 +80,6 @@
                 <th>Mata Pelajaran</th>
                 <th>Guru Pengajar</th>
                 <th>Sub Materi</th>
-                <th>Aksi</th>
             </tr>
         </thead>
         <tbody>
@@ -85,13 +92,10 @@
                     <td>{{ $p->jadwal->mata_pelajaran }}</td>
                     <td>{{ $p->jadwal->guru }}</td>
                     <td>{{ $p->sub_materi ?? '-' }}</td>
-                    <td class="text-center">
-                        <button class="btn btn-sm btn-success" style="background-color: #0b6b4f;">Detail</button>
-                    </td>
                 </tr>
             @empty
                 <tr>
-                    <td colspan="8" class="text-center text-muted py-4">Belum ada pertemuan. Silakan kembali ke Pengaturan Jadwal dan klik "Generate Jadwal".</td>
+                    <td colspan="7" class="text-center text-muted py-4">Belum ada pertemuan. Silakan kembali ke Pengaturan Jadwal dan klik "Generate Jadwal".</td>
                 </tr>
             @endforelse
         </tbody>

@@ -26,7 +26,8 @@ class JadwalController extends Controller
         $kelas = Kelas::all();
 
         foreach ($kelas as $k) {
-            $k->jumlah_pertemuan = Jadwal::where('kelas', $k->nama_kelas)->count();
+            $jadwalIds = Jadwal::where('kelas', $k->nama_kelas)->pluck('id');
+            $k->jumlah_pertemuan = Pertemuan::whereIn('jadwal_id', $jadwalIds)->count();
         }
 
         return view('admin.jadwal', compact('kelas'));
@@ -473,6 +474,21 @@ class JadwalController extends Controller
             ->orderBy('tanggal', 'asc')
             ->get();
 
-        return view('admin.daftar_pertemuan', compact('kelas', 'pertemuans', 'jadwals'));
+        $periodeMulai = $pertemuans->min('tanggal');
+        $periodeSelesai = $pertemuans->max('tanggal');
+        $jumlahPertemuan = $pertemuans->count();
+        $sisaPertemuan = $pertemuans
+            ->filter(fn (Pertemuan $pertemuan) => Carbon::parse($pertemuan->tanggal)->gte(Carbon::today()))
+            ->count();
+
+        return view('admin.daftar_pertemuan', compact(
+            'kelas',
+            'pertemuans',
+            'jadwals',
+            'periodeMulai',
+            'periodeSelesai',
+            'jumlahPertemuan',
+            'sisaPertemuan'
+        ));
     }
 }

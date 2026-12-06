@@ -112,7 +112,7 @@
         <a href="#" class="tab-item aktif">Pengaturan Jadwal</a>
         <a href="{{ $urlPertemuan }}" class="tab-item pasif">Daftar Pertemuan ({{ $totalPertemuan }})</a>
     </div>
-    <button type="submit" form="formPeriode" class="btn-simpan"><i class="fa-regular fa-floppy-disk"></i> Simpan Jadwal</button>
+    <button type="submit" form="formPeriode" class="btn-simpan"><i class="fa-solid fa-rotate"></i> Generate Jadwal</button>
 </div>
 
 {{-- Info kelas --}}
