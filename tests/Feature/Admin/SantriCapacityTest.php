@@ -167,4 +167,65 @@ class SantriCapacityTest extends TestCase
 
         $this->assertDatabaseCount('santris', 1);
     }
+
+    // ---------------------------------------------------------
+    // Kapasitas kelas saat diedit
+    // ---------------------------------------------------------
+
+    public function test_kapasitas_kelas_tidak_bisa_diturunkan_di_bawah_jumlah_santri(): void
+    {
+        $kelas = $this->kelas('Mubtadi A', 5);
+        $this->santri('Mubtadi A', 'Santri Satu');
+        $this->santri('Mubtadi A', 'Santri Dua');
+
+        $this->actingAs($this->admin())
+            ->from('/admin/kelas/'.$kelas->id.'/edit')
+            ->put('/admin/kelas/'.$kelas->id, [
+                'nama_kelas' => 'Mubtadi A',
+                'ruangan' => null,
+                'kapasitas' => 1,
+                'status' => 'Tersedia',
+            ])
+            ->assertSessionHasErrors('kapasitas');
+
+        $this->assertDatabaseHas('kelas', ['id' => $kelas->id, 'kapasitas' => 5]);
+    }
+
+    public function test_kapasitas_kelas_bisa_diturunkan_sampai_sejumlah_santri(): void
+    {
+        $kelas = $this->kelas('Mubtadi A', 5);
+        $this->santri('Mubtadi A', 'Santri Satu');
+        $this->santri('Mubtadi A', 'Santri Dua');
+
+        $this->actingAs($this->admin())
+            ->put('/admin/kelas/'.$kelas->id, [
+                'nama_kelas' => 'Mubtadi A',
+                'ruangan' => null,
+                'kapasitas' => 2,
+                'status' => 'Tersedia',
+            ])
+            ->assertSessionHasNoErrors()
+            ->assertRedirect('/admin/kelas');
+
+        $this->assertDatabaseHas('kelas', ['id' => $kelas->id, 'kapasitas' => 2]);
+    }
+
+    public function test_kapasitas_tidak_bisa_diturunkan_di_bawah_jumlah_santri_nonaktif(): void
+    {
+        $kelas = $this->kelas('Mubtadi A', 3);
+        $this->santri('Mubtadi A', 'Santri Aktif', 'Aktif');
+        $this->santri('Mubtadi A', 'Santri Nonaktif', 'Nonaktif');
+
+        $this->actingAs($this->admin())
+            ->from('/admin/kelas/'.$kelas->id.'/edit')
+            ->put('/admin/kelas/'.$kelas->id, [
+                'nama_kelas' => 'Mubtadi A',
+                'ruangan' => null,
+                'kapasitas' => 1,
+                'status' => 'Tersedia',
+            ])
+            ->assertSessionHasErrors('kapasitas');
+
+        $this->assertDatabaseHas('kelas', ['id' => $kelas->id, 'kapasitas' => 3]);
+    }
 }

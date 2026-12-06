@@ -159,7 +159,7 @@
             <div class="catatan">*Sistem akan membuat pertemuan otomatis.</div>
         </div>
         <button type="submit" class="btn-generate"
-                onclick="return confirm('Pertemuan lama pada kelas ini akan diganti. Lanjutkan?')">
+                onclick="return confirm('Generate ulang akan menyelaraskan tanggal pertemuan dan menambah pertemuan baru. Pertemuan yang sudah memiliki absensi atau subbab tidak akan diubah; bila perubahan menyentuh data itu, seluruh proses dibatalkan. Pertemuan berlebih yang masih kosong akan dihapus. Lanjutkan?')">
             <i class="fa-solid fa-rotate"></i> Generate Jadwal
         </button>
     </div>
@@ -201,7 +201,7 @@
                                 <i class="fa-solid fa-pen"></i>
                             </button>
                             <form action="{{ $urlDestroy }}/{{ $j->id }}" method="POST"
-                                  onsubmit="return confirm('Hapus jadwal ini?')">
+                                  onsubmit="return confirm('Hapus jadwal ini? Penghapusan akan ditolak jika jadwal sudah memiliki absensi, nilai, atau subbab.')">
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit" class="btn-hapus" title="Hapus"><i class="fa-solid fa-trash"></i></button>
