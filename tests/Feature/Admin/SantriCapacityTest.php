@@ -228,4 +228,27 @@ class SantriCapacityTest extends TestCase
 
         $this->assertDatabaseHas('kelas', ['id' => $kelas->id, 'kapasitas' => 3]);
     }
+
+    public function test_pesan_kapasitas_tidak_menyarankan_menonaktifkan_santri(): void
+    {
+        $kelas = $this->kelas('Mubtadi A', 5);
+        $this->santri('Mubtadi A', 'Santri Satu');
+        $this->santri('Mubtadi A', 'Santri Dua');
+
+        $this->actingAs($this->admin())
+            ->from('/admin/kelas/'.$kelas->id.'/edit')
+            ->put('/admin/kelas/'.$kelas->id, [
+                'nama_kelas' => 'Mubtadi A',
+                'ruangan' => null,
+                'kapasitas' => 1,
+                'status' => 'Tersedia',
+            ])
+            ->assertSessionHasErrors('kapasitas');
+
+        $pesan = strtolower((string) session('errors')->first('kapasitas'));
+
+        $this->assertStringNotContainsString('nonaktifkan', $pesan);
+        $this->assertStringContainsString('termasuk yang berstatus nonaktif', $pesan);
+        $this->assertStringContainsString('pindahkan santri ke kelas lain', $pesan);
+    }
 }

@@ -261,7 +261,7 @@ class JadwalController extends Controller
             return back()->with(
                 'error',
                 'Jadwal '.$jadwal->mata_pelajaran.' ('.$jadwal->hari.') tidak dapat dihapus karena sudah memiliki '
-                .$this->ringkasanRiwayat($riwayat).'. Hapus atau pindahkan data terkait terlebih dahulu.'
+                .$this->ringkasanRiwayat($riwayat).'. Riwayat tersebut harus dipertahankan agar absensi dan nilai tidak hilang.'
             );
         }
 

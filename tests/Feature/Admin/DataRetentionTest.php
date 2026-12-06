@@ -434,4 +434,23 @@ class DataRetentionTest extends TestCase
             'hari' => 'Selasa',
         ]);
     }
+
+    public function test_pesan_tolak_hapus_jadwal_tidak_menyuruh_menghapus_data_terkait(): void
+    {
+        $admin = $this->admin();
+        $this->kelas();
+        $santri = $this->santri();
+        $jadwal = $this->jadwal();
+        $this->nilai($santri, $jadwal);
+
+        $this->actingAs($admin)
+            ->from('/admin/jadwal')
+            ->delete('/admin/jadwal/'.$jadwal->id)
+            ->assertSessionHas('error', function (string $message) {
+                $pesan = strtolower($message);
+
+                return ! str_contains($pesan, 'hapus data terkait')
+                    && str_contains($pesan, 'dipertahankan');
+            });
+    }
 }

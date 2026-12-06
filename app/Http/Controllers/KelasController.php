@@ -89,8 +89,8 @@ class KelasController extends Controller
         if ((int) $validated['kapasitas'] < $jumlahSantri) {
             throw ValidationException::withMessages([
                 'kapasitas' => 'Kapasitas tidak boleh lebih kecil dari jumlah santri saat ini ('
-                    .$jumlahSantri.' santri). Pindahkan atau nonaktifkan santri terlebih dahulu, '
-                    .'lalu ubah kapasitas kelas.',
+                    .$jumlahSantri.' santri, termasuk yang berstatus Nonaktif). Pindahkan santri ke kelas lain '
+                    .'terlebih dahulu, lalu ubah kapasitas kelas.',
             ]);
         }
 
