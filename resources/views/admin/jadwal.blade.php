@@ -32,11 +32,6 @@
 
 <h5 class="fw-bold mb-3">Daftar Kelas</h5>
 
-<div class="search-box">
-    <i class="fa-solid fa-magnifying-glass"></i>
-    <input type="text" placeholder="Cari Kelas...">
-</div>
-
 @forelse ($kelas as $item)
     <div class="class-card">
         <div class="left">

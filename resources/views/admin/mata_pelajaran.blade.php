@@ -32,11 +32,7 @@
 @include('partials.alerts')
 
 <div class="top-actions">
-    <div class="search-box">
-        <i class="fa-solid fa-magnifying-glass"></i>
-        <input type="text" placeholder="Cari Mata Pelajaran...">
-    </div>
-    <button class="btn-tambah" data-bs-toggle="modal" data-bs-target="#tambahMapelModal">
+    <button class="btn-tambah ms-auto" data-bs-toggle="modal" data-bs-target="#tambahMapelModal">
         <i class="fa-solid fa-plus"></i> Tambah Mata Pelajaran
     </button>
 </div>

@@ -477,10 +477,6 @@
                         </div>
                     </div>
 
-                    <div class="lupa">
-                        <a href="#">Lupa Password?</a>
-                    </div>
-
                     <div class="aksi">
                         <button type="submit" class="btn btn-login">
                             Login

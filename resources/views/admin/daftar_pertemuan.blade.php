@@ -38,7 +38,7 @@
         <a class="nav-link" href="{{ url('/admin/jadwal/'.$kelas->id.'/atur') }}">Pengaturan Jadwal</a>
     </li>
     <li class="nav-item">
-        <a class="nav-link active" href="#">Daftar Pertemuan</a>
+        <a class="nav-link active" aria-current="page">Daftar Pertemuan</a>
     </li>
 </ul>
 

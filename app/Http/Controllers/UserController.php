@@ -129,12 +129,15 @@ class UserController extends Controller
     public function edit($id, Request $request)
     {
         $tab = $request->query('tab', 'santri');
-        
+        $this->pastikanTabValid($tab);
+
         if ($tab == 'santri') {
             $item = Santri::findOrFail($id);
         } else {
             $item = User::findOrFail($id);
         }
+
+        $this->pastikanTabCocok($tab, $item);
 
         return view('admin.edit_user', compact('item', 'tab'));
     }
@@ -161,6 +164,7 @@ class UserController extends Controller
             ]);
 
             $item = Santri::findOrFail($id);
+            $this->pastikanTabCocok($tab, $item);
 
             if ($validated['kelas'] === $item->kelas) {
                 $item->update($validated);
@@ -177,6 +181,7 @@ class UserController extends Controller
             }
         } else {
             $item = User::findOrFail($id);
+            $this->pastikanTabCocok($tab, $item);
 
             $nameRules = ['required', 'string', 'max:100'];
 
@@ -264,6 +269,23 @@ class UserController extends Controller
     }
 
     /**
+     * Tolak tab yang tidak sesuai dengan jenis/role data yang diubah atau
+     * dihapus. Contoh: tab=guru untuk akun admin, atau sebaliknya.
+     */
+    private function pastikanTabCocok(string $tab, $item): void
+    {
+        $cocok = match ($tab) {
+            'santri' => $item instanceof Santri,
+            'guru', 'admin' => $item instanceof User && $item->role === $tab,
+            default => false,
+        };
+
+        if (! $cocok) {
+            abort(404, 'Data tidak sesuai dengan tab yang dipilih.');
+        }
+    }
+
+    /**
      * Pastikan kelas tujuan masih memiliki slot sebelum santri disimpan.
      */
     private function pastikanKapasitasKelas(Kelas $kelas): void
@@ -281,9 +303,11 @@ class UserController extends Controller
     public function destroy($id, Request $request)
     {
         $tab = $request->query('tab', 'santri');
+        $this->pastikanTabValid($tab);
 
         if ($tab == 'santri') {
             $santri = Santri::findOrFail($id);
+            $this->pastikanTabCocok($tab, $santri);
 
             $jumlahAbsensi = AbsensiSantri::where('santri_id', $santri->id)->count();
             $jumlahNilai = Nilai::where('santri_id', $santri->id)->count();
@@ -300,6 +324,7 @@ class UserController extends Controller
             $santri->delete();
         } else {
             $user = User::findOrFail($id);
+            $this->pastikanTabCocok($tab, $user);
 
             // Cegah penghapusan guru yang masih memiliki jadwal agar tidak menjadi data yatim.
             if ($user->role === 'guru' && Jadwal::where('guru', $user->name)->exists()) {

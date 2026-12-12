@@ -42,11 +42,7 @@
 </div>
 
 <div class="top-actions">
-    <div class="search-box">
-        <i class="fa-solid fa-magnifying-glass"></i>
-        <input type="text" placeholder="Cari Ruangan...">
-    </div>
-    <button class="btn-tambah" data-bs-toggle="modal" data-bs-target="#tambahRuanganModal">
+    <button class="btn-tambah ms-auto" data-bs-toggle="modal" data-bs-target="#tambahRuanganModal">
         <i class="fa-solid fa-plus"></i> Tambah Ruangan
     </button>
 </div>

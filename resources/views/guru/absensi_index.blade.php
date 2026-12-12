@@ -44,11 +44,6 @@
 
 <h5 class="fw-bold mb-3">Kelas yang diampu</h5>
 
-<div class="search-box">
-    <i class="fa-solid fa-magnifying-glass"></i>
-    <input type="text" placeholder="Cari Kelas...">
-</div>
-
 @if(session('success'))
     <div class="alert alert-success">{{ session('success') }}</div>
 @endif

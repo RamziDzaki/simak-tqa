@@ -34,10 +34,28 @@
             <p>Kelola Absensi Guru TQA Darussalam</p>
         </div>
     </div>
-    <!-- Tombol Absen Hari Ini -->
-    <a href="{{ url('/admin/absensi-guru/'.$guru->id.'/absen') }}" class="btn btn-success" style="background-color: #0b6b4f;">
-        <i class="fa-solid fa-check"></i> Absen Hari Ini
-    </a>
+    <!-- Tombol Absen Hari Ini: hanya aktif bila ada jadwal hari ini
+         yang belum diabsen. -->
+    @if($jadwalBelumAbsen)
+        <div class="text-end">
+            <div class="text-muted small mb-1">
+                {{ $jadwalBelumAbsen->kelas }} &middot; {{ $jadwalBelumAbsen->mata_pelajaran }}
+                &middot; {{ $jadwalBelumAbsen->waktu_mulai }} - {{ $jadwalBelumAbsen->waktu_selesai }}
+            </div>
+            <a href="{{ url('/admin/absensi-guru/'.$guru->id.'/absen') }}" class="btn btn-success" style="background-color: #0b6b4f;"
+               onclick="return confirm('Catat absensi untuk jadwal hari ini?')">
+                <i class="fa-solid fa-check"></i> Absen Hari Ini
+            </a>
+        </div>
+    @elseif($jadwalHariIni)
+        <button type="button" class="btn btn-secondary" disabled>
+            <i class="fa-solid fa-check"></i> Sudah Absen Hari Ini
+        </button>
+    @else
+        <button type="button" class="btn btn-secondary" disabled>
+            <i class="fa-solid fa-clock"></i> Tidak Ada Jadwal Hari Ini
+        </button>
+    @endif
 </div>
 
 {{-- Notifikasi --}}
@@ -59,11 +77,15 @@
     <div class="guru-info">
         <div class="avatar-box"><i class="fa-solid fa-user"></i></div>
         <div class="guru-details">
-            <h4>{{ $guru->name ?? 'Nama Guru' }}</h4>
-            <p><i class="fa-solid fa-id-card"></i> NIP: {{ $guru->nip ?? '200617724682' }}</p>
-            <p><i class="fa-regular fa-calendar"></i> Hari: {{ $jadwal->hari ?? 'Senin' }}</p>
-            <p><i class="fa-solid fa-book"></i> Kelas: {{ $jadwal->kelas ?? 'Mutawassit A' }} | Mapel: {{ $jadwal->mata_pelajaran ?? 'Tafsir' }}</p>
-            <p><i class="fa-regular fa-clock"></i> Jam: {{ $jadwal->waktu_mulai ?? '14:00' }} - {{ $jadwal->waktu_selesai ?? '15:00' }}</p>
+            <h4>{{ $guru->name }}</h4>
+            <p><i class="fa-solid fa-id-card"></i> NIP: {{ $guru->nip_nik ?: '-' }}</p>
+            @if($jadwal)
+                <p><i class="fa-regular fa-calendar"></i> Hari: {{ $jadwal->hari }}</p>
+                <p><i class="fa-solid fa-book"></i> Kelas: {{ $jadwal->kelas }} | Mapel: {{ $jadwal->mata_pelajaran }}</p>
+                <p><i class="fa-regular fa-clock"></i> Jam: {{ $jadwal->waktu_mulai }} - {{ $jadwal->waktu_selesai }}</p>
+            @else
+                <p class="text-muted"><i class="fa-regular fa-calendar"></i> Belum ada jadwal.</p>
+            @endif
         </div>
     </div>
     <!-- Tombol Export -->
@@ -89,7 +111,13 @@
                 <tr>
                     <td>{{ $absensis->firstItem() + $index }}</td>
                     <td>{{ \Carbon\Carbon::parse($absen->tanggal)->isoFormat('D MMM Y') }}</td>
-                    <td>{{ $absen->jadwal->waktu_mulai ?? '14:00' }} - {{ $absen->jadwal->waktu_selesai ?? '16:00' }}</td>
+                    <td>
+                        @if($absen->jadwal)
+                            {{ $absen->jadwal->waktu_mulai }} - {{ $absen->jadwal->waktu_selesai }}
+                        @else
+                            -
+                        @endif
+                    </td>
                     <td>
                         @if($absen->status == 'Hadir')
                             <span class="badge-hadir">Hadir</span>
@@ -109,26 +137,11 @@
                     </td>
                 </tr>
             @empty
-                <!-- Data Dummy jika database kosong -->
                 <tr>
-                    <td>1</td><td>6 Okt 2026</td><td>14:00 - 16:00</td>
-                    <td><span class="badge-hadir">Hadir</span></td>
-                    <td><button class="btn-detail" data-bs-toggle="modal" data-bs-target="#modalDetail" data-nama="{{ $guru->name ?? 'Guru' }}" data-tanggal="6 Okt 2026" data-status="Hadir">Detail</button></td>
-                </tr>
-                <tr>
-                    <td>2</td><td>6 Okt 2026</td><td>14:00 - 16:00</td>
-                    <td><span class="badge-hadir">Hadir</span></td>
-                    <td><button class="btn-detail" data-bs-toggle="modal" data-bs-target="#modalDetail" data-nama="{{ $guru->name ?? 'Guru' }}" data-tanggal="6 Okt 2026" data-status="Hadir">Detail</button></td>
-                </tr>
-                <tr>
-                    <td>3</td><td>6 Okt 2026</td><td>14:00 - 16:00</td>
-                    <td><span class="badge-hadir">Hadir</span></td>
-                    <td><button class="btn-detail" data-bs-toggle="modal" data-bs-target="#modalDetail" data-nama="{{ $guru->name ?? 'Guru' }}" data-tanggal="6 Okt 2026" data-status="Hadir">Detail</button></td>
-                </tr>
-                <tr>
-                    <td>4</td><td>6 Okt 2026</td><td>14:00 - 16:00</td>
-                    <td><span class="badge-tidak">Tidak Hadir</span></td>
-                    <td><button class="btn-detail" data-bs-toggle="modal" data-bs-target="#modalDetail" data-nama="{{ $guru->name ?? 'Guru' }}" data-tanggal="6 Okt 2026" data-status="Tidak Hadir">Detail</button></td>
+                    <td colspan="5" class="text-center text-muted py-4">
+                        <i class="fa-regular fa-folder-open d-block mb-2" style="font-size: 1.5rem;"></i>
+                        Belum ada riwayat absensi.
+                    </td>
                 </tr>
             @endforelse
         </tbody>

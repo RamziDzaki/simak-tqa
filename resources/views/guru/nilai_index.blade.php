@@ -42,11 +42,6 @@
 
 <h5 class="fw-bold mb-3">Kelas yang diampu</h5>
 
-<div class="search-box">
-    <i class="fa-solid fa-magnifying-glass"></i>
-    <input type="text" placeholder="Cari Kelas...">
-</div>
-
 @forelse($jadwals as $j)
     <a href="{{ url('/guru/nilai/'.$j->id.'/input') }}" class="jadwal-card">
         <div class="jadwal-info">
