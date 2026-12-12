@@ -1,0 +1,135 @@
+[33mcommit 3d97ec3486929f33317416fe8aea31079521bda7[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mfitur-kelola-nilai-guru[m[33m, [m[1;31morigin/fitur-kelola-nilai-guru[m[33m)[m
+Author: puspaagustya0-source <puspaagustya0@gmail.com>
+Date:   Tue Nov 24 07:39:20 2026 +0700
+
+    Merge upstream/main into fitur-kelola-nilai-guru
+
+[33mcommit 03ffd13cd5774b82812a8eb910d958a191bb2d55[m
+Merge: bd4162f 737150f
+Author: puspaagustya0-source <puspaagustya0@gmail.com>
+Date:   Tue Nov 24 07:33:39 2026 +0700
+
+    Merge remote-tracking branch 'upstream/main' into fitur-kelola-nilai-guru
+
+[33mcommit bd4162f8ccef3f603779e558d690584b2fa6725a[m
+Author: puspaagustya0-source <puspaagustya0@gmail.com>
+Date:   Tue Nov 24 02:39:08 2026 +0700
+
+    Memperbarui fitur kelola jadwal, kelas, dan autentikasi guru
+
+[33mcommit 737150fe7bd23f275528bab17dcc61e8406776ad[m[33m ([m[1;31mupstream/main[m[33m, [m[1;31mupstream/HEAD[m[33m)[m
+Merge: 2cd5d00 a03777d
+Author: RamziDzaki <144920465+RamziDzaki@users.noreply.github.com>
+Date:   Wed Nov 18 12:33:53 2026 +0700
+
+    Merge pull request #2 from RamziDzaki/feature/api-auth
+    
+    feat: setup Sanctum, AuthController API, dan struktur frontend
+
+[33mcommit a03777d028486b9ac3097e6c9ec607bd762d456a[m[33m ([m[1;31mupstream/feature/api-auth[m[33m)[m
+Author: RamziDzaki <ramzidzaki27@gmail.com>
+Date:   Wed Nov 18 00:53:17 2026 +0700
+
+    feat: setup Sanctum, AuthController API, dan struktur frontend
+
+[33mcommit 2cd5d0084a40b6859a80337653989f77f935d3f2[m[33m ([m[1;32mmain[m[33m)[m
+Author: RamziDzaki <ramzidzaki27@gmail.com>
+Date:   Tue Nov 17 02:04:29 2026 +0700
+
+    feat: selesaikan absensi guru versi guru dengan halaman detail dan daftar pertemuan
+
+[33mcommit 3385fe32217bb06604d3c200e50a9794a674f249[m
+Author: RamziDzaki <ramzidzaki27@gmail.com>
+Date:   Tue Nov 17 01:20:23 2026 +0700
+
+    feat: selesaikan absensi manual, dashboard guru, jadwal mengajar, QR santri, dan perbaikan layout
+
+[33mcommit 0b195f5487d483fd0e91b60abda24ccf392a95f2[m
+Author: RamziDzaki <ramzidzaki27@gmail.com>
+Date:   Tue Nov 17 00:42:26 2026 +0700
+
+    feat: selesai dashboard guru, jadwal mengajar, dan pilih metode absensi (scan QR ditunda)
+
+[33mcommit 62ce4273e8cf43d7faf2822d22fe67c70b9c5797[m
+Author: RamziDzaki <ramzidzaki27@gmail.com>
+Date:   Mon Nov 16 23:39:22 2026 +0700
+
+    feat: selesaikan dashboard guru dan perbaikan layout
+
+[33mcommit c3b4e6306bd891663e9db39cf2695247a1cea4b3[m
+Author: RamziDzaki <ramzidzaki27@gmail.com>
+Date:   Mon Nov 16 14:54:53 2026 +0700
+
+    feat: selesaikan fitur absensi guru (daftar, detail, absen, export)
+
+[33mcommit 8e4d9ba3a7e444b83b755d6c1a1e12523f346fa6[m
+Author: RamziDzaki <ramzidzaki27@gmail.com>
+Date:   Sun Nov 15 21:58:24 2026 +0700
+
+    Feat: Menyelesaikan Fitur Edit Mata Pelajaran, Edit Kelas, dan CRUD Ruangan
+
+[33mcommit e450c480e653f268962f05030bb8f51094b5de67[m
+Author: RamziDzaki <ramzidzaki27@gmail.com>
+Date:   Sat Nov 14 03:06:36 2026 +0700
+
+    Feat: Menyelesaikan Fitur Admin (User, Mapel, Kelas, Jadwal, Ruangan, Laporan, Absensi, Nilai) + Edit & Modal
+
+[33mcommit 1d070b4e0ff789a9cc86d3b6a6a4fbd430b1ddf3[m
+Author: RamziDzaki <ramzidzaki27@gmail.com>
+Date:   Sat Nov 14 00:12:07 2026 +0700
+
+    Feat: Menyelesaikan Fitur Admin (Register, Edit User, Dashboard, Kelola Kelas, Jadwal, Laporan, Absensi, Nilai, Modal Logout)
+
+[33mcommit ce35584ff2b371e47d2b7a4c44226beedb0fbbb5[m
+Author: RamziDzaki <ramzidzaki27@gmail.com>
+Date:   Tue Nov 10 01:49:24 2026 +0700
+
+    Feat: Kelola Jadwal, Laporan, Absensi, Nilai & Modal Logout
+
+[33mcommit 73e34223820298e5c82841ec7f1ac6d6f40a5123[m
+Author: RamziDzaki <ramzidzaki27@gmail.com>
+Date:   Tue Nov 10 00:47:26 2026 +0700
+
+    Feat: Kelola Kelas (CRUD) dengan Blade
+
+[33mcommit 81b0291673f37d357f8d2befef833c8ebf17ba2c[m
+Author: RamziDzaki <ramzidzaki27@gmail.com>
+Date:   Tue Nov 10 00:30:09 2026 +0700
+
+    Feat: Kelola Mata Pelajaran (CRUD) dengan Blade
+
+[33mcommit 395bc0d6c0bdb3f8568ac1b711dd1ddc2630f5c8[m
+Author: RamziDzaki <ramzidzaki27@gmail.com>
+Date:   Mon Nov 9 23:50:11 2026 +0700
+
+    Feat: Kelola User (Santri, Guru, Admin) dengan Blade
+
+[33mcommit 66c3eee95f676ee05ea1cd1c67a472350b223a7b[m
+Author: RamziDzaki <ramzidzaki27@gmail.com>
+Date:   Mon Nov 9 23:37:13 2026 +0700
+
+    Feat: Tampilan Dashboard Admin sesuai Figma
+
+[33mcommit 49dc1466297a659535c6f17627e9c5d2a8473865[m
+Author: RamziDzaki <ramzidzaki27@gmail.com>
+Date:   Mon Nov 9 23:28:49 2026 +0700
+
+    Feat: Login & Dashboard Admin (Blade Version)
+
+[33mcommit 26eca5faa6afe48734d4634df520bcbbe10caefb[m
+Author: RamziDzaki <ramzidzaki27@gmail.com>
+Date:   Mon Nov 9 21:21:56 2026 +0700
+
+    Fitur Dashboard API
+
+[33mcommit fff9dc0c2951a3ebba9fb601d7f3bac1b5d764b8[m
+Author: RamziDzaki <ramzidzaki27@gmail.com>
+Date:   Mon Nov 9 21:10:45 2026 +0700
+
+    Fitur Login API dengan Sanctum
+
+[33mcommit f55a2f90c07acf84a9fe689fad6b5b07654df6de[m
+Author: RamziDzaki <ramzidzaki27@gmail.com>
+Date:   Mon Nov 9 20:35:27 2026 +0700
+
+    Fondasi Backend: Laravel + Sanctum + Database
