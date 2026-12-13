@@ -18,7 +18,7 @@
         html, body { width: 100%; min-height: 100%; margin: 0; }
         body {
             overflow: hidden;
-            background: #d1d5db;
+            background: #B7B7B7;
             font-family: 'Poppins', sans-serif;
         }
         .sidebar-toggle {
@@ -34,9 +34,9 @@
         .sidebar {
             z-index: 1000;
             display: flex;
-            width: 280px;
+            width: 287px;
             height: 100vh;
-            flex: 0 0 280px;
+            flex: 0 0 287px;
             flex-direction: column;
             overflow-y: auto;
             background-color: #005C4B;
@@ -60,75 +60,74 @@
         .sidebar .brand {
             display: flex;
             align-items: center;
-            gap: 14px;
-            padding: 20px 20px 18px;
-            font-size: 18px;
-            font-weight: 600;
+            gap: 16px;
+            padding: 32px 18px 18px;
+            font-size: 20px;
+            font-weight: 700;
             white-space: nowrap;
         }
         .sidebar .brand i {
             display: inline-flex;
-            width: 46px;
-            height: 46px;
-            flex: 0 0 46px;
+            width: 50px;
+            height: 50px;
+            flex: 0 0 50px;
             align-items: center;
             justify-content: center;
             border-radius: 50%;
             background: #fff;
             color: #005C4B;
-            font-size: 22px;
+            font-size: 24px;
         }
         .sidebar-account {
             display: flex;
             align-items: center;
             gap: 12px;
             margin: 0 16px 20px;
-            padding: 15px 8px;
-            border-top: 1px solid rgba(255, 255, 255, .2);
-            border-bottom: 1px solid rgba(255, 255, 255, .2);
+            padding: 10px 4px;
             color: #fff;
             overflow: hidden;
         }
         .sidebar-account .account-avatar {
             display: flex;
-            width: 46px;
-            height: 46px;
-            flex: 0 0 46px;
+            width: 50px;
+            height: 50px;
+            flex: 0 0 50px;
             align-items: center;
             justify-content: center;
             border: 2px solid #fff;
             border-radius: 50%;
-            font-size: 23px;
+            font-size: 26px;
         }
         .sidebar-account strong,
         .sidebar-account small { display: block; overflow: hidden; text-overflow: ellipsis; }
-        .sidebar-account strong { font-size: 15px; line-height: 1.3; }
-        .sidebar-account small { margin-top: 3px; font-size: 11px; font-weight: 500; }
-        .sidebar .menu { margin: 0; padding: 0 12px 20px; list-style: none; }
+        .sidebar-account strong { font-size: 17px; line-height: 1.3; }
+        .sidebar-account small { margin-top: 3px; font-size: 12px; font-weight: 600; }
+        .sidebar .menu { margin: 27px 0 0; padding: 0 18px 20px 0; list-style: none; }
         .sidebar .menu li a,
         .sidebar .menu li button {
             display: flex;
             width: 100%;
+            height: 56px;
             align-items: center;
-            gap: 18px;
-            padding: 14px 16px;
+            gap: 16px;
+            padding: 0 14px 0 30px;
             border: 0;
-            border-radius: 7px;
+            border-radius: 0 7px 7px 0;
             background: none;
             color: #fff;
             cursor: pointer;
             font-family: inherit;
-            font-size: 15px;
-            font-weight: 600;
+            font-size: 17px;
+            font-weight: 700;
             text-align: left;
             text-decoration: none;
             transition: background-color .2s;
         }
         .sidebar .menu li a i,
-        .sidebar .menu li button i { width: 24px; flex: 0 0 24px; font-size: 19px; text-align: center; }
+        .sidebar .menu li button i { width: 32px; flex: 0 0 32px; font-size: 30px; text-align: center; }
         .sidebar .menu li a:hover,
         .sidebar .menu li button:hover,
-        .sidebar .menu li a.active { background: #24B896; color: #fff; }
+        .sidebar .menu li a.active { background: #22B190; color: #fff; }
         .sidebar-backdrop { display: none; }
         .main-content {
             display: flex;
@@ -137,21 +136,37 @@
             flex: 1;
             flex-direction: column;
             overflow-y: auto;
-            background-color: #d1d5db;
+            background-color: #B7B7B7;
         }
         .topbar {
             display: flex;
-            height: 92px;
-            min-height: 92px;
-            flex: 0 0 92px;
+            height: 93px;
+            min-height: 93px;
+            flex: 0 0 93px;
             align-items: center;
             justify-content: space-between;
             padding: 0 30px;
             border-bottom: 1px solid #bcbcbc;
-            background-color: #d1d5db;
+            background-color: #B7B7B7;
         }
         .topbar .date { color: #111; font-size: 20px; font-weight: 700; }
+        .topbar-actions { display: flex; align-items: center; gap: 17px; }
         .topbar .notification-icon { color: #111; font-size: 22px; }
+        .topbar-profile-avatar {
+            display: flex;
+            width: 42px;
+            height: 42px;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #005C4B;
+            border-radius: 50%;
+            color: #005C4B;
+            font-size: 23px;
+        }
+        .topbar-account { display: flex; min-width: 0; flex-direction: column; line-height: 1.2; }
+        .topbar-account strong { color: #111; font-size: 17px; font-weight: 700; }
+        .topbar-account small { margin-top: 3px; color: #111; font-size: 12px; font-weight: 600; }
+        .topbar-chevron { margin-left: 5px; color: #111; font-size: 18px; }
         .content-area { width: 100%; flex: 1; padding: 30px; }
         .modal-content { border: 2px solid #005C4B; border-radius: 15px; }
         .modal-header { justify-content: center; border-bottom: none; }
@@ -191,7 +206,8 @@
                 top: 0;
                 bottom: 0;
                 left: 0;
-                width: min(280px, 82vw);
+                width: min(287px, 82vw);
+                flex-basis: min(287px, 82vw);
                 transform: translateX(-100%);
                 transition: transform .25s ease;
             }
@@ -222,7 +238,15 @@
             .topbar { height: 68px; min-height: 68px; flex-basis: 68px; padding: 0 18px 0 64px; }
             .topbar .date { font-size: 14px; line-height: 1.35; }
             .topbar .notification-icon { font-size: 19px; }
+            .topbar-actions { gap: 10px; }
+            .topbar-profile-avatar { width: 34px; height: 34px; font-size: 18px; }
+            .topbar-account strong { font-size: 13px; }
+            .topbar-account small,
+            .topbar-chevron { display: none; }
             .content-area { padding: 20px 16px; }
+        }
+        @media (max-width: 380px) {
+            .topbar-account { display: none; }
         }
     </style>
 </head>
@@ -276,7 +300,15 @@
         <main class="main-content">
             <header class="topbar">
                 <div class="date">{{ \Carbon\Carbon::now()->locale('id')->translatedFormat('l, d F Y') }}</div>
-                <i class="fa-regular fa-bell notification-icon" aria-label="Notifikasi"></i>
+                <div class="topbar-actions">
+                    <i class="fa-regular fa-bell notification-icon" aria-label="Notifikasi"></i>
+                    <span class="topbar-profile-avatar" aria-hidden="true"><i class="fa-solid fa-user"></i></span>
+                    <span class="topbar-account">
+                        <strong>{{ Auth::user()->name }}</strong>
+                        <small>{{ Auth::user()->email }}</small>
+                    </span>
+                    <i class="fa-solid fa-chevron-down topbar-chevron" aria-hidden="true"></i>
+                </div>
             </header>
             <section class="content-area">
             @if (session('akses_ditolak'))
