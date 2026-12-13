@@ -42,11 +42,6 @@
 
 <h5 class="fw-bold mb-3">Kelas dan Jadwal Mengajar</h5>
 
-<div class="search-box">
-    <i class="fa-solid fa-magnifying-glass"></i>
-    <input type="text" placeholder="Cari Kelas...">
-</div>
-
 @forelse($jadwals as $j)
     <a href="{{ url('/guru/jadwal/'.$j->id.'/pertemuan') }}" class="jadwal-card">
         <div class="jadwal-info">

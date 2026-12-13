@@ -14,9 +14,18 @@
         </div>
     </div>
 
+<<<<<<< HEAD
     <!-- Tab Kelas & Ruangan -->
     <div class="flex bg-[#E6F4EA] p-1.5 rounded-lg w-fit mb-6">
         <a href="{{ url('/admin/kelas') }}" class="px-6 py-2 text-sm bg-[#2E5F4F] text-white font-bold shadow-sm rounded-md flex items-center gap-2 transition">
+=======
+    <!-- Notifikasi -->
+    @include('partials.alerts')
+
+    <!-- Tabs -->
+    <div class="tabs">
+        <a href="{{ url('/admin/kelas') }}" class="tab-btn active">
+>>>>>>> upstream/main
             <i class="fa-solid fa-users"></i> Kelas
         </a>
         <a href="{{ url('/admin/ruangan') }}" class="px-6 py-2 text-sm text-gray-600 hover:text-[#2E5F4F] font-medium rounded-md flex items-center gap-2 transition">

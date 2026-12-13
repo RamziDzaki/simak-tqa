@@ -14,6 +14,7 @@
         </div>
     </div>
 
+<<<<<<< HEAD
     <!-- Form Edit -->
     <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-8 max-w-3xl">
         <form action="{{ url('/admin/kelas/'.$kelas->id) }}" method="POST">
@@ -25,6 +26,41 @@
                 <label class="block text-sm font-bold text-gray-700 mb-2">Nama Kelas</label>
                 <input type="text" name="nama_kelas" value="{{ $kelas->nama_kelas }}" class="block w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-[#2E5F4F] focus:border-[#2E5F4F] text-sm outline-none" required>
             </div>
+=======
+@include('partials.alerts')
+
+<div class="table-container" style="max-width: 600px;">
+    <form action="{{ url('/admin/kelas/'.$kelas->id) }}" method="POST">
+        @csrf
+        @method('PUT')
+
+        <div class="mb-3">
+            <label class="form-label fw-bold">Nama Kelas</label>
+            <input type="text" name="nama_kelas" class="form-control" value="{{ $kelas->nama_kelas }}" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label fw-bold">Ruangan</label>
+            <select name="ruangan" class="form-select">
+                <option value="">-- Tanpa Ruangan --</option>
+                @foreach($ruangans as $ruangan)
+                    <option value="{{ $ruangan->nama_ruangan }}" {{ $kelas->ruangan == $ruangan->nama_ruangan ? 'selected' : '' }}>
+                        {{ $ruangan->nama_ruangan }}
+                    </option>
+                @endforeach
+            </select>
+        </div>
+        <div class="mb-3">
+            <label class="form-label fw-bold">Kapasitas</label>
+            <input type="number" name="kapasitas" class="form-control" value="{{ $kelas->kapasitas }}" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label fw-bold">Status</label>
+            <select name="status" class="form-select" required>
+                <option value="Tersedia" {{ $kelas->status == 'Tersedia' ? 'selected' : '' }}>Tersedia</option>
+                <option value="Tidak Tersedia" {{ $kelas->status == 'Tidak Tersedia' ? 'selected' : '' }}>Tidak Tersedia</option>
+            </select>
+        </div>
+>>>>>>> upstream/main
 
             <!-- Input Ruangan (Dropdown) -->
             <div class="mb-5">

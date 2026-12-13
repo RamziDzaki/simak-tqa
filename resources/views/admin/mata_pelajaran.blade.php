@@ -14,6 +14,7 @@
         </div>
     </div>
 
+<<<<<<< HEAD
     <!-- Search & Tombol Tambah -->
     <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
         <div class="relative w-full md:w-1/2 lg:w-1/3">
@@ -26,6 +27,15 @@
             <i class="fa-solid fa-plus"></i> Tambah Mata Pelajaran
         </button>
     </div>
+=======
+@include('partials.alerts')
+
+<div class="top-actions">
+    <button class="btn-tambah ms-auto" data-bs-toggle="modal" data-bs-target="#tambahMapelModal">
+        <i class="fa-solid fa-plus"></i> Tambah Mata Pelajaran
+    </button>
+</div>
+>>>>>>> upstream/main
 
     <!-- Notifikasi Sukses (Opsional) -->
     @if(session('success'))

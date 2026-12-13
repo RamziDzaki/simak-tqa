@@ -5,7 +5,12 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+<<<<<<< HEAD
 use Laravel\Sanctum\HasApiTokens;
+=======
+use Laravel\Sanctum\HasApiTokens; // <-- TAMBAHKAN INI
+use App\Notifications\ResetPasswordNotification;
+>>>>>>> upstream/main
 
 class User extends Authenticatable
 {
@@ -34,4 +39,16 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+<<<<<<< HEAD
 }
+=======
+
+    /**
+     * Kirim notifikasi reset password dengan teks berbahasa Indonesia.
+     */
+    public function sendPasswordResetNotification($token): void
+    {
+        $this->notify(new ResetPasswordNotification($token));
+    }
+}
+>>>>>>> upstream/main

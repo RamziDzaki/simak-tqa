@@ -7,6 +7,7 @@ use App\Models\AbsensiGuru;
 use App\Models\User;
 use App\Models\Jadwal;
 use Carbon\Carbon;
+use Illuminate\Support\Collection;
 
 class AbsensiGuruController extends Controller
 {
@@ -22,11 +23,31 @@ class AbsensiGuruController extends Controller
     {
         $guru = User::findOrFail($id);
         $jadwal = Jadwal::where('guru', $guru->name)->first();
-        $absensis = AbsensiGuru::where('user_id', $guru->id)
+
+        $jadwalsHariIni = $this->jadwalHariIni($guru);
+        $jadwalHariIni = $jadwalsHariIni->first();
+
+        $sudahAbsenIds = AbsensiGuru::where('user_id', $guru->id)
+            ->whereDate('tanggal', Carbon::now()->toDateString())
+            ->pluck('jadwal_id')
+            ->all();
+
+        $jadwalBelumAbsen = $jadwalsHariIni->first(
+            fn (Jadwal $j) => ! in_array($j->id, $sudahAbsenIds, true)
+        );
+
+        $absensis = AbsensiGuru::with('jadwal')
+            ->where('user_id', $guru->id)
             ->orderBy('tanggal', 'desc')
             ->paginate(10);
 
-        return view('admin.absensi_guru', compact('guru', 'jadwal', 'absensis'));
+        return view('admin.absensi_guru', compact(
+            'guru',
+            'jadwal',
+            'jadwalHariIni',
+            'jadwalBelumAbsen',
+            'absensis'
+        ));
     }
 
     public function store(Request $request)
@@ -37,9 +58,31 @@ class AbsensiGuruController extends Controller
             'status' => 'required|in:Hadir,Izin,Sakit,Alpha',
         ]);
 
+        $guru = User::findOrFail($request->user_id);
+        $jadwal = Jadwal::findOrFail($request->jadwal_id);
+
+        if ($jadwal->guru !== $guru->name) {
+            return back()->with('error', 'Jadwal yang dipilih bukan milik guru ini.');
+        }
+
+        $hariIni = Carbon::now()->locale('id')->isoFormat('dddd');
+
+        if ($jadwal->hari !== $hariIni) {
+            return back()->with('error', 'Absensi hanya bisa dicatat untuk jadwal hari ini.');
+        }
+
+        $sudahAda = AbsensiGuru::where('user_id', $guru->id)
+            ->where('jadwal_id', $jadwal->id)
+            ->whereDate('tanggal', Carbon::now()->toDateString())
+            ->exists();
+
+        if ($sudahAda) {
+            return back()->with('error', 'Guru ini sudah absen untuk jadwal tersebut hari ini!');
+        }
+
         AbsensiGuru::create([
-            'user_id' => $request->user_id,
-            'jadwal_id' => $request->jadwal_id,
+            'user_id' => $guru->id,
+            'jadwal_id' => $jadwal->id,
             'tanggal' => Carbon::now()->toDateString(),
             'status' => $request->status,
             'keterangan' => $request->keterangan,
@@ -56,9 +99,9 @@ class AbsensiGuruController extends Controller
             ->where('user_id', $guru->id)
             ->orderBy('tanggal', 'desc')
             ->get();
-        
+
         $filename = 'laporan_absensi_' . str_replace(' ', '_', $guru->name) . '_' . date('Y-m-d') . '.csv';
-        
+
         $headers = [
             "Content-type"        => "text/csv",
             "Content-Disposition" => "attachment; filename=$filename",
@@ -89,18 +132,24 @@ class AbsensiGuruController extends Controller
     public function absenHariIni($id)
     {
         $guru = User::findOrFail($id);
-        $jadwal = Jadwal::where('guru', $guru->name)->first();
-        
-        if (!$jadwal) {
-            return back()->with('error', 'Jadwal guru tidak ditemukan.');
+        $jadwalsHariIni = $this->jadwalHariIni($guru);
+
+        if ($jadwalsHariIni->isEmpty()) {
+            return back()->with('error', 'Guru ini tidak memiliki jadwal hari ini.');
         }
 
-        $cek = AbsensiGuru::where('user_id', $guru->id)
-            ->where('tanggal', Carbon::now()->toDateString())
-            ->first();
+        $sudahAbsenIds = AbsensiGuru::where('user_id', $guru->id)
+            ->whereDate('tanggal', Carbon::now()->toDateString())
+            ->pluck('jadwal_id')
+            ->all();
 
-        if ($cek) {
-            return back()->with('error', 'Guru ini sudah absen hari ini!');
+        // Cek ganda per jadwal: jadwal yang sudah absen hari ini dilewati.
+        $jadwal = $jadwalsHariIni->first(
+            fn (Jadwal $j) => ! in_array($j->id, $sudahAbsenIds, true)
+        );
+
+        if (! $jadwal) {
+            return back()->with('error', 'Guru ini sudah absen untuk semua jadwal hari ini!');
         }
 
         AbsensiGuru::create([
@@ -112,5 +161,18 @@ class AbsensiGuruController extends Controller
         ]);
 
         return back()->with('success', 'Absensi hari ini berhasil dicatat!');
+    }
+
+    /**
+     * Jadwal milik guru yang berlangsung hari ini (berdasarkan nama hari).
+     */
+    private function jadwalHariIni(User $guru): Collection
+    {
+        $hariIni = Carbon::now()->locale('id')->isoFormat('dddd');
+
+        return Jadwal::where('guru', $guru->name)
+            ->where('hari', $hariIni)
+            ->orderBy('waktu_mulai')
+            ->get();
     }
 }

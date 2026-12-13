@@ -46,9 +46,9 @@
             <p>Kelola Absensi Santri TQA Darussalam</p>
         </div>
     </div>
-    <button type="button" class="btn-export" onclick="window.print()">
-    <i class="fa-solid fa-download"></i> Export
-</button>
+    <a href="{{ url('/guru/jadwal/'.$jadwal->id.'/absensi/'.$pertemuan->id.'/cetak') }}" target="_blank" class="btn-export">
+        <i class="fa-solid fa-print"></i> Cetak Rekap
+    </a>
 </div>
 
 {{-- Notifikasi --}}

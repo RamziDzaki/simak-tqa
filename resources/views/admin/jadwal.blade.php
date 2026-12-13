@@ -14,12 +14,28 @@
         </div>
     </div>
 
+<<<<<<< HEAD
     <!-- Sub Judul & Search -->
     <div class="mb-6">
         <h2 class="text-lg font-bold text-gray-800 mb-4">Daftar Kelas</h2>
         <div class="relative w-full md:w-1/2">
             <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                 <i class="fa-solid fa-magnifying-glass text-gray-400"></i>
+=======
+<h5 class="fw-bold mb-3">Daftar Kelas</h5>
+
+@forelse ($kelas as $item)
+    <div class="class-card">
+        <div class="left">
+            <div class="class-icon"><i class="fa-solid fa-door-open"></i></div>
+            <div class="class-info">
+                <h5>{{ strtoupper($item->nama_kelas) }}</h5>
+                <p>
+                    <span><i class="fa-solid fa-users"></i> Kapasitas: {{ $item->kapasitas }}</span>
+                    <span><i class="fa-solid fa-user-group"></i> Jumlah Santri: {{ $item->jumlah_santri ?? 0 }}</span>
+                    <span><i class="fa-solid fa-location-dot"></i> {{ $item->ruangan ?? 'Belum diatur' }}</span>
+                </p>
+>>>>>>> upstream/main
             </div>
             <input type="text" class="block w-full pl-10 pr-3 py-2.5 border border-gray-300 rounded-lg focus:ring-[#2E5F4F] focus:border-[#2E5F4F] text-sm outline-none" placeholder="Cari Kelas...">
         </div>

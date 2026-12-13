@@ -13,7 +13,14 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        $middleware->alias([
+            'role' => \App\Http\Middleware\EnsureRole::class,
+        ]);
+
+        // Dijalankan sebagai middleware global agar header no-store terpasang
+        // sebelum middleware auth berjalan. Dengan begitu redirect ke halaman
+        // login untuk tamu juga tidak disimpan browser.
+        $middleware->prepend(\App\Http\Middleware\NoStoreForProtectedPages::class);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

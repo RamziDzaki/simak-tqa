@@ -139,8 +139,24 @@
             </div>
         </header>
 
+<<<<<<< HEAD
         <!-- Area Konten (Tempat file dashboard, user, dll dimuat) -->
         <main class="flex-1 overflow-y-auto">
+=======
+    <!-- KONTEN UTAMA -->
+    <div class="main-content">
+        <div class="topbar">
+            <div class="date fw-bold">{{ \Carbon\Carbon::now()->locale('id')->isoFormat('dddd, D MMMM Y') }}</div>
+            <div class="user-actions"><i class="fa-regular fa-bell"></i> <span class="fw-bold ms-2">{{ Auth::user()->name }}</span></div>
+        </div>
+        <div class="content-area">
+            @if (session('akses_ditolak'))
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    {{ session('akses_ditolak') }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            @endif
+>>>>>>> upstream/main
             @yield('content')
         </main>
     </div>
@@ -167,6 +183,8 @@
     <!-- Bootstrap JS (PENTING) -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     
+    @include('partials.bfcache-reload')
+
     <!-- Stack untuk Script Tambahan per Halaman -->
     @stack('scripts')
 </body>

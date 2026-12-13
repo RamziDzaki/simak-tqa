@@ -5,6 +5,8 @@
     <h2>Edit Ruangan</h2>
 </div>
 
+@include('partials.alerts')
+
 <div class="table-container" style="max-width: 600px;">
     <form action="{{ url('/admin/ruangan/'.$ruangan->id) }}" method="POST">
         @csrf

@@ -17,7 +17,11 @@
         }
 
         .bg-image {
+<<<<<<< HEAD
             background-image: url('{{ asset('images/masjid.webp') }}');
+=======
+           background-image: url('/images/masjid.png');
+>>>>>>> upstream/main
             background-size: cover;
             background-position: center bottom;
             min-height: 100vh;
@@ -171,7 +175,7 @@
                             <div class="mb-4 form-check">
                                 <input type="checkbox" class="form-check-input" id="terms" required>
                                 <label class="form-check-label" for="terms" style="font-size: 0.85rem;">
-                                    Saya setuju dengan <a href="#" style="color: #0b6b4f;">Syarat & Ketentuan</a> dan <a href="#" style="color: #0b6b4f;">Kebijakan Privasi</a>
+                                    Saya setuju dengan Syarat & Ketentuan dan Kebijakan Privasi
                                 </label>
                             </div>
 
