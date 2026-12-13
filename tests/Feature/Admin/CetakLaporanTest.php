@@ -172,10 +172,10 @@ class CetakLaporanTest extends TestCase
     }
 
     // ---------------------------------------------------------
-    // Filter yang tidak berfungsi sudah dihilangkan
+    // Filter visual tahun/semester serta filter jadwal guru tidak dikirim ke backend.
     // ---------------------------------------------------------
 
-    public function test_filter_tahun_semester_dan_filter_absensi_guru_yang_tidak_berfungsi_tidak_tampil(): void
+    public function test_report_filters_only_submit_supported_backend_parameters(): void
     {
         $this->skenario();
         $admin = $this->admin();
@@ -183,23 +183,32 @@ class CetakLaporanTest extends TestCase
         $this->actingAs($admin)
             ->get('/admin/absensi-santri')
             ->assertOk()
+            ->assertSee('Cari Nama Santri...')
+            ->assertSee('Export')
             ->assertDontSee('name="tahun"', false)
             ->assertDontSee('name="semester"', false)
-            ->assertSee('/admin/absensi-santri/cetak', false);
+            ->assertDontSee('/admin/absensi-santri/cetak', false);
 
         $this->actingAs($admin)
             ->get('/admin/nilai')
             ->assertOk()
+            ->assertSee('Daftar Nilai Santri')
+            ->assertSee('Tahun')
+            ->assertSee('Semester')
+            ->assertSee('Export')
             ->assertDontSee('name="tahun"', false)
             ->assertDontSee('name="semester"', false)
-            ->assertSee('/admin/nilai/cetak', false);
+            ->assertDontSee('/admin/nilai/cetak', false);
 
         $this->actingAs($admin)
             ->get('/admin/absensi-guru')
             ->assertOk()
-            ->assertDontSee('Cari Nama Guru')
-            ->assertDontSee('Semester')
-            ->assertDontSee('Tampilkan');
+            ->assertSee('Cari Nama Guru...')
+            ->assertSee('Hari')
+            ->assertSee('Semester')
+            ->assertSee('Tampilkan')
+            ->assertDontSee('name="hari"', false)
+            ->assertDontSee('name="semester"', false);
     }
 
     // ---------------------------------------------------------

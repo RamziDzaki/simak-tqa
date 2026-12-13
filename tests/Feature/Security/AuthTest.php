@@ -15,32 +15,73 @@ class AuthTest extends TestCase
     use RefreshDatabase;
 
     // ---------------------------------------------------------
-    // A. Registrasi publik ditutup
+    // A. Registrasi publik untuk guru
     // ---------------------------------------------------------
 
-    public function test_register_get_is_not_available(): void
+    public function test_register_page_offers_public_teacher_registration(): void
     {
-        $this->get('/register')->assertNotFound();
-    }
+        $this->get('/register')
+            ->assertOk()
+            ->assertSee('Nama Lengkap')
+            ->assertSee(route('register'));
 
-    public function test_register_post_is_not_available(): void
-    {
-        $this->post('/register', [
-            'name' => 'Penyusup',
-            'email' => 'penyusup@example.com',
-            'password' => 'password123',
-            'password_confirmation' => 'password123',
-        ])->assertNotFound();
-
-        $this->assertDatabaseMissing('users', ['email' => 'penyusup@example.com']);
-    }
-
-    public function test_login_page_shows_admin_only_account_message(): void
-    {
         $this->get('/login')
             ->assertOk()
-            ->assertSee('Pembuatan akun hanya dapat dilakukan oleh Admin TQA. Silakan hubungi administrator.')
-            ->assertDontSee('Daftar sekarang');
+            ->assertSee('Belum punya Akun?')
+            ->assertSee('Daftar sekarang')
+            ->assertSee(route('register'))
+            ->assertSee('Pembuatan akun hanya dapat dilakukan oleh Admin TQA. Silakan hubungi administrator.');
+    }
+
+    public function test_public_registration_creates_active_teacher_and_logs_them_in(): void
+    {
+        $this->post('/register', [
+            'name' => 'Guru Baru',
+            'email' => 'guru.baru@example.com',
+            'password' => 'password123',
+            'password_confirmation' => 'password123',
+        ])->assertRedirect('/guru/dashboard');
+
+        $guru = User::where('email', 'guru.baru@example.com')->firstOrFail();
+
+        $this->assertSame('guru', $guru->role);
+        $this->assertSame('Aktif', $guru->status);
+        $this->assertAuthenticatedAs($guru);
+    }
+
+    public function test_registration_validates_email_and_password_and_ignores_role_input(): void
+    {
+        User::factory()->create(['email' => 'sudah-ada@example.com']);
+
+        $this->from('/register')->post('/register', [
+            'name' => 'Guru Duplikat',
+            'email' => 'sudah-ada@example.com',
+            'password' => 'password123',
+            'password_confirmation' => 'password123',
+        ])->assertRedirect('/register')->assertSessionHasErrors('email');
+
+        $this->from('/register')->post('/register', [
+            'name' => 'Guru Konfirmasi Salah',
+            'email' => 'konfirmasi@example.com',
+            'password' => 'password123',
+            'password_confirmation' => 'password-tidak-sama',
+        ])->assertRedirect('/register')->assertSessionHasErrors('password');
+
+        $this->assertDatabaseMissing('users', ['email' => 'konfirmasi@example.com']);
+
+        $this->post('/register', [
+            'name' => 'Guru Tidak Bisa Admin',
+            'email' => 'role-injection@example.com',
+            'password' => 'password123',
+            'password_confirmation' => 'password123',
+            'role' => 'admin',
+        ])->assertRedirect('/guru/dashboard');
+
+        $this->assertDatabaseHas('users', [
+            'email' => 'role-injection@example.com',
+            'role' => 'guru',
+        ]);
+        $this->assertAuthenticatedAs(User::where('email', 'role-injection@example.com')->firstOrFail());
     }
 
     // ---------------------------------------------------------

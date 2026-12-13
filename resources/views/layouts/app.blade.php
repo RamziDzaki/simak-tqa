@@ -14,52 +14,271 @@
     <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/id.js"></script>
 
     <style>
-        body { font-family: 'Poppins', sans-serif; background-color: #9e9e9e; margin: 0; overflow-x: hidden; }
-        .sidebar { width: 260px; height: 100vh; background-color: #0b6b4f; color: white; position: fixed; top: 0; left: 0; display: flex; flex-direction: column; z-index: 1000; }
-        .sidebar .brand { padding: 20px; display: flex; align-items: center; gap: 15px; font-weight: 600; border-bottom: 1px solid rgba(255,255,255,0.1); }
-        .sidebar .menu { list-style: none; padding: 0; margin-top: 10px; }
-        .sidebar .menu li a, .sidebar .menu li button { display: flex; align-items: center; gap: 15px; padding: 15px 20px; color: white; text-decoration: none; font-weight: 500; transition: 0.3s; background: none; border: none; width: 100%; text-align: left; }
-        .sidebar .menu li a:hover, .sidebar .menu li a.active { background-color: #129b74; border-left: 4px solid #fff; }
-        .main-content { margin-left: 260px; min-height: 100vh; display: flex; flex-direction: column; }
-        .topbar { background-color: #9e9e9e; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #888; }
-        .content-area { padding: 30px; flex: 1; }
-        
-        /* Custom Modal Style */
-        .modal-content { border-radius: 15px; border: 2px solid #0b6b4f; }
-        .modal-header { border-bottom: none; justify-content: center; }
-        .modal-footer { border-top: none; justify-content: center; gap: 10px; }
-        .btn-tidak { background-color: #fce4c4; color: #333; font-weight: 600; padding: 8px 30px; border-radius: 8px; border: none; }
-        .btn-ya { background-color: #2563eb; color: white; font-weight: 600; padding: 8px 30px; border-radius: 8px; border: none; }
+        * { box-sizing: border-box; }
+        html, body { width: 100%; min-height: 100%; margin: 0; }
+        body {
+            overflow: hidden;
+            background: #d1d5db;
+            font-family: 'Poppins', sans-serif;
+        }
+        .sidebar-toggle {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            clip-path: inset(50%);
+        }
+        .admin-layout { display: flex; width: 100%; height: 100vh; min-height: 100vh; }
+        .sidebar {
+            z-index: 1000;
+            display: flex;
+            width: 280px;
+            height: 100vh;
+            flex: 0 0 280px;
+            flex-direction: column;
+            overflow-y: auto;
+            background-color: #005C4B;
+            color: #fff;
+        }
+        .sidebar-toggle-button {
+            display: flex;
+            width: 48px;
+            height: 48px;
+            flex: 0 0 48px;
+            align-items: center;
+            justify-content: center;
+            margin: 12px 0 0 16px;
+            border-radius: 8px;
+            color: #fff;
+            cursor: pointer;
+            font-size: 24px;
+        }
+        .sidebar-toggle-button:hover { background: rgba(255, 255, 255, .12); }
+        .mobile-sidebar-toggle-button { display: none; }
+        .sidebar .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 20px 20px 18px;
+            font-size: 18px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        .sidebar .brand i {
+            display: inline-flex;
+            width: 46px;
+            height: 46px;
+            flex: 0 0 46px;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: #fff;
+            color: #005C4B;
+            font-size: 22px;
+        }
+        .sidebar-account {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 0 16px 20px;
+            padding: 15px 8px;
+            border-top: 1px solid rgba(255, 255, 255, .2);
+            border-bottom: 1px solid rgba(255, 255, 255, .2);
+            color: #fff;
+            overflow: hidden;
+        }
+        .sidebar-account .account-avatar {
+            display: flex;
+            width: 46px;
+            height: 46px;
+            flex: 0 0 46px;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #fff;
+            border-radius: 50%;
+            font-size: 23px;
+        }
+        .sidebar-account strong,
+        .sidebar-account small { display: block; overflow: hidden; text-overflow: ellipsis; }
+        .sidebar-account strong { font-size: 15px; line-height: 1.3; }
+        .sidebar-account small { margin-top: 3px; font-size: 11px; font-weight: 500; }
+        .sidebar .menu { margin: 0; padding: 0 12px 20px; list-style: none; }
+        .sidebar .menu li a,
+        .sidebar .menu li button {
+            display: flex;
+            width: 100%;
+            align-items: center;
+            gap: 18px;
+            padding: 14px 16px;
+            border: 0;
+            border-radius: 7px;
+            background: none;
+            color: #fff;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 600;
+            text-align: left;
+            text-decoration: none;
+            transition: background-color .2s;
+        }
+        .sidebar .menu li a i,
+        .sidebar .menu li button i { width: 24px; flex: 0 0 24px; font-size: 19px; text-align: center; }
+        .sidebar .menu li a:hover,
+        .sidebar .menu li button:hover,
+        .sidebar .menu li a.active { background: #24B896; color: #fff; }
+        .sidebar-backdrop { display: none; }
+        .main-content {
+            display: flex;
+            min-width: 0;
+            height: 100vh;
+            flex: 1;
+            flex-direction: column;
+            overflow-y: auto;
+            background-color: #d1d5db;
+        }
+        .topbar {
+            display: flex;
+            height: 92px;
+            min-height: 92px;
+            flex: 0 0 92px;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 30px;
+            border-bottom: 1px solid #bcbcbc;
+            background-color: #d1d5db;
+        }
+        .topbar .date { color: #111; font-size: 20px; font-weight: 700; }
+        .topbar .notification-icon { color: #111; font-size: 22px; }
+        .content-area { width: 100%; flex: 1; padding: 30px; }
+        .modal-content { border: 2px solid #005C4B; border-radius: 15px; }
+        .modal-header { justify-content: center; border-bottom: none; }
+        .modal-footer { justify-content: center; gap: 10px; border-top: none; }
+        .btn-tidak { padding: 8px 30px; border: none; border-radius: 8px; background-color: #fce4c4; color: #333; font-weight: 600; }
+        .btn-ya { padding: 8px 30px; border: none; border-radius: 8px; background-color: #2563eb; color: white; font-weight: 600; }
+        #logoutModal .modal-dialog { width: calc(100% - 32px); max-width: 404px; }
+        #logoutModal .modal-content {
+            overflow: hidden;
+            border: 4px solid #005C4B;
+            border-radius: 20px;
+            box-shadow: 0 4px 8px rgba(0, 92, 75, .2);
+        }
+        #logoutModal .modal-body { padding: 36px 24px; }
+        #logoutModal .modal-body h5 { margin-bottom: 30px !important; font-size: 17px; font-weight: 700; }
+        #logoutModal .logout-actions { display: flex; justify-content: center; gap: 38px; }
+        #logoutModal .logout-actions form { margin: 0; }
+        #logoutModal .btn-tidak,
+        #logoutModal .btn-ya {
+            width: 90px;
+            height: 50px;
+            padding: 0;
+            border: 0;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 700;
+        }
+        #logoutModal .btn-tidak { background: #FFD83D; color: #111; }
+        #logoutModal .btn-ya { background: #0866E8; color: #fff; }
+        #logoutModal .btn-tidak:hover { background: #f2ca2f; }
+        #logoutModal .btn-ya:hover { background: #0758c9; }
+        .modal-backdrop.logout-modal-backdrop { opacity: .35; backdrop-filter: blur(4px); }
+
+        @media (max-width: 767.98px) {
+            .sidebar {
+                position: fixed;
+                top: 0;
+                bottom: 0;
+                left: 0;
+                width: min(280px, 82vw);
+                transform: translateX(-100%);
+                transition: transform .25s ease;
+            }
+            .sidebar-toggle:checked ~ .admin-layout .sidebar { transform: translateX(0); }
+            .sidebar-backdrop {
+                position: fixed;
+                z-index: 999;
+                inset: 0;
+                background: rgba(0, 0, 0, .35);
+            }
+            .sidebar-toggle:checked ~ .admin-layout .sidebar-backdrop { display: block; }
+            .mobile-sidebar-toggle-button {
+                position: fixed;
+                z-index: 900;
+                top: 12px;
+                left: 12px;
+                display: flex;
+                width: 40px;
+                height: 40px;
+                align-items: center;
+                justify-content: center;
+                border-radius: 8px;
+                background: #005C4B;
+                box-shadow: 0 2px 8px rgba(0, 0, 0, .2);
+                color: #fff;
+                cursor: pointer;
+            }
+            .topbar { height: 68px; min-height: 68px; flex-basis: 68px; padding: 0 18px 0 64px; }
+            .topbar .date { font-size: 14px; line-height: 1.35; }
+            .topbar .notification-icon { font-size: 19px; }
+            .content-area { padding: 20px 16px; }
+        }
     </style>
 </head>
 <body>
 
-    <!-- SIDEBAR -->
-    <div class="sidebar">
-        <div class="brand"><i class="fa-solid fa-mosque" style="font-size: 1.5rem;"></i> TQA Darussalam</div>
-        <ul class="menu">
-            <li><a href="{{ url('/admin/dashboard') }}"><i class="fa-solid fa-border-all"></i> Dashboard</a></li>
-            <li><a href="{{ url('/admin/user') }}"><i class="fa-solid fa-users"></i> Kelola User</a></li>
-            <li><a href="{{ url('/admin/mata-pelajaran') }}"><i class="fa-solid fa-book"></i> Mata Pelajaran</a></li>
-            <li><a href="{{ url('/admin/kelas') }}"><i class="fa-solid fa-door-open"></i> Kelola Kelas</a></li>
-            <li><a href="{{ url('/admin/jadwal') }}"><i class="fa-regular fa-calendar-check"></i> Kelola Jadwal</a></li>
-            <li><a href="{{ url('/admin/laporan') }}"><i class="fa-solid fa-chart-simple"></i> Laporan</a></li>
-            <li>
-                <!-- Tombol Logout dengan Modal -->
-                <button type="button" data-bs-toggle="modal" data-bs-target="#logoutModal">
-                    <i class="fa-solid fa-arrow-right-from-bracket"></i> Logout
-                </button>
-            </li>
-        </ul>
-    </div>
+    @php
+        $activeAdminMenu = match (true) {
+            request()->is('admin/dashboard') => 'dashboard',
+            request()->is('admin/user*') => 'user',
+            request()->is('admin/mata-pelajaran*') => 'mata-pelajaran',
+            request()->is('admin/kelas*', 'admin/ruangan*') => 'kelas',
+            request()->is('admin/jadwal*') => 'jadwal',
+            request()->is('admin/laporan*', 'admin/absensi-santri*', 'admin/absensi-guru*', 'admin/nilai*') => 'laporan',
+            default => '',
+        };
+    @endphp
 
-    <!-- KONTEN UTAMA -->
-    <div class="main-content">
-        <div class="topbar">
-            <div class="date fw-bold">{{ \Carbon\Carbon::now()->locale('id')->isoFormat('dddd, D MMMM Y') }}</div>
-            <div class="user-actions"><i class="fa-regular fa-bell"></i> <span class="fw-bold ms-2">{{ Auth::user()->name }}</span></div>
-        </div>
-        <div class="content-area">
+    <input type="checkbox" id="adminSidebarToggle" class="sidebar-toggle" aria-label="Buka menu">
+    <label for="adminSidebarToggle" class="mobile-sidebar-toggle-button" aria-label="Buka menu">
+        <i class="fa-solid fa-bars"></i>
+    </label>
+    <div class="admin-layout">
+        <aside class="sidebar">
+            <label for="adminSidebarToggle" class="sidebar-toggle-button" aria-label="Buka menu">
+                <i class="fa-solid fa-bars"></i>
+            </label>
+            <div class="brand"><i class="fa-solid fa-mosque"></i> TQA Darussalam</div>
+            <div class="sidebar-account">
+                <span class="account-avatar"><i class="fa-regular fa-user"></i></span>
+                <span>
+                    <strong>{{ Auth::user()->name }}</strong>
+                    <small>{{ Auth::user()->email }}</small>
+                </span>
+            </div>
+            <ul class="menu">
+                <li><a href="{{ url('/admin/dashboard') }}" class="{{ $activeAdminMenu === 'dashboard' ? 'active' : '' }}"><i class="fa-solid fa-border-all"></i> Dashboard</a></li>
+                <li><a href="{{ url('/admin/user') }}" class="{{ $activeAdminMenu === 'user' ? 'active' : '' }}"><i class="fa-solid fa-users"></i> Kelola User</a></li>
+                <li><a href="{{ url('/admin/mata-pelajaran') }}" class="{{ $activeAdminMenu === 'mata-pelajaran' ? 'active' : '' }}"><i class="fa-solid fa-book"></i> Mata Pelajaran</a></li>
+                <li><a href="{{ url('/admin/kelas') }}" class="{{ $activeAdminMenu === 'kelas' ? 'active' : '' }}"><i class="fa-solid fa-door-open"></i> Kelola Kelas</a></li>
+                <li><a href="{{ url('/admin/jadwal') }}" class="{{ $activeAdminMenu === 'jadwal' ? 'active' : '' }}"><i class="fa-regular fa-calendar-check"></i> Kelola Jadwal</a></li>
+                <li><a href="{{ url('/admin/laporan') }}" class="{{ $activeAdminMenu === 'laporan' ? 'active' : '' }}"><i class="fa-solid fa-chart-simple"></i> Laporan</a></li>
+                <li>
+                    <button type="button" data-bs-toggle="modal" data-bs-target="#logoutModal">
+                        <i class="fa-solid fa-arrow-right-from-bracket"></i> Logout
+                    </button>
+                </li>
+            </ul>
+        </aside>
+        <label for="adminSidebarToggle" class="sidebar-backdrop" aria-hidden="true"></label>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div class="date">{{ \Carbon\Carbon::now()->locale('id')->translatedFormat('l, d F Y') }}</div>
+                <i class="fa-regular fa-bell notification-icon" aria-label="Notifikasi"></i>
+            </header>
+            <section class="content-area">
             @if (session('akses_ditolak'))
                 <div class="alert alert-danger alert-dismissible fade show" role="alert">
                     {{ session('akses_ditolak') }}
@@ -67,18 +286,18 @@
                 </div>
             @endif
             @yield('content')
-        </div>
+            </section>
+        </main>
     </div>
 
     <!-- MODAL KONFIRMASI LOGOUT -->
-    <div class="modal fade" id="logoutModal" tabindex="-1" aria-hidden="true">
+    <div class="modal fade" id="logoutModal" tabindex="-1" aria-labelledby="logoutModalTitle" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
-                <div class="modal-body text-center py-4">
-                    <h5 class="fw-bold mb-4">Apakah Anda Yakin ingin Keluar ?</h5>
-                    <div class="d-flex justify-content-center gap-3">
+                <div class="modal-body text-center">
+                    <h5 id="logoutModalTitle" class="fw-bold mb-4">Apakah Anda Yakin ingin Keluar ?</h5>
+                    <div class="logout-actions">
                         <button type="button" class="btn-tidak" data-bs-dismiss="modal">Tidak</button>
-                        
                         <form action="{{ route('logout') }}" method="POST">
                             @csrf
                             <button type="submit" class="btn-ya">Ya</button>
@@ -91,6 +310,23 @@
 
     <!-- Bootstrap JS (PENTING) -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        (() => {
+            const logoutModal = document.getElementById('logoutModal');
+
+            logoutModal.addEventListener('shown.bs.modal', () => {
+                document.querySelectorAll('.modal-backdrop').forEach((backdrop) => {
+                    backdrop.classList.add('logout-modal-backdrop');
+                });
+            });
+
+            logoutModal.addEventListener('hidden.bs.modal', () => {
+                document.querySelectorAll('.modal-backdrop.logout-modal-backdrop').forEach((backdrop) => {
+                    backdrop.classList.remove('logout-modal-backdrop');
+                });
+            });
+        })();
+    </script>
     
     @include('partials.bfcache-reload')
 

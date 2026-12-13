@@ -5,10 +5,10 @@
 
 <style>
     :root {
-        --simak-green: #0b6b4f;
-        --simak-light: #e6f4f0;
-        --simak-soft: #d1f0e5;
-        --simak-dark: #164e3b;
+        --simak-green: #005C4B;
+        --simak-light: #E7EFEB;
+        --simak-soft: #DCFCE7;
+        --simak-dark: #004B3D;
     }
 
     .kelas-page {
@@ -18,62 +18,68 @@
     .page-header {
         display: flex;
         align-items: center;
-        gap: 15px;
-        margin-bottom: 28px;
+        gap: 14px;
+        margin: 27px 0 30px 32px;
     }
 
     .page-header .icon-box {
         background: var(--simak-soft);
         color: var(--simak-green);
-        width: 58px;
-        height: 58px;
+        width: 66px;
+        height: 66px;
+        flex: 0 0 66px;
         display: flex;
         align-items: center;
         justify-content: center;
-        border-radius: 14px;
-        font-size: 1.6rem;
+        border-radius: 50%;
+        font-size: 1.8rem;
         flex-shrink: 0;
     }
 
     .page-header h2 {
         font-weight: 700;
         margin: 0;
-        font-size: 1.65rem;
-        color: #17221d;
+        font-size: 30px;
+        line-height: 1.2;
+        color: #111;
     }
 
     .page-header p {
-        margin: 5px 0 0;
-        color: #64748b;
-        font-size: .93rem;
+        margin: 2px 0 0;
+        color: #111;
+        font-size: 16px;
+        font-weight: 600;
     }
 
     .tabs {
         display: flex;
-        gap: 9px;
-        margin-bottom: 24px;
+        gap: 0;
+        margin: 0 0 24px 48px;
     }
 
     .tab-btn {
-        padding: 10px 22px;
-        border-radius: 8px;
+        width: 130px;
+        height: 46px;
+        padding: 0 16px;
+        border-radius: 6px;
         font-weight: 600;
         border: none;
         text-decoration: none;
         display: inline-flex;
         align-items: center;
+        justify-content: center;
         gap: 8px;
         transition: .2s;
     }
 
     .tab-btn.active {
-        background: var(--simak-green);
+        background: #005C4B;
         color: white;
     }
 
     .tab-btn.inactive {
-        background: #eef2f1;
-        color: #475569;
+        background: #DCFCE7;
+        color: #005C4B;
     }
 
     .tab-btn.inactive:hover {
@@ -83,140 +89,174 @@
 
     .top-actions {
         display: flex;
-        justify-content: space-between;
         align-items: center;
-        gap: 15px;
-        margin-bottom: 20px;
-        flex-wrap: wrap;
+        gap: 26px;
+        margin: 0 24px 17px 48px;
     }
 
     .search-box {
         position: relative;
-        flex: 1;
-        max-width: 400px;
-        min-width: 220px;
+        flex: 1 1 auto;
+        min-width: 0;
     }
 
     .search-box i {
         position: absolute;
-        left: 15px;
+        left: 12px;
         top: 50%;
         transform: translateY(-50%);
-        color: #94a3b8;
+        color: #777171;
+        font-size: 21px;
+        pointer-events: none;
     }
 
     .search-box input {
         width: 100%;
-        padding: 11px 15px 11px 42px;
-        border-radius: 9px;
-        border: 1px solid #e2e8f0;
-        background: white;
+        height: 46px;
+        padding: 0 14px 0 50px;
+        border-radius: 8px;
+        border: 1px solid #ddd;
+        background: #fff;
+        color: #111;
+        font: inherit;
+        font-size: 14px;
         outline: none;
         transition: .2s;
     }
 
     .search-box input:focus {
-        border-color: var(--simak-green);
-        box-shadow: 0 0 0 3px rgba(11, 107, 79, .09);
+        border-color: #9fd8c8;
+        box-shadow: 0 0 0 3px rgba(36, 184, 150, .15);
     }
 
     .btn-tambah {
-        background: var(--simak-green);
-        color: white;
-        padding: 11px 19px;
-        border-radius: 9px;
+        flex: 0 0 276px;
+        height: 46px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        background: #005C4B;
+        color: #fff;
+        padding: 0 20px;
+        border-radius: 6px;
         font-weight: 600;
         border: none;
         text-decoration: none;
-        transition: .2s;
+        font-size: 15px;
+        white-space: nowrap;
+        transition: background-color .2s;
     }
 
     .btn-tambah:hover {
         background: var(--simak-dark);
-        color: white;
-        transform: translateY(-1px);
+        color: #fff;
     }
 
     .table-container {
-        background: white;
-        border-radius: 13px;
-        padding: 20px;
-        box-shadow: 0 3px 12px rgba(0, 0, 0, .045);
-        border: 1px solid #edf0ef;
+        margin: 0 18px 0 45px;
+        padding: 0;
+        overflow: hidden;
+        border-radius: 10px;
+        background: #fff;
+        box-shadow: 0 3px 5px rgba(0, 100, 60, .32);
     }
 
     .table {
+        width: 100%;
         margin-bottom: 0;
-        min-width: 750px;
+        min-width: 800px;
+        table-layout: fixed;
+        border-collapse: collapse;
     }
 
     .table thead th {
-        background: var(--simak-light);
-        color: #244d3e;
+        background: #E7EFEB;
+        color: #111;
         font-weight: 700;
         text-align: center;
-        padding: 15px 12px;
-        border-bottom: 2px solid var(--simak-soft);
-        font-size: .85rem;
+        padding: 20px 10px;
+        border: 0;
+        font-size: 14px;
+        line-height: 1.4;
         white-space: nowrap;
     }
 
     .table tbody td {
         text-align: center;
         vertical-align: middle;
-        padding: 14px 12px;
-        font-size: .9rem;
+        padding: 8px 10px;
+        height: 53px;
+        border-bottom: 1px solid #bcbcbc;
+        font-size: 13px;
         color: #334155;
+        line-height: 1.2;
     }
 
     .table tbody tr:hover {
         background: #f8fcfa;
     }
 
+    .table th:nth-child(1) { width: 9%; }
+    .table th:nth-child(2) { width: 19%; }
+    .table th:nth-child(3) { width: 14%; }
+    .table th:nth-child(4) { width: 11%; }
+    .table th:nth-child(5) { width: 17%; }
+    .table th:nth-child(6) { width: 13%; }
+    .table th:nth-child(7) { width: 17%; }
+    .room-name { display: block; color: #111; font-weight: 600; }
+    .room-type { display: block; margin-top: 2px; color: #111; font-size: 11px; font-style: italic; }
+
     .badge-tersedia,
     .badge-tidak {
-        padding: 7px 12px;
-        border-radius: 7px;
-        font-size: .78rem;
+        width: 92px;
+        min-height: 34px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 6px 8px;
+        border-radius: 6px;
+        font-size: 13px;
         font-weight: 600;
-        display: inline-block;
+        line-height: 1.15;
     }
 
     .badge-tersedia {
-        background: #dcfce7;
-        color: #166534;
+        background: #DCFCE7;
+        color: #005C4B;
     }
 
     .badge-tidak {
-        background: #fee2e2;
-        color: #b91c1c;
+        background: #FEE2E2;
+        color: #B91C1C;
     }
 
     .btn-icon {
-        width: 35px;
+        width: 44px;
         height: 35px;
-        border-radius: 7px;
+        border-radius: 4px;
         display: inline-flex;
         align-items: center;
         justify-content: center;
         border: none;
         cursor: pointer;
         text-decoration: none;
-        transition: .2s;
+        font-size: 18px;
+        transition: filter .2s;
     }
 
     .btn-icon:hover {
-        transform: translateY(-2px);
+        filter: brightness(.95);
     }
 
     .btn-edit {
-        background: #fff1d6;
-        color: #a16207;
+        background: #FEEDCF;
+        color: #E98800;
     }
 
     .btn-delete {
-        background: #fee2e2;
-        color: #dc2626;
+        background: #FEE2E2;
+        color: #B91C1C;
     }
 
     .empty-state {
@@ -294,36 +334,45 @@
         border-radius: 9px;
     }
 
-    @media (max-width: 576px) {
+    @media (max-width: 767.98px) {
         .page-header h2 {
-            font-size: 1.35rem;
+            font-size: 1.4rem;
         }
 
+        .page-header { margin: 8px 0 22px; }
         .page-header .icon-box {
             width: 50px;
             height: 50px;
+            flex-basis: 50px;
+            font-size: 1.35rem;
         }
 
         .top-actions {
+            flex-direction: column;
             align-items: stretch;
+            gap: 12px;
+            margin: 0 0 22px;
         }
 
-        .search-box {
-            max-width: 100%;
-        }
+        .tabs { margin: 0 0 18px; }
+        .tab-btn { flex: 1; width: auto; }
+        .search-box { width: 100%; }
 
         .btn-tambah {
-            text-align: center;
+            flex: 0 0 44px;
+            width: 100%;
         }
 
-        .table-container {
-            padding: 12px;
-        }
+        .table-container { margin: 0; }
+        .table { min-width: 800px; }
+        .table thead th { padding: 14px 8px; font-size: .8rem; }
+        .table tbody td { padding: 8px; font-size: .8rem; }
+        .badge-tersedia, .badge-tidak { width: 82px; font-size: .75rem; }
+        .btn-icon { width: 38px; }
     }
 </style>
 
 <div class="kelas-page">
-
     <!-- Header -->
     <div class="page-header">
         <div class="icon-box">
@@ -331,7 +380,7 @@
         </div>
         <div>
             <h2>Kelola Kelas</h2>
-            <p>Kelola data kelas dan ruangan pelajaran TQA Darussalam.</p>
+            <p>Kelola kelas pelajaran TQA Darussalam.</p>
         </div>
     </div>
 
@@ -356,7 +405,7 @@
             <input
                 type="text"
                 id="searchKelas"
-                placeholder="Cari nama kelas atau ruangan..."
+                placeholder="Cari Kelas..."
             >
         </div>
 
@@ -366,7 +415,7 @@
             data-bs-toggle="modal"
             data-bs-target="#tambahKelasModal"
         >
-            <i class="fa-solid fa-plus me-1"></i> Tambah Kelas
+            <i class="fa-solid fa-plus me-1"></i> Tambah kelas
         </button>
     </div>
 
@@ -376,8 +425,8 @@
             <table class="table table-hover" id="tabelKelas">
                 <thead>
                     <tr>
-                        <th style="width: 5%;">No</th>
-                        <th>Nama Kelas</th>
+                        <th>NO</th>
+                        <th>Nama kelas</th>
                         <th>Ruangan</th>
                         <th>Kapasitas</th>
                         <th>Jumlah Santri</th>
@@ -396,12 +445,13 @@
                             </td>
 
                             <td>
-                                {{ $item->ruangan ?: '-' }}
+                                <span class="room-name">{{ $item->ruangan ?: '-' }}</span>
+                                <small class="room-type">(Dalam Masjid)</small>
                             </td>
 
-                            <td>{{ $item->kapasitas }} orang</td>
+                            <td>{{ $item->kapasitas }}</td>
 
-                            <td>{{ $item->jumlah_santri ?? 0 }} orang</td>
+                            <td>{{ $item->jumlah_santri ?? 0 }}</td>
 
                             <td>
                                 @if($item->status == 'Tersedia')

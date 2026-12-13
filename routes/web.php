@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\MataPelajaranController;
 use App\Http\Controllers\KelasController;
@@ -26,7 +27,11 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 Route::get('/auth/google', [GoogleAuthController::class, 'redirect'])->name('google.login');
 Route::get('/auth/google/callback', [GoogleAuthController::class, 'callback']);
 
-// Registrasi publik ditutup. Akun hanya dapat dibuat oleh admin melalui halaman manajemen user.
+// Registrasi publik untuk guru.
+Route::middleware('guest')->group(function () {
+    Route::get('/register', [RegisteredUserController::class, 'create'])->name('register');
+    Route::post('/register', [RegisteredUserController::class, 'store']);
+});
 
 // RUTE RESET PASSWORD (TANPA LOGIN)
 Route::get('/forgot-password', [PasswordResetController::class, 'showRequestForm'])->name('password.request');

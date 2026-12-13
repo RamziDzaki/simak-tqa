@@ -36,7 +36,9 @@ class JadwalController extends Controller
     public function create($id)
     {
         $kelas = Kelas::findOrFail($id);
-        $jadwals = Jadwal::where('kelas', $kelas->nama_kelas)->get();
+        
+        $jadwals = Jadwal::whereRaw('LOWER(TRIM(kelas)) = ?', [strtolower(trim($kelas->nama_kelas))])->get();
+        
         $mapels = MataPelajaran::all();
         $gurus = User::where('role', 'guru')->get();
 
@@ -58,7 +60,6 @@ class JadwalController extends Controller
     public function edit($id)
     {
         $jadwal = Jadwal::findOrFail($id);
-
         return response()->json($jadwal);
     }
 
@@ -281,7 +282,7 @@ class JadwalController extends Controller
 
         $kelas = Kelas::findOrFail($id);
 
-        $jadwals = Jadwal::where('kelas', $kelas->nama_kelas)->get();
+        $jadwals = Jadwal::whereRaw('LOWER(TRIM(kelas)) = ?', [strtolower(trim($kelas->nama_kelas))])->get();
 
         if ($jadwals->isEmpty()) {
             return back()->with('error', 'Belum ada jadwal untuk kelas ini.');
@@ -468,7 +469,7 @@ class JadwalController extends Controller
     {
         $kelas = Kelas::findOrFail($id);
 
-        $jadwals = Jadwal::where('kelas', $kelas->nama_kelas)->get();
+        $jadwals = Jadwal::whereRaw('LOWER(TRIM(kelas)) = ?', [strtolower(trim($kelas->nama_kelas))])->get();
 
         $pertemuans = Pertemuan::whereIn('jadwal_id', $jadwals->pluck('id'))
             ->orderBy('tanggal', 'asc')

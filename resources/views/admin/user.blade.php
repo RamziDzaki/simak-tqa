@@ -2,27 +2,6 @@
 
 @section('content')
 <style>
-    /* ===== Halaman Kelola User — gaya khusus halaman ini ===== */
-    body { background-color: #b7b7b7; }
-    .topbar { background-color: #b7b7b7; border-bottom-color: rgba(0, 0, 0, .06); }
-    .sidebar { background-color: #005c4b; }
-    .sidebar .menu li a,
-    .sidebar .menu li button { font-weight: 600; }
-    .sidebar .menu li a:hover,
-    .sidebar .menu li button:hover { background-color: #24b896; }
-    .sidebar .menu li a[href$="/admin/user"] {
-        background-color: #24b896;
-        border-left: 0;
-        border-radius: 0 10px 10px 0;
-        margin-right: 14px;
-    }
-
-    /* Margin konten proporsional 48-96 px dari tepi area kanan sidebar. */
-    .content-area { padding-inline: clamp(48px, 5vw, 96px); }
-
-    /* Tanggal topbar digeser agar sejajar wadah konten (khusus halaman ini). */
-    .topbar .date { padding-left: clamp(24px, 2.5vw, 32px); }
-
     /* Skala tipografi, ikon, dan kontrol mengikuti lebar layar; acuan desain 1159 px. */
     .kelola-user-page {
         --ku-fs: clamp(13px, calc(0.33vw + 10.4px), 17px);
@@ -104,6 +83,7 @@
         background-repeat: no-repeat; background-position: right clamp(10px, 1vw, 14px) center;
     }
     .kelola-user-page .filter-select:focus { border-color: #9fd8c8; box-shadow: 0 0 0 3px rgba(36, 184, 150, .15); }
+    .kelola-user-page .filter-select:disabled { opacity: 1; cursor: default; }
     .kelola-user-page .filter-reset {
         font-size: var(--ku-fs-sm); font-weight: 600; color: #005c4b; text-decoration: none;
         display: inline-flex; align-items: center; gap: 6px; padding: 6px 2px;
@@ -149,7 +129,7 @@
         border-radius: 7px; font-weight: 600; font-size: var(--ku-fs-sm); text-align: center;
     }
     .kelola-user-page .badge-aktif { background-color: #dcfce7; color: #005c4b; }
-    .kelola-user-page .badge-nonaktif { background-color: #ffdada; color: #ff0000; }
+    .kelola-user-page .badge-nonaktif { background-color: #FEE2E2; color: #B91C1C; }
 
     .kelola-user-page .btn-icon {
         width: var(--ku-icon); height: var(--ku-icon); border-radius: 8px;
@@ -160,19 +140,73 @@
     .kelola-user-page .btn-icon:hover { filter: brightness(.94); }
     .kelola-user-page .btn-qr,
     .kelola-user-page .btn-print { background-color: #e2e8f0; color: #333; }
-    .kelola-user-page .btn-edit { background-color: #fec981; color: #ff8e00; }
-    .kelola-user-page .btn-delete { background-color: #ffa3a3; color: #e00000; }
+    .kelola-user-page .btn-edit { background-color: #FEEDCF; color: #E98800; }
+    .kelola-user-page .btn-delete { background-color: #FEE2E2; color: #B91C1C; }
     .kelola-user-page .action-group { display: flex; justify-content: center; gap: var(--ku-gap); }
 
-    .kelola-user-page .nav-toggle { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
-    .kelola-user-page .nav-toggle-btn { display: none; }
+    .kelola-user-page.tab-santri .user-table { table-layout: fixed; }
+    .kelola-user-page.tab-santri .user-table .col-no { width: 8%; }
+    .kelola-user-page.tab-santri .user-table .cell-nama { width: 25%; min-width: 0; white-space: nowrap; }
+    .kelola-user-page.tab-santri .user-table th:nth-child(3),
+    .kelola-user-page.tab-santri .user-table td:nth-child(3) { width: 17%; text-align: center; }
+    .kelola-user-page.tab-santri .user-table .col-status { width: 16%; text-align: center; }
+    .kelola-user-page.tab-santri .user-table .col-qr { width: 17%; text-align: center; }
+    .kelola-user-page.tab-santri .user-table .col-aksi { width: 17%; text-align: center; }
+    .kelola-user-page.tab-santri .user-table th,
+    .kelola-user-page.tab-santri .user-table td { text-align: center; }
+    .kelola-user-page.tab-santri .btn-qr,
+    .kelola-user-page.tab-santri .btn-print {
+        width: clamp(30px, 3vw, 36px);
+        height: 35px;
+        background: transparent;
+        color: #111;
+    }
+    .kelola-user-page.tab-santri .btn-print { font-size: clamp(23px, 2.3vw, 30px); }
+    .kelola-user-page.tab-santri .qr-code-icon {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: clamp(24px, 2.1vw, 30px);
+    }
+    .kelola-user-page.tab-santri .qr-code-icon .qr-eye {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        padding: 1px;
+        transform: translate(-50%, -50%);
+        border-radius: 50%;
+        background: #fff;
+        font-size: .38em;
+    }
+
+    .kelola-user-page .visual-pagination {
+        min-height: 54px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 8px 12px 12px;
+        background: #fff;
+    }
+    .kelola-user-page .visual-pagination span {
+        min-width: 28px;
+        height: 28px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0 5px;
+        border: 1px solid #c8c8c8;
+        border-radius: 2px;
+        color: #777;
+        font-size: 14px;
+        line-height: 1;
+    }
+    .kelola-user-page .visual-pagination .current { background: #fff; }
+    .kelola-user-page .visual-pagination .ellipsis { min-width: 28px; }
 
     @media (max-width: 767.98px) {
-        .content-area { padding: 18px; }
         .kelola-user-page .user-shell { width: 100%; }
-        .topbar { padding: 10px 14px 10px 64px; font-size: .8rem; }
-        .topbar .date { font-size: .8rem; line-height: 1.3; padding-left: 0; }
-        .topbar .user-actions { white-space: nowrap; font-size: .8rem; }
         .kelola-user-page .page-header { margin-bottom: 28px; }
         .kelola-user-page .page-header .icon-box { width: 48px; height: 48px; flex-basis: 48px; font-size: 1.25rem; }
         .kelola-user-page .page-header h2 { font-size: 1.5rem; }
@@ -187,28 +221,78 @@
         .kelola-user-page .filter-reset { flex: 1 1 100%; }
         .kelola-user-page .user-table > thead > tr > th,
         .kelola-user-page .user-table > tbody > tr > td { padding: 12px 14px; font-size: .85rem; }
-        .kelola-user-page .nav-toggle-btn {
-            display: flex; position: fixed; top: 14px; left: 14px; z-index: 1100;
-            width: 42px; height: 42px; border-radius: 8px;
-            align-items: center; justify-content: center;
-            background-color: #005c4b; color: #fff; font-size: 1.1rem; cursor: pointer;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, .2);
+    }
+
+    @media (min-width: 768px) {
+        .kelola-user-page .page-header .icon-box {
+            width: 68px;
+            height: 68px;
+            flex-basis: 68px;
+            font-size: 1.8rem;
+        }
+
+        .kelola-user-page .page-header h2 {
+            font-size: clamp(26px, calc(.7vw + 20px), 34px);
+        }
+
+        .kelola-user-page .tab-row,
+        .kelola-user-page .filter-bar,
+        .kelola-user-page .table-container {
+            margin-left: 16px;
+        }
+
+        .kelola-user-page .tab-row {
+            margin-bottom: 30px;
+        }
+
+        .kelola-user-page .tab-btn,
+        .kelola-user-page .btn-tambah {
+            height: clamp(40px, calc(1.7vw + 26px), 46px);
+        }
+
+        .kelola-user-page .filter-bar {
+            gap: 18px;
+            margin-bottom: 21px;
+        }
+
+        .kelola-user-page .filter-select {
+            flex-basis: 23.3%;
+            width: 23.3%;
+        }
+
+        .kelola-user-page .filter-select,
+        .kelola-user-page .search-input {
+            height: clamp(38px, calc(1.3vw + 25px), 44px);
+        }
+
+        .kelola-user-page .table-container {
+            box-shadow: 0 3px 5px rgba(0, 100, 60, .32);
+        }
+
+        .kelola-user-page .user-table > thead > tr > th {
+            padding: 20px 10px;
+        }
+
+        .kelola-user-page .user-table > tbody > tr > td {
+            padding: 8px 10px;
+        }
+
+        .kelola-user-page .badge-aktif,
+        .kelola-user-page .badge-nonaktif {
+            min-width: clamp(82px, 8vw, 96px);
+            padding: 7px 10px;
+        }
+
+        .kelola-user-page .btn-icon {
+            width: clamp(38px, 3.8vw, 44px);
+            height: 35px;
+        }
+
+        .kelola-user-page .action-group {
+            gap: 9px;
         }
     }
 
-    /* Menu mobile: sidebar jadi laci geser. Hanya aktif bila browser mendukung :has(). */
-    @supports selector(body:has(*)) {
-        @media (max-width: 767.98px) {
-            .main-content { margin-left: 0; }
-            .topbar { padding-left: 64px; }
-            .sidebar { transform: translateX(-100%); transition: transform .25s ease; }
-            body:has(.kelola-user-page .nav-toggle:checked) .sidebar { transform: translateX(0); }
-            body:has(.kelola-user-page .nav-toggle:checked)::after {
-                content: ""; position: fixed; inset: 0; z-index: 999;
-                background-color: rgba(0, 0, 0, .35);
-            }
-        }
-    }
 </style>
 
 @php
@@ -220,10 +304,7 @@
     };
 @endphp
 
-<div class="kelola-user-page">
-    <input type="checkbox" id="kelolaUserNav" class="nav-toggle">
-    <label for="kelolaUserNav" class="nav-toggle-btn" aria-label="Buka menu"><i class="fa-solid fa-bars"></i></label>
-
+<div class="kelola-user-page tab-{{ $tab }}">
     <div class="user-shell">
     <!-- Header, baris tab, filter, dan tabel memakai lebar shell yang sama. -->
     <div class="page-header">
@@ -243,7 +324,7 @@
             <a href="{{ url('/admin/user?tab=admin') }}" class="tab-btn {{ $tab == 'admin' ? 'active' : 'inactive' }}"><i class="fa-solid fa-user-gear"></i> Admin</a>
         </div>
         <button class="btn-tambah" data-bs-toggle="modal" data-bs-target="#tambahUserModal">
-            <i class="fa-solid fa-plus"></i> Tambah {{ ucfirst($tab) }}
+            <i class="fa-solid fa-plus"></i> Tambah {{ $tab == 'admin' ? 'Guru' : ucfirst($tab) }}
         </button>
     </div>
 
@@ -259,6 +340,10 @@
                 @foreach ($kelasList as $kelas)
                     <option value="{{ $kelas->nama_kelas }}" {{ request('kelas') == $kelas->nama_kelas ? 'selected' : '' }}>{{ $kelas->nama_kelas }}</option>
                 @endforeach
+            </select>
+        @elseif($tab == 'admin')
+            <select class="form-select filter-select" aria-label="Filter kelas" disabled>
+                <option>Semua Kelas</option>
             </select>
         @endif
         <select name="status" class="form-select filter-select" onchange="this.form.submit()">
@@ -331,7 +416,7 @@
                                 <td class="col-center cell-qr">
                                     <div class="action-group">
                                         <a href="{{ url('/admin/santri/'.$item->id.'/qr') }}" class="btn-icon btn-qr" target="_blank" title="Lihat QR" aria-label="Lihat QR">
-                                            <i class="fa-solid fa-qrcode"></i>
+                                            <span class="qr-code-icon"><i class="fa-solid fa-qrcode"></i><i class="fa-solid fa-eye qr-eye"></i></span>
                                         </a>
                                         <a href="{{ url('/admin/santri/'.$item->id.'/qr') }}" class="btn-icon btn-print" target="_blank" title="Cetak QR" aria-label="Cetak QR">
                                             <i class="fa-solid fa-print"></i>
@@ -360,6 +445,16 @@
                 </tbody>
             </table>
         </div>
+        @if($tab == 'santri')
+            <div class="visual-pagination" aria-hidden="true">
+                <span><i class="fa-solid fa-chevron-left"></i></span>
+                <span class="current">1</span>
+                <span>2</span>
+                <span class="ellipsis">...</span>
+                <span>7</span>
+                <span><i class="fa-solid fa-chevron-right"></i></span>
+            </div>
+        @endif
     </div>
     </div><!-- /user-shell -->
 </div>
