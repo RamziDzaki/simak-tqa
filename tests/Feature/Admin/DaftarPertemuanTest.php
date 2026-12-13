@@ -76,7 +76,10 @@ class DaftarPertemuanTest extends TestCase
             ->assertSee('31 Mei 2026')
             ->assertSee('2 Jun 2026')
             ->assertSeeInOrder(['Jumlah Pertemuan', '3', 'Sisa Pertemuan', '2'])
-            ->assertDontSee('Detail');
+            ->assertSee('class="tab-item active" aria-current="page">Daftar Pertemuan (3)</span>', false)
+            ->assertSee('Detail')
+            ->assertSee('title="Rute detail pertemuan belum tersedia"', false)
+            ->assertSee('disabled', false);
     }
 
     public function test_tombol_detail_tidak_tampil_saat_belum_ada_pertemuan(): void
@@ -117,7 +120,11 @@ class DaftarPertemuanTest extends TestCase
         $this->actingAs($admin)
             ->get('/admin/jadwal/'.$kelas->id.'/atur')
             ->assertOk()
+            ->assertSee('class="tab-item aktif"', false)
+            ->assertSee('Pengaturan Jadwal')
             ->assertSee('Generate Jadwal')
-            ->assertDontSee('Simpan Jadwal');
+            ->assertSee('Simpan Jadwal')
+            ->assertSee('Fitur Simpan Jadwal terpisah belum tersedia', false)
+            ->assertSee('disabled', false);
     }
 }
