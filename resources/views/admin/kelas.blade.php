@@ -204,6 +204,11 @@
     .table th:nth-child(5) { width: 17%; }
     .table th:nth-child(6) { width: 13%; }
     .table th:nth-child(7) { width: 17%; }
+    .table.ruangan-table th:nth-child(1) { width: 10%; }
+    .table.ruangan-table th:nth-child(2) { width: 27%; }
+    .table.ruangan-table th:nth-child(3) { width: 28%; }
+    .table.ruangan-table th:nth-child(4) { width: 20%; }
+    .table.ruangan-table th:nth-child(5) { width: 15%; }
     .room-name { display: block; color: #111; font-weight: 600; }
     .room-type { display: block; margin-top: 2px; color: #111; font-size: 11px; font-style: italic; }
 
@@ -372,6 +377,10 @@
     }
 </style>
 
+@php
+    $activeTab = request()->query('tab') === 'ruangan' ? 'ruangan' : 'kelas';
+@endphp
+
 <div class="kelas-page">
     <!-- Header -->
     <div class="page-header">
@@ -389,11 +398,11 @@
 
     <!-- Tabs -->
     <div class="tabs">
-        <a href="{{ url('/admin/kelas') }}" class="tab-btn active">
+        <a href="{{ url('/admin/kelas') }}" class="tab-btn {{ $activeTab === 'kelas' ? 'active' : 'inactive' }}">
             <i class="fa-solid fa-users"></i> Kelas
         </a>
 
-        <a href="{{ url('/admin/ruangan') }}" class="tab-btn inactive">
+        <a href="{{ url('/admin/kelas?tab=ruangan') }}" class="tab-btn {{ $activeTab === 'ruangan' ? 'active' : 'inactive' }}">
             <i class="fa-solid fa-building"></i> Ruangan
         </a>
     </div>
@@ -413,105 +422,174 @@
             class="btn-tambah"
             type="button"
             data-bs-toggle="modal"
-            data-bs-target="#tambahKelasModal"
+            data-bs-target="{{ $activeTab === 'ruangan' ? '#tambahRuanganModal' : '#tambahKelasModal' }}"
         >
-            <i class="fa-solid fa-plus me-1"></i> Tambah kelas
+            <i class="fa-solid fa-plus me-1"></i> Tambah {{ $activeTab === 'ruangan' ? 'Ruangan' : 'kelas' }}
         </button>
     </div>
 
-    <!-- Tabel Kelas -->
+    <!-- Tabel Kelas atau Ruangan -->
     <div class="table-container">
         <div class="table-responsive">
-            <table class="table table-hover" id="tabelKelas">
+            <table class="table table-hover {{ $activeTab === 'ruangan' ? 'ruangan-table' : '' }}" id="tabel{{ ucfirst($activeTab) }}">
                 <thead>
-                    <tr>
-                        <th>NO</th>
-                        <th>Nama kelas</th>
-                        <th>Ruangan</th>
-                        <th>Kapasitas</th>
-                        <th>Jumlah Santri</th>
-                        <th>Status</th>
-                        <th>Aksi</th>
-                    </tr>
+                    @if($activeTab === 'ruangan')
+                        <tr>
+                            <th>NO</th>
+                            <th>Nama Ruangan</th>
+                            <th>Keterangan</th>
+                            <th>Status</th>
+                            <th>Aksi</th>
+                        </tr>
+                    @else
+                        <tr>
+                            <th>NO</th>
+                            <th>Nama kelas</th>
+                            <th>Ruangan</th>
+                            <th>Kapasitas</th>
+                            <th>Jumlah Santri</th>
+                            <th>Status</th>
+                            <th>Aksi</th>
+                        </tr>
+                    @endif
                 </thead>
 
                 <tbody>
-                    @forelse($kelas as $index => $item)
-                        <tr class="baris-kelas">
-                            <td>{{ $index + 1 }}</td>
-
-                            <td class="fw-semibold">
-                                {{ $item->nama_kelas }}
-                            </td>
-
-                            <td>
-                                <span class="room-name">{{ $item->ruangan ?: '-' }}</span>
-                                <small class="room-type">(Dalam Masjid)</small>
-                            </td>
-
-                            <td>{{ $item->kapasitas }}</td>
-
-                            <td>{{ $item->jumlah_santri ?? 0 }}</td>
-
-                            <td>
-                                @if($item->status == 'Tersedia')
-                                    <span class="badge-tersedia">
+                    @if($activeTab === 'ruangan')
+                        @forelse($ruangans as $index => $item)
+                            <tr class="baris-ruangan">
+                                <td>{{ $index + 1 }}</td>
+                                <td class="fw-semibold">{{ $item->nama_ruangan }}</td>
+                                <td>{{ $item->keterangan ?: '-' }}</td>
+                                <td>
+                                    <span class="{{ $item->status === 'Tersedia' ? 'badge-tersedia' : 'badge-tidak' }}">
                                         {{ $item->status }}
                                     </span>
-                                @else
-                                    <span class="badge-tidak">
-                                        {{ $item->status }}
-                                    </span>
-                                @endif
-                            </td>
-
-                            <td>
-                                <div class="d-flex justify-content-center gap-2">
-                                    <a
-                                        href="{{ url('/admin/kelas/'.$item->id.'/edit') }}"
-                                        class="btn-icon btn-edit"
-                                        title="Edit kelas"
-                                    >
-                                        <i class="fa-solid fa-pencil"></i>
-                                    </a>
-
-                                    <form
-                                        action="{{ url('/admin/kelas/'.$item->id) }}"
-                                        method="POST"
-                                        onsubmit="return confirm('Yakin ingin menghapus kelas ini?')"
-                                    >
-                                        @csrf
-                                        @method('DELETE')
-
-                                        <button
-                                            type="submit"
-                                            class="btn-icon btn-delete"
-                                            title="Hapus kelas"
+                                </td>
+                                <td>
+                                    <div class="d-flex justify-content-center gap-2">
+                                        <a
+                                            href="{{ url('/admin/ruangan/'.$item->id.'/edit') }}"
+                                            class="btn-icon btn-edit"
+                                            title="Edit ruangan"
+                                            aria-label="Edit ruangan"
                                         >
-                                            <i class="fa-solid fa-trash"></i>
-                                        </button>
-                                    </form>
-                                </div>
-                            </td>
-                        </tr>
-                    @empty
-                        <tr>
-                            <td colspan="7" class="empty-state text-center">
-                                <i class="fa-solid fa-folder-open"></i>
-                                <strong>Belum ada data kelas</strong>
-                                <div class="mt-1">
-                                    Silakan tambahkan kelas terlebih dahulu.
-                                </div>
-                            </td>
-                        </tr>
-                    @endforelse
+                                            <i class="fa-solid fa-pencil"></i>
+                                        </a>
 
-                    <tr id="hasilPencarianKosong" style="display:none;">
-                        <td colspan="7" class="text-center text-muted py-4">
-                            <i class="fa-solid fa-magnifying-glass me-2"></i>
-                            Kelas yang kamu cari tidak ditemukan.
-                        </td>
-                    </tr>
+                                        <form
+                                            action="{{ url('/admin/ruangan/'.$item->id) }}"
+                                            method="POST"
+                                            onsubmit="return confirm('Yakin ingin menghapus ruangan ini?')"
+                                        >
+                                            @csrf
+                                            @method('DELETE')
+
+                                            <button
+                                                type="submit"
+                                                class="btn-icon btn-delete"
+                                                title="Hapus ruangan"
+                                                aria-label="Hapus ruangan"
+                                            >
+                                                <i class="fa-solid fa-trash"></i>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="5" class="empty-state text-center">
+                                    <i class="fa-solid fa-folder-open"></i>
+                                    <strong>Belum ada data ruangan</strong>
+                                </td>
+                            </tr>
+                        @endforelse
+
+                        <tr id="hasilPencarianKosong" style="display:none;">
+                            <td colspan="5" class="text-center text-muted py-4">
+                                <i class="fa-solid fa-magnifying-glass me-2"></i>
+                                Ruangan yang kamu cari tidak ditemukan.
+                            </td>
+                        </tr>
+                    @else
+                        @forelse($kelas as $index => $item)
+                            <tr class="baris-kelas">
+                                <td>{{ $index + 1 }}</td>
+
+                                <td class="fw-semibold">
+                                    {{ $item->nama_kelas }}
+                                </td>
+
+                                <td>
+                                    <span class="room-name">{{ $item->ruangan ?: '-' }}</span>
+                                    <small class="room-type">(Dalam Masjid)</small>
+                                </td>
+
+                                <td>{{ $item->kapasitas }}</td>
+
+                                <td>{{ $item->jumlah_santri ?? 0 }}</td>
+
+                                <td>
+                                    @if($item->status == 'Tersedia')
+                                        <span class="badge-tersedia">
+                                            {{ $item->status }}
+                                        </span>
+                                    @else
+                                        <span class="badge-tidak">
+                                            {{ $item->status }}
+                                        </span>
+                                    @endif
+                                </td>
+
+                                <td>
+                                    <div class="d-flex justify-content-center gap-2">
+                                        <a
+                                            href="{{ url('/admin/kelas/'.$item->id.'/edit') }}"
+                                            class="btn-icon btn-edit"
+                                            title="Edit kelas"
+                                        >
+                                            <i class="fa-solid fa-pencil"></i>
+                                        </a>
+
+                                        <form
+                                            action="{{ url('/admin/kelas/'.$item->id) }}"
+                                            method="POST"
+                                            onsubmit="return confirm('Yakin ingin menghapus kelas ini?')"
+                                        >
+                                            @csrf
+                                            @method('DELETE')
+
+                                            <button
+                                                type="submit"
+                                                class="btn-icon btn-delete"
+                                                title="Hapus kelas"
+                                            >
+                                                <i class="fa-solid fa-trash"></i>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="7" class="empty-state text-center">
+                                    <i class="fa-solid fa-folder-open"></i>
+                                    <strong>Belum ada data kelas</strong>
+                                    <div class="mt-1">
+                                        Silakan tambahkan kelas terlebih dahulu.
+                                    </div>
+                                </td>
+                            </tr>
+                        @endforelse
+
+                        <tr id="hasilPencarianKosong" style="display:none;">
+                            <td colspan="7" class="text-center text-muted py-4">
+                                <i class="fa-solid fa-magnifying-glass me-2"></i>
+                                Kelas yang kamu cari tidak ditemukan.
+                            </td>
+                        </tr>
+                    @endif
                 </tbody>
             </table>
         </div>
@@ -634,12 +712,91 @@
     </div>
 </div>
 
+<!-- Modal Tambah Ruangan -->
+@if($activeTab === 'ruangan')
+    <div
+        class="modal fade"
+        id="tambahRuanganModal"
+        tabindex="-1"
+        aria-labelledby="judulTambahRuangan"
+        aria-hidden="true"
+    >
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="judulTambahRuangan">
+                        <i class="fa-solid fa-circle-plus me-2"></i>
+                        Tambah Ruangan
+                    </h5>
+                    <button
+                        type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                        aria-label="Tutup"
+                    ></button>
+                </div>
+
+                <form action="{{ url('/admin/ruangan') }}" method="POST">
+                    @csrf
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label class="form-label" for="nama_ruangan">Nama Ruangan</label>
+                            <input
+                                type="text"
+                                id="nama_ruangan"
+                                name="nama_ruangan"
+                                class="form-control"
+                                required
+                            >
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" for="keterangan">Keterangan</label>
+                            <input
+                                type="text"
+                                id="keterangan"
+                                name="keterangan"
+                                class="form-control"
+                            >
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" for="status_ruangan">Status</label>
+                            <select
+                                id="status_ruangan"
+                                name="status"
+                                class="form-select"
+                                required
+                            >
+                                <option value="Tersedia">Tersedia</option>
+                                <option value="Tidak Tersedia">Tidak Tersedia</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button
+                            type="button"
+                            class="btn btn-secondary"
+                            data-bs-dismiss="modal"
+                        >
+                            Batal
+                        </button>
+                        <button type="submit" class="btn-simpan">
+                            <i class="fa-solid fa-floppy-disk me-1"></i>
+                            Simpan Ruangan
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+@endif
+
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 
-    // Pencarian kelas
+    // Pencarian kelas atau ruangan
     const searchInput = document.getElementById('searchKelas');
-    const rows = document.querySelectorAll('.baris-kelas');
+    const rows = document.querySelectorAll('.baris-{{ $activeTab }}');
     const emptySearch = document.getElementById('hasilPencarianKosong');
 
     if (searchInput) {
@@ -667,7 +824,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // Buka kembali modal jika validasi gagal
     @if($errors->any())
-        const modalElement = document.getElementById('tambahKelasModal');
+        const modalElement = document.getElementById('{{ $activeTab === 'ruangan' ? 'tambahRuanganModal' : 'tambahKelasModal' }}');
 
         if (modalElement && window.bootstrap) {
             const modal = new bootstrap.Modal(modalElement);
