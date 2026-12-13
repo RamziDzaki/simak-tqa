@@ -5,15 +5,16 @@ namespace Tests\Feature\Ui;
 use Tests\TestCase;
 
 /**
- * P2-3: Lupa Password dan tautan mati (href="#") tidak ditampilkan.
+ * P2-3: Lupa Password tampil sebagai tautan aktif dan tidak ada tautan mati (href="#").
  */
 class DeadLinkTest extends TestCase
 {
-    public function test_login_tidak_menampilkan_lupa_password_atau_tautan_mati(): void
+    public function test_login_menampilkan_tautan_lupa_password_yang_aktif(): void
     {
         $this->get('/login')
             ->assertOk()
-            ->assertDontSee('Lupa Password')
+            ->assertSee('Lupa Password')
+            ->assertSee(route('password.request'))
             ->assertDontSee('href="#"', false);
     }
 

@@ -9,6 +9,7 @@ use App\Http\Controllers\JadwalController;
 use App\Http\Controllers\RuanganController;
 use App\Http\Controllers\AbsensiGuruController;
 use App\Http\Controllers\GoogleAuthController;
+use App\Http\Controllers\PasswordResetController;
 use App\Models\Jadwal;
 use Carbon\Carbon;
 
@@ -26,6 +27,16 @@ Route::get('/auth/google', [GoogleAuthController::class, 'redirect'])->name('goo
 Route::get('/auth/google/callback', [GoogleAuthController::class, 'callback']);
 
 // Registrasi publik ditutup. Akun hanya dapat dibuat oleh admin melalui halaman manajemen user.
+
+// RUTE RESET PASSWORD (TANPA LOGIN)
+Route::get('/forgot-password', [PasswordResetController::class, 'showRequestForm'])->name('password.request');
+Route::post('/forgot-password', [PasswordResetController::class, 'sendResetLink'])
+    ->middleware('throttle:6,1')
+    ->name('password.email');
+Route::get('/reset-password/{token}', [PasswordResetController::class, 'showResetForm'])->name('password.reset');
+Route::post('/reset-password', [PasswordResetController::class, 'resetPassword'])
+    ->middleware('throttle:6,1')
+    ->name('password.store');
 
 // RUTE ABSENSI SANTRI (TANPA LOGIN) — dibatasi 30 request per menit
 Route::middleware('throttle:30,1')->group(function () {

@@ -477,6 +477,10 @@
                         </div>
                     </div>
 
+                    <div class="lupa">
+                        <a href="{{ route('password.request') }}">Lupa Password?</a>
+                    </div>
+
                     <div class="aksi">
                         <button type="submit" class="btn btn-login">
                             Login
