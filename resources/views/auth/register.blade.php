@@ -2,32 +2,109 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Daftar - SIMAK TQA</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        body { font-family: 'Poppins', sans-serif; margin: 0; padding: 0; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #ffffff;
+            overflow-x: hidden;
+        }
+
         .bg-image {
-            background-image: url('https://images.unsplash.com/photo-1584551246679-0daf3d275d0f?q=80&w=1000&auto=format&fit=crop'); /* Placeholder gambar masjid */
+            background-image: url('{{ asset('images/masjid.webp') }}');
             background-size: cover;
-            background-position: center;
+            background-position: center bottom;
             min-height: 100vh;
             position: relative;
         }
-        .bg-overlay { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(255,255,255,0.2); }
-        .login-container { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 40px; }
-        .login-form { width: 100%; max-width: 450px; }
-        .login-form h2 { color: #0b6b4f; font-weight: 700; font-size: 2.2rem; margin-bottom: 10px; }
-        .login-form .subtitle { font-size: 1rem; color: #333; font-weight: 500; margin-bottom: 30px; line-height: 1.5; }
-        .form-label { font-weight: 500; color: #0b6b4f; }
-        .input-group-text { background-color: #fff; border-right: none; color: #555; }
-        .form-control { border-left: none; padding-left: 0; }
-        .form-control:focus { box-shadow: none; border-color: #ced4da; }
-        .input-group:focus-within { box-shadow: 0 0 0 0.25rem rgba(11, 107, 79, 0.25); border-radius: 0.375rem; }
-        .btn-daftar { background-color: #0b6b4f; color: white; font-weight: 600; padding: 12px; border-radius: 8px; border: none; transition: 0.3s; }
-        .btn-daftar:hover { background-color: #08523c; color: white; }
-        .footer-text { font-size: 0.9rem; text-align: center; margin-top: 20px; }
+
+        .bg-overlay {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .login-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            background-color: #ffffff;
+        }
+
+        .login-form {
+            width: 100%;
+            max-width: 450px;
+        }
+
+        .login-form h2 {
+            color: #0b6b4f;
+            font-weight: 700;
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+
+        .login-form .subtitle {
+            font-size: 1rem;
+            color: #333;
+            font-weight: 500;
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+
+        .form-label {
+            font-weight: 500;
+            color: #0b6b4f;
+        }
+
+        .input-group-text {
+            background-color: #fff;
+            border-right: none;
+            color: #555;
+        }
+
+        .form-control {
+            border-left: none;
+            padding-left: 0;
+        }
+
+        .form-control:focus {
+            box-shadow: none;
+            border-color: #ced4da;
+        }
+
+        .input-group:focus-within {
+            box-shadow: 0 0 0 0.25rem rgba(11, 107, 79, 0.25);
+            border-radius: 0.375rem;
+        }
+
+        .btn-daftar {
+            background-color: #0b6b4f;
+            color: white;
+            font-weight: 600;
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+            transition: 0.3s;
+        }
+
+        .btn-daftar:hover {
+            background-color: #08523c;
+            color: white;
+        }
+
+        .footer-text {
+            font-size: 0.9rem;
+            text-align: center;
+            margin-top: 20px;
+        }
     </style>
 </head>
 <body>
@@ -53,7 +130,7 @@
 
                         <form action="{{ url('/register') }}" method="POST">
                             @csrf
-                            
+
                             <!-- Nama Lengkap -->
                             <div class="mb-3">
                                 <label class="form-label">Nama Lengkap</label>

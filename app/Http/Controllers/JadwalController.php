@@ -17,7 +17,7 @@ class JadwalController extends Controller
         $kelas = Kelas::all();
 
         foreach ($kelas as $k) {
-            $k->jumlah_pertemuan = Jadwal::where('kelas', $k->nama_kelas)->count();
+            $k->jumlah_pertemuan = Jadwal::whereRaw('LOWER(TRIM(kelas)) = ?', [strtolower(trim($k->nama_kelas))])->count();
         }
 
         return view('admin.jadwal', compact('kelas'));
@@ -26,7 +26,9 @@ class JadwalController extends Controller
     public function create($id)
     {
         $kelas = Kelas::findOrFail($id);
-        $jadwals = Jadwal::where('kelas', $kelas->nama_kelas)->get();
+        
+        $jadwals = Jadwal::whereRaw('LOWER(TRIM(kelas)) = ?', [strtolower(trim($kelas->nama_kelas))])->get();
+        
         $mapels = MataPelajaran::all();
         $gurus = User::where('role', 'guru')->get();
 
@@ -42,6 +44,9 @@ class JadwalController extends Controller
             'hari' => 'required|string',
             'waktu_mulai' => 'required',
             'waktu_selesai' => 'required|after:waktu_mulai',
+        ], [
+            'waktu_selesai.after' => 'Jam Selesai harus lebih besar dari Jam Mulai.',
+            'required' => 'Kolom :attribute wajib diisi.',
         ]);
 
         Jadwal::create([
@@ -53,7 +58,11 @@ class JadwalController extends Controller
             'waktu_selesai' => $request->waktu_selesai,
         ]);
 
-        $kelas = Kelas::where('nama_kelas', $request->kelas)->first();
+        $kelas = Kelas::whereRaw('LOWER(TRIM(nama_kelas)) = ?', [strtolower(trim($request->kelas))])->first();
+        
+        if (!$kelas) {
+            return back()->with('error', 'Gagal menyimpan: Nama kelas tidak dikenali sistem.');
+        }
 
         return redirect('/admin/jadwal/' . $kelas->id . '/atur')
             ->with('success', 'Jadwal berhasil ditambahkan!');
@@ -62,7 +71,6 @@ class JadwalController extends Controller
     public function edit($id)
     {
         $jadwal = Jadwal::findOrFail($id);
-
         return response()->json($jadwal);
     }
 
@@ -74,6 +82,9 @@ class JadwalController extends Controller
             'hari' => 'required|string',
             'waktu_mulai' => 'required',
             'waktu_selesai' => 'required|after:waktu_mulai',
+        ], [
+            'waktu_selesai.after' => 'Jam Selesai harus lebih besar dari Jam Mulai.',
+            'required' => 'Kolom :attribute wajib diisi.',
         ]);
 
         $jadwal = Jadwal::findOrFail($id);
@@ -92,7 +103,6 @@ class JadwalController extends Controller
     public function destroy($id)
     {
         Jadwal::findOrFail($id)->delete();
-
         return back()->with('success', 'Jadwal berhasil dihapus!');
     }
 
@@ -106,7 +116,7 @@ class JadwalController extends Controller
 
         $kelas = Kelas::findOrFail($id);
 
-        $jadwals = Jadwal::where('kelas', $kelas->nama_kelas)->get();
+        $jadwals = Jadwal::whereRaw('LOWER(TRIM(kelas)) = ?', [strtolower(trim($kelas->nama_kelas))])->get();
 
         if ($jadwals->isEmpty()) {
             return back()->with('error', 'Belum ada jadwal untuk kelas ini.');
@@ -159,7 +169,7 @@ class JadwalController extends Controller
     {
         $kelas = Kelas::findOrFail($id);
 
-        $jadwals = Jadwal::where('kelas', $kelas->nama_kelas)->get();
+        $jadwals = Jadwal::whereRaw('LOWER(TRIM(kelas)) = ?', [strtolower(trim($kelas->nama_kelas))])->get();
 
         $pertemuans = Pertemuan::whereIn('jadwal_id', $jadwals->pluck('id'))
             ->orderBy('tanggal', 'asc')
