@@ -45,7 +45,7 @@
     }
     .kelola-user-page .tab-btn i { font-size: .95em; }
     .kelola-user-page .tab-btn.active { background-color: #005c4b; color: #fff; }
-    .kelola-user-page .tab-btn.inactive { background-color: #cef0ea; color: #005c4b; }
+    .kelola-user-page .tab-btn.inactive { background-color: #dcfce7; color: #005c4b; }
     .kelola-user-page .tab-btn.inactive:hover { background-color: #b9e9e0; color: #005c4b; }
     .kelola-user-page .btn-tambah {
         flex: 0 0 24%; margin-left: clamp(6px, .8vw, 12px); height: var(--ku-tab-h);
@@ -332,7 +332,7 @@
         <input type="hidden" name="tab" value="{{ $tab }}">
         <div class="search-wrap">
             <button type="submit" class="search-submit" aria-label="Cari"><i class="fa-solid fa-magnifying-glass"></i></button>
-            <input type="text" name="q" value="{{ request('q') }}" class="form-control search-input" placeholder="Cari {{ $tab }}...">
+            <input type="text" name="q" value="{{ request('q') }}" class="form-control search-input" placeholder="{{ $tab == 'guru' ? 'Cari Santri...' : 'Cari '.$tab.'...' }}">
         </div>
         @if($tab == 'santri')
             <select name="kelas" class="form-select filter-select" onchange="this.form.submit()">
@@ -340,6 +340,10 @@
                 @foreach ($kelasList as $kelas)
                     <option value="{{ $kelas->nama_kelas }}" {{ request('kelas') == $kelas->nama_kelas ? 'selected' : '' }}>{{ $kelas->nama_kelas }}</option>
                 @endforeach
+            </select>
+        @elseif($tab == 'guru')
+            <select class="form-select filter-select" aria-label="Filter kelas" disabled>
+                <option>Semua Kelas</option>
             </select>
         @elseif($tab == 'admin')
             <select class="form-select filter-select" aria-label="Filter kelas" disabled>
@@ -445,7 +449,7 @@
                 </tbody>
             </table>
         </div>
-        @if($tab == 'santri')
+        @if($tab == 'santri' || $tab == 'guru')
             <div class="visual-pagination" aria-hidden="true">
                 <span><i class="fa-solid fa-chevron-left"></i></span>
                 <span class="current">1</span>
