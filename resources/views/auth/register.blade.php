@@ -140,7 +140,7 @@
         }
 
         .form-wrap h1 {
-            font-size: calc(36 * var(--u));
+            font-size: calc(40.4 * var(--u));
             line-height: 1.15;
             font-weight: 800;
             letter-spacing: calc(-0.4 * var(--u));
@@ -149,14 +149,14 @@
 
         .subtitle {
             margin-top: calc(14 * var(--u));
-            font-size: calc(14.5 * var(--u));
-            line-height: calc(22 * var(--u));
+            font-size: calc(16.2 * var(--u));
+            line-height: calc(24 * var(--u));
             font-weight: 600;
             color: var(--hijau);
         }
 
         form {
-            margin-top: calc(28 * var(--u));
+            margin-top: calc(54 * var(--u));
         }
 
         .form-group {
@@ -164,12 +164,12 @@
         }
 
         .form-group + .form-group {
-            margin-top: calc(16 * var(--u));
+            margin-top: calc(21 * var(--u));
         }
 
         .form-label {
             display: block;
-            font-size: calc(14 * var(--u));
+            font-size: calc(16 * var(--u));
             line-height: 1;
             font-weight: 600;
             color: var(--hijau);
@@ -179,9 +179,9 @@
         .field {
             display: flex;
             align-items: center;
-            gap: calc(14 * var(--u));
-            height: calc(56 * var(--u));
-            padding: 0 calc(16 * var(--u));
+            gap: calc(18 * var(--u));
+            height: calc(64 * var(--u));
+            padding: 0 calc(18 * var(--u));
             background: #fff;
             border: 1px solid var(--border-input);
             border-radius: calc(8 * var(--u));
@@ -195,9 +195,9 @@
 
         .field .icon {
             flex: 0 0 auto;
-            width: calc(24 * var(--u));
+            width: calc(28 * var(--u));
             text-align: center;
-            font-size: calc(21 * var(--u));
+            font-size: calc(25 * var(--u));
             color: var(--ikon);
         }
 
@@ -208,7 +208,7 @@
             outline: none;
             background: transparent;
             font-family: inherit;
-            font-size: calc(14 * var(--u));
+            font-size: calc(15 * var(--u));
             font-weight: 500;
             color: #1a1a1a;
         }
@@ -220,8 +220,8 @@
 
         .field .toggle {
             flex: 0 0 auto;
-            margin-left: calc(4 * var(--u));
-            font-size: calc(18 * var(--u));
+            margin-left: calc(6 * var(--u));
+            font-size: calc(20 * var(--u));
             line-height: 1;
             color: var(--ikon);
             cursor: pointer;
@@ -235,12 +235,39 @@
             color: var(--merah);
         }
 
+        .terms {
+            display: flex;
+            align-items: flex-start;
+            gap: calc(5 * var(--u));
+            margin-top: calc(6 * var(--u));
+            color: var(--teks-abu);
+            font-size: calc(9 * var(--u));
+            font-weight: 400;
+            line-height: 1.4;
+        }
+
+        .terms input {
+            flex: 0 0 auto;
+            width: calc(18 * var(--u));
+            height: calc(18 * var(--u));
+            margin: 0;
+            accent-color: var(--hijau);
+        }
+
+        .terms label {
+            cursor: pointer;
+        }
+
+        .terms-link {
+            color: var(--biru);
+        }
+
         .btn-daftar {
             display: block;
-            width: calc(371 * var(--u));
+            width: 100%;
             max-width: 100%;
-            height: calc(50 * var(--u));
-            margin: calc(22 * var(--u)) auto 0;
+            height: calc(52 * var(--u));
+            margin: calc(25 * var(--u)) auto 0;
             border: 0;
             border-radius: calc(3 * var(--u));
             background: var(--hijau);
@@ -258,7 +285,7 @@
         }
 
         .login-link {
-            margin-top: calc(16 * var(--u));
+            margin-top: calc(12 * var(--u));
             font-size: calc(13.5 * var(--u));
             font-weight: 400;
             line-height: 1.3;
@@ -274,23 +301,6 @@
 
         .login-link a:hover {
             text-decoration: underline;
-        }
-
-        .footer-text {
-            margin-top: auto;
-            padding-top: calc(24 * var(--u));
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: calc(8 * var(--u));
-            font-size: calc(10 * var(--u));
-            font-weight: 500;
-            line-height: 1;
-            color: var(--teks-abu);
-        }
-
-        .footer-text i {
-            font-size: calc(13 * var(--u));
         }
 
         /* =========================
@@ -358,10 +368,21 @@
                 font-size: 0.75rem;
             }
 
+            .terms {
+                gap: 0.3rem;
+                margin-top: 0.4rem;
+                font-size: 0.62rem;
+            }
+
+            .terms input {
+                width: 1rem;
+                height: 1rem;
+            }
+
             .btn-daftar {
                 width: 100%;
                 height: 2.9rem;
-                margin-top: 1.2rem;
+                margin-top: 1rem;
                 font-size: 1rem;
             }
 
@@ -370,9 +391,6 @@
                 margin-top: 0.9rem;
             }
 
-            .footer-text {
-                margin-top: calc(46 * var(--u));
-            }
         }
     </style>
 </head>
@@ -525,7 +543,7 @@
                                 type="password"
                                 name="password_confirmation"
                                 id="password_confirmation"
-                                placeholder="Ulangi Password..."
+                                placeholder="Masukkan Password..."
                                 autocomplete="new-password"
                                 required
                             >
@@ -543,6 +561,14 @@
                         @enderror
                     </div>
 
+                    <div class="terms">
+                        <input type="checkbox" id="terms" name="terms" required>
+                        <label for="terms">
+                            Saya setuju dengan <span class="terms-link">Syarat &amp; Ketentuan</span> dan
+                            <span class="terms-link">Kebijakan Privasi</span>
+                        </label>
+                    </div>
+
                     <button type="submit" class="btn-daftar">
                         Daftar
                     </button>
@@ -551,11 +577,6 @@
                 <p class="login-link">
                     Sudah punya Akun? <a href="{{ route('login') }}">Login</a>
                 </p>
-
-                <div class="footer-text">
-                    <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
-                    Akun Anda aman bersama Kami
-                </div>
 
             </div>
         </div>
