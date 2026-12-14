@@ -20,7 +20,8 @@ class GoogleAuthController extends Controller
         } catch (\Exception $e) {
             logger()->error('Google login: ' . get_class($e) . ' - ' . $e->getMessage());   
             
-            return redirect('/login')->withErrors(['email' => 'Login Google gagal, silakan coba lagi.']);
+            // BARIS INI KITA UBAH SEMENTARA UNTUK MELIHAT ERROR ASLINYA
+            return response('ERROR ASLI: ' . get_class($e) . ' | PESAN: ' . $e->getMessage());
         }
 
         $user = User::where('email', $google->getEmail())->first();
