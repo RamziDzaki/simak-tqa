@@ -394,11 +394,11 @@
                     </div>
                     <div class="form-field">
                         <label for="jam_mulai">Jam Mulai</label>
-                        <input type="time" id="jam_mulai" class="form-control" disabled title="Jam diatur pada form Tambah/Edit Jadwal.">
+                        <input type="time" id="jam_mulai" class="form-control">
                     </div>
                     <div class="form-field">
                         <label for="jam_selesai">Jam Selesai</label>
-                        <input type="time" id="jam_selesai" class="form-control" disabled title="Jam diatur pada form Tambah/Edit Jadwal.">
+                        <input type="time" id="jam_selesai" class="form-control">
                     </div>
                 </div>
                 <div class="generate-controls">
@@ -617,4 +617,12 @@ document.addEventListener("DOMContentLoaded", function() {
 });
 </script>
 </div>
+<script>
+    ['mulai', 'selesai'].forEach(function (jenis) {
+        document.getElementById('jam_' + jenis).addEventListener('input', function () {
+            const tujuan = document.querySelector('input[name="waktu_' + jenis + '"]:not([id])');
+            if (tujuan) tujuan.value = this.value;
+        });
+    });
+</script>
 @endsection

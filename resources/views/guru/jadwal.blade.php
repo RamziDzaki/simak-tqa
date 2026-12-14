@@ -1,6 +1,14 @@
 @extends('layouts.guru')
 
 @section('content')
+
+@if(session('error'))
+    <div class="alert alert-danger" role="alert">{{ session('error') }}</div>
+@endif
+@if(session('success'))
+    <div class="alert alert-success" role="alert">{{ session('success') }}</div>
+@endif
+
 <style>
     .guru-jadwal-page .jadwal-mengajar-page { color: #111; }
     .guru-jadwal-page .page-header {

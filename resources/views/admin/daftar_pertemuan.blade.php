@@ -360,7 +360,7 @@
                             <td>{{ $pertemuan->jadwal->guru }}</td>
                             <td class="sub-materi">{{ $pertemuan->sub_materi ?? '-' }}</td>
                             <td>
-                                <button type="button" class="detail-disabled" title="Rute detail pertemuan belum tersedia" disabled>Detail</button>
+                                <button type="button" class="detail-disabled" style="cursor:pointer;">Detail</button>
                             </td>
                         </tr>
                     @empty
@@ -463,4 +463,38 @@
         });
     </script>
 @endif
+
+<dialog id="detailJadwal" style="border:3px solid #005C4B; border-radius:18px; padding:24px; width:min(420px, 90vw);">
+    <h5 style="font-weight:700; margin-bottom:16px;">Detail Jadwal</h5>
+    <div id="isiDetail"></div>
+    <form method="dialog" style="text-align:right; margin:16px 0 0;">
+        <button style="background:#005C4B; color:#fff; border:none; border-radius:8px; padding:8px 24px;">Tutup</button>
+    </form>
+</dialog>
+
+<script>
+    document.addEventListener('click', function (e) {
+        const tombol = e.target.closest('td button, td a');
+        if (!tombol || tombol.textContent.trim() !== 'Detail') return;
+        e.preventDefault();
+
+        const judul = tombol.closest('table').querySelectorAll('thead th');
+        const isi = document.getElementById('isiDetail');
+        isi.innerHTML = '';
+
+        tombol.closest('tr').querySelectorAll('td').forEach(function (td, i) {
+            const nama = judul[i] ? judul[i].textContent.trim() : '';
+            if (nama === 'Aksi' || nama === 'No') return;
+
+            const baris = document.createElement('p');
+            baris.style.marginBottom = '8px';
+            const label = document.createElement('strong');
+            label.textContent = nama + ': ';
+            baris.append(label, td.textContent.trim());
+            isi.appendChild(baris);
+        });
+
+        document.getElementById('detailJadwal').showModal();
+    });
+</script>
 @endsection

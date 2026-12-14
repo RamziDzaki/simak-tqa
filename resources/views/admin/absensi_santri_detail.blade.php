@@ -338,7 +338,7 @@
                             <td>{{ $attendanceCounts['Izin'] }}</td>
                             <td>{{ $attendanceCounts['Sakit'] }}</td>
                             <td>{{ $attendanceCounts['Alpha'] }}</td>
-                            <td><button type="button" class="detail-disabled" disabled aria-disabled="true">Detail</button></td>
+                            <td><button type="button" class="detail-disabled" style="opacity:1; cursor:pointer;">Detail</button></td>
                         </tr>
                     @empty
                         <tr>
@@ -423,3 +423,37 @@
 </script>
 @endpush
 @endsection
+@push('scripts')
+<dialog id="detailSantri" style="border:3px solid #005C4B; border-radius:18px; padding:24px; width:min(380px, 90vw);">
+    <h5 style="font-weight:700; margin-bottom:16px;">Detail Absensi</h5>
+    <div id="isiSantri"></div>
+    <form method="dialog" style="text-align:right; margin:16px 0 0;">
+        <button style="background:#005C4B; color:#fff; border:none; border-radius:8px; padding:8px 24px;">Tutup</button>
+    </form>
+</dialog>
+
+<script>
+    document.getElementById('attendanceTable').addEventListener('click', function (e) {
+        const tombol = e.target.closest('td button');
+        if (!tombol) return;
+
+        const judul = this.querySelectorAll('thead th');
+        const isi = document.getElementById('isiSantri');
+        isi.replaceChildren();
+
+        tombol.closest('tr').querySelectorAll('td').forEach(function (td, i) {
+            const nama = judul[i].textContent.trim();
+            if (nama === 'No' || nama === 'Aksi') return;
+
+            const baris = document.createElement('p');
+            baris.style.marginBottom = '8px';
+            const label = document.createElement('strong');
+            label.textContent = nama + ': ';
+            baris.append(label, td.textContent.trim());
+            isi.appendChild(baris);
+        });
+
+        document.getElementById('detailSantri').showModal();
+    });
+</script>
+@endpush

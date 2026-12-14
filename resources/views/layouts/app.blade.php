@@ -302,12 +302,21 @@
                 <div class="date">{{ \Carbon\Carbon::now()->locale('id')->translatedFormat('l, d F Y') }}</div>
                 <div class="topbar-actions">
                     <i class="fa-regular fa-bell notification-icon" aria-label="Notifikasi"></i>
-                    <span class="topbar-profile-avatar" aria-hidden="true"><i class="fa-solid fa-user"></i></span>
-                    <span class="topbar-account">
-                        <strong>{{ Auth::user()->name }}</strong>
-                        <small>{{ Auth::user()->email }}</small>
-                    </span>
-                    <i class="fa-solid fa-chevron-down topbar-chevron" aria-hidden="true"></i>
+                                        <div class="dropdown">
+                        <button type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Menu akun" style="display:flex; align-items:center; gap:17px; padding:0; border:0; background:transparent; text-align:left; cursor:pointer;">
+                            <span class="topbar-profile-avatar" aria-hidden="true"><i class="fa-solid fa-user"></i></span>
+                            <span class="topbar-account">
+                                <strong>{{ Auth::user()->name }}</strong>
+                                <small>{{ Auth::user()->email }}</small>
+                            </span>
+                            <i class="fa-solid fa-chevron-down topbar-chevron" aria-hidden="true"></i>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li>
+                                <button type="button" class="dropdown-item" data-bs-toggle="modal" data-bs-target="#logoutModal">Logout</button>
+                            </li>
+                        </ul>
+                    </div>
                 </div>
             </header>
             <section class="content-area">

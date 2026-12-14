@@ -35,7 +35,7 @@
         .topbar { background-color: #9e9e9e; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #888; }
         .content-area { padding: 30px; flex: 1; }
 
-        .guru-shell-page { min-height: 100vh; background: #f4f7f6; }
+        .guru-shell-page { min-height: 100vh; background: #b7b7b7; }
         .guru-shell-page .sidebar {
             width: 268px;
             background: #005C4B;

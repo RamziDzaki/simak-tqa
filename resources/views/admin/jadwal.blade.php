@@ -125,7 +125,14 @@
 </style>
 
 <div class="jadwal-admin-page">
-<div class="page-header">
+@if(session('error'))
+    <div class="alert alert-danger" role="alert">{{ session('error') }}</div>
+@endif
+@if(session('success'))
+    <div class="alert alert-success" role="alert">{{ session('success') }}</div>
+@endif
+
+    <div class="page-header">
     <div class="icon-box"><i class="fa-regular fa-calendar-check"></i></div>
     <div>
         <h2>Kelola Jadwal</h2>
