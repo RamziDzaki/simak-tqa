@@ -12,6 +12,72 @@
         request()->is('guru/nilai*') => 'nilai',
         default => '',
     };
+
+    // Data Notifikasi Guru
+    $notifList = [];
+    $namaGuru = Auth::user()->name ?? 'Guru';
+
+    try {
+        $hariIni = \Carbon\Carbon::now()->locale('id')->translatedFormat('l');
+        $jadwalQuery = \App\Models\Jadwal::whereRaw('LOWER(hari) = ?', [strtolower($hariIni)]);
+
+        if (\Illuminate\Support\Facades\Schema::hasColumn('jadwals', 'guru_id')) {
+            $jadwalQuery->where(function ($q) use ($namaGuru) {
+                $q->where('guru_id', Auth::id())->orWhere('guru', $namaGuru);
+            });
+        } elseif (\Illuminate\Support\Facades\Schema::hasColumn('jadwals', 'guru')) {
+            $jadwalQuery->where('guru', $namaGuru);
+        }
+
+        $jadwalGuru = $jadwalQuery->get();
+
+        if ($jadwalGuru->count() > 0) {
+            $notifList[] = [
+                'id' => 'guru-jadwal-'.$namaGuru.'-'.date('Y-m-d'),
+                'icon' => 'fa-calendar-day',
+                'color' => '#005C4B',
+                'title' => 'Jadwal Mengajar Hari Ini ('.$hariIni.')',
+                'desc' => 'Anda memiliki '.$jadwalGuru->count().' jadwal mengajar hari ini.',
+                'url' => url('/guru/jadwal'),
+                'time' => 'Hari ini',
+            ];
+        } else {
+            $notifList[] = [
+                'id' => 'guru-jadwal-kosong-'.$namaGuru.'-'.date('Y-m-d'),
+                'icon' => 'fa-calendar-xmark',
+                'color' => '#6b7280',
+                'title' => 'Tidak ada jadwal mengajar hari ini',
+                'desc' => 'Belum ada jadwal untuk Anda pada hari '.$hariIni.'.',
+                'url' => url('/guru/jadwal'),
+                'time' => 'Hari ini',
+            ];
+        }
+    } catch (\Throwable $e) {}
+
+    if (session('success')) {
+        $notifList[] = [
+            'id' => 'guru-flash-success-'.md5(session('success')),
+            'icon' => 'fa-circle-check',
+            'color' => '#005C4B',
+            'title' => 'Berhasil',
+            'desc' => session('success'),
+            'url' => '#',
+            'time' => 'Baru saja',
+        ];
+    }
+    if (session('error') || session('akses_ditolak')) {
+        $msgErr = session('error') ?? session('akses_ditolak');
+        $notifList[] = [
+            'id' => 'guru-flash-error-'.md5($msgErr),
+            'icon' => 'fa-circle-exclamation',
+            'color' => '#dc2626',
+            'title' => 'Peringatan',
+            'desc' => $msgErr,
+            'url' => '#',
+            'time' => 'Baru saja',
+        ];
+    }
+    $notifList = array_slice($notifList, 0, 6);
 @endphp
 <!DOCTYPE html>
 <html lang="id">
@@ -210,6 +276,94 @@
         #logoutModal .btn-ya { background: #005ce6; color: #fff; }
         body:has(#logoutModal.show) .sidebar .menu a.active { background: transparent; }
         body:has(#logoutModal.show) .sidebar .menu button[data-bs-target="#logoutModal"] { background: #22b99a; }
+
+        /* Notifikasi Guru */
+        .guru-notif-btn {
+            position: relative;
+            display: flex;
+            width: 38px;
+            height: 38px;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            border: 0;
+            border-radius: 50%;
+            background: transparent;
+            color: #111;
+            font-size: 21px;
+            cursor: pointer;
+        }
+        .guru-notif-btn:hover { background: rgba(0,0,0,.06); }
+        .guru-notif-badge {
+            position: absolute;
+            top: 2px;
+            right: 2px;
+            min-width: 18px;
+            height: 18px;
+            padding: 0 5px;
+            border-radius: 999px;
+            background: #dc2626;
+            color: #fff;
+            font-size: 11px;
+            font-weight: 700;
+            line-height: 18px;
+            text-align: center;
+        }
+        .guru-notif-menu {
+            width: min(350px, 92vw);
+            padding: 0;
+            border: 1.5px solid #005C4B;
+            border-radius: 14px;
+            box-shadow: 0 8px 24px rgba(0,0,0,.15);
+            overflow: hidden;
+            background: #fff;
+        }
+        .guru-notif-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 16px;
+            background: #005C4B;
+            color: #fff;
+            font-size: 14px;
+            font-weight: 700;
+        }
+        .guru-notif-clear {
+            border: 0;
+            background: rgba(255,255,255,.18);
+            color: #fff;
+            border-radius: 6px;
+            padding: 4px 10px;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .guru-notif-list { max-height: 320px; overflow-y: auto; }
+        .guru-notif-item {
+            display: flex;
+            gap: 12px;
+            padding: 12px 14px;
+            border-bottom: 1px solid #eee;
+            color: #111;
+            text-decoration: none;
+        }
+        .guru-notif-item:last-child { border-bottom: 0; }
+        .guru-notif-item:hover { background: #f4faf8; }
+        .guru-notif-item.is-read { opacity: .5; }
+        .guru-notif-icon {
+            display: flex;
+            width: 36px;
+            height: 36px;
+            flex: 0 0 36px;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-size: 16px;
+        }
+        .guru-notif-content { display: flex; flex-direction: column; min-width: 0; }
+        .guru-notif-title { font-size: 13px; font-weight: 700; }
+        .guru-notif-desc { font-size: 12px; color: #444; margin-top: 2px; line-height: 1.35; }
+        .guru-notif-time { font-size: 11px; color: #888; margin-top: 4px; }
     </style>
 </head>
 <body class="{{ $isScanAbsensi ? 'scan-absensi-page' : 'guru-shell-page'.($isGuruDashboard ? ' guru-dashboard-page' : '').($isGuruJadwal ? ' guru-jadwal-page' : '') }}">
@@ -266,7 +420,34 @@
             <div class="date fw-bold">{{ \Carbon\Carbon::now()->locale('id')->isoFormat('dddd, D MMMM Y') }}</div>
             @if($isScanAbsensi)
                 <div class="topbar-actions">
-                    <i class="fa-regular fa-bell topbar-bell"></i>
+                    <div class="dropdown">
+                        <button type="button" class="guru-notif-btn" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false" aria-label="Notifikasi">
+                            <i class="fa-regular fa-bell"></i>
+                            <span id="guruNotifBadge" class="guru-notif-badge" style="display:none;">0</span>
+                        </button>
+                        <div class="dropdown-menu dropdown-menu-end guru-notif-menu">
+                            <div class="guru-notif-header">
+                                <span>Notifikasi Guru</span>
+                                <button type="button" id="guruMarkAllRead" class="guru-notif-clear">Tandai dibaca</button>
+                            </div>
+                            <div class="guru-notif-list">
+                                @forelse ($notifList as $n)
+                                    <a href="{{ $n['url'] }}" class="guru-notif-item" data-notif-id="{{ $n['id'] }}">
+                                        <span class="guru-notif-icon" style="background: {{ $n['color'] }}18; color: {{ $n['color'] }};">
+                                            <i class="fa-solid {{ $n['icon'] }}"></i>
+                                        </span>
+                                        <span class="guru-notif-content">
+                                            <span class="guru-notif-title">{{ $n['title'] }}</span>
+                                            <span class="guru-notif-desc">{{ $n['desc'] }}</span>
+                                            <span class="guru-notif-time">{{ $n['time'] }}</span>
+                                        </span>
+                                    </a>
+                                @empty
+                                    <div style="padding:24px 16px;text-align:center;font-size:13px;color:#777;">Belum ada notifikasi.</div>
+                                @endforelse
+                            </div>
+                        </div>
+                    </div>
                     <div class="dropdown">
                         <button class="topbar-profile-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false">
                             <span class="topbar-avatar"><i class="fa-solid fa-user"></i></span>
@@ -285,7 +466,34 @@
                 </div>
             @elseif($isGuruShell)
                 <div class="topbar-actions">
-                    <i class="fa-regular fa-bell topbar-bell" aria-label="Notifikasi"></i>
+                    <div class="dropdown">
+                        <button type="button" class="guru-notif-btn" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false" aria-label="Notifikasi">
+                            <i class="fa-regular fa-bell"></i>
+                            <span id="guruNotifBadge" class="guru-notif-badge" style="display:none;">0</span>
+                        </button>
+                        <div class="dropdown-menu dropdown-menu-end guru-notif-menu">
+                            <div class="guru-notif-header">
+                                <span>Notifikasi Guru</span>
+                                <button type="button" id="guruMarkAllRead" class="guru-notif-clear">Tandai dibaca</button>
+                            </div>
+                            <div class="guru-notif-list">
+                                @forelse ($notifList as $n)
+                                    <a href="{{ $n['url'] }}" class="guru-notif-item" data-notif-id="{{ $n['id'] }}">
+                                        <span class="guru-notif-icon" style="background: {{ $n['color'] }}18; color: {{ $n['color'] }};">
+                                            <i class="fa-solid {{ $n['icon'] }}"></i>
+                                        </span>
+                                        <span class="guru-notif-content">
+                                            <span class="guru-notif-title">{{ $n['title'] }}</span>
+                                            <span class="guru-notif-desc">{{ $n['desc'] }}</span>
+                                            <span class="guru-notif-time">{{ $n['time'] }}</span>
+                                        </span>
+                                    </a>
+                                @empty
+                                    <div style="padding:24px 16px;text-align:center;font-size:13px;color:#777;">Belum ada notifikasi.</div>
+                                @endforelse
+                            </div>
+                        </div>
+                    </div>
                     <div class="dropdown">
                         <button class="topbar-profile-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false">
                             <span class="topbar-avatar"><i class="fa-solid fa-user"></i></span>
@@ -347,6 +555,57 @@
                 });
             }
         })();
+    </script>
+
+    <script>
+    (() => {
+        const STORAGE_KEY = 'tqa_guru_read_notifs_v1';
+        const badge = document.getElementById('guruNotifBadge');
+        const items = document.querySelectorAll('.guru-notif-item');
+        const markAllBtn = document.getElementById('guruMarkAllRead');
+        if (!badge) return;
+
+        function getReadIds() {
+            try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }
+            catch (e) { return []; }
+        }
+        function saveReadIds(ids) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(ids));
+        }
+        function refresh() {
+            const readIds = getReadIds();
+            let unread = 0;
+            items.forEach((el) => {
+                const id = el.getAttribute('data-notif-id');
+                if (readIds.includes(id)) el.classList.add('is-read');
+                else { el.classList.remove('is-read'); unread++; }
+            });
+            badge.textContent = unread > 9 ? '9+' : unread;
+            badge.style.display = unread > 0 ? 'block' : 'none';
+        }
+
+        items.forEach((el) => el.addEventListener('click', () => {
+            const id = el.getAttribute('data-notif-id');
+            const readIds = getReadIds();
+            if (!readIds.includes(id)) {
+                readIds.push(id);
+                saveReadIds(readIds);
+                refresh();
+            }
+        }));
+
+        if (markAllBtn) markAllBtn.addEventListener('click', () => {
+            const readIds = getReadIds();
+            items.forEach((el) => {
+                const id = el.getAttribute('data-notif-id');
+                if (id && !readIds.includes(id)) readIds.push(id);
+            });
+            saveReadIds(readIds);
+            refresh();
+        });
+
+        refresh();
+    })();
     </script>
 
     @include('partials.bfcache-reload')
