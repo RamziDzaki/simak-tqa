@@ -18,6 +18,8 @@ class GoogleAuthController extends Controller
         try {
             $google = Socialite::driver('google')->user();
         } catch (\Exception $e) {
+            logger()->error('Google login: ' . get_class($e) . ' - ' . $e->getMessage());   
+            
             return redirect('/login')->withErrors(['email' => 'Login Google gagal, silakan coba lagi.']);
         }
 
@@ -38,6 +40,6 @@ class GoogleAuthController extends Controller
 
         Auth::login($user, true);
 
-        return redirect()->intended($user->role === 'admin' ? '/admin/dashboard' : '/guru/dashboard'); // sesuaikan tujuan setelah login
+        return redirect()->intended($user->role === 'admin' ? '/admin/dashboard' : '/guru/dashboard');
     }
 }
