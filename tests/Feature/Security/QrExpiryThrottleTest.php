@@ -12,7 +12,8 @@ use Illuminate\Support\Str;
 use Tests\TestCase;
 
 /**
- * Nomor 4: route publik lama dinonaktifkan, dan endpoint scan guru dibatasi
+ * Absensi QR: QR pertemuan hanya berlaku sampai akhir tanggal pertemuan,
+ * route QR kartu santri tetap tertutup, dan endpoint scan guru dibatasi
  * 60 request per menit.
  */
 class QrExpiryThrottleTest extends TestCase
@@ -62,18 +63,39 @@ class QrExpiryThrottleTest extends TestCase
     }
 
     // ---------------------------------------------------------
-    // 1. Route QR pertemuan lama tidak bisa diakses, valid maupun expired
+    // 1. QR pertemuan: valid bisa dibuka, kedaluwarsa ditolak
     // ---------------------------------------------------------
 
-    public function test_route_qr_pertemuan_lama_tidak_bisa_diakses(): void
+    public function test_qr_pertemuan_valid_bisa_diakses(): void
     {
         $jadwal = $this->jadwal();
         $valid = $this->pertemuan($jadwal, now()->addHour());
-        $kedaluwarsa = $this->pertemuan($jadwal, now()->subMinute());
 
-        $this->get('/absensi/scan/'.$valid->qr_token)->assertNotFound();
-        $this->get('/absensi/scan/'.$kedaluwarsa->qr_token)->assertNotFound();
-        $this->post('/absensi/scan/'.$valid->qr_token)->assertNotFound();
+        $this->santri();
+
+        $this->get('/absensi/scan/'.$valid->qr_token)
+            ->assertOk()
+            ->assertSee('Absensi Santri')
+            ->assertSee('Ahmad Fadil');
+    }
+
+    public function test_qr_pertemuan_kedaluwarsa_ditolak(): void
+    {
+        $jadwal = $this->jadwal();
+        $kedaluwarsa = $this->pertemuan($jadwal, now()->subMinute());
+        $santri = $this->santri();
+
+        $this->get('/absensi/scan/'.$kedaluwarsa->qr_token)
+            ->assertOk()
+            ->assertSee('QR Code sudah kedaluwarsa');
+
+        $this->post('/absensi/scan/'.$kedaluwarsa->qr_token, [
+            'santri_id' => $santri->id,
+        ])
+            ->assertOk()
+            ->assertSee('QR Code sudah kedaluwarsa');
+
+        $this->assertDatabaseCount('absensi_santris', 0);
     }
 
     // ---------------------------------------------------------

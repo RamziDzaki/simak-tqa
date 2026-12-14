@@ -51,24 +51,26 @@ class HiddenSearchTest extends TestCase
             ->assertDontSee('Cari Ruangan...', false);
     }
 
-    public function test_kolom_pencarian_mati_tidak_tampil_di_halaman_guru(): void
+    public function test_pencarian_kelas_berfungsi_tampil_di_absensi_jadwal_dan_nilai(): void
     {
         $guru = $this->guru();
 
         $this->actingAs($guru)
             ->get('/guru/absensi')
             ->assertOk()
-            ->assertDontSee('Cari Kelas...', false);
+            ->assertSee('Cari Kelas...', false)
+            ->assertSee('data-kelas-card', false);
 
         $this->actingAs($guru)
             ->get('/guru/jadwal')
             ->assertOk()
-            ->assertDontSee('Cari Kelas...', false);
+            ->assertSee('Cari Kelas...', false);
 
         $this->actingAs($guru)
             ->get('/guru/nilai')
             ->assertOk()
-            ->assertDontSee('Cari Kelas...', false);
+            ->assertSee('Cari Kelas...', false)
+            ->assertSee('data-nilai-card', false);
     }
 
     public function test_pencarian_user_yang_berfungsi_tetap_ada(): void

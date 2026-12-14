@@ -357,14 +357,6 @@
             text-decoration: underline;
         }
 
-        .registration-notice {
-            margin-top: calc(7 * var(--u));
-            color: var(--teks-abu);
-            font-size: calc(10.5 * var(--u));
-            line-height: 1.35;
-            text-align: center;
-        }
-
         .footer-text {
             margin-top: auto;
             padding-top: calc(30 * var(--u));
@@ -421,11 +413,6 @@
             .daftar {
                 font-size: 0.85rem;
                 margin-top: 1rem;
-            }
-
-            .registration-notice {
-                margin-top: 0.4rem;
-                font-size: 0.72rem;
             }
 
             .footer-text {
@@ -570,10 +557,6 @@
                 <p class="daftar">
                     Belum punya Akun? <a href="{{ route('register') }}">Daftar sekarang</a>
                 </p>
-                <p class="registration-notice">
-                    Pembuatan akun hanya dapat dilakukan oleh Admin TQA. Silakan hubungi administrator.
-                </p>
-
                 <div class="footer-text">
                     <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
                     Akun Anda aman bersama Kami

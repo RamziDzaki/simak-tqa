@@ -540,6 +540,7 @@
       <form id="formEditJadwal" method="POST">
           @csrf
           @method('PUT')
+          <input type="hidden" name="kelas" id="edit_kelas" value="">
           <div class="modal-body">
               <div class="mb-3">
                   <label class="form-label">Mata Pelajaran</label>

@@ -2,19 +2,46 @@
 
 namespace Tests\Feature\Security;
 
+use App\Models\Jadwal;
+use App\Models\Pertemuan;
 use App\Models\Santri;
 use App\Models\User;
+use Carbon\Carbon;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Str;
 use Tests\TestCase;
 
 /**
- * Nomor 4: route scan publik lama dinonaktifkan.
- * QR santri hanya dipakai oleh guru melalui kamera in-app. Halaman QR di
- * admin tetap berfungsi dan bisa dicetak.
+ * Absensi QR: santri memindai QR pertemuan yang ditampilkan guru lalu
+ * memilih namanya (tanpa akun). QR kartu santri tetap hanya untuk kamera
+ * in-app guru, bukan endpoint publik.
  */
 class QrSantriTest extends TestCase
 {
     use RefreshDatabase;
+
+    private function jadwal(string $kelas = 'Mubtadi A'): Jadwal
+    {
+        return Jadwal::create([
+            'kelas' => $kelas,
+            'mata_pelajaran' => 'Tahsin',
+            'guru' => 'Guru Scan',
+            'hari' => 'Senin',
+            'waktu_mulai' => '08:00',
+            'waktu_selesai' => '09:00',
+        ]);
+    }
+
+    private function pertemuan(Jadwal $jadwal): Pertemuan
+    {
+        return Pertemuan::create([
+            'jadwal_id' => $jadwal->id,
+            'tanggal' => Carbon::now('Asia/Jakarta')->toDateString(),
+            'pertemuan_ke' => 1,
+            'qr_token' => Str::random(40),
+            'qr_token_expires_at' => Carbon::now('Asia/Jakarta')->endOfDay(),
+        ]);
+    }
 
     private function santri(string $qr = 'SANTRI-00001'): Santri
     {
@@ -35,13 +62,48 @@ class QrSantriTest extends TestCase
     }
 
     // ---------------------------------------------------------
-    // 1. Semua route scan publik lama tidak bisa diakses
+    // 1. QR pertemuan dipakai santri untuk absensi mandiri
     // ---------------------------------------------------------
 
-    public function test_route_scan_qr_pertemuan_publik_tidak_bisa_diakses(): void
+    public function test_santri_dapat_membuka_halaman_absensi_dari_qr_pertemuan(): void
     {
-        $this->get('/absensi/scan/token-apa-saja')->assertNotFound();
-        $this->post('/absensi/scan/token-apa-saja')->assertNotFound();
+        $jadwal = $this->jadwal();
+        $pertemuan = $this->pertemuan($jadwal);
+
+        $this->santri();
+
+        $this->get('/absensi/scan/'.$pertemuan->qr_token)
+            ->assertOk()
+            ->assertSee('Absensi Santri')
+            ->assertSee('Ahmad Fadil')
+            ->assertSee('Mubtadi A');
+    }
+
+    public function test_santri_dapat_mencatat_kehadiran_dari_qr_pertemuan(): void
+    {
+        $jadwal = $this->jadwal();
+        $pertemuan = $this->pertemuan($jadwal);
+        $santri = $this->santri();
+
+        $this->post('/absensi/scan/'.$pertemuan->qr_token, [
+            'santri_id' => $santri->id,
+        ])
+            ->assertOk()
+            ->assertSee('Absensi berhasil');
+
+        $this->assertDatabaseHas('absensi_santris', [
+            'pertemuan_id' => $pertemuan->id,
+            'santri_id' => $santri->id,
+            'status' => 'Hadir',
+            'keterangan' => 'Scan QR',
+        ]);
+    }
+
+    public function test_qr_pertemuan_tidak_dikenal_ditolak(): void
+    {
+        $this->get('/absensi/scan/token-apa-saja')
+            ->assertOk()
+            ->assertSee('QR Code pertemuan tidak dikenali.');
     }
 
     public function test_route_scan_qr_santri_publik_tidak_bisa_diakses(): void

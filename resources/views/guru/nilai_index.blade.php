@@ -2,61 +2,199 @@
 
 @section('content')
 <style>
-    .page-header { display: flex; align-items: center; gap: 15px; margin-bottom: 25px; }
-    .page-header .icon-box { background-color: #d1f0e5; color: #0b6b4f; width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; border-radius: 50%; font-size: 1.8rem; }
-    .page-header h2 { font-weight: 700; margin: 0; font-size: 1.8rem; }
-    .page-header p { margin: 0; color: #333; font-weight: 500; }
-
-    .search-box { position: relative; margin-bottom: 20px; }
-    .search-box i { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: #888; }
-    .search-box input { width: 100%; padding: 12px 12px 12px 40px; border-radius: 8px; border: 1px solid #ddd; outline: none; }
-
-    .jadwal-card { 
-        display: flex; 
-        justify-content: space-between; 
-        align-items: center; 
-        background: white; 
-        border-radius: 12px; 
-        padding: 20px; 
-        margin-bottom: 15px; 
-        box-shadow: 0 2px 4px rgba(0,0,0,0.05); 
-        border: 1px solid #e2e8f0;
-        text-decoration: none; 
-        color: inherit; 
-        transition: 0.3s;
+    .nilai-page { color: #111; }
+    .nilai-page .page-header {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin: 0 0 26px;
     }
-    .jadwal-card:hover { border-color: #0b6b4f; }
-    .jadwal-info { display: flex; align-items: center; gap: 20px; }
-    .jadwal-icon { background-color: #d1f0e5; color: #0b6b4f; width: 60px; height: 60px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; }
-    .jadwal-info h5 { margin: 0; font-weight: 700; color: #111; }
-    .jadwal-info p { margin: 0; font-size: 0.85rem; color: #555; }
+    .nilai-page .page-header .icon-box {
+        display: flex;
+        width: 64px;
+        height: 64px;
+        flex: 0 0 64px;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: #DCFCE7;
+        color: #005C4B;
+        font-size: 26px;
+    }
+    .nilai-page .page-header h2 {
+        margin: 0;
+        color: #111;
+        font-size: 30px;
+        font-weight: 800;
+        line-height: 1.2;
+    }
+    .nilai-page .page-header p {
+        margin: 2px 0 0;
+        color: #333;
+        font-size: 15px;
+        font-weight: 600;
+    }
+    .nilai-page .section-title {
+        margin: 0 0 14px;
+        color: #111;
+        font-size: 19px;
+        font-weight: 800;
+    }
+    .nilai-page .search-box {
+        position: relative;
+        margin: 0 0 20px;
+    }
+    .nilai-page .search-box i {
+        position: absolute;
+        left: 16px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #6b7280;
+        font-size: 16px;
+    }
+    .nilai-page .search-box input {
+        width: 100%;
+        height: 50px;
+        padding: 12px 16px 12px 44px;
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+        outline: none;
+        background: #fff;
+        color: #111;
+        font-size: 14px;
+    }
+    .nilai-page .search-box input:focus {
+        border-color: #005C4B;
+        box-shadow: 0 0 0 3px rgba(0, 92, 75, 0.12);
+    }
+    .nilai-page .jadwal-card {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        margin-bottom: 14px;
+        padding: 18px 22px;
+        border: 2px solid #BBE7CB;
+        border-radius: 16px;
+        background: #fff;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+        color: inherit;
+        text-decoration: none;
+        transition: 0.2s;
+    }
+    .nilai-page .jadwal-card:hover {
+        border-color: #005C4B;
+        box-shadow: 0 6px 16px rgba(0, 92, 75, 0.12);
+    }
+    .nilai-page .jadwal-info {
+        display: flex;
+        min-width: 0;
+        align-items: center;
+        gap: 18px;
+    }
+    .nilai-page .jadwal-icon {
+        display: flex;
+        width: 58px;
+        height: 58px;
+        flex: 0 0 58px;
+        align-items: center;
+        justify-content: center;
+        border-radius: 14px;
+        background: #DCFCE7;
+        color: #005C4B;
+        font-size: 24px;
+    }
+    .nilai-page .jadwal-info h5 {
+        margin: 0 0 5px;
+        color: #111;
+        font-size: 19px;
+        font-weight: 800;
+        text-transform: uppercase;
+    }
+    .nilai-page .jadwal-meta {
+        display: flex;
+        flex-direction: column;
+        gap: 1px;
+    }
+    .nilai-page .jadwal-meta span {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        color: #222;
+        font-size: 13.5px;
+        font-weight: 600;
+    }
+    .nilai-page .jadwal-meta i {
+        width: 14px;
+        color: #111;
+        font-size: 12.5px;
+        text-align: center;
+    }
+    .nilai-page .jadwal-arrow {
+        flex: 0 0 auto;
+        color: #111;
+        font-size: 27px;
+    }
+    @media (max-width: 640px) {
+        .nilai-page .jadwal-card { padding: 16px; gap: 12px; }
+        .nilai-page .jadwal-icon { width: 48px; height: 48px; flex-basis: 48px; font-size: 20px; }
+        .nilai-page .jadwal-info h5 { font-size: 16px; }
+        .nilai-page .jadwal-meta span { font-size: 12px; }
+        .nilai-page .jadwal-arrow { font-size: 21px; }
+    }
 </style>
 
-<div class="page-header">
-    <div class="icon-box"><i class="fa-solid fa-book"></i></div>
-    <div>
-        <h2>Kelola Nilai</h2>
-        <p>Input Nilai Santri disini...</p>
+<div class="nilai-page">
+    <div class="page-header">
+        <div class="icon-box"><i class="fa-solid fa-chalkboard-user" aria-hidden="true"></i></div>
+        <div>
+            <h2>Kelola Nilai</h2>
+            <p>Input Nilai Santri disini...</p>
+        </div>
     </div>
+
+    <h5 class="section-title">Kelas yang diampu</h5>
+
+    <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        <input type="search" id="nilaiKelasSearch" placeholder="Cari Kelas..." aria-label="Cari kelas">
+    </div>
+
+    @forelse ($jadwals as $j)
+        <a href="{{ url('/guru/nilai/'.$j->id.'/input') }}" class="jadwal-card" data-nilai-card>
+            <div class="jadwal-info">
+                <div class="jadwal-icon"><i class="fa-solid fa-door-closed" aria-hidden="true"></i></div>
+                <div>
+                    <h5>{{ $j->kelas }}</h5>
+                    <div class="jadwal-meta">
+                        <span><i class="fa-regular fa-calendar" aria-hidden="true"></i>{{ \Carbon\Carbon::parse($j->waktu_mulai)->format('H.i') }} - {{ \Carbon\Carbon::parse($j->waktu_selesai)->format('H.i') }}</span>
+                        <span><i class="fa-solid fa-book" aria-hidden="true"></i>{{ $j->mata_pelajaran }}</span>
+                        <span><i class="fa-solid fa-door-open" aria-hidden="true"></i>{{ $j->ruangan ?? 'R1 (Dalam Masjid)' }}</span>
+                    </div>
+                </div>
+            </div>
+            <i class="fa-solid fa-chevron-right jadwal-arrow" aria-hidden="true"></i>
+        </a>
+    @empty
+        <div class="alert alert-info">Belum ada jadwal mengajar.</div>
+    @endforelse
 </div>
 
-<h5 class="fw-bold mb-3">Kelas yang diampu</h5>
+@push('scripts')
+<script>
+    (() => {
+        const search = document.getElementById('nilaiKelasSearch');
+        if (!search) return;
 
-@forelse($jadwals as $j)
-    <a href="{{ url('/guru/nilai/'.$j->id.'/input') }}" class="jadwal-card">
-        <div class="jadwal-info">
-            <div class="jadwal-icon"><i class="fa-solid fa-book"></i></div>
-            <div>
-                <h5 class="text-uppercase">{{ $j->kelas }}</h5>
-                <p><i class="fa-regular fa-clock"></i> {{ $j->waktu_mulai }} - {{ $j->waktu_selesai }}</p>
-                <p><i class="fa-solid fa-book"></i> {{ $j->mata_pelajaran }}</p>
-                <p><i class="fa-solid fa-door-open"></i> {{ $j->ruangan ?? 'R1 (Dalam Masjid)' }}</p>
-            </div>
-        </div>
-        <i class="fa-solid fa-chevron-right" style="color: #0b6b4f; font-size: 1.5rem;"></i>
-    </a>
-@empty
-    <div class="alert alert-info">Belum ada jadwal mengajar.</div>
-@endforelse
+        const cards = Array.from(document.querySelectorAll('[data-nilai-card]'));
 
+        search.addEventListener('input', () => {
+            const query = search.value.trim().toLocaleLowerCase('id');
+            cards.forEach((card) => {
+                card.hidden = query !== '' && !card.textContent.toLocaleLowerCase('id').includes(query);
+            });
+        });
+    })();
+</script>
+@endpush
 @endsection

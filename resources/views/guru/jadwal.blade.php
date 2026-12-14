@@ -2,67 +2,278 @@
 
 @section('content')
 <style>
-    .page-header { display: flex; align-items: center; gap: 15px; margin-bottom: 25px; }
-    .page-header .icon-box { background-color: #d1f0e5; color: #0b6b4f; width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; border-radius: 50%; font-size: 1.8rem; }
-    .page-header h2 { font-weight: 700; margin: 0; font-size: 1.8rem; }
-    .page-header p { margin: 0; color: #333; font-weight: 500; }
-    
-    .search-box { position: relative; margin-bottom: 20px; }
-    .search-box i { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: #888; }
-    .search-box input { width: 100%; padding: 12px 12px 12px 40px; border-radius: 8px; border: 1px solid #ddd; outline: none; }
-
-    .jadwal-card { 
-        display: flex; 
-        justify-content: space-between; 
-        align-items: center; 
-        background: white; 
-        border-radius: 12px; 
-        padding: 20px; 
-        margin-bottom: 15px; 
-        box-shadow: 0 2px 4px rgba(0,0,0,0.05); 
-        border: 1px solid #e2e8f0;
-        text-decoration: none; 
-        color: inherit; 
-        transition: 0.3s;
+    .guru-jadwal-page .jadwal-mengajar-page { color: #111; }
+    .guru-jadwal-page .page-header {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 0 0 22px;
     }
-    .jadwal-card:hover { border-color: #0b6b4f; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
-    .jadwal-info { display: flex; align-items: center; gap: 20px; }
-    .jadwal-icon { background-color: #d1f0e5; color: #0b6b4f; width: 60px; height: 60px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; }
-    .jadwal-info h5 { margin: 0; font-weight: 700; color: #111; }
-    .jadwal-info p { margin: 0; font-size: 0.85rem; color: #555; }
+    .guru-jadwal-page .page-header .icon-box {
+        display: flex;
+        width: 62px;
+        height: 62px;
+        flex: 0 0 62px;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: #DCFCE7;
+        color: #005C4B;
+        font-size: 26px;
+    }
+    .guru-jadwal-page .page-header h2 {
+        margin: 0;
+        color: #111;
+        font-size: 26px;
+        font-weight: 700;
+        line-height: 1.2;
+    }
+    .guru-jadwal-page .page-header p {
+        margin: 2px 0 0;
+        color: #111;
+        font-size: 15px;
+        font-weight: 600;
+    }
+    .guru-jadwal-page .section-title {
+        margin: 0 14px 12px;
+        color: #111;
+        font-size: 18px;
+        font-weight: 700;
+    }
+    .guru-jadwal-page .search-box {
+        position: relative;
+        margin: 0 12px 22px;
+    }
+    .guru-jadwal-page .search-box input {
+        display: block;
+        width: 100%;
+        height: 42px;
+        padding: 0 14px 0 66px;
+        border: 0;
+        border-radius: 7px;
+        background: #fff;
+        color: #111;
+        font: inherit;
+        font-size: 13px;
+        outline: none;
+    }
+    .guru-jadwal-page .search-box input:focus {
+        box-shadow: 0 0 0 2px rgba(0, 92, 75, .2);
+    }
+    .guru-jadwal-page .search-box svg {
+        position: absolute;
+        top: 50%;
+        left: 16px;
+        width: 22px;
+        height: 22px;
+        transform: translateY(-50%);
+        color: #888;
+        pointer-events: none;
+    }
+    .guru-jadwal-page .jadwal-list { display: grid; gap: 8px; margin: 0 12px; }
+    .guru-jadwal-page .jadwal-card {
+        display: flex;
+        min-height: 98px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 12px 20px 12px 24px;
+        border: 1px solid #d5efdc;
+        border-radius: 22px;
+        background: #fff;
+        box-shadow: 0 2px 3px rgba(0, 92, 75, .25);
+        color: inherit;
+        text-decoration: none;
+        transition: box-shadow .2s, border-color .2s;
+    }
+    .guru-jadwal-page .jadwal-card:hover {
+        border-color: #9bd7b0;
+        box-shadow: 0 4px 8px rgba(0, 92, 75, .22);
+    }
+    .guru-jadwal-page .jadwal-info {
+        display: flex;
+        min-width: 0;
+        align-items: center;
+        gap: 18px;
+    }
+    .guru-jadwal-page .jadwal-icon {
+        display: flex;
+        width: 54px;
+        height: 54px;
+        flex: 0 0 54px;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: #DCFCE7;
+        color: #005C4B;
+        font-size: 25px;
+    }
+    .guru-jadwal-page .jadwal-info h3 {
+        margin: 0 0 3px;
+        color: #111;
+        font-size: 15px;
+        font-weight: 700;
+        line-height: 1.2;
+        text-transform: uppercase;
+    }
+    .guru-jadwal-page .jadwal-meta {
+        display: grid;
+        gap: 1px;
+        color: #222;
+        font-size: 12px;
+        font-weight: 600;
+        line-height: 1.35;
+    }
+    .guru-jadwal-page .jadwal-meta span { display: flex; align-items: center; gap: 7px; }
+    .guru-jadwal-page .jadwal-meta i {
+        width: 13px;
+        color: #333;
+        font-size: 11px;
+        text-align: center;
+    }
+    .guru-jadwal-page .room-detail { display: flex; align-items: center; gap: 7px; }
+    .guru-jadwal-page .room-detail .room-icon { width: 13px; font-size: 11px; text-align: center; }
+    .guru-jadwal-page .jadwal-side {
+        display: flex;
+        flex: 0 0 210px;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 18px;
+    }
+    .guru-jadwal-page .jadwal-time-status { min-width: 136px; text-align: center; }
+    .guru-jadwal-page .jadwal-time {
+        margin: 0 0 5px;
+        color: #111;
+        font-size: 12px;
+        font-weight: 700;
+    }
+    .guru-jadwal-page .jadwal-status {
+        display: inline-flex;
+        width: 136px;
+        min-height: 24px;
+        align-items: center;
+        justify-content: center;
+        padding: 3px 8px;
+        border-radius: 20px;
+        font-size: 9px;
+        font-weight: 700;
+        line-height: 1.2;
+        white-space: nowrap;
+    }
+    .guru-jadwal-page .jadwal-status::before {
+        width: 6px;
+        height: 6px;
+        margin-right: 10px;
+        border-radius: 50%;
+        background: currentColor;
+        content: "";
+    }
+    .guru-jadwal-page .status-running { background: #DCFCE7; color: #005C4B; }
+    .guru-jadwal-page .status-finished { background: #d1d5d4; color: #777; }
+    .guru-jadwal-page .status-pending { background: #FEE2E2; color: #dc2626; }
+    .guru-jadwal-page .jadwal-arrow {
+        flex: 0 0 auto;
+        color: #111;
+        font-size: 21px;
+    }
+    .guru-jadwal-page .empty-schedule {
+        padding: 24px;
+        border: 1px solid #d5efdc;
+        border-radius: 12px;
+        background: #fff;
+        color: #666;
+        text-align: center;
+    }
+    .guru-jadwal-page .jadwal-card[hidden] { display: none; }
+
+    @media (max-width: 850px) {
+        .guru-jadwal-page .jadwal-card { padding: 12px 16px; }
+        .guru-jadwal-page .jadwal-info { gap: 12px; }
+        .guru-jadwal-page .jadwal-side { flex-basis: 185px; gap: 10px; }
+        .guru-jadwal-page .jadwal-time-status { min-width: 120px; }
+        .guru-jadwal-page .jadwal-status { width: 120px; }
+    }
+    @media (max-width: 575.98px) {
+        .guru-jadwal-page .page-header { gap: 12px; margin-bottom: 20px; }
+        .guru-jadwal-page .page-header .icon-box { width: 50px; height: 50px; flex-basis: 50px; font-size: 21px; }
+        .guru-jadwal-page .page-header h2 { font-size: 21px; }
+        .guru-jadwal-page .page-header p { font-size: 12px; }
+        .guru-jadwal-page .section-title { margin: 0 0 10px; font-size: 16px; }
+        .guru-jadwal-page .search-box,
+        .guru-jadwal-page .jadwal-list { margin-right: 0; margin-left: 0; }
+        .guru-jadwal-page .jadwal-card { align-items: flex-start; flex-direction: column; gap: 12px; border-radius: 16px; }
+        .guru-jadwal-page .jadwal-side { width: 100%; flex-basis: auto; justify-content: flex-end; }
+        .guru-jadwal-page .jadwal-time-status { flex: 1; text-align: right; }
+        .guru-jadwal-page .jadwal-status { width: auto; min-width: 120px; }
+        .guru-jadwal-page .jadwal-arrow { align-self: center; }
+    }
 </style>
 
-<div class="page-header">
-    <div class="icon-box"><i class="fa-regular fa-calendar-check"></i></div>
-    <div>
-        <h2>Jadwal Mengajar</h2>
-        <p>Kelola Jadwal mengajar anda di TQA Darussalam...</p>
+<div class="jadwal-mengajar-page">
+    <div class="page-header">
+        <div class="icon-box"><i class="fa-solid fa-calendar-check"></i></div>
+        <div>
+            <h2>Jadwal Mengajar</h2>
+            <p>Kelola Jadwal mengajar anda di TQA Darussalam....</p>
+        </div>
+    </div>
+
+    <h3 class="section-title">Kelas dan Jadwal Mengajar</h3>
+    <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" stroke-width="2"></circle>
+            <path stroke-linecap="round" stroke-width="2" d="m20 20-4-4"></path>
+        </svg>
+        <input type="search" id="jadwalSearch" placeholder="Cari Kelas..." aria-label="Cari kelas">
+    </div>
+
+    <div class="jadwal-list" id="jadwalList">
+        @forelse($jadwals as $j)
+            @php
+                $roomParts = explode(' - ', (string) ($j->ruangan ?? 'R1 - Dalam Masjid'), 2);
+            @endphp
+            <a href="{{ url('/guru/jadwal/'.$j->id.'/pertemuan') }}" class="jadwal-card" data-jadwal-card>
+                <div class="jadwal-info">
+                    <div class="jadwal-icon"><i class="fa-solid fa-door-open" aria-hidden="true"></i></div>
+                    <div>
+                        <h3>{{ mb_strtoupper($j->kelas) }}</h3>
+                        <div class="jadwal-meta">
+                            <span><i class="fa-regular fa-calendar" aria-hidden="true"></i>{{ $j->tanggal_jadwal->locale('id')->isoFormat('dddd, D MMM Y') }}</span>
+                            <span><i class="fa-solid fa-book-open" aria-hidden="true"></i>{{ $j->mata_pelajaran }}</span>
+                            <span class="room-detail">
+                                <i class="fa-solid fa-door-open room-icon" aria-hidden="true"></i>
+                                {{ $roomParts[0] }}@if (isset($roomParts[1])) ({{ $roomParts[1] }})@endif
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="jadwal-side">
+                    <div class="jadwal-time-status">
+                        <p class="jadwal-time">{{ \Carbon\Carbon::parse($j->waktu_mulai)->format('H.i') }} - {{ \Carbon\Carbon::parse($j->waktu_selesai)->format('H.i') }}</p>
+                        <span class="jadwal-status {{ $j->status === 'Sedang Berlangsung' ? 'status-running' : ($j->status === 'Selesai' ? 'status-finished' : 'status-pending') }}">{{ $j->status }}</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-right jadwal-arrow" aria-hidden="true"></i>
+                </div>
+            </a>
+        @empty
+            <div class="empty-schedule">Belum ada jadwal mengajar.</div>
+        @endforelse
     </div>
 </div>
 
-<h5 class="fw-bold mb-3">Kelas dan Jadwal Mengajar</h5>
+@push('scripts')
+<script>
+    (() => {
+        const search = document.getElementById('jadwalSearch');
+        const cards = Array.from(document.querySelectorAll('[data-jadwal-card]'));
 
-@forelse($jadwals as $j)
-    <a href="{{ url('/guru/jadwal/'.$j->id.'/pertemuan') }}" class="jadwal-card">
-        <div class="jadwal-info">
-            <div class="jadwal-icon"><i class="fa-solid fa-book"></i></div>
-            <div>
-                <h5>{{ $j->kelas }}</h5>
-                <p><i class="fa-regular fa-calendar"></i> {{ $j->hari }}</p>
-                <p><i class="fa-solid fa-book"></i> {{ $j->mata_pelajaran }}</p>
-                <p><i class="fa-solid fa-door-open"></i> {{ $j->ruangan ?? 'R1 (Dalam Masjid)' }}</p>
-            </div>
-        </div>
-        <div class="d-flex align-items-center gap-3">
-            <div class="text-end">
-                <p class="m-0 fw-bold">{{ $j->waktu_mulai }} - {{ $j->waktu_selesai }}</p>
-                <span class="badge bg-success-subtle text-success">Sedang Berlangsung</span>
-            </div>
-            <i class="fa-solid fa-chevron-right" style="color: #0b6b4f; font-size: 1.5rem;"></i>
-        </div>
-    </a>
-@empty
-    <div class="alert alert-info">Belum ada jadwal mengajar.</div>
-@endforelse
-
+        search.addEventListener('input', () => {
+            const query = search.value.trim().toLocaleLowerCase('id');
+            cards.forEach((card) => {
+                card.hidden = !card.textContent.toLocaleLowerCase('id').includes(query);
+            });
+        });
+    })();
+</script>
+@endpush
 @endsection

@@ -135,7 +135,7 @@ class CetakAbsensiPertemuanTest extends TestCase
             ->assertSessionHas('akses_ditolak');
     }
 
-    public function test_tombol_cetak_tersedia_di_halaman_pertemuan_dan_absensi_manual(): void
+    public function test_tabel_pertemuan_tidak_menampilkan_cetak_dan_absensi_manual_tetap_menyediakannya(): void
     {
         $guru = $this->guru('Guru A');
         $jadwal = $this->jadwal('Guru A');
@@ -145,7 +145,8 @@ class CetakAbsensiPertemuanTest extends TestCase
         $this->actingAs($guru)
             ->get('/guru/jadwal/'.$jadwal->id.'/pertemuan')
             ->assertOk()
-            ->assertSee($this->url($jadwal, $pertemuan), false);
+            ->assertSee('/guru/jadwal/'.$jadwal->id.'/absensi/'.$pertemuan->id, false)
+            ->assertDontSee($this->url($jadwal, $pertemuan), false);
 
         $this->actingAs($guru)
             ->get('/guru/jadwal/'.$jadwal->id.'/absensi/'.$pertemuan->id.'/manual')

@@ -1,18 +1,25 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\AuthController;
-use App\Http\Controllers\Auth\RegisteredUserController;
-use App\Http\Controllers\UserController;
-use App\Http\Controllers\MataPelajaranController;
-use App\Http\Controllers\KelasController;
-use App\Http\Controllers\JadwalController;
-use App\Http\Controllers\RuanganController;
 use App\Http\Controllers\AbsensiGuruController;
+use App\Http\Controllers\AbsensiSantriController;
+use App\Http\Controllers\Auth\RegisteredUserController;
+use App\Http\Controllers\AuthController;
 use App\Http\Controllers\GoogleAuthController;
+use App\Http\Controllers\GuruController;
+use App\Http\Controllers\JadwalController;
+use App\Http\Controllers\KelasController;
+use App\Http\Controllers\LaporanController;
+use App\Http\Controllers\MataPelajaranController;
 use App\Http\Controllers\PasswordResetController;
+use App\Http\Controllers\RuanganController;
+use App\Http\Controllers\UserController;
 use App\Models\Jadwal;
+use App\Models\Kelas;
+use App\Models\MataPelajaran;
+use App\Models\Santri;
+use App\Models\User;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return redirect('/login');
@@ -43,10 +50,16 @@ Route::post('/reset-password', [PasswordResetController::class, 'resetPassword']
     ->middleware('throttle:6,1')
     ->name('password.store');
 
-// RUTE ABSENSI SANTRI LAMA (TANPA LOGIN) DINONAKTIFKAN.
-// Absensi QR santri kini hanya lewat area guru yang terautentikasi dan
-// memiliki jadwal. Controller AbsensiSantriController dipertahankan agar
-// kode lama tidak hilang, tetapi tidak ada endpoint yang didaftarkan.
+// RUTE ABSENSI MANDIRI SANTRI (TANPA LOGIN).
+// Guru menampilkan QR pertemuan di halaman scan; santri memindainya lewat
+// kamera HP, memilih namanya, lalu kehadiran tercatat tanpa perlu akun.
+// Token QR acak 40 karakter dan kedaluwarsa di akhir tanggal pertemuan.
+Route::get('/absensi/scan/{qr_code}', [AbsensiSantriController::class, 'scan'])
+    ->middleware('throttle:60,1')
+    ->name('absensi.scan');
+Route::post('/absensi/scan/{qr_code}', [AbsensiSantriController::class, 'simpan'])
+    ->middleware('throttle:60,1')
+    ->name('absensi.simpan');
 
 // ============================================================
 // AREA ADMIN — hanya untuk role admin
@@ -57,10 +70,10 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
         $hariIni = Carbon::now()->locale('id')->isoFormat('dddd');
 
         return view('admin.dashboard', [
-            'totalSantri' => \App\Models\Santri::count(),
-            'totalGuru' => \App\Models\User::where('role', 'guru')->count(),
-            'totalKelas' => \App\Models\Kelas::count(),
-            'totalMapel' => \App\Models\MataPelajaran::count(),
+            'totalSantri' => Santri::count(),
+            'totalGuru' => User::where('role', 'guru')->count(),
+            'totalKelas' => Kelas::count(),
+            'totalMapel' => MataPelajaran::count(),
             'jadwalHariIni' => Jadwal::where('hari', $hariIni)->get(),
         ]);
     });
@@ -106,27 +119,38 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     // RUTE LAPORAN
     Route::get('/admin/laporan', function () {
         return view('admin.laporan');
-    });
+    })->name('admin.laporan');
 
     // RUTE ABSENSI SANTRI (ADMIN)
-    Route::get('/admin/absensi-santri', [App\Http\Controllers\LaporanController::class, 'absensiSantri']);
-    Route::get('/admin/absensi-santri/export', [App\Http\Controllers\LaporanController::class, 'exportAbsensiSantri']);
-    Route::get('/admin/absensi-santri/cetak', [App\Http\Controllers\LaporanController::class, 'cetakAbsensiSantri']);
+    Route::get('/admin/absensi-santri', [LaporanController::class, 'absensiSantri'])
+        ->name('absensi.santri.index');
+    Route::get('/admin/absensi-santri/export', [LaporanController::class, 'exportAbsensiSantri'])
+        ->name('absensi.santri.export');
+    Route::get('/admin/absensi-santri/cetak', [LaporanController::class, 'cetakAbsensiSantri']);
+    Route::get('/admin/absensi-santri/{jadwal_id}', [LaporanController::class, 'absensiSantriDetail'])
+        ->whereNumber('jadwal_id')
+        ->name('absensi.santri.detail');
 
     // RUTE ABSENSI GURU (VERSI BARU: Daftar Guru & Detail)
     Route::get('/admin/absensi-guru', [AbsensiGuruController::class, 'daftarGuru']);
     Route::get('/admin/absensi-guru/{id}/detail', [AbsensiGuruController::class, 'index']);
     Route::get('/admin/absensi-guru/{id}/export', [AbsensiGuruController::class, 'export']);
-    Route::get('/admin/absensi-guru/{id}/absen', [AbsensiGuruController::class, 'absenHariIni']);
+    Route::post('/admin/absensi-guru/{id}/absen', [AbsensiGuruController::class, 'absenHariIni']);
     Route::post('/admin/absensi-guru', [AbsensiGuruController::class, 'store']);
 
     // RUTE NILAI (ADMIN)
-    Route::get('/admin/nilai', [App\Http\Controllers\LaporanController::class, 'nilai']);
-    Route::get('/admin/nilai/export', [App\Http\Controllers\LaporanController::class, 'exportNilai']);
-    Route::get('/admin/nilai/cetak', [App\Http\Controllers\LaporanController::class, 'cetakNilai']);
+    Route::get('/admin/nilai', [LaporanController::class, 'nilai'])
+        ->name('admin.nilai');
+    Route::get('/admin/nilai/export', [LaporanController::class, 'exportNilai'])
+        ->name('admin.nilai.export');
+    Route::get('/admin/nilai/cetak', [LaporanController::class, 'cetakNilai'])
+        ->name('admin.nilai.cetak');
+    Route::get('/admin/nilai/{kelas}', [LaporanController::class, 'detailNilai'])
+        ->whereNumber('kelas')
+        ->name('admin.nilai.detail');
 
     // RUTE QR CODE SANTRI
-    Route::get('/admin/santri/{id}/qr', [App\Http\Controllers\UserController::class, 'showQr']);
+    Route::get('/admin/santri/{id}/qr', [UserController::class, 'showQr']);
 });
 
 // ============================================================
@@ -134,41 +158,43 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
 // ============================================================
 Route::middleware(['auth', 'role:guru'])->group(function () {
     // RUTE DASHBOARD GURU
-    Route::get('/guru/dashboard', [App\Http\Controllers\GuruController::class, 'dashboard']);
+    Route::get('/guru/dashboard', [GuruController::class, 'dashboard']);
 
     // RUTE JADWAL MENGAJAR GURU
-    Route::get('/guru/jadwal', [App\Http\Controllers\GuruController::class, 'jadwalIndex']);
-    Route::get('/guru/jadwal/{id}/pertemuan', [App\Http\Controllers\GuruController::class, 'pertemuanIndex']);
-    Route::get('/guru/jadwal/{id}/pertemuan/{pertemuan_id}/subbab/edit', [App\Http\Controllers\GuruController::class, 'editSubbab']);
-    Route::put('/guru/jadwal/{id}/pertemuan/{pertemuan_id}/subbab', [App\Http\Controllers\GuruController::class, 'updateSubbab']);
-    Route::get('/guru/jadwal/{id}/absensi/{pertemuan_id}', [App\Http\Controllers\GuruController::class, 'pilihMetodeAbsensi']);
-    Route::get('/guru/jadwal/{id}/absensi/{pertemuan_id}/scan', [App\Http\Controllers\GuruController::class, 'scanAbsensi']);
-    Route::post('/guru/jadwal/{id}/absensi/{pertemuan_id}/scan', [App\Http\Controllers\GuruController::class, 'simpanScanSantri'])
+    Route::get('/guru/jadwal', [GuruController::class, 'jadwalIndex']);
+    Route::get('/guru/jadwal/{id}/pertemuan', [GuruController::class, 'pertemuanIndex']);
+    Route::post('/guru/jadwal/{id}/pertemuan/mulai', [GuruController::class, 'mulaiPertemuanHariIni'])
+        ->name('guru.pertemuan.mulai');
+    Route::get('/guru/jadwal/{id}/pertemuan/{pertemuan_id}/subbab/edit', [GuruController::class, 'editSubbab']);
+    Route::put('/guru/jadwal/{id}/pertemuan/{pertemuan_id}/subbab', [GuruController::class, 'updateSubbab']);
+    Route::get('/guru/jadwal/{id}/absensi/{pertemuan_id}', [GuruController::class, 'pilihMetodeAbsensi']);
+    Route::get('/guru/jadwal/{id}/absensi/{pertemuan_id}/scan', [GuruController::class, 'scanAbsensi']);
+    Route::post('/guru/jadwal/{id}/absensi/{pertemuan_id}/scan', [GuruController::class, 'simpanScanSantri'])
         ->middleware('throttle:60,1')
         ->name('guru.absensi.scan.simpan');
-    Route::post('/guru/jadwal/{id}/absensi/{pertemuan_id}/simpan', [App\Http\Controllers\GuruController::class, 'simpanAbsensiPertemuan'])
+    Route::post('/guru/jadwal/{id}/absensi/{pertemuan_id}/simpan', [GuruController::class, 'simpanAbsensiPertemuan'])
         ->name('guru.absensi.simpan');
-    Route::get('/guru/jadwal/{id}/absensi/{pertemuan_id}/export', [App\Http\Controllers\GuruController::class, 'exportAbsensiPertemuan'])
+    Route::get('/guru/jadwal/{id}/absensi/{pertemuan_id}/export', [GuruController::class, 'exportAbsensiPertemuan'])
         ->name('guru.absensi.export');
 
     // RUTE ABSENSI MANUAL
-    Route::get('/guru/jadwal/{id}/absensi/{pertemuan_id}/manual', [App\Http\Controllers\GuruController::class, 'absensiManual']);
-    Route::post('/guru/jadwal/{id}/absensi/{pertemuan_id}/manual', [App\Http\Controllers\GuruController::class, 'simpanAbsensiManual']);
+    Route::get('/guru/jadwal/{id}/absensi/{pertemuan_id}/manual', [GuruController::class, 'absensiManual']);
+    Route::post('/guru/jadwal/{id}/absensi/{pertemuan_id}/manual', [GuruController::class, 'simpanAbsensiManual']);
 
     // CETAK REKAP ABSENSI SANTRI PER PERTEMUAN
-    Route::get('/guru/jadwal/{id}/absensi/{pertemuan_id}/cetak', [App\Http\Controllers\GuruController::class, 'cetakAbsensiPertemuan']);
+    Route::get('/guru/jadwal/{id}/absensi/{pertemuan_id}/cetak', [GuruController::class, 'cetakAbsensiPertemuan']);
 
     // RUTE ABSENSI GURU (VERSI GURU)
-    Route::get('/guru/absensi', [App\Http\Controllers\GuruController::class, 'absensiIndex']);
-    Route::get('/guru/absensi/{id}/absen', [App\Http\Controllers\GuruController::class, 'absenGuru']);
+    Route::get('/guru/absensi', [GuruController::class, 'absensiIndex']);
+    Route::post('/guru/absensi/{id}/absen', [GuruController::class, 'absenGuru']);
 
-    Route::get('/guru/absensi/{id}/detail', [App\Http\Controllers\GuruController::class, 'absensiDetail']);
+    Route::get('/guru/absensi/{id}/detail', [GuruController::class, 'absensiDetail']);
 
     // RUTE KELOLA NILAI (GURU)
-    Route::get('/guru/nilai', [App\Http\Controllers\GuruController::class, 'nilaiIndex']);
-    Route::get('/guru/nilai/{id}/input', [App\Http\Controllers\GuruController::class, 'nilaiInput']);
-    Route::post('/guru/nilai/{id}/input', [App\Http\Controllers\GuruController::class, 'nilaiSimpan']);
+    Route::get('/guru/nilai', [GuruController::class, 'nilaiIndex']);
+    Route::get('/guru/nilai/{id}/input', [GuruController::class, 'nilaiInput']);
+    Route::post('/guru/nilai/{id}/input', [GuruController::class, 'nilaiSimpan']);
 
-    Route::get('/guru/nilai/{jadwal_id}/edit/{santri_id}', [App\Http\Controllers\GuruController::class, 'nilaiEdit']);
-    Route::post('/guru/nilai/{jadwal_id}/edit/{santri_id}', [App\Http\Controllers\GuruController::class, 'nilaiUpdate']);
+    Route::get('/guru/nilai/{jadwal_id}/edit/{santri_id}', [GuruController::class, 'nilaiEdit']);
+    Route::post('/guru/nilai/{jadwal_id}/edit/{santri_id}', [GuruController::class, 'nilaiUpdate']);
 });

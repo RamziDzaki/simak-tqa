@@ -2,20 +2,20 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\AbsensiGuru;
+use App\Models\AbsensiSantri;
+use App\Models\Jadwal;
+use App\Models\Kelas;
+use App\Models\MataPelajaran;
+use App\Models\Nilai;
+use App\Models\Pertemuan;
+use App\Models\User;
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
-use App\Models\Kelas;
-use App\Models\Jadwal;
-use App\Models\MataPelajaran;
-use App\Models\User;
-use App\Models\Pertemuan;
-use App\Models\AbsensiGuru;
-use App\Models\AbsensiSantri;
-use App\Models\Nilai;
-use Carbon\Carbon;
 
 class JadwalController extends Controller
 {
@@ -36,9 +36,9 @@ class JadwalController extends Controller
     public function create($id)
     {
         $kelas = Kelas::findOrFail($id);
-        
+
         $jadwals = Jadwal::whereRaw('LOWER(TRIM(kelas)) = ?', [strtolower(trim($kelas->nama_kelas))])->get();
-        
+
         $mapels = MataPelajaran::all();
         $gurus = User::where('role', 'guru')->get();
 
@@ -53,13 +53,14 @@ class JadwalController extends Controller
 
         $kelas = Kelas::where('nama_kelas', $validated['kelas'])->firstOrFail();
 
-        return redirect('/admin/jadwal/' . $kelas->id . '/atur')
+        return redirect('/admin/jadwal/'.$kelas->id.'/atur')
             ->with('success', 'Jadwal berhasil ditambahkan!');
     }
 
     public function edit($id)
     {
         $jadwal = Jadwal::findOrFail($id);
+
         return response()->json($jadwal);
     }
 
@@ -375,7 +376,7 @@ class JadwalController extends Controller
             return back()->with('error', $e->getMessage());
         }
 
-        return redirect('/admin/jadwal/' . $id . '/daftar-pertemuan')
+        return redirect('/admin/jadwal/'.$id.'/daftar-pertemuan')
             ->with('success', 'Jadwal pertemuan berhasil di-generate!');
     }
 

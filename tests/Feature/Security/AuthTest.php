@@ -30,7 +30,7 @@ class AuthTest extends TestCase
             ->assertSee('Belum punya Akun?')
             ->assertSee('Daftar sekarang')
             ->assertSee(route('register'))
-            ->assertSee('Pembuatan akun hanya dapat dilakukan oleh Admin TQA. Silakan hubungi administrator.');
+            ->assertDontSee('Pembuatan akun hanya dapat dilakukan oleh Admin TQA.');
     }
 
     public function test_public_registration_creates_active_teacher_and_logs_them_in(): void
@@ -264,7 +264,7 @@ class AuthTest extends TestCase
 
     private function fakeGoogleUser(string $email): void
     {
-        $googleUser = new SocialiteUser();
+        $googleUser = new SocialiteUser;
         $googleUser->email = $email;
 
         $provider = \Mockery::mock(Provider::class);

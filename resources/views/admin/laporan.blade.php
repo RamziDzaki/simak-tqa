@@ -128,7 +128,7 @@
             <div class="arrow-btn"><i class="fa-solid fa-arrow-right"></i></div>
         </a>
 
-        <a href="{{ url('/admin/nilai') }}" class="report-card">
+        <a href="{{ route('admin.nilai') }}" class="report-card">
             <div class="left">
                 <div class="report-icon"><i class="fa-solid fa-file-lines"></i></div>
                 <div class="report-info">

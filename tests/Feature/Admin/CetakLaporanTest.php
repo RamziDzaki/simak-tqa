@@ -4,6 +4,7 @@ namespace Tests\Feature\Admin;
 
 use App\Models\AbsensiSantri;
 use App\Models\Jadwal;
+use App\Models\Kelas;
 use App\Models\Nilai;
 use App\Models\Pertemuan;
 use App\Models\Santri;
@@ -177,28 +178,79 @@ class CetakLaporanTest extends TestCase
 
     public function test_report_filters_only_submit_supported_backend_parameters(): void
     {
-        $this->skenario();
+        $data = $this->skenario();
         $admin = $this->admin();
+
+        $jadwalGenap = $this->jadwal('Aqidah');
+        $pertemuanGenap2026 = $this->pertemuan($jadwalGenap, 1, '2026-03-08');
+        $pertemuanGenap2025 = $this->pertemuan($jadwalGenap, 2, '2025-03-08');
+        AbsensiSantri::create([
+            'pertemuan_id' => $pertemuanGenap2026->id,
+            'santri_id' => $data['ahmad']->id,
+            'status' => 'Hadir',
+        ]);
+        AbsensiSantri::create([
+            'pertemuan_id' => $pertemuanGenap2025->id,
+            'santri_id' => $data['budi']->id,
+            'status' => 'Sakit',
+        ]);
 
         $this->actingAs($admin)
             ->get('/admin/absensi-santri')
             ->assertOk()
+            ->assertSee('Cari Kelas...')
+            ->assertSee('KELAS A - TAHSIN')
+            ->assertSee('KELAS A - AQIDAH')
+            ->assertSee('name="semester"', false)
+            ->assertDontSee('Cari Nama Santri...')
+            ->assertDontSee('Export');
+
+        $this->actingAs($admin)
+            ->get('/admin/absensi-santri?semester=Genap')
+            ->assertOk()
+            ->assertSee('KELAS A - AQIDAH')
+            ->assertDontSee('KELAS A - TAHSIN')
+            ->assertDontSee('KELAS A - FIQIH');
+
+        $detailResponse = $this->actingAs($admin)
+            ->get('/admin/absensi-santri/'.$jadwalGenap->id.'?'.http_build_query([
+                'tahun' => 2026,
+                'semester' => 'Genap',
+            ]))
+            ->assertOk()
             ->assertSee('Cari Nama Santri...')
             ->assertSee('Export')
-            ->assertDontSee('name="tahun"', false)
-            ->assertDontSee('name="semester"', false)
+            ->assertSee('name="tahun"', false)
+            ->assertSee('name="semester"', false)
             ->assertDontSee('/admin/absensi-santri/cetak', false);
+
+        $this->assertMatchesRegularExpression(
+            '/<td class="student-name">Ahmad Fauzi<\/td>\s*<td>Kelas A<\/td>\s*<td>1<\/td>\s*<td>0<\/td>\s*<td>0<\/td>\s*<td>0<\/td>/',
+            $detailResponse->getContent()
+        );
+
+        $exportResponse = $this->actingAs($admin)
+            ->get('/admin/absensi-santri/export?'.http_build_query([
+                'kelas' => 'Kelas A',
+                'mata_pelajaran' => 'Aqidah',
+                'tahun' => 2026,
+                'semester' => 'Genap',
+            ]))
+            ->assertOk();
+        $csv = $exportResponse->streamedContent();
+        $this->assertStringContainsString('"Ahmad Fauzi";"Kelas A";1;0;0;0', $csv);
+        $this->assertStringContainsString('"Budi Nonaktif";"Kelas A";0;0;0;0', $csv);
 
         $this->actingAs($admin)
             ->get('/admin/nilai')
             ->assertOk()
-            ->assertSee('Daftar Nilai Santri')
+            ->assertSee('Kelola dan Lihat Data Nilai Santri')
+            ->assertSee('Cari Kelas...')
             ->assertSee('Tahun')
             ->assertSee('Semester')
-            ->assertSee('Export')
-            ->assertDontSee('name="tahun"', false)
-            ->assertDontSee('name="semester"', false)
-            ->assertDontSee('/admin/nilai/cetak', false);
+            ->assertSee('name="tahun"', false)
+            ->assertSee('name="semester"', false)
+            ->assertDontSee('Daftar Nilai Santri');
 
         $this->actingAs($admin)
             ->get('/admin/absensi-guru')
@@ -209,6 +261,111 @@ class CetakLaporanTest extends TestCase
             ->assertSee('Tampilkan')
             ->assertDontSee('name="hari"', false)
             ->assertDontSee('name="semester"', false);
+    }
+
+    public function test_nilai_detail_shows_all_subject_scores_with_a_subject_filter_selected(): void
+    {
+        $kelas = Kelas::create(['nama_kelas' => 'Mutawassit A']);
+        $santri = $this->santri('Santri Contoh', 'Mutawassit A');
+        $scores = ['Tahsin' => 100, 'Tahfiz' => 85, 'Tafsir' => 90];
+
+        foreach ($scores as $mapel => $score) {
+            $jadwal = $this->jadwal($mapel, 'Mutawassit A');
+            $this->pertemuan($jadwal, 1, '2026-10-10');
+            Nilai::create([
+                'santri_id' => $santri->id,
+                'jadwal_id' => $jadwal->id,
+                'nilai' => $score,
+            ]);
+        }
+
+        $response = $this->actingAs($this->admin())
+            ->get(route('admin.nilai.detail', [
+                'kelas' => $kelas->id,
+                'mata_pelajaran' => 'Tahsin',
+                'tahun' => '2026',
+                'semester' => 'Ganjil',
+            ]))
+            ->assertOk()
+            ->assertSee('Tahsin')
+            ->assertSee('Tahfiz')
+            ->assertSee('Tafsir');
+
+        $this->assertMatchesRegularExpression(
+            '/<td class="student-name">Santri Contoh<\/td>\s*<td>100<\/td>\s*<td>85<\/td>\s*<td>90<\/td>/',
+            $response->getContent()
+        );
+    }
+
+    public function test_nilai_uses_meeting_period_for_detail_export_and_print(): void
+    {
+        $data = $this->skenario();
+        $kelasA = Kelas::create(['nama_kelas' => 'Kelas A']);
+        $kelasB = Kelas::create(['nama_kelas' => 'Kelas B']);
+
+        $jadwalAqidah = $this->jadwal('Aqidah', 'Kelas A');
+        $this->pertemuan($jadwalAqidah, 1, '2026-03-08');
+        Nilai::create([
+            'santri_id' => $data['ahmad']->id,
+            'jadwal_id' => $jadwalAqidah->id,
+            'nilai' => 60,
+            'created_at' => '2026-11-20 00:00:00',
+            'updated_at' => '2026-11-20 00:00:00',
+        ]);
+
+        $jadwalKelasB = $this->jadwal('Tahsin', 'Kelas B', 'Ustadz B');
+        $this->pertemuan($jadwalKelasB, 1, '2026-10-10');
+        Nilai::create([
+            'santri_id' => $data['cahya']->id,
+            'jadwal_id' => $jadwalKelasB->id,
+            'nilai' => 85,
+        ]);
+
+        $admin = $this->admin();
+
+        $this->actingAs($admin)
+            ->get('/admin/nilai?'.http_build_query([
+                'tahun' => '2026',
+                'semester' => 'Ganjil',
+            ]))
+            ->assertOk()
+            ->assertSee('KELAS A')
+            ->assertSee('KELAS B')
+            ->assertSee(route('admin.nilai.detail', $kelasA), false);
+
+        $this->actingAs($admin)
+            ->get('/admin/nilai/'.$kelasA->id.'?'.http_build_query([
+                'tahun' => '2026',
+                'semester' => 'Genap',
+            ]))
+            ->assertOk()
+            ->assertSee('Ahmad Fauzi')
+            ->assertSee('Budi Nonaktif')
+            ->assertDontSee('Cahya Kelas B');
+
+        $export = $this->actingAs($admin)
+            ->get('/admin/nilai/export?'.http_build_query([
+                'kelas' => 'Kelas A',
+                'tahun' => '2026',
+                'semester' => 'Genap',
+            ]))
+            ->assertOk()
+            ->streamedContent();
+
+        $this->assertStringContainsString('Aqidah', $export);
+        $this->assertStringNotContainsString('Tahsin', $export);
+        $this->assertStringNotContainsString('Fiqih', $export);
+
+        $this->actingAs($admin)
+            ->get('/admin/nilai/cetak?'.http_build_query([
+                'kelas' => 'Kelas A',
+                'tahun' => '2026',
+                'semester' => 'Genap',
+            ]))
+            ->assertOk()
+            ->assertSee('Aqidah')
+            ->assertSee('Genap')
+            ->assertDontSee('Tahsin');
     }
 
     // ---------------------------------------------------------

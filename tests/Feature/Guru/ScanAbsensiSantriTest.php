@@ -410,6 +410,28 @@ class ScanAbsensiSantriTest extends TestCase
     }
 
     // ---------------------------------------------------------
+    // 13c. Halaman scan menampilkan QR asli untuk absensi santri
+    // ---------------------------------------------------------
+
+    public function test_halaman_scan_menampilkan_qr_asli_untuk_absensi_santri(): void
+    {
+        $guru = $this->guru();
+        $jadwal = $this->jadwal();
+        $pertemuan = $this->pertemuan($jadwal);
+
+        $response = $this->actingAs($guru)->get($this->url($jadwal, $pertemuan));
+
+        $response->assertOk()
+            ->assertSee('class="qr-live"', false)
+            ->assertSee('data-url="'.route('absensi.scan', $pertemuan->refresh()->qr_token).'"', false)
+            ->assertSee('<svg', false)
+            ->assertDontSee('class="qr-illustration"', false);
+
+        $this->assertNotNull($pertemuan->qr_token);
+        $this->assertNotNull($pertemuan->qr_token_expires_at);
+    }
+
+    // ---------------------------------------------------------
     // 14. Halaman scan guru lain tetap ditolak
     // ---------------------------------------------------------
 

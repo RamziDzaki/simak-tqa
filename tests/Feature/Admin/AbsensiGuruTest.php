@@ -111,10 +111,10 @@ class AbsensiGuruTest extends TestCase
             ->assertOk()
             ->assertSee('Mubtadi B')
             ->assertSee('Tahfiz')
-            ->assertSee('10:15 - 11:30')
+            ->assertSee('10.15 - 11.30')
             ->assertDontSee('200617724682')
             ->assertDontSee('Mutawassit A')
-            ->assertDontSee('14:00');
+            ->assertDontSee('14.00');
     }
 
     // ---------------------------------------------------------
@@ -130,7 +130,7 @@ class AbsensiGuruTest extends TestCase
         $this->jadwal($guru, $this->hariLain());
 
         $this->actingAs($admin)
-            ->get('/admin/absensi-guru/'.$guru->id.'/absen')
+            ->post('/admin/absensi-guru/'.$guru->id.'/absen')
             ->assertSessionHas('error');
 
         $this->assertDatabaseCount('absensi_gurus', 0);
@@ -144,7 +144,7 @@ class AbsensiGuruTest extends TestCase
         $jadwal = $this->jadwal($guru, $this->hariIni());
 
         $this->actingAs($admin)
-            ->get('/admin/absensi-guru/'.$guru->id.'/absen')
+            ->post('/admin/absensi-guru/'.$guru->id.'/absen')
             ->assertSessionHas('success');
 
         $this->assertDatabaseHas('absensi_gurus', [
@@ -173,7 +173,7 @@ class AbsensiGuruTest extends TestCase
         ]);
 
         $this->actingAs($admin)
-            ->get('/admin/absensi-guru/'.$guru->id.'/absen')
+            ->post('/admin/absensi-guru/'.$guru->id.'/absen')
             ->assertSessionHas('success');
 
         $this->assertDatabaseHas('absensi_gurus', [
@@ -185,7 +185,7 @@ class AbsensiGuruTest extends TestCase
 
         // Semua jadwal hari ini sudah diabsen -> ditolak, tidak menambah baris.
         $this->actingAs($admin)
-            ->get('/admin/absensi-guru/'.$guru->id.'/absen')
+            ->post('/admin/absensi-guru/'.$guru->id.'/absen')
             ->assertSessionHas('error');
 
         $this->assertDatabaseCount('absensi_gurus', 2);

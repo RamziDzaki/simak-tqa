@@ -34,6 +34,14 @@
             <span class="meta-label">Jumlah Mapel</span>
             <span class="meta-value">{{ $daftarMapel->count() }}</span>
         </div>
+        <div class="meta-item">
+            <span class="meta-label">Tahun</span>
+            <span class="meta-value">{{ $tahun }}</span>
+        </div>
+        <div class="meta-item">
+            <span class="meta-label">Semester</span>
+            <span class="meta-value">{{ $semester }}</span>
+        </div>
     </div>
 
     <table class="rekap">

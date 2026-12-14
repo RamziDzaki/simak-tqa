@@ -2,85 +2,385 @@
 
 @section('content')
 <style>
-    .header-card { background: white; border-radius: 12px; padding: 25px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); margin-bottom: 25px; display: flex; justify-content: space-between; align-items: center; border: 1px solid #e2e8f0; }
-    .header-info { display: flex; align-items: center; gap: 20px; }
-    .btn-back { background-color: #d1f0e5; color: #0b6b4f; width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; text-decoration: none; }
-    .header-info h3 { margin: 0; font-weight: 700; font-size: 1.5rem; }
-    .header-info p { margin: 0; font-size: 0.9rem; color: #555; display: flex; align-items: center; gap: 8px; margin-top: 5px; }
-    .badge-status { padding: 5px 15px; border-radius: 20px; font-weight: 600; font-size: 0.8rem; }
-    .btn-absensi { background-color: #d1f0e5; color: #0b6b4f; border: 2px solid #0b6b4f; padding: 10px 20px; border-radius: 8px; font-weight: 600; text-decoration: none; display: flex; align-items: center; gap: 8px; }
-    .btn-absensi.disabled { background-color: #e2e8f0; color: #64748b; border-color: #cbd5e1; cursor: not-allowed; }
-    .keterangan-absensi { font-size: 0.78rem; color: #64748b; margin-top: 6px; }
-    .table-card { background: white; border-radius: 12px; padding: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); border: 1px solid #e2e8f0; }
-    .table thead th { background-color: #f8f9fa; border-bottom: none; font-weight: 700; text-align: center; padding: 15px; }
-    .table tbody td { text-align: center; vertical-align: middle; padding: 15px; }
-    .btn-edit-custom { background-color: #fef3c7; color: #d97706; border: none; border-radius: 8px; padding: 6px 12px; margin-right: 5px; }
-    .btn-upload-custom { background-color: #0b6b4f; color: white; border: none; border-radius: 8px; padding: 6px 12px; }
-    .btn-print-custom { background-color: #e0f2fe; color: #0369a1; border: none; border-radius: 8px; padding: 6px 12px; margin-right: 5px; }
+    .guru-shell-page .content-area { padding: 15px 54px 30px 38px; }
+    .pertemuan-page { color: #111; }
+    .pertemuan-header-card {
+        display: grid;
+        min-height: 214px;
+        grid-template-columns: 62px minmax(0, 1fr) 210px;
+        align-items: center;
+        gap: 20px;
+        margin-bottom: 10px;
+        padding: 16px 20px 16px 27px;
+        border: 1px solid #d5efdc;
+        border-radius: 22px;
+        background: #fff;
+        box-shadow: 0 2px 3px rgba(0, 92, 75, .25);
+    }
+    .pertemuan-back {
+        display: flex;
+        width: 62px;
+        height: 62px;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: #DCFCE7;
+        color: #005C4B;
+        font-size: 30px;
+        text-decoration: none;
+    }
+    .pertemuan-info { min-width: 0; }
+    .pertemuan-info h1 {
+        margin: 0 0 4px;
+        color: #111;
+        font-size: 21px;
+        font-weight: 700;
+        line-height: 1.2;
+        text-transform: uppercase;
+    }
+    .pertemuan-info-list { display: grid; gap: 2px; }
+    .pertemuan-info-list p {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 0;
+        color: #111;
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 1.45;
+    }
+    .pertemuan-info-list i {
+        width: 15px;
+        flex: 0 0 15px;
+        color: #111;
+        font-size: 13px;
+        text-align: center;
+    }
+    .pertemuan-header-actions {
+        display: flex;
+        height: 100%;
+        flex-direction: column;
+        align-items: flex-end;
+        justify-content: space-between;
+        padding: 0 0 20px;
+    }
+    .meeting-status {
+        display: inline-flex;
+        min-height: 24px;
+        align-items: center;
+        justify-content: center;
+        padding: 4px 14px;
+        border-radius: 20px;
+        font-size: 9px;
+        font-weight: 700;
+        line-height: 1.2;
+        white-space: nowrap;
+    }
+    .meeting-status::before {
+        width: 6px;
+        height: 6px;
+        margin-right: 9px;
+        border-radius: 50%;
+        background: currentColor;
+        content: "";
+    }
+    .status-running { background: #DCFCE7; color: #005C4B; }
+    .status-finished { background: #FEE2E2; color: #dc2626; }
+    .status-pending { background: #d1d5d4; color: #777; }
+    .btn-absensi {
+        display: inline-flex;
+        min-width: 196px;
+        min-height: 47px;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 8px 14px;
+        border: 2px solid #005C4B;
+        border-radius: 10px;
+        background: #DCFCE7;
+        box-shadow: 0 2px 3px rgba(0, 92, 75, .3);
+        color: #005C4B;
+        font-size: 15px;
+        font-weight: 700;
+        text-decoration: none;
+        white-space: nowrap;
+    }
+    .btn-absensi:hover { background: #c9f3d7; color: #004b3d; }
+    .btn-absensi.disabled {
+        border-color: #cbd5e1;
+        background: #e2e8f0;
+        box-shadow: none;
+        color: #64748b;
+        cursor: not-allowed;
+    }
+    .keterangan-absensi { margin-top: 5px; color: #64748b; font-size: 11px; text-align: right; }
+    .pertemuan-table-card {
+        overflow: hidden;
+        border: 1px solid #d5efdc;
+        border-radius: 8px;
+        background: #fff;
+        box-shadow: 0 2px 3px rgba(0, 92, 75, .2);
+    }
+    .pertemuan-table-wrap { overflow-x: auto; }
+    .pertemuan-table { min-width: 690px; margin: 0; }
+    .pertemuan-table thead th {
+        padding: 17px 12px;
+        border: 0;
+        background: #E7EFEB;
+        color: #111;
+        font-size: 14px;
+        font-weight: 700;
+        text-align: center;
+        white-space: nowrap;
+    }
+    .pertemuan-table tbody td {
+        padding: 8px 12px;
+        border-top: 1px solid #c9c9c9;
+        color: #111;
+        font-size: 12px;
+        font-weight: 600;
+        text-align: center;
+        vertical-align: middle;
+    }
+    .pertemuan-table .sub-materi { min-width: 200px; text-align: left; line-height: 1.35; }
+    .pertemuan-table .meeting-status { width: 108px; min-height: 24px; padding: 4px 8px; }
+    .pertemuan-row-actions { display: flex; align-items: center; justify-content: center; gap: 10px; }
+    .pertemuan-action {
+        display: inline-flex;
+        width: 34px;
+        height: 34px;
+        align-items: center;
+        justify-content: center;
+        border-radius: 5px;
+        text-decoration: none;
+        font-size: 17px;
+    }
+    .pertemuan-action-view { border-radius: 50%; background: #050505; color: #fff; }
+    .pertemuan-action-view:hover { background: #333; color: #fff; }
+    .pertemuan-action-edit { background: #FEEDCF; color: #f08a00; }
+    .pertemuan-action-edit:hover { background: #fce2b2; color: #d97706; }
+    .pertemuan-action-start { border: 0; border-radius: 50%; background: #005C4B; color: #fff; }
+    .pertemuan-action-start:hover { background: #004b3d; color: #fff; }
+    .today-meeting-row td { background: #F0FDF4; }
+    .today-meeting-row .today-meeting-label { color: #005C4B; font-weight: 700; }
+    .empty-meetings { padding: 22px !important; color: #666 !important; }
+    .pagination-row { display: flex; justify-content: center; padding: 8px 12px 12px; }
+    .pagination-controls { display: flex; align-items: center; gap: 4px; }
+    .pagination-controls button {
+        min-width: 28px;
+        height: 28px;
+        padding: 0 6px;
+        border: 1px solid #c9c9c9;
+        border-radius: 2px;
+        background: #fff;
+        color: #555;
+        font-size: 13px;
+    }
+    .pagination-controls button[aria-current="page"] { color: #111; }
+    .pagination-controls button:disabled { color: #aaa; cursor: default; }
+    .pertemuan-table tbody tr[hidden] { display: none; }
+
+    @media (max-width: 900px) {
+        .guru-shell-page .content-area { padding: 18px 24px; }
+        .pertemuan-header-card { grid-template-columns: 54px minmax(0, 1fr) 180px; gap: 14px; padding: 16px; }
+        .pertemuan-back { width: 54px; height: 54px; }
+        .btn-absensi { min-width: 170px; font-size: 13px; }
+    }
+    @media (max-width: 650px) {
+        .guru-shell-page .content-area { padding: 16px; }
+        .pertemuan-header-card { grid-template-columns: 48px minmax(0, 1fr); gap: 12px; }
+        .pertemuan-back { width: 48px; height: 48px; font-size: 24px; }
+        .pertemuan-info h1 { font-size: 17px; }
+        .pertemuan-info-list p { font-size: 12px; }
+        .pertemuan-header-actions { grid-column: 2; align-items: flex-start; gap: 12px; padding: 4px 0 0; }
+        .btn-absensi { min-width: 0; min-height: 42px; }
+        .keterangan-absensi { text-align: left; }
+        .pertemuan-table thead th { padding: 13px 10px; }
+        .pertemuan-table tbody td { padding: 8px 10px; }
+    }
 </style>
 
-<!-- Header Info Jadwal -->
-<div class="header-card">
-    <div class="header-info">
-        <a href="{{ url('/guru/jadwal') }}" class="btn-back"><i class="fa-solid fa-arrow-left"></i></a>
-        <div>
-            <h3>{{ $jadwal->kelas }}</h3>
-            <p><i class="fa-solid fa-book"></i> {{ $jadwal->mata_pelajaran }}</p>
-            <p><i class="fa-regular fa-clock"></i> {{ $jadwal->hari }}, {{ $jadwal->waktu_mulai }} - {{ $jadwal->waktu_selesai }}</p>
-            <p><i class="fa-solid fa-users"></i> Guru: {{ $jadwal->guru }}</p>
-            <p><i class="fa-solid fa-user-graduate"></i> Total Santri: {{ $jumlahSantri }}</p>
-            <p><i class="fa-solid fa-door-open"></i> {{ $ruangan ?: 'Ruangan belum diatur' }}</p>
+<div class="pertemuan-page">
+    @php
+        $roomParts = explode(' - ', (string) ($ruangan ?? ''), 2);
+        $nomorPertemuanRingkasan = $pertemuanHariIni?->pertemuan_ke;
+        $totalPertemuanRingkasan = $pertemuans->count();
+
+        if (! $pertemuanHariIni && $bisaMulaiHariIni) {
+            $nomorPertemuanRingkasan = ($pertemuans->last()?->pertemuan_ke ?? 0) + 1;
+            $totalPertemuanRingkasan++;
+        }
+
+        $nomorPertemuanRingkasan ??= $pertemuans->last()?->pertemuan_ke ?? 0;
+        $statusClassHariIni = str_contains($statusHariIni, 'Berlangsung')
+            ? 'status-running'
+            : ($statusHariIni === 'Selesai' ? 'status-finished' : 'status-pending');
+    @endphp
+    <div class="pertemuan-header-card">
+        <a href="{{ url('/guru/jadwal') }}" class="pertemuan-back" aria-label="Kembali ke jadwal mengajar">
+            <i class="fa-solid fa-arrow-left"></i>
+        </a>
+        <div class="pertemuan-info">
+            <h1>{{ $jadwal->kelas }}</h1>
+            <div class="pertemuan-info-list">
+                <p><i class="fa-solid fa-list"></i>{{ $jadwal->mata_pelajaran }}</p>
+                <p><i class="fa-regular fa-clock"></i>{{ \Carbon\Carbon::parse($jadwal->waktu_mulai)->format('H.i') }} - {{ \Carbon\Carbon::parse($jadwal->waktu_selesai)->format('H.i') }}</p>
+                <p><i class="fa-solid fa-user"></i>{{ $jadwal->guru }}</p>
+                <p><i class="fa-solid fa-people-group"></i>Pertemuan {{ $nomorPertemuanRingkasan }}/{{ $totalPertemuanRingkasan }}</p>
+                <p><i class="fa-solid fa-users"></i>Total Santri: {{ $jumlahSantri }}</p>
+                <p>
+                    <i class="fa-solid fa-door-open"></i>
+                    {{ $roomParts[0] ?: 'Ruangan belum diatur' }}@if (isset($roomParts[1])) ({{ $roomParts[1] }})@endif
+                </p>
+            </div>
+        </div>
+        <div class="pertemuan-header-actions">
+            <span class="meeting-status {{ $statusClassHariIni }}">{{ $statusHariIni }}</span>
+            @if ($pertemuanHariIni)
+                <a href="{{ url('/guru/jadwal/'.$jadwal->id.'/absensi/'.$pertemuanHariIni->id) }}"
+                   class="btn-absensi" data-absensi-hari-ini="aktif">
+                    <i class="fa-solid fa-clipboard-check"></i> Lakukan Absensi
+                </a>
+            @elseif ($bisaMulaiHariIni)
+                <div>
+                    <form method="POST" action="{{ route('guru.pertemuan.mulai', $jadwal->id) }}">
+                        @csrf
+                        <button type="submit" class="btn-absensi" data-absensi-hari-ini="mulai">
+                            <i class="fa-solid fa-clipboard-check"></i> Mulai Pertemuan Hari Ini
+                        </button>
+                    </form>
+                    <div class="keterangan-absensi">Belum ada pertemuan untuk hari ini.</div>
+                </div>
+            @else
+                <div>
+                    <button type="button" class="btn-absensi disabled" disabled data-absensi-hari-ini="kosong">
+                        <i class="fa-solid fa-clipboard-check"></i> Lakukan Absensi
+                    </button>
+                    <div class="keterangan-absensi">Tidak ada pertemuan hari ini.</div>
+                </div>
+            @endif
         </div>
     </div>
-    <div class="text-end">
-        <span class="badge-status {{ $warnaHariIni }} mb-3 d-inline-block">{{ $statusHariIni }}</span>
-        <br>
-        @if ($pertemuanHariIni)
-            <a href="{{ url('/guru/jadwal/'.$jadwal->id.'/absensi/'.$pertemuanHariIni->id) }}"
-               class="btn-absensi" data-absensi-hari-ini="aktif">
-                <i class="fa-solid fa-clipboard-check"></i> Lakukan Absensi
-            </a>
-        @else
-            <button type="button" class="btn-absensi disabled" disabled data-absensi-hari-ini="kosong">
-                <i class="fa-solid fa-clipboard-check"></i> Lakukan Absensi
-            </button>
-            <div class="keterangan-absensi">Tidak ada pertemuan hari ini.</div>
+
+    <div class="pertemuan-table-card">
+        <div class="pertemuan-table-wrap">
+            <table class="table pertemuan-table" id="pertemuanTable">
+                <thead>
+                    <tr>
+                        <th>Pertemuan</th>
+                        <th>Tanggal</th>
+                        <th>Sub Materi</th>
+                        <th>Status</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if ($bisaMulaiHariIni)
+                        <tr class="today-meeting-row">
+                            <td class="today-meeting-label">{{ $nomorPertemuanRingkasan }}</td>
+                            <td class="today-meeting-label">{{ \Carbon\Carbon::now()->locale('id')->isoFormat('D MMM YYYY') }}</td>
+                            <td class="today-meeting-label">Belum ada sub materi</td>
+                            <td><span class="meeting-status status-running">{{ $statusHariIni }}</span></td>
+                            <td>
+                                <form method="POST" action="{{ route('guru.pertemuan.mulai', $jadwal->id) }}" data-mulai-pertemuan="aktif">
+                                    @csrf
+                                    <button type="submit" class="pertemuan-action pertemuan-action-start" aria-label="Mulai pertemuan hari ini" title="Mulai pertemuan hari ini">
+                                        <i class="fa-solid fa-play"></i>
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    @endif
+                    @forelse($pertemuans as $p)
+                        @php
+                            $statusClass = match ($p->status) {
+                                'Sedang Berlangsung' => 'status-running',
+                                'Selesai' => 'status-finished',
+                                default => 'status-pending',
+                            };
+                        @endphp
+                        <tr data-pertemuan-row>
+                            <td>{{ $p->pertemuan_ke }}</td>
+                            <td>{{ \Carbon\Carbon::parse($p->tanggal)->isoFormat('D MMM YYYY') }}</td>
+                            <td class="sub-materi">{{ $p->sub_materi ?? '-' }}</td>
+                            <td><span class="meeting-status {{ $statusClass }}">{{ $p->status }}</span></td>
+                            <td>
+                                <div class="pertemuan-row-actions">
+                                    <a href="{{ url('/guru/jadwal/'.$jadwal->id.'/absensi/'.$p->id) }}" class="pertemuan-action pertemuan-action-view" aria-label="Lihat absensi">
+                                        <i class="fa-solid fa-eye"></i>
+                                    </a>
+                                    <a href="{{ url('/guru/jadwal/'.$jadwal->id.'/pertemuan/'.$p->id.'/subbab/edit') }}" class="pertemuan-action pertemuan-action-edit" aria-label="Edit sub materi">
+                                        <i class="fa-solid fa-pen"></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    @empty
+                        <tr><td colspan="5" class="empty-meetings">Belum ada pertemuan. Silakan Generate Jadwal di admin.</td></tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+        @if ($pertemuans->isNotEmpty())
+            <nav class="pagination-row" aria-label="Pagination pertemuan">
+                <div class="pagination-controls" id="pertemuanPagination"></div>
+            </nav>
         @endif
     </div>
 </div>
 
-<!-- Tabel Pertemuan -->
-<div class="table-card">
-    <table class="table align-middle">
-        <thead>
-            <tr>
-                <th>Pertemuan</th>
-                <th>Tanggal</th>
-                <th>Sub Materi</th>
-                <th>Status</th>
-                <th>Aksi</th>
-            </tr>
-        </thead>
-        <tbody>
-            @forelse($pertemuans as $p)
-                <tr>
-                    <td>{{ $p->pertemuan_ke }}</td>
-                    <td>{{ \Carbon\Carbon::parse($p->tanggal)->isoFormat('D MMM YYYY') }}</td>
-                    <td>{{ $p->sub_materi ?? '-' }}</td>
-                    <td>
-                        <span class="badge-status {{ $p->warna }}">{{ $p->status }}</span>
-                    </td>
-                    <td>
-                        <a href="{{ url('/guru/jadwal/'.$jadwal->id.'/absensi/'.$p->id) }}" class="btn-upload-custom"><i class="fa-solid fa-eye"></i></a>
-                        <a href="{{ url('/guru/jadwal/'.$jadwal->id.'/absensi/'.$p->id.'/cetak') }}" target="_blank" class="btn-print-custom" title="Cetak rekap absensi"><i class="fa-solid fa-print"></i></a>
-                        <a href="{{ url('/guru/jadwal/'.$jadwal->id.'/pertemuan/'.$p->id.'/subbab/edit') }}" class="btn-edit-custom"><i class="fa-solid fa-pen"></i></a>
-                    </td>
-                </tr>
-            @empty
-                <tr><td colspan="5" class="text-center text-muted py-4">Belum ada pertemuan. Silakan Generate Jadwal di admin.</td></tr>
-            @endforelse
-        </tbody>
-    </table>
-</div>
+@push('scripts')
+<script>
+    (() => {
+        const table = document.getElementById('pertemuanTable');
+        const pagination = document.getElementById('pertemuanPagination');
+        if (!pagination) return;
 
+        const rows = Array.from(table.querySelectorAll('[data-pertemuan-row]'));
+        const pageSize = 6;
+        let currentPage = 1;
+
+        const addPageButton = (label, page, options = {}) => {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.textContent = label;
+            button.disabled = Boolean(options.disabled);
+            if (options.current) button.setAttribute('aria-current', 'page');
+            button.addEventListener('click', () => {
+                currentPage = page;
+                renderPagination();
+            });
+            pagination.appendChild(button);
+        };
+
+        const renderPagination = () => {
+            const pageCount = Math.max(1, Math.ceil(rows.length / pageSize));
+            currentPage = Math.min(currentPage, pageCount);
+            const firstRow = (currentPage - 1) * pageSize;
+            rows.forEach((row, index) => {
+                row.hidden = index < firstRow || index >= firstRow + pageSize;
+            });
+            pagination.replaceChildren();
+            addPageButton('‹', currentPage - 1, { disabled: currentPage === 1 });
+            const pages = pageCount <= 5
+                ? Array.from({ length: pageCount }, (_, index) => index + 1)
+                : [...new Set([1, currentPage, currentPage + 1, currentPage + 2, pageCount])].filter((page) => page <= pageCount).sort((a, b) => a - b);
+            let previousPage = 0;
+            pages.forEach((page) => {
+                if (previousPage && page - previousPage > 1) {
+                    const ellipsis = document.createElement('span');
+                    ellipsis.textContent = '...';
+                    ellipsis.className = 'px-1';
+                    pagination.appendChild(ellipsis);
+                }
+                addPageButton(String(page), page, { current: page === currentPage });
+                previousPage = page;
+            });
+            addPageButton('›', currentPage + 1, { disabled: currentPage === pageCount });
+        };
+
+        renderPagination();
+    })();
+</script>
+@endpush
 @endsection

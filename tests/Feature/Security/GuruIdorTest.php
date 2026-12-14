@@ -2,7 +2,6 @@
 
 namespace Tests\Feature\Security;
 
-use App\Models\AbsensiGuru;
 use App\Models\AbsensiSantri;
 use App\Models\Jadwal;
 use App\Models\Nilai;
@@ -289,7 +288,7 @@ class GuruIdorTest extends TestCase
         [$guruA, $guruB, $jadwalA, $jadwalB] = $this->duaGuruDenganJadwal();
 
         $this->actingAs($guruA)
-            ->get('/guru/absensi/'.$jadwalB->id.'/absen')
+            ->post('/guru/absensi/'.$jadwalB->id.'/absen')
             ->assertForbidden();
 
         $this->assertDatabaseMissing('absensi_gurus', [
@@ -299,7 +298,7 @@ class GuruIdorTest extends TestCase
 
         // Jadwal sendiri tetap bisa dipakai untuk absen.
         $this->actingAs($guruA)
-            ->get('/guru/absensi/'.$jadwalA->id.'/absen');
+            ->post('/guru/absensi/'.$jadwalA->id.'/absen');
 
         $this->assertDatabaseHas('absensi_gurus', [
             'user_id' => $guruA->id,

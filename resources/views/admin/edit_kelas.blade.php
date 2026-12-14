@@ -31,7 +31,15 @@
         </div>
         <div class="mb-3">
             <label class="form-label fw-bold">Ruangan</label>
-            <input type="text" name="ruangan" class="form-control" value="{{ $kelas->ruangan }}" placeholder="Contoh: R1 (Dalam Masjid)">
+            <select name="ruangan" class="form-select">
+                <option value="">-- Pilih Ruangan --</option>
+                @foreach($ruangans as $ruangan)
+                    <option value="{{ $ruangan->nama_ruangan }}" {{ $kelas->ruangan == $ruangan->nama_ruangan ? 'selected' : '' }}>{{ $ruangan->nama_ruangan }}</option>
+                @endforeach
+                @if($kelas->ruangan && !$ruangans->pluck('nama_ruangan')->contains($kelas->ruangan))
+                    <option value="{{ $kelas->ruangan }}" selected>{{ $kelas->ruangan }} (legacy)</option>
+                @endif
+            </select>
         </div>
         <div class="mb-3">
             <label class="form-label fw-bold">Kapasitas</label>

@@ -2,33 +2,20 @@
 
 @section('content')
 @php
-    $kelasOptions = \App\Models\Kelas::all()->pluck('nama_kelas')->filter()->unique()->values();
-    $mapelOptions = \App\Models\MataPelajaran::all()
-        ->map(fn ($item) => $item->nama ?? $item->nama_mapel)
-        ->filter()
-        ->unique()
-        ->values();
-    $selectedKelas = request()->query('kelas', 'Mutawassit A');
-    $selectedMapel = request()->query('mata_pelajaran', 'Tahsin');
-
-    if ($selectedKelas !== '' && ! $kelasOptions->contains($selectedKelas)) {
-        $kelasOptions->prepend($selectedKelas);
-    }
-
-    if (! $mapelOptions->contains('Tahsin')) {
-        $mapelOptions->prepend('Tahsin');
-    }
-
     $scoreSubjects = ['Tahsin', 'Tahfiz', 'Tafsir'];
 @endphp
 
 <style>
-    .nilai-santri-page { color: #111; }
+    .nilai-santri-page {
+        width: calc(100% - 10px);
+        margin-left: 20px;
+        color: #111;
+    }
     .nilai-santri-page .page-header {
         display: flex;
         align-items: center;
-        gap: 20px;
-        margin: 0 0 20px;
+        gap: 30px;
+        margin: 0 0 20px -8px;
     }
     .nilai-santri-page .back-btn {
         display: flex;
@@ -48,10 +35,10 @@
 
     .nilai-santri-page .filter-card {
         display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-template-columns: minmax(0, 1.35fr) minmax(0, .95fr) minmax(0, .8fr) minmax(0, .92fr);
         gap: 26px;
         margin-bottom: 12px;
-        padding: 20px 34px 22px;
+        padding: 20px 44px 22px;
         border: 1px solid #d5efdc;
         border-radius: 9px;
         background: #fff;
@@ -84,7 +71,10 @@
         outline: none;
     }
     .nilai-santri-page .year-input-wrap { position: relative; }
-    .nilai-santri-page .year-input-wrap input { padding-right: 40px; }
+    .nilai-santri-page .year-input-wrap select {
+        padding-right: 40px;
+        appearance: none;
+    }
     .nilai-santri-page .year-input-wrap i {
         position: absolute;
         top: 50%;
@@ -121,7 +111,7 @@
         align-items: center;
         justify-content: space-between;
         gap: 16px;
-        padding: 8px 18px;
+        padding: 8px 22px;
     }
     .nilai-santri-page .table-heading h3 { margin: 0; font-size: 16px; font-weight: 700; }
     .nilai-santri-page .btn-export {
@@ -143,7 +133,7 @@
     .nilai-santri-page .table-responsive { overflow-x: auto; }
     .nilai-santri-page .nilai-table { min-width: 840px; margin: 0; }
     .nilai-santri-page .nilai-table thead th {
-        padding: 18px 12px;
+        padding: 20px 12px;
         border: 0;
         background: #E7EFEB;
         color: #111;
@@ -152,8 +142,9 @@
         text-align: center;
         white-space: nowrap;
     }
+    .nilai-santri-page .nilai-table thead th:nth-child(2) { text-align: left; }
     .nilai-santri-page .nilai-table tbody td {
-        padding: 12px;
+        padding: 16px 12px;
         border-top: 1px solid #d7d7d7;
         color: #111;
         font-size: 13px;
@@ -202,6 +193,8 @@
     .nilai-santri-page .nilai-detail-list li { display: flex; justify-content: space-between; gap: 20px; padding: 8px 0; border-bottom: 1px solid #eee; }
 
     @media (max-width: 900px) {
+        .nilai-santri-page { width: auto; margin-left: 0; }
+        .nilai-santri-page .page-header { margin-left: 0; }
         .nilai-santri-page .filter-card { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; padding: 20px; }
     }
     @media (max-width: 575.98px) {
@@ -218,7 +211,7 @@
 
 <div class="nilai-santri-page">
     <div class="page-header">
-        <a href="{{ url('/admin/laporan') }}" class="back-btn" aria-label="Kembali ke Laporan">
+        <a href="{{ route('admin.nilai') }}" class="back-btn" aria-label="Kembali ke pilihan kelas nilai">
             <i class="fa-solid fa-arrow-left"></i>
         </a>
         <div>
@@ -227,15 +220,11 @@
         </div>
     </div>
 
-    <form method="GET" action="{{ url('/admin/nilai') }}">
+    <form method="GET" action="{{ route('admin.nilai.detail', $kelasId) }}">
         <div class="filter-card">
             <div class="filter-field">
                 <label for="nilaiClass">Kelas</label>
                 <select id="nilaiClass" name="kelas">
-                    <option value="" @selected($selectedKelas === '')>Semua Kelas</option>
-                    @if ($selectedKelas !== '' && ! $kelasOptions->contains($selectedKelas))
-                        <option value="{{ $selectedKelas }}" selected>{{ $selectedKelas }}</option>
-                    @endif
                     @foreach ($kelasOptions as $kelasOption)
                         <option value="{{ $kelasOption }}" @selected($selectedKelas === $kelasOption)>{{ $kelasOption }}</option>
                     @endforeach
@@ -244,7 +233,7 @@
             <div class="filter-field">
                 <label for="nilaiSubject">Mata Pelajaran</label>
                 <select id="nilaiSubject" name="mata_pelajaran">
-                    <option value="" @selected($selectedMapel === '')>Semua Mata Pelajaran</option>
+                    <option value="Semua" @selected($selectedMapel === 'Semua')>Semua Mata Pelajaran</option>
                     @foreach ($mapelOptions as $mapelOption)
                         <option value="{{ $mapelOption }}" @selected($selectedMapel === $mapelOption)>{{ $mapelOption }}</option>
                     @endforeach
@@ -253,15 +242,21 @@
             <div class="filter-field">
                 <label for="nilaiYear">Tahun</label>
                 <div class="year-input-wrap">
-                    <input id="nilaiYear" type="number" value="{{ request()->query('tahun', '2026') }}" aria-label="Tahun">
+                    <select id="nilaiYear" name="tahun" aria-label="Tahun">
+                        <option value="Semua" @selected($tahun === 'Semua')>Semua</option>
+                        @foreach ($yearOptions as $yearOption)
+                            <option value="{{ $yearOption }}" @selected($tahun === (string) $yearOption)>{{ $yearOption }}</option>
+                        @endforeach
+                    </select>
                     <i class="fa-regular fa-calendar" aria-hidden="true"></i>
                 </div>
             </div>
             <div class="filter-field">
                 <label for="nilaiSemester">Semester</label>
-                <select id="nilaiSemester" aria-label="Semester">
-                    <option value="Ganjil" @selected(request()->query('semester', 'Ganjil') === 'Ganjil')>Ganjil</option>
-                    <option value="Genap" @selected(request()->query('semester') === 'Genap')>Genap</option>
+                <select id="nilaiSemester" name="semester" aria-label="Semester">
+                    @foreach (['Semua', 'Ganjil', 'Genap'] as $semesterOption)
+                        <option value="{{ $semesterOption }}" @selected($semester === $semesterOption)>{{ $semesterOption }}</option>
+                    @endforeach
                 </select>
             </div>
         </div>
@@ -275,7 +270,12 @@
     <div class="table-card">
         <div class="table-heading">
             <h3>Daftar Nilai Santri</h3>
-            <a href="{{ url('/admin/nilai/export') }}?{{ http_build_query(request()->only('kelas', 'mata_pelajaran')) }}" class="btn-export">
+            <a href="{{ route('admin.nilai.export', [
+                'kelas' => $selectedKelas,
+                'mata_pelajaran' => $selectedMapel,
+                'tahun' => $tahun,
+                'semester' => $semester,
+            ]) }}" class="btn-export">
                 <i class="fa-solid fa-download" aria-hidden="true"></i> Export
             </a>
         </div>
@@ -403,7 +403,7 @@
             addPageButton('‹', currentPage - 1, { disabled: currentPage === 1 });
             const pages = pageCount <= 5
                 ? Array.from({ length: pageCount }, (_, index) => index + 1)
-                : [...new Set([1, currentPage, currentPage + 1, pageCount])].filter((page) => page <= pageCount).sort((a, b) => a - b);
+                : [...new Set([1, currentPage, currentPage + 1, currentPage + 2, pageCount])].filter((page) => page <= pageCount).sort((a, b) => a - b);
             let previousPage = 0;
             pages.forEach((page) => {
                 if (previousPage && page - previousPage > 1) {
