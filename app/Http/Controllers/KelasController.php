@@ -115,25 +115,19 @@ class KelasController extends Controller
             ->with('success', 'Kelas berhasil diperbarui!');
     }
 
-    public function destroy($id)
+        public function destroy($id)
     {
         $kelas = Kelas::findOrFail($id);
 
-        $jumlahJadwal = Jadwal::where('kelas', $kelas->nama_kelas)->count();
-        $jumlahSantri = Santri::where('kelas', $kelas->nama_kelas)->count();
+        // Hapus jadwal yang terkait dengan kelas ini
+        Jadwal::where('kelas', $kelas->nama_kelas)->delete();
 
-        if ($jumlahJadwal > 0 || $jumlahSantri > 0) {
-            return back()->with(
-                'error',
-                'Kelas "'.$kelas->nama_kelas.'" tidak dapat dihapus karena masih digunakan oleh '
-                .$jumlahJadwal.' jadwal dan '.$jumlahSantri.' santri. '
-                .'Pindahkan atau hapus data terkait terlebih dahulu.'
-            );
-        }
+        // Kosongkan kelas pada santri (santri tetap ada, tidak ikut terhapus)
+        Santri::where('kelas', $kelas->nama_kelas)->update(['kelas' => '']);
 
         $kelas->delete();
 
         return redirect('/admin/kelas')
-            ->with('success', 'Kelas berhasil dihapus!');
+            ->with('success', 'Kelas "'.$kelas->nama_kelas.'" berhasil dihapus!');
     }
 }
