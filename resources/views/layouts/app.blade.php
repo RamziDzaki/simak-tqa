@@ -14,12 +14,36 @@
     <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/id.js"></script>
 
     <style>
+        :root {
+            --font-family-base: 'Poppins', sans-serif;
+            --font-weight-semibold: 600;
+            --u-figma: clamp(0.55px, 0.06944vw, 1.25px);
+
+            --color-sidebar-bg: #005C4B;
+            --color-sidebar-text: #FFFFFF;
+            --color-sidebar-active: #24B896;
+            --color-white-a12: rgba(255, 255, 255, .12);
+
+            --font-size-brand: calc(25 * var(--u-figma));
+            --font-size-sidebar-account-name: calc(23 * var(--u-figma));
+            --font-size-sidebar-account-email: calc(17 * var(--u-figma));
+            --font-size-menu: calc(21 * var(--u-figma));
+
+            --sidebar-width: calc(358 * var(--u-figma));
+            --sidebar-toggle-size: calc(54 * var(--u-figma));
+            --brand-icon-size: calc(69 * var(--u-figma));
+            --brand-image-width: calc(98 * var(--u-figma));
+            --brand-image-height: calc(63 * var(--u-figma));
+            --account-avatar-width: calc(61 * var(--u-figma));
+            --account-avatar-height: calc(55 * var(--u-figma));
+            --menu-item-height: calc(71 * var(--u-figma));
+        }
         * { box-sizing: border-box; }
         html, body { width: 100%; min-height: 100%; margin: 0; }
         body {
             overflow: hidden;
-            background: #B7B7B7;
-            font-family: 'Poppins', sans-serif;
+            background: #FFFFFF;
+            font-family: var(--font-family-base);
         }
         .sidebar-toggle {
             position: absolute;
@@ -34,100 +58,176 @@
         .sidebar {
             z-index: 1000;
             display: flex;
-            width: 287px;
+            width: var(--sidebar-width);
             height: 100vh;
-            flex: 0 0 287px;
+            flex: 0 0 var(--sidebar-width);
             flex-direction: column;
             overflow-y: auto;
-            background-color: #005C4B;
-            color: #fff;
+            background-color: var(--color-sidebar-bg);
+            color: var(--color-sidebar-text);
         }
         .sidebar-toggle-button {
             display: flex;
-            width: 48px;
-            height: 48px;
-            flex: 0 0 48px;
+            width: var(--sidebar-toggle-size);
+            height: var(--sidebar-toggle-size);
+            flex: 0 0 var(--sidebar-toggle-size);
             align-items: center;
             justify-content: center;
-            margin: 12px 0 0 16px;
-            border-radius: 8px;
-            color: #fff;
+            margin: calc(26 * var(--u-figma)) 0 0 calc(20 * var(--u-figma));
+            border-radius: calc(8 * var(--u-figma));
+            color: var(--color-sidebar-text);
             cursor: pointer;
-            font-size: 24px;
         }
-        .sidebar-toggle-button:hover { background: rgba(255, 255, 255, .12); }
+        .sidebar-toggle-button:hover { background: var(--color-white-a12); }
+        .sidebar-toggle-button svg,
+        .sidebar-toggle-button img {
+            display: block;
+            width: var(--sidebar-toggle-size);
+            height: var(--sidebar-toggle-size);
+        }
         .mobile-sidebar-toggle-button { display: none; }
         .sidebar .brand {
             display: flex;
-            align-items: center;
-            gap: 16px;
-            padding: 32px 18px 18px;
-            font-size: 20px;
-            font-weight: 700;
-            white-space: nowrap;
-        }
-        .sidebar .brand i {
-            display: inline-flex;
-            width: 50px;
-            height: 50px;
-            flex: 0 0 50px;
+            flex-direction: column;
             align-items: center;
             justify-content: center;
+            gap: calc(10 * var(--u-figma));
+            padding: calc(26 * var(--u-figma)) calc(18 * var(--u-figma)) calc(18 * var(--u-figma));
+            color: var(--color-sidebar-text);
+            font-size: var(--font-size-brand);
+            font-weight: var(--font-weight-semibold);
+            text-align: center;
+            white-space: nowrap;
+        }
+        .sidebar .brand-logo {
+            position: relative;
+            display: block;
+            width: var(--brand-icon-size);
+            height: var(--brand-icon-size);
+            flex: 0 0 var(--brand-icon-size);
             border-radius: 50%;
-            background: #fff;
-            color: #005C4B;
-            font-size: 24px;
+            background: var(--color-sidebar-text);
+        }
+        .sidebar .brand-logo-crop {
+            position: absolute;
+            top: calc(-6 * var(--u-figma));
+            left: calc(-14 * var(--u-figma));
+            width: var(--brand-image-width);
+            height: var(--brand-image-height);
+            overflow: hidden;
+            pointer-events: none;
+        }
+        .sidebar .brand-logo-crop img {
+            display: block;
+            width: 100%;
+            height: auto;
         }
         .sidebar-account {
             display: flex;
             align-items: center;
-            gap: 12px;
-            margin: 0 16px 20px;
-            padding: 10px 4px;
-            color: #fff;
+            gap: calc(19 * var(--u-figma));
+            margin: 0 calc(16 * var(--u-figma)) calc(10 * var(--u-figma));
+            padding: calc(4 * var(--u-figma));
+            color: var(--color-sidebar-text);
             overflow: hidden;
         }
         .sidebar-account .account-avatar {
             display: flex;
-            width: 50px;
-            height: 50px;
-            flex: 0 0 50px;
+            width: var(--account-avatar-width);
+            height: var(--account-avatar-height);
+            flex: 0 0 var(--account-avatar-width);
             align-items: center;
             justify-content: center;
-            border: 2px solid #fff;
-            border-radius: 50%;
-            font-size: 26px;
+        }
+        .sidebar-account .account-avatar svg,
+        .sidebar-account .account-avatar img {
+            display: block;
+            width: 100%;
+            height: 100%;
         }
         .sidebar-account strong,
         .sidebar-account small { display: block; overflow: hidden; text-overflow: ellipsis; }
-        .sidebar-account strong { font-size: 17px; line-height: 1.3; }
-        .sidebar-account small { margin-top: 3px; font-size: 12px; font-weight: 600; }
-        .sidebar .menu { margin: 27px 0 0; padding: 0 18px 20px 0; list-style: none; }
+        .sidebar-account strong {
+            font-size: var(--font-size-sidebar-account-name);
+            font-weight: var(--font-weight-semibold);
+            line-height: 1.3;
+        }
+        .sidebar-account small {
+            margin-top: calc(4 * var(--u-figma));
+            font-size: var(--font-size-sidebar-account-email);
+            font-weight: var(--font-weight-semibold);
+        }
+        .sidebar .menu {
+            margin: calc(13 * var(--u-figma)) 0 0;
+            padding: 0 calc(22 * var(--u-figma)) calc(20 * var(--u-figma)) 0;
+            list-style: none;
+        }
         .sidebar .menu li a,
         .sidebar .menu li button {
             display: flex;
             width: 100%;
-            height: 56px;
+            height: var(--menu-item-height);
             align-items: center;
-            gap: 16px;
-            padding: 0 14px 0 30px;
+            gap: calc(28 * var(--u-figma));
+            padding: 0 calc(14 * var(--u-figma)) 0 calc(34 * var(--u-figma));
             border: 0;
-            border-radius: 0 7px 7px 0;
+            border-radius: 0 calc(5 * var(--u-figma)) calc(5 * var(--u-figma)) 0;
             background: none;
-            color: #fff;
+            color: var(--color-sidebar-text);
             cursor: pointer;
             font-family: inherit;
-            font-size: 17px;
-            font-weight: 700;
+            font-size: var(--font-size-menu);
+            font-weight: var(--font-weight-semibold);
             text-align: left;
             text-decoration: none;
             transition: background-color .2s;
         }
-        .sidebar .menu li a i,
-        .sidebar .menu li button i { width: 32px; flex: 0 0 32px; font-size: 30px; text-align: center; }
+        .sidebar .menu .menu-dashboard { padding-left: calc(34 * var(--u-figma)); gap: calc(28 * var(--u-figma)); }
+        .sidebar .menu .menu-user { padding-left: calc(37 * var(--u-figma)); gap: calc(27 * var(--u-figma)); }
+        .sidebar .menu .menu-mapel { padding-left: calc(39 * var(--u-figma)); gap: calc(32 * var(--u-figma)); }
+        .sidebar .menu .menu-kelas { padding-left: calc(42 * var(--u-figma)); gap: calc(30 * var(--u-figma)); }
+        .sidebar .menu .menu-jadwal { padding-left: calc(43 * var(--u-figma)); gap: calc(29 * var(--u-figma)); }
+        .sidebar .menu .menu-laporan { padding-left: calc(51 * var(--u-figma)); gap: calc(28 * var(--u-figma)); }
+        .sidebar .menu .menu-logout { padding-left: calc(43 * var(--u-figma)); gap: calc(30 * var(--u-figma)); }
+        .sidebar .menu .menu-icon {
+            flex: 0 0 auto;
+            color: var(--color-sidebar-text);
+            line-height: 1;
+            text-align: center;
+        }
+        .sidebar .menu svg.menu-icon,
+        .sidebar .menu img.menu-icon { display: block; }
+        .sidebar .menu .menu-icon-dashboard {
+            width: calc(46 * var(--u-figma));
+            height: calc(46 * var(--u-figma));
+        }
+        .sidebar .menu .menu-icon-user {
+            width: calc(46 * var(--u-figma));
+            height: calc(35 * var(--u-figma));
+        }
+        .sidebar .menu .menu-icon-book {
+            width: calc(41 * var(--u-figma));
+            height: calc(41 * var(--u-figma));
+        }
+        .sidebar .menu .menu-icon-kelas {
+            width: calc(36 * var(--u-figma));
+            height: calc(36 * var(--u-figma));
+        }
+        .sidebar .menu .menu-icon-jadwal {
+            width: calc(36 * var(--u-figma));
+            height: calc(36 * var(--u-figma));
+        }
+        .sidebar .menu .menu-icon-laporan {
+            width: calc(29 * var(--u-figma));
+            height: calc(29 * var(--u-figma));
+        }
+        .sidebar .menu .menu-icon-logout {
+            width: calc(37 * var(--u-figma));
+            height: calc(37 * var(--u-figma));
+        }
         .sidebar .menu li a:hover,
         .sidebar .menu li button:hover,
-        .sidebar .menu li a.active { background: #22B190; color: #fff; }
+        .sidebar .menu li a.active { background: var(--color-sidebar-active); color: var(--color-sidebar-text); }
         .sidebar-backdrop { display: none; }
         .main-content {
             display: flex;
@@ -136,7 +236,7 @@
             flex: 1;
             flex-direction: column;
             overflow-y: auto;
-            background-color: #B7B7B7;
+            background-color: rgba(244, 244, 244, 0.58);
         }
         .topbar {
             display: flex;
@@ -147,7 +247,7 @@
             justify-content: space-between;
             padding: 0 30px;
             border-bottom: 1px solid #bcbcbc;
-            background-color: #B7B7B7;
+            background-color: transparent;
         }
         .topbar .date { color: #111; font-size: 20px; font-weight: 700; }
         .topbar-actions { display: flex; align-items: center; gap: 17px; }
@@ -163,11 +263,159 @@
             color: #005C4B;
             font-size: 23px;
         }
+        .topbar-profile-avatar img {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
         .topbar-account { display: flex; min-width: 0; flex-direction: column; line-height: 1.2; }
         .topbar-account strong { color: #111; font-size: 17px; font-weight: 700; }
         .topbar-account small { margin-top: 3px; color: #111; font-size: 12px; font-weight: 600; }
         .topbar-chevron { margin-left: 5px; color: #111; font-size: 18px; }
+        img.topbar-chevron {
+            width: 1em;
+            height: auto;
+        }
+        .topbar-account-button {
+            display: flex;
+            align-items: center;
+            gap: 17px;
+            padding: 0;
+            border: 0;
+            background: transparent;
+            text-align: left;
+            cursor: pointer;
+        }
         .content-area { width: 100%; flex: 1; padding: 30px; }
+        @media (min-width: 992px) {
+            .topbar {
+                position: relative;
+                display: block;
+                height: calc(117 * var(--u-figma));
+                min-height: calc(117 * var(--u-figma));
+                flex: 0 0 calc(117 * var(--u-figma));
+                padding: 0;
+                border-bottom: calc(2 * var(--u-figma)) solid #B2B2B2;
+                background-color: transparent;
+            }
+            .topbar .date {
+                position: absolute;
+                left: calc(35 * var(--u-figma));
+                top: calc(47 * var(--u-figma));
+                display: flex;
+                width: calc(297 * var(--u-figma));
+                height: calc(38 * var(--u-figma));
+                align-items: center;
+                color: #000000;
+                font-size: calc(24 * var(--u-figma));
+                font-weight: 600;
+                line-height: normal;
+                white-space: nowrap;
+            }
+            .topbar-actions {
+                position: absolute;
+                left: calc(652 * var(--u-figma));
+                top: 0;
+                display: block;
+                width: calc(415 * var(--u-figma));
+                height: 100%;
+            }
+            .topbar .notif-dropdown {
+                position: absolute;
+                left: 0;
+                top: calc(38 * var(--u-figma));
+                width: calc(40 * var(--u-figma));
+                height: calc(40 * var(--u-figma));
+            }
+            .topbar .notif-btn {
+                width: calc(40 * var(--u-figma));
+                height: calc(40 * var(--u-figma));
+                color: #000000;
+                font-size: calc(34 * var(--u-figma));
+            }
+            .topbar .notif-btn img {
+                display: block;
+                width: calc(40 * var(--u-figma));
+                height: calc(40 * var(--u-figma));
+            }
+            .topbar-account-dropdown {
+                position: absolute;
+                left: calc(74 * var(--u-figma));
+                top: 0;
+                width: calc(341 * var(--u-figma));
+                height: 100%;
+            }
+            .topbar-account-button {
+                position: absolute;
+                inset: 0;
+                display: block;
+                width: 100%;
+                height: 100%;
+                padding: 0;
+                border: 0;
+                background: transparent;
+                text-align: left;
+                cursor: pointer;
+            }
+            .topbar-profile-avatar {
+                position: absolute;
+                left: 0;
+                top: calc(33 * var(--u-figma));
+                display: flex;
+                width: calc(49 * var(--u-figma));
+                height: calc(48 * var(--u-figma));
+                align-items: center;
+                justify-content: center;
+                border: 0;
+                border-radius: 0;
+                color: #005C4B;
+                font-size: calc(48 * var(--u-figma));
+                line-height: 1;
+            }
+            .topbar-account {
+                position: absolute;
+                left: calc(68 * var(--u-figma));
+                top: calc(26 * var(--u-figma));
+                display: flex;
+                width: calc(218 * var(--u-figma));
+                height: calc(79 * var(--u-figma));
+                flex-direction: column;
+                line-height: normal;
+            }
+            .topbar-account strong {
+                color: #000000;
+                font-size: calc(23 * var(--u-figma));
+                font-weight: 600;
+                line-height: normal;
+            }
+            .topbar-account small {
+                margin-top: 0;
+                color: #000000;
+                font-size: calc(17 * var(--u-figma));
+                font-weight: 600;
+                line-height: normal;
+            }
+            .topbar-chevron {
+                position: absolute;
+                left: calc(295 * var(--u-figma));
+                top: calc(48 * var(--u-figma));
+                display: inline-flex;
+                width: calc(46 * var(--u-figma));
+                height: calc(23 * var(--u-figma));
+                align-items: center;
+                justify-content: center;
+                margin-left: 0;
+                color: #000000;
+                font-size: calc(23 * var(--u-figma));
+            }
+            img.topbar-chevron {
+                width: calc(46 * var(--u-figma));
+                height: calc(23 * var(--u-figma));
+            }
+            .content-area {
+                padding: calc(8 * var(--u-figma)) calc(30 * var(--u-figma)) calc(30 * var(--u-figma));
+            }
+        }
         .modal-content { border: 2px solid #005C4B; border-radius: 15px; }
         .modal-header { justify-content: center; border-bottom: none; }
         .modal-footer { justify-content: center; gap: 10px; border-top: none; }
@@ -265,6 +513,11 @@
             transition: background .15s;
         }
         .notif-btn:hover { background: rgba(0,0,0,.06); }
+        .notif-btn img {
+            display: block;
+            width: 1em;
+            height: 1em;
+        }
         .notif-badge {
             position: absolute;
             top: 2px;
@@ -364,26 +617,35 @@
     <div class="admin-layout">
         <aside class="sidebar">
             <label for="adminSidebarToggle" class="sidebar-toggle-button" aria-label="Buka menu">
-                <i class="fa-solid fa-bars"></i>
+                <img src="{{ asset('icons/figma/hamburger.svg') }}" alt="" aria-hidden="true">
             </label>
-            <div class="brand"><i class="fa-solid fa-mosque"></i> TQA Darussalam</div>
+            <div class="brand">
+                <span class="brand-logo">
+                    <span class="brand-logo-crop">
+                        <img src="{{ asset('images/logo-tqa.png') }}" alt="">
+                    </span>
+                </span>
+                <span>TQA Darussalam</span>
+            </div>
             <div class="sidebar-account">
-                <span class="account-avatar"><i class="fa-regular fa-user"></i></span>
+                <span class="account-avatar">
+                    <img src="{{ asset('icons/figma/avatar-sidebar.svg') }}" alt="" aria-hidden="true">
+                </span>
                 <span>
                     <strong>{{ Auth::user()->name }}</strong>
                     <small>{{ Auth::user()->email }}</small>
                 </span>
             </div>
             <ul class="menu">
-                <li><a href="{{ url('/admin/dashboard') }}" class="{{ $activeAdminMenu === 'dashboard' ? 'active' : '' }}"><i class="fa-solid fa-border-all"></i> Dashboard</a></li>
-                <li><a href="{{ url('/admin/user') }}" class="{{ $activeAdminMenu === 'user' ? 'active' : '' }}"><i class="fa-solid fa-users"></i> Kelola User</a></li>
-                <li><a href="{{ url('/admin/mata-pelajaran') }}" class="{{ $activeAdminMenu === 'mata-pelajaran' ? 'active' : '' }}"><i class="fa-solid fa-book"></i> Mata Pelajaran</a></li>
-                <li><a href="{{ url('/admin/kelas') }}" class="{{ $activeAdminMenu === 'kelas' ? 'active' : '' }}"><i class="fa-solid fa-door-open"></i> Kelola Kelas</a></li>
-                <li><a href="{{ url('/admin/jadwal') }}" class="{{ $activeAdminMenu === 'jadwal' ? 'active' : '' }}"><i class="fa-regular fa-calendar-check"></i> Kelola Jadwal</a></li>
-                <li><a href="{{ url('/admin/laporan') }}" class="{{ $activeAdminMenu === 'laporan' ? 'active' : '' }}"><i class="fa-solid fa-chart-simple"></i> Laporan</a></li>
+                <li><a href="{{ url('/admin/dashboard') }}" class="menu-dashboard {{ $activeAdminMenu === 'dashboard' ? 'active' : '' }}"><img class="menu-icon menu-icon-dashboard" src="{{ asset('icons/figma/dashboard.svg') }}" alt="" aria-hidden="true"> Dashboard</a></li>
+                <li><a href="{{ url('/admin/user') }}" class="menu-user {{ $activeAdminMenu === 'user' ? 'active' : '' }}"><img class="menu-icon menu-icon-user" src="{{ asset('icons/figma/kelola-user.svg') }}" alt="" aria-hidden="true"> Kelola User</a></li>
+                <li><a href="{{ url('/admin/mata-pelajaran') }}" class="menu-mapel {{ $activeAdminMenu === 'mata-pelajaran' ? 'active' : '' }}"><img class="menu-icon menu-icon-book" src="{{ asset('icons/figma/mata-pelajaran.svg') }}" alt="" aria-hidden="true"> Mata Pelajaran</a></li>
+                <li><a href="{{ url('/admin/kelas') }}" class="menu-kelas {{ $activeAdminMenu === 'kelas' ? 'active' : '' }}"><img class="menu-icon menu-icon-kelas" src="{{ asset('icons/figma/kelola-kelas.svg') }}" alt="" aria-hidden="true"> Kelola Kelas</a></li>
+                <li><a href="{{ url('/admin/jadwal') }}" class="menu-jadwal {{ $activeAdminMenu === 'jadwal' ? 'active' : '' }}"><img class="menu-icon menu-icon-jadwal" src="{{ asset('icons/figma/kelola-jadwal.svg') }}" alt="" aria-hidden="true"> Kelola Jadwal</a></li>
+                <li><a href="{{ url('/admin/laporan') }}" class="menu-laporan {{ $activeAdminMenu === 'laporan' ? 'active' : '' }}"><img class="menu-icon menu-icon-laporan" src="{{ asset('icons/figma/laporan.svg') }}" alt="" aria-hidden="true"> Laporan</a></li>
                 <li>
-                    <button type="button" data-bs-toggle="modal" data-bs-target="#logoutModal">
-                        <i class="fa-solid fa-arrow-right-from-bracket"></i> Logout
+                    <button type="button" class="menu-logout" data-bs-toggle="modal" data-bs-target="#logoutModal">
+                        <img class="menu-icon menu-icon-logout" src="{{ asset('icons/figma/logout.svg') }}" alt="" aria-hidden="true"> Logout
                     </button>
                 </li>
             </ul>
@@ -474,7 +736,7 @@
 
 <div class="dropdown notif-dropdown">
     <button type="button" class="notif-btn" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false" aria-label="Notifikasi">
-        <i class="fa-regular fa-bell"></i>
+        <img src="{{ asset('icons/figma/bell.svg') }}" alt="" aria-hidden="true">
         <span id="notifBadge" class="notif-badge" style="display:none;">0</span>
     </button>
     <div class="dropdown-menu dropdown-menu-end notif-menu">
@@ -500,14 +762,14 @@
         </div>
     </div>
 </div>
-                                        <div class="dropdown">
-                        <button type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Menu akun" style="display:flex; align-items:center; gap:17px; padding:0; border:0; background:transparent; text-align:left; cursor:pointer;">
-                            <span class="topbar-profile-avatar" aria-hidden="true"><i class="fa-solid fa-user"></i></span>
+                                        <div class="dropdown topbar-account-dropdown">
+                        <button type="button" class="topbar-account-button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Menu akun">
+                            <span class="topbar-profile-avatar" aria-hidden="true"><img src="{{ asset('icons/figma/avatar-topbar.svg') }}" alt=""></span>
                             <span class="topbar-account">
                                 <strong>{{ Auth::user()->name }}</strong>
                                 <small>{{ Auth::user()->email }}</small>
                             </span>
-                            <i class="fa-solid fa-chevron-down topbar-chevron" aria-hidden="true"></i>
+                            <img src="{{ asset('icons/figma/chevron-topbar.svg') }}" class="topbar-chevron" alt="" aria-hidden="true">
                         </button>
                         <ul class="dropdown-menu dropdown-menu-end">
                             <li>
