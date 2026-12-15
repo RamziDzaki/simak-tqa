@@ -304,14 +304,14 @@
                         <td class="col-center col-aksi">
                             <div class="action-group kelola-mapel-page">
                                 <a href="{{ url('/admin/mata-pelajaran/'.$item->id.'/edit') }}" class="btn-icon kelola-mapel-page btn-edit" title="Edit" aria-label="Edit">
-                                    <i class="fa-solid fa-pencil"></i>
+                                    <img src="{{ asset('icons/figma/edit.svg') }}" alt="" aria-hidden="true" style="width: calc(34 * var(--u-figma)); height: auto; display:block;">
                                 </a>
 
                                 <form action="{{ url('/admin/mata-pelajaran/'.$item->id) }}" method="POST" style="display:inline;">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="btn-icon kelola-mapel-page btn-delete" onclick="return confirm('Yakin hapus data ini?')" title="Hapus" aria-label="Hapus">
-                                        <i class="fa-solid fa-trash"></i>
+                                        <img src="{{ asset('icons/figma/hapus.svg') }}" alt="" aria-hidden="true" style="width: calc(33 * var(--u-figma)); height: auto; display:block;">
                                     </button>
                                 </form>
                             </div>
