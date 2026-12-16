@@ -3,259 +3,401 @@
 @section('content')
 <style>
     body {
-        background-color: #f3f4f6;
+        background-color: #f5f7f6;
     }
-    .header-card {
-        background: white;
-        border-radius: 16px;
-        padding: 24px 32px;
+
+    .kelola-nilai {
+        --hijau: #315f50;
+        --hijau-muda: #dcfce7;
+        --border: #d5e4d9;
+        --bayangan: 0 2px 4px rgba(34, 80, 55, 0.15);
+        color: #111;
+        font-family: inherit;
+    }
+    .kelola-nilai * { box-sizing: border-box; }
+
+    /* CARD INFO ATAS */
+    .kelola-nilai .header-card {
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: 17px;
+        padding: 16px 20px;
         display: flex;
         align-items: center;
-        gap: 24px;
-        box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-        margin-bottom: 24px;
-        border: 1px solid #e5e7eb;
+        gap: 16px;
+        box-shadow: var(--bayangan);
+        margin-bottom: 16px;
+        flex-wrap: wrap;
     }
-    .btn-back {
-        background-color: #d1f0e5;
-        color: #0b6b4f;
-        width: 56px;
-        height: 56px;
+    .kelola-nilai .btn-back {
+        width: 45px;
+        height: 45px;
+        flex: 0 0 45px;
         border-radius: 50%;
+        background: var(--hijau-muda);
+        color: var(--hijau);
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: 1.5rem;
+        font-size: 1.4rem;
         text-decoration: none;
-        flex-shrink: 0;
     }
-    .header-info h3 {
-        margin: 0;
+    .kelola-nilai .header-info {
+        min-width: 0;
+    }
+    .kelola-nilai .header-info h3 {
+        margin: 0 0 6px;
         font-weight: 700;
-        font-size: 1.5rem;
+        font-size: 1.25rem;
         color: #111;
     }
-    .header-info p {
-        margin: 4px 0 0;
-        font-size: 0.95rem;
-        color: #555;
+    .kelola-nilai .header-info p {
+        margin: 2px 0 0;
+        font-size: 0.85rem;
+        font-weight: 500;
+        color: #111;
         display: flex;
         align-items: center;
         gap: 8px;
     }
-    .header-actions {
+    .kelola-nilai .header-info p i {
+        width: 16px;
+        text-align: center;
+        font-size: 0.85rem;
+        color: #111;
+    }
+    .kelola-nilai .header-actions {
         margin-left: auto;
     }
-    .btn-simpan-semua {
-        background-color: #0b6b4f;
-        color: white;
+    .kelola-nilai .btn-simpan-semua {
+        background: var(--hijau);
+        color: #fff;
         border: none;
-        border-radius: 8px;
-        padding: 10px 24px;
-        font-size: 0.95rem;
-        font-weight: 600;
+        border-radius: 6px;
+        padding: 8px 16px;
+        font-size: 0.8rem;
+        font-weight: 700;
         cursor: pointer;
-        display: flex;
+        display: inline-flex;
         align-items: center;
         gap: 8px;
+        white-space: nowrap;
+        transition: 0.2s;
     }
-    .btn-simpan-semua i {
-        font-size: 1rem;
+    .kelola-nilai .btn-simpan-semua:hover {
+        background: #234b3e;
+    }
+    .kelola-nilai .btn-simpan-semua i {
+        font-size: 0.9rem;
     }
 
-    .table-card {
-        background: white;
-        border-radius: 16px;
-        padding: 0;
-        box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-        border: 1px solid #e5e7eb;
-        overflow: hidden;
-    }
-    .table {
-        width: 100%;
-        border-collapse: collapse;
-        margin-bottom: 0;
-    }
-    .table thead {
-        background-color: #f3f4f6;
-    }
-    .table thead th {
-        border-bottom: 1px solid #e5e7eb;
-        font-weight: 600;
-        padding: 16px;
-        font-size: 0.9rem;
-        color: #374151;
-        text-transform: uppercase;
-        letter-spacing: 0.025em;
-    }
-    .table thead th:nth-child(1) { text-align: left; }
-    .table thead th:nth-child(2) { text-align: center; }
-    .table thead th:nth-child(3) { text-align: right; }
-    .table tbody td {
-        vertical-align: middle;
-        padding: 16px;
-        border-bottom: 1px solid #e5e7eb;
-    }
-    .table tbody tr:last-child td {
-        border-bottom: none;
-    }
-    .table tbody tr:nth-child(even) td {
-        background-color: #f9fafb;
-    }
-    .table tbody td:nth-child(1) { text-align: left; }
-    .table tbody td:nth-child(2) { text-align: center; }
-    .table tbody td:nth-child(3) { text-align: right; }
-    .nilai-wrapper {
-        display: flex;
+   /* CARD TABEL */
+.kelola-nilai .table-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    box-shadow: var(--bayangan);
+    overflow: hidden;
+}
+.kelola-nilai .table {
+    width: 100%;
+    margin: 0;
+    border-collapse: collapse;
+}
+.kelola-nilai .table thead {
+    background: #E7EFEB;
+}
+.kelola-nilai .table thead th {
+    border: none;
+    font-weight: 700;
+    padding: 14px 16px;
+    font-size: 0.8rem;
+    color: #111;
+    text-transform: uppercase;
+    letter-spacing: 0.025em;
+    white-space: nowrap;
+}
+.kelola-nilai .table thead th:nth-child(1) { text-align: left; width: 70px; }
+.kelola-nilai .table thead th:nth-child(2) { text-align: left; }
+.kelola-nilai .table thead th:nth-child(3) { text-align: center; width: 220px; }
+
+.kelola-nilai .table tbody td {
+    vertical-align: middle;
+    padding: 12px 16px;
+    border-bottom: 1px solid #d6e4da;
+    font-size: 0.8rem;
+    font-weight: 500;
+    background: #fff;
+}
+.kelola-nilai .table tbody tr:last-child td {
+    border-bottom: none;
+}
+.kelola-nilai .table tbody td:nth-child(1) {
+    text-align: left;
+    font-weight: 700;
+}
+.kelola-nilai .table tbody td:nth-child(2) {
+    text-align: left;
+    font-weight: 700;
+}
+.kelola-nilai .table tbody td:nth-child(3) {
+    text-align: center;
+}
+
+/* INPUT NILAI + STEPPER DI KANAN */
+.kelola-nilai .nilai-wrapper {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    border: 1px solid #d5d5d5;
+    border-radius: 8px;
+    padding: 3px 8px;
+    background: #fff;
+    width: 150px;
+    max-width: 100%;
+    margin: 0 auto;
+}
+.kelola-nilai .nilai-input {
+    width: 100%;
+    text-align: left;
+    border: none;
+    outline: none;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #111;
+    padding: 4px 0 4px 6px;
+    background: transparent;
+    -moz-appearance: textfield;
+}
+.kelola-nilai .nilai-input::-webkit-outer-spin-button,
+.kelola-nilai .nilai-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+.kelola-nilai .nilai-input:focus {
+    outline: none;
+    box-shadow: none;
+}
+.kelola-nilai .nilai-stepper {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    flex-shrink: 0;
+}
+.kelola-nilai .btn-nilai-prev,
+.kelola-nilai .btn-nilai-next {
+    background: transparent;
+    border: none;
+    color: #444;
+    font-size: 0.85rem;
+    cursor: pointer;
+    padding: 2px 4px;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.kelola-nilai .btn-nilai-prev:hover,
+.kelola-nilai .btn-nilai-next:hover {
+    color: var(--hijau);
+}
+    /* INPUT NILAI + STEPPER */
+    .kelola-nilai .nilai-wrapper {
+        display: inline-flex;
         align-items: center;
         justify-content: center;
         gap: 4px;
-        border: 1px solid #d1d5db;
-        border-radius: 8px;
-        padding: 4px 8px;
+        border: 1px solid #d5d5d5;
+        border-radius: 6px;
+        padding: 2px 4px;
         background: #fff;
-        width: fit-content;
+        width: 140px;
+        max-width: 100%;
         margin: 0 auto;
     }
-    .nilai-input {
-        width: 50px;
+    .kelola-nilai .nilai-input {
+        width: 100%;
         text-align: center;
         border: none;
         outline: none;
-        font-size: 1rem;
+        font-size: 0.8rem;
         font-weight: 600;
         color: #111;
         padding: 4px 0;
         background: transparent;
+        -moz-appearance: textfield;
     }
-    .nilai-input:focus {
+    .kelola-nilai .nilai-input::-webkit-outer-spin-button,
+    .kelola-nilai .nilai-input::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+    }
+    .kelola-nilai .nilai-input:focus {
         outline: none;
         box-shadow: none;
     }
-    .btn-nilai-prev,
-    .btn-nilai-next {
+    .kelola-nilai .btn-nilai-prev,
+    .kelola-nilai .btn-nilai-next {
         background: transparent;
         border: none;
-        color: #6b7280;
-        font-size: 1rem;
+        color: #444;
+        font-size: 0.8rem;
         cursor: pointer;
-        padding: 4px 6px;
+        padding: 2px 4px;
         line-height: 1;
         display: flex;
         align-items: center;
         justify-content: center;
     }
-    .btn-nilai-prev:hover,
-    .btn-nilai-next:hover {
-        color: #0b6b4f;
+    .kelola-nilai .btn-nilai-prev:hover,
+    .kelola-nilai .btn-nilai-next:hover {
+        color: var(--hijau);
     }
-    .pagination {
+
+    /* PAGINATION */
+    .kelola-nilai .pagination {
         display: flex;
         justify-content: center;
         align-items: center;
         gap: 6px;
-        padding: 20px 32px;
+        padding: 14px 12px 16px;
         background: #fff;
-        border-top: 1px solid #e5e7eb;
     }
-    .pagination a,
-    .pagination span {
+    .kelola-nilai .pagination a,
+    .kelola-nilai .pagination span {
         display: flex;
         align-items: center;
         justify-content: center;
-        min-width: 36px;
-        height: 36px;
-        border: 1px solid #d1d5db;
-        border-radius: 6px;
+        min-width: 30px;
+        height: 30px;
+        padding: 0 6px;
+        border: 1px solid #d5d5d5;
+        border-radius: 4px;
         text-decoration: none;
-        color: #374151;
-        font-size: 0.9rem;
-        font-weight: 500;
+        color: #444;
+        font-size: 0.75rem;
+        font-weight: 600;
         cursor: pointer;
+        background: #fff;
     }
-    .pagination a:hover {
-        background: #f3f4f6;
-        border-color: #9ca3af;
+    .kelola-nilai .pagination a:hover {
+        background: #f2f7f4;
     }
-    .pagination .active {
-        background: #0b6b4f;
-        color: white;
-        border-color: #0b6b4f;
+    .kelola-nilai .pagination .active {
+        background: var(--hijau);
+        color: #fff;
+        border-color: var(--hijau);
     }
-    .pagination .dots {
+    .kelola-nilai .pagination .dots {
         border: none;
         background: transparent;
         cursor: default;
         color: #6b7280;
     }
-    .pagination .dots:hover {
+    .kelola-nilai .pagination .dots:hover {
         background: transparent;
-        border-color: #d1d5db;
+        border-color: transparent;
+    }
+
+    /* NOTIFIKASI */
+    .kelola-nilai .alert-success {
+        background: #dcfce7;
+        border: 1px solid #86efac;
+        color: #166534;
+        border-radius: 8px;
+        padding: 10px 14px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        margin-bottom: 14px;
+    }
+
+    @media (max-width: 576px) {
+        .kelola-nilai .header-card {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+        .kelola-nilai .header-actions {
+            margin-left: 0;
+            width: 100%;
+        }
+        .kelola-nilai .btn-simpan-semua {
+            width: 100%;
+            justify-content: center;
+        }
     }
 </style>
 
-<!-- Header Info -->
-<div class="header-card">
-    <a href="{{ url('/guru/nilai') }}" class="btn-back"><i class="fa-solid fa-arrow-left"></i></a>
-    <div class="header-info">
-        <h3>{{ $jadwal->kelas }}</h3>
-        <p><i class="fa-solid fa-book"></i> {{ $jadwal->mata_pelajaran }}</p>
-        <p><i class="fa-regular fa-clock"></i> {{ $jadwal->waktu_mulai }} - {{ $jadwal->waktu_selesai }}</p>
-        <p><i class="fa-solid fa-user"></i> {{ $jadwal->guru }}</p>
-    </div>
-    <div class="header-actions">
-        <button type="button" class="btn-simpan-semua" onclick="document.getElementById('formNilai').submit()">
-            <i class="fa-solid fa-floppy-disk"></i> Simpan Semua Nilai
-        </button>
-    </div>
-</div>
+<div class="kelola-nilai">
 
-<!-- Notifikasi -->
-@if(session('success'))
-    <div class="alert alert-success">{{ session('success') }}</div>
-@endif
-
-<!-- Tabel Input Nilai -->
-<div class="table-card">
-    <form id="formNilai" action="{{ url('/guru/nilai/'.$jadwal->id.'/input') }}" method="POST">
-        @csrf
-        <table class="table">
-            <thead>
-                <tr>
-                    <th style="width: 5%;">NO</th>
-                    <th style="width: 45%;">Nama Santri</th>
-                    <th style="width: 30%;">Nilai</th>
-                </tr>
-            </thead>
-            <tbody>
-                @forelse($santris as $index => $s)
-                    <tr>
-                        <td>{{ $index + 1 }}</td>
-                        <td>{{ $s->nama }}</td>
-                        <td>
-                            <div class="nilai-wrapper">
-                                <button type="button" class="btn-nilai-prev" onclick="adjustNilai(this, -1)"><</button>
-                                <input type="number" name="nilai[{{ $s->id }}]" class="nilai-input" min="0" max="100" value="{{ $nilais[$s->id]->nilai ?? '' }}">
-                                <button type="button" class="btn-nilai-next" onclick="adjustNilai(this, 1)">></button>
-                            </div>
-                        </td>
-                    </tr>
-                @empty
-                    <tr><td colspan="3" class="text-center text-muted">Belum ada data santri.</td></tr>
-                @endforelse
-            </tbody>
-        </table>
-
-        <!-- Pagination -->
-        <div class="pagination">
-            <a href="#" class="pagination-item"><</a>
-            <a href="#" class="pagination-item active">1</a>
-            <a href="#" class="pagination-item">2</a>
-            <span class="pagination-item dots">...</span>
-            <a href="#" class="pagination-item">7</a>
-            <a href="#" class="pagination-item">></a>
+    <!-- Header Info -->
+    <div class="header-card">
+        <a href="{{ url('/guru/nilai') }}" class="btn-back">
+            <i class="fa-solid fa-arrow-left"></i>
+        </a>
+        <div class="header-info">
+            <h3>{{ $jadwal->kelas }}</h3>
+            <p><i class="fa-solid fa-book"></i> {{ $jadwal->mata_pelajaran }}</p>
+            <p><i class="fa-regular fa-clock"></i> {{ $jadwal->waktu_mulai }} - {{ $jadwal->waktu_selesai }}</p>
+            <p><i class="fa-solid fa-user"></i> {{ $jadwal->guru }}</p>
         </div>
-    </form>
+        <div class="header-actions">
+            <button type="button" class="btn-simpan-semua" onclick="document.getElementById('formNilai').submit()">
+                <i class="fa-solid fa-floppy-disk"></i> Simpan Semua Nilai
+            </button>
+        </div>
+    </div>
+
+    <!-- Notifikasi -->
+    @if(session('success'))
+        <div class="alert alert-success">{{ session('success') }}</div>
+    @endif
+
+    <!-- Tabel Input Nilai -->
+    <div class="table-card">
+        <form id="formNilai" action="{{ url('/guru/nilai/'.$jadwal->id.'/input') }}" method="POST">
+            @csrf
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>NO</th>
+                        <th>Nama Santri</th>
+                        <th>Nilai</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @forelse($santris as $index => $s)
+                        <tr>
+                            <td>{{ $index + 1 }}</td>
+                            <td>{{ $s->nama }}</td>
+                            <td>
+                                <div class="nilai-wrapper">
+                                    <button type="button" class="btn-nilai-prev" onclick="adjustNilai(this, -1)">&lsaquo;</button>
+                                    <input type="number" name="nilai[{{ $s->id }}]" class="nilai-input" min="0" max="100" value="{{ $nilais[$s->id]->nilai ?? '' }}">
+                                    <button type="button" class="btn-nilai-next" onclick="adjustNilai(this, 1)">&rsaquo;</button>
+                                </div>
+                            </td>
+                        </tr>
+                    @empty
+                        <tr class="empty-row">
+                            <td colspan="3">Belum ada data santri.</td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
+
+            <!-- Pagination -->
+            <div class="pagination">
+                <a href="#" class="pagination-item">&lsaquo;</a>
+                <a href="#" class="pagination-item active">1</a>
+                <a href="#" class="pagination-item">2</a>
+                <span class="pagination-item dots">...</span>
+                <a href="#" class="pagination-item">7</a>
+                <a href="#" class="pagination-item">&rsaquo;</a>
+            </div>
+        </form>
+    </div>
+
 </div>
 
 @push('scripts')
