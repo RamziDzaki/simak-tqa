@@ -435,7 +435,7 @@
     <div class="user-shell">
     <!-- Header, baris tab, filter, dan tabel memakai lebar shell yang sama. -->
     <div class="page-header">
-        <div class="icon-box"><i class="fa-solid fa-users"></i></div>
+        <div class="icon-box"><img src="{{ asset('icons/figma/kelola-user-header.svg') }}" alt="" aria-hidden="true" style="width: calc(54 * var(--u-figma)); max-width: 70%; height: auto; display:block;"></div>
         <div>
             <h2>Kelola User</h2>
             <p>Kelola data santri, guru dan Admin...</p>
