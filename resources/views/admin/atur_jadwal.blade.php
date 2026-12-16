@@ -65,26 +65,6 @@
     .atur-jadwal-page .tab-item:first-child { border-radius: 7px 0 0 7px; }
     .atur-jadwal-page .tab-item:last-child { border-radius: 0 7px 7px 0; }
     .atur-jadwal-page .tab-item.aktif { background: #005C4B; color: #fff; }
-    .atur-jadwal-page .btn-simpan-disabled {
-        display: inline-flex;
-        width: 184px;
-        height: 46px;
-        flex: 0 0 184px;
-        align-items: center;
-        justify-content: center;
-        gap: 9px;
-        padding: 0 12px;
-        border: 0;
-        border-radius: 7px;
-        background: #005C4B;
-        color: #fff;
-        font: inherit;
-        font-size: 14px;
-        font-weight: 600;
-        opacity: 1;
-        cursor: not-allowed;
-        white-space: nowrap;
-    }
     .atur-jadwal-page .kartu {
         margin-bottom: 15px;
         border: 1px solid #DCFCE7;
@@ -129,50 +109,73 @@
     .atur-jadwal-page .info-stat div { display: grid; gap: 3px; text-align: center; }
     .atur-jadwal-page .info-stat small { font-size: 11px; font-weight: 600; }
     .atur-jadwal-page .info-stat strong { font-size: 16px; font-weight: 700; }
+
     .atur-jadwal-page .period-card {
         position: relative;
-        height: 153px;
-        padding: 15px 19px;
+        height: auto;
+        padding: 15px 19px 18px;
     }
     .atur-jadwal-page .period-card::after {
         position: absolute;
         top: 8px;
-        right: 287px;
         bottom: 8px;
+        right: 348px;
         border-left: 1px solid #b8c2bd;
         content: "";
     }
-    .atur-jadwal-page .period-title { margin: 0 0 20px; font-size: 15px; font-weight: 700; }
+    .atur-jadwal-page .period-title { margin: 0 0 16px; font-size: 15px; font-weight: 700; }
     .atur-jadwal-page .period-form { width: 100%; }
+
     .atur-jadwal-page .period-layout {
         display: grid;
-        grid-template-columns: minmax(0, 1fr) 268px;
+        grid-template-columns: minmax(0, 1fr) 340px;
         gap: 0;
+        align-items: end;
     }
-    .atur-jadwal-page .period-fields { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+    .atur-jadwal-page .period-fields {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 8px;
+        padding-right: 16px;
+    }
+
     .atur-jadwal-page .generate-controls {
         display: grid;
-        grid-template-columns: 71px 150px;
+        grid-template-columns: 62px 96px minmax(0, 1fr);
         align-items: end;
-        gap: 19px;
-        padding-left: 14px;
-        transform: translateY(-13px);
+        gap: 8px;
+        padding-left: 16px;
     }
     .atur-jadwal-page .generate-controls .form-field label { white-space: nowrap; }
-    .atur-jadwal-page .generate-note { grid-column: 1 / -1; margin: 9px 0 0; color: #111; font-size: 10px; line-height: 1.4; }
+    .atur-jadwal-page .generate-note {
+        grid-column: 1 / -1;
+        margin: 4px 0 0;
+        color: #111;
+        font-size: 10px;
+        line-height: 1.3;
+    }
+    .atur-jadwal-page .btn-simpan,
     .atur-jadwal-page .btn-generate {
-        width: 150px;
-        height: 46px;
-        padding: 0 8px;
+        width: 100%;
+        min-width: 0;
+        height: 41px;
+        padding: 0 6px;
         border: 0;
         border-radius: 7px;
-        background: #005C4B;
-        color: #fff;
-        font-size: 12px;
+        font-size: 11px;
         font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
         white-space: nowrap;
+        overflow: hidden;
     }
+    .atur-jadwal-page .btn-simpan { background: #A5ACA7; color: #fff; }
+    .atur-jadwal-page .btn-simpan:hover { background: #8f9691; }
+    .atur-jadwal-page .btn-generate { background: #005C4B; color: #fff; }
     .atur-jadwal-page .btn-generate:hover { background: #004b3d; }
+
     .atur-jadwal-page .form-field { min-width: 0; }
     .atur-jadwal-page .form-field label {
         display: block;
@@ -189,6 +192,7 @@
         font-size: 13px;
     }
     .atur-jadwal-page .form-field .form-control:disabled { background: #fff; color: #6b7280; cursor: not-allowed; }
+
     .atur-jadwal-page .modal-time-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     .atur-jadwal-page .table-jadwal { min-height: 264px; overflow: hidden; }
     .atur-jadwal-page .judul {
@@ -276,20 +280,20 @@
     .atur-jadwal-page .alert-error { border: 1px solid #fca5a5; background: #fef2f2; color: #b91c1c; }
     .atur-jadwal-page .alert-success { border: 1px solid #86efac; background: #f0fdf4; color: #166534; }
     .atur-jadwal-page .alert-danger { border: 1px solid #fca5a5; background: #fef2f2; color: #b91c1c; }
+
     @media (max-width: 800px) {
         .atur-jadwal-page { width: 100%; margin: 0; }
         .atur-jadwal-page .page-header { margin: 0 0 24px; }
         .atur-jadwal-page .period-layout { grid-template-columns: 1fr; }
-        .atur-jadwal-page .period-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .atur-jadwal-page .period-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-right: 0; }
         .atur-jadwal-page .info-kelas { height: auto; grid-template-columns: 63px minmax(0, 1fr); gap: 8px 0; }
         .atur-jadwal-page .info-stat { grid-column: 1 / -1; min-height: 58px; justify-content: flex-start; padding-left: 10px; border-top: 1px solid #b8c2bd; border-left: 0; }
         .atur-jadwal-page .period-card { height: auto; }
         .atur-jadwal-page .period-card::after { display: none; }
         .atur-jadwal-page .generate-controls {
-            grid-template-columns: 71px 150px;
             padding: 14px 0 0;
             border-top: 1px solid #b8c2bd;
-            transform: none;
+            margin-top: 12px;
         }
     }
     @media (max-width: 575.98px) {
@@ -300,15 +304,14 @@
         .atur-jadwal-page .tab-bar { align-items: stretch; flex-direction: column; }
         .atur-jadwal-page .tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
         .atur-jadwal-page .tab-item { width: auto; height: 42px; min-height: 42px; flex: 1 1 50%; padding: 0 8px; font-size: 12px; text-align: center; }
-        .atur-jadwal-page .btn-simpan-disabled { width: 100%; flex-basis: auto; }
         .atur-jadwal-page .info-kelas { align-items: center; grid-template-columns: 48px minmax(0, 1fr); padding: 14px; }
         .atur-jadwal-page .info-kelas .ikon { width: 48px; height: 48px; flex-basis: 48px; font-size: 21px; }
         .atur-jadwal-page .info-kelas .nama { padding-left: 12px; }
         .atur-jadwal-page .info-stat { gap: 12px; }
         .atur-jadwal-page .period-card { padding: 16px; }
         .atur-jadwal-page .period-fields { grid-template-columns: 1fr; gap: 12px; }
-        .atur-jadwal-page .generate-controls { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 10px; }
-        .atur-jadwal-page .btn-generate { width: 100%; }
+        .atur-jadwal-page .generate-controls { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+        .atur-jadwal-page .btn-generate, .atur-jadwal-page .btn-simpan { width: 100%; }
         .atur-jadwal-page .generate-note { grid-column: auto; }
         .atur-jadwal-page .judul { align-items: flex-start; flex-direction: column; }
         .atur-jadwal-page .judul { height: auto; padding: 12px; }
@@ -318,7 +321,6 @@
 
 <div class="atur-jadwal-page">
 
-    <!-- PENAMPIL PESAN ERROR & SUKSES -->
     @if ($errors->any())
         <div class="page-alert alert-error">
             <ul class="validation-list">
@@ -330,35 +332,28 @@
     @endif
 
     @if(session('success'))
-        <div class="page-alert alert-success">
-            {{ session('success') }}
-        </div>
+        <div class="page-alert alert-success">{{ session('success') }}</div>
     @endif
 
     @if(session('error'))
-        <div class="page-alert alert-danger">
-            {{ session('error') }}
-        </div>
+        <div class="page-alert alert-danger">{{ session('error') }}</div>
     @endif
 
-    <!-- Header: Tombol Back & Judul -->
     <div class="page-header">
         <a href="{{ url('/admin/jadwal') }}" class="back-button" aria-label="Kembali ke Kelola Jadwal">
             <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
         </a>
         <div>
-            <h1 class="page-title">Jadwal Kelas {{ $kelas->nama_kelas }}</h1>
+            <h1 class="page-title">Jadwal {{ ucwords($kelas->nama_kelas) }}</h1>
             <p class="page-subtitle">Kelola data Jadwal TQA Darussalam</p>
         </div>
     </div>
+
     <div class="tab-bar">
         <div class="tabs">
             <a href="{{ url('/admin/jadwal/'.$kelas->id.'/atur') }}" class="tab-item {{ $tabAktif === 'pengaturan' ? 'aktif' : 'pasif' }}" @if ($tabAktif === 'pengaturan') aria-current="page" @endif>Pengaturan Jadwal</a>
             <a href="{{ $urlPertemuan }}" class="tab-item {{ $tabAktif === 'pertemuan' ? 'aktif' : 'pasif' }}" @if ($tabAktif === 'pertemuan') aria-current="page" @endif>Daftar Pertemuan ({{ $totalPertemuan }})</a>
         </div>
-        <button type="button" class="btn-simpan-disabled" disabled title="Fitur Simpan Jadwal terpisah belum tersedia">
-            <i class="fa-regular fa-floppy-disk" aria-hidden="true"></i> Simpan Jadwal
-        </button>
     </div>
 
     <div class="kartu info-kelas">
@@ -377,7 +372,6 @@
         </div>
     </div>
 
-    <!-- Form Periode & Generate -->
     <div class="kartu period-card">
         <h2 class="period-title">Periode Pembelajaran</h2>
         <form id="formGenerate" class="period-form" action="{{ url('/admin/jadwal/'.$kelas->id.'/generate-pertemuan') }}" method="POST" onsubmit="return confirm('Generate jadwal pertemuan?')">
@@ -406,6 +400,9 @@
                         <label for="jumlah_pertemuan">Jumlah Pertemuan</label>
                         <input type="number" id="jumlah_pertemuan" name="jumlah_pertemuan" min="1" value="{{ old('jumlah_pertemuan', 16) }}" class="form-control" required>
                     </div>
+                    <button type="button" class="btn-simpan" id="<button type="button" class="btn-simpan" id="btnSimpanPeriode" disabled title="Fitur belum tersedia">">
+                        <i class="fa-regular fa-floppy-disk" aria-hidden="true"></i> Simpan
+                    </button>
                     <button type="submit" class="btn-generate"><i class="fa-solid fa-rotate" aria-hidden="true"></i> Generate Jadwal</button>
                     <p class="generate-note" id="generate-note">*Sistem akan membuat pertemuan otomatis.</p>
                 </div>
@@ -432,36 +429,36 @@
                 </thead>
                 <tbody>
                     @forelse ($jadwals as $j)
-                <tr>
-                    <td><span class="pill-hari h-{{ strtolower($j->hari) }}">{{ strtoupper($j->hari) }}</span></td>
-                    <td>{{ $jam($j->waktu_mulai) }} - {{ $jam($j->waktu_selesai) }}</td>
-                    <td>{{ $j->mata_pelajaran }}</td>
-                    <td>{{ $j->guru }}</td>
-                    <td>
-                        <div class="aksi">
-                            <button type="button" class="btn-edit edit-jadwal-btn" title="Ubah"
-                                data-bs-toggle="modal"
-                                data-bs-target="#editJadwalModal"
-                                data-id="{{ $j->id }}"
-                                data-hari="{{ $j->hari }}"
-                                data-mulai="{{ substr($j->waktu_mulai, 0, 5) }}"
-                                data-selesai="{{ substr($j->waktu_selesai, 0, 5) }}"
-                                data-mapel="{{ $j->mata_pelajaran }}"
-                                data-guru="{{ $j->guru }}">
-                                <i class="fa-solid fa-pen"></i>
-                            </button>
-                            <form action="{{ $urlDestroy }}/{{ $j->id }}" method="POST"
-                                  onsubmit="return confirm('Hapus jadwal ini?')">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" class="btn-hapus" title="Hapus"><i class="fa-solid fa-trash"></i></button>
-                            </form>
-                        </div>
-                    </td>
-                </tr>
-            @empty
-                <tr><td colspan="5" class="kosong">Belum ada jadwal. Klik "Tambah Jadwal" untuk mulai.</td></tr>
-            @endforelse
+                        <tr>
+                            <td><span class="pill-hari h-{{ strtolower($j->hari) }}">{{ strtoupper($j->hari) }}</span></td>
+                            <td>{{ $jam($j->waktu_mulai) }} - {{ $jam($j->waktu_selesai) }}</td>
+                            <td>{{ $j->mata_pelajaran }}</td>
+                            <td>{{ $j->guru }}</td>
+                            <td>
+                                <div class="aksi">
+                                    <button type="button" class="btn-edit edit-jadwal-btn" title="Ubah"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#editJadwalModal"
+                                        data-id="{{ $j->id }}"
+                                        data-hari="{{ $j->hari }}"
+                                        data-mulai="{{ substr($j->waktu_mulai, 0, 5) }}"
+                                        data-selesai="{{ substr($j->waktu_selesai, 0, 5) }}"
+                                        data-mapel="{{ $j->mata_pelajaran }}"
+                                        data-guru="{{ $j->guru }}">
+                                        <i class="fa-solid fa-pen"></i>
+                                    </button>
+                                    <form action="{{ $urlDestroy }}/{{ $j->id }}" method="POST"
+                                          onsubmit="return confirm('Hapus jadwal ini?')">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="btn-hapus" title="Hapus"><i class="fa-solid fa-trash"></i></button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    @empty
+                        <tr><td colspan="5" class="kosong">Belum ada jadwal. Klik "Tambah Jadwal" untuk mulai.</td></tr>
+                    @endforelse
                 </tbody>
             </table>
         </div>
@@ -487,7 +484,6 @@
                       @endforeach
                   </select>
               </div>
-              
               <div class="mb-3">
                   <label class="form-label">Guru Pengajar</label>
                   <select name="guru" class="form-select" required>
@@ -496,7 +492,6 @@
                       @endforeach
                   </select>
               </div>
-
               <div class="mb-3">
                   <label class="form-label">Hari</label>
                   <select name="hari" class="form-select" required>
@@ -550,7 +545,6 @@
                       @endforeach
                   </select>
               </div>
-
               <div class="mb-3">
                   <label class="form-label">Guru Pengajar</label>
                   <select name="guru" id="edit_guru" class="form-select" required>
@@ -559,7 +553,6 @@
                       @endforeach
                   </select>
               </div>
-
               <div class="mb-3">
                   <label class="form-label">Hari</label>
                   <select name="hari" id="edit_hari" class="form-select" required>
@@ -592,11 +585,9 @@
   </div>
 </div>
 
-<!-- Script JavaScript untuk Mengisi Modal Edit -->
 <script>
 document.addEventListener("DOMContentLoaded", function() {
     const editButtons = document.querySelectorAll('.edit-jadwal-btn');
-    
     editButtons.forEach(button => {
         button.addEventListener('click', function() {
             const id = this.getAttribute('data-id');
@@ -614,15 +605,21 @@ document.addEventListener("DOMContentLoaded", function() {
             document.getElementById('edit_waktu_selesai').value = selesai;
         });
     });
+
+    document.getElementById('btnSimpanPeriode')?.addEventListener('click', function () {
+        document.getElementById('formGenerate').submit();
+    });
 });
-</script>
-</div>
-<script>
-    ['mulai', 'selesai'].forEach(function (jenis) {
-        document.getElementById('jam_' + jenis).addEventListener('input', function () {
+
+['mulai', 'selesai'].forEach(function (jenis) {
+    const el = document.getElementById('jam_' + jenis);
+    if (el) {
+        el.addEventListener('input', function () {
             const tujuan = document.querySelector('input[name="waktu_' + jenis + '"]:not([id])');
             if (tujuan) tujuan.value = this.value;
         });
-    });
+    }
+});
 </script>
+</div>
 @endsection

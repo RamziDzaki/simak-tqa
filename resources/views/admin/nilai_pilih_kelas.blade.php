@@ -83,9 +83,25 @@
         font: inherit;
         font-size: 14px;
     }
-    .nilai-picker-page .search-field { position: relative; }
-    .nilai-picker-page .search-field input { padding-left: 38px; }
-    .nilai-picker-page .search-icon {
+
+    /* ==== Search field: ikon di dalam input ==== */
+    .nilai-picker-page .search-field { min-width: 0; }
+    .nilai-picker-page .search-input-wrap {
+        position: relative;
+        display: block;
+    }
+    .nilai-picker-page .search-input-wrap input {
+        width: 100%;
+        height: 42px;
+        padding: 0 12px 0 40px;
+        border: 1px solid #c9c9c9;
+        border-radius: 7px;
+        background: #fff;
+        color: #222;
+        font: inherit;
+        font-size: 14px;
+    }
+    .nilai-picker-page .search-input-wrap .search-icon {
         position: absolute;
         top: 50%;
         left: 12px;
@@ -94,7 +110,9 @@
         transform: translateY(-50%);
         color: #777;
         pointer-events: none;
+        z-index: 1;
     }
+
     .nilai-picker-page .filter-field select:focus,
     .nilai-picker-page .filter-field input:focus {
         border-color: #24B896;
@@ -125,6 +143,7 @@
     }
     .nilai-picker-page .filter-submit:hover { background: #004b3d; }
     .nilai-picker-page .filter-icon { width: 19px; height: 19px; }
+
     .nilai-picker-page .class-list { display: grid; gap: 14px; margin-left: 8px; }
     .nilai-picker-page .class-card {
         display: flex;
@@ -251,11 +270,13 @@
         </div>
         <div class="filter-field search-field">
             <label for="nilaiCariKelas">Pencarian Kelas</label>
-            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
-                <circle cx="11" cy="11" r="7" stroke-width="2"></circle>
-                <path stroke-linecap="round" stroke-width="2" d="m20 20-4-4"></path>
-            </svg>
-            <input id="nilaiCariKelas" type="search" name="cari" value="{{ $cari }}" placeholder="Cari Kelas...">
+            <div class="search-input-wrap">
+                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7" stroke-width="2"></circle>
+                    <path stroke-linecap="round" stroke-width="2" d="m20 20-4-4"></path>
+                </svg>
+                <input id="nilaiCariKelas" type="search" name="cari" value="{{ $cari }}" placeholder="Cari Kelas...">
+            </div>
         </div>
         <div class="filter-submit-row">
             <button type="submit" class="filter-submit">

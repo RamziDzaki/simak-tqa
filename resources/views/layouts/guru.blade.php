@@ -102,78 +102,44 @@
         .content-area { padding: 30px; flex: 1; }
 
         .guru-shell-page { min-height: 100vh; background: #b7b7b7; }
-        .guru-shell-page .sidebar {
-            width: 268px;
-            background: #005C4B;
-        }
+        .guru-shell-page .sidebar { width: 268px; background: #005C4B; }
         .guru-shell-page .sidebar-toggle {
-            position: fixed;
-            z-index: 1101;
-            top: 16px;
-            left: 16px;
-            display: flex;
-            width: 38px;
-            height: 38px;
-            align-items: center;
-            justify-content: center;
-            padding: 0;
-            border: 0;
-            background: transparent;
-            color: #fff;
-            font-size: 25px;
+            position: fixed; z-index: 1101; top: 16px; left: 16px; display: flex;
+            width: 38px; height: 38px; align-items: center; justify-content: center;
+            padding: 0; border: 0; background: transparent; color: #fff; font-size: 25px;
         }
         .guru-shell-page .sidebar .brand {
-            gap: 14px;
-            margin-top: 86px;
-            padding: 0 21px;
-            border: 0;
-            font-size: 16px;
-            white-space: nowrap;
+            gap: 14px; margin-top: 86px; padding: 0 21px; border: 0;
+            font-size: 16px; white-space: nowrap;
         }
         .guru-shell-page .sidebar .brand img {
-            width: 45px;
-            height: 45px;
-            padding: 4px;
-            border-radius: 50%;
-            background: #fff;
+            width: 45px; height: 45px; padding: 4px; border-radius: 50%; background: #fff;
         }
         .guru-shell-page .brand-icon {
-            display: flex;
-            width: 45px;
-            height: 45px;
-            flex: 0 0 45px;
-            align-items: center;
-            justify-content: center;
-            border-radius: 50%;
-            background: #fff;
-            color: #005C4B;
-            font-size: 24px;
+            display: flex; width: 45px; height: 45px; flex: 0 0 45px; align-items: center;
+            justify-content: center; border-radius: 50%; background: #fff; color: #005C4B; font-size: 24px;
         }
         .guru-shell-page .sidebar-profile {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin: 24px 20px 0;
-            padding: 0;
-            color: #fff;
+            display: flex; align-items: center; gap: 10px; margin: 24px 20px 0; padding: 0; color: #fff;
         }
         .guru-shell-page .sidebar-avatar {
-            display: flex;
-            width: 46px;
-            height: 46px;
-            flex: 0 0 46px;
-            align-items: center;
-            justify-content: center;
-            border: 2px solid #fff;
-            border-radius: 50%;
-            font-size: 23px;
+            display: flex; width: 46px; height: 46px; flex: 0 0 46px; align-items: center;
+            justify-content: center; border: 2px solid #fff; border-radius: 50%; font-size: 23px;
         }
         .guru-shell-page .sidebar-user { min-width: 0; }
         .guru-shell-page .sidebar-name,
         .guru-shell-page .sidebar-email { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
         .guru-shell-page .sidebar-name { font-size: 16px; font-weight: 700; }
         .guru-shell-page .sidebar-email { font-size: 12px; font-weight: 600; }
-        .guru-shell-page .sidebar .menu { margin: 45px 0 0; padding: 0 15px 20px 0; }
+
+        /* ==== Menu dengan jarak antar item ==== */
+        .guru-shell-page .sidebar .menu {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin: 45px 0 0;
+            padding: 0 15px 20px 0;
+        }
         .guru-shell-page .sidebar .menu li a,
         .guru-shell-page .sidebar .menu li button {
             min-height: 55px;
@@ -185,43 +151,29 @@
         }
         .guru-shell-page .sidebar .menu li a i,
         .guru-shell-page .sidebar .menu li button i {
-            width: 23px;
-            text-align: center;
-            font-size: 22px;
+            width: 23px; text-align: center; font-size: 22px;
         }
-        .guru-shell-page .sidebar .menu li a.active { border-left: 0; background: #22b99a; }
+        .guru-shell-page .sidebar .menu li a.active {
+            border-left: 0;
+            background: #22b99a;
+            color: #fff;
+        }
+
         .guru-shell-page .main-content { margin-left: 268px; }
         .guru-shell-page .topbar {
-            height: 88px;
-            min-height: 88px;
-            align-items: center;
-            padding: 0 24px 0 26px;
-            background: #fff;
-            border-bottom-color: #e5e7eb;
+            height: 88px; min-height: 88px; align-items: center;
+            padding: 0 24px 0 26px; background: #fff; border-bottom-color: #e5e7eb;
         }
         .guru-shell-page .topbar .date { color: #111; font-size: 16px; font-weight: 700; }
         .guru-shell-page .topbar-actions { display: flex; align-items: center; gap: 16px; }
         .guru-shell-page .topbar-bell { color: #111; font-size: 21px; }
         .guru-shell-page .topbar-profile-btn {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 0;
-            border: 0;
-            background: transparent;
-            color: #111;
-            text-align: left;
+            display: flex; align-items: center; gap: 12px; padding: 0; border: 0;
+            background: transparent; color: #111; text-align: left;
         }
         .guru-shell-page .topbar-avatar {
-            display: flex;
-            width: 40px;
-            height: 40px;
-            align-items: center;
-            justify-content: center;
-            border: 2px solid #005C4B;
-            border-radius: 50%;
-            color: #005C4B;
-            font-size: 21px;
+            display: flex; width: 40px; height: 40px; align-items: center; justify-content: center;
+            border: 2px solid #005C4B; border-radius: 50%; color: #005C4B; font-size: 21px;
         }
         .guru-shell-page .topbar-user { display: flex; flex-direction: column; line-height: 1.2; }
         .guru-shell-page .topbar-name { font-size: 16px; font-weight: 700; }
@@ -237,12 +189,8 @@
             .guru-shell-page.sidebar-collapsed .sidebar { transform: translateX(0); }
             .guru-shell-page .main-content { margin-left: 0; }
             .guru-shell-page .sidebar-toggle {
-                top: 12px;
-                left: 12px;
-                width: 40px;
-                height: 40px;
-                border-radius: 7px;
-                background: #005C4B;
+                top: 12px; left: 12px; width: 40px; height: 40px;
+                border-radius: 7px; background: #005C4B;
             }
             .guru-shell-page .topbar { height: 68px; min-height: 68px; padding: 0 14px 0 64px; }
             .guru-shell-page .topbar .date { font-size: 13px; }
@@ -262,7 +210,6 @@
         .btn-tidak { background-color: #fce4c4; color: #333; font-weight: 600; padding: 8px 30px; border-radius: 8px; border: none; }
         .btn-ya { background-color: #2563eb; color: white; font-weight: 600; padding: 8px 30px; border-radius: 8px; border: none; }
 
-        /* Popup logout sesuai desain */
         #logoutModal { backdrop-filter: blur(6px); background: rgba(255,255,255,.35); }
         body:has(#logoutModal.show) .modal-backdrop.show { opacity: 0; }
         #logoutModal .modal-content { border: 3px solid #005C4B; border-radius: 18px; box-shadow: 0 4px 0 rgba(34,139,74,.3); }
@@ -279,86 +226,41 @@
 
         /* Notifikasi Guru */
         .guru-notif-btn {
-            position: relative;
-            display: flex;
-            width: 38px;
-            height: 38px;
-            align-items: center;
-            justify-content: center;
-            padding: 0;
-            border: 0;
-            border-radius: 50%;
-            background: transparent;
-            color: #111;
-            font-size: 21px;
-            cursor: pointer;
+            position: relative; display: flex; width: 38px; height: 38px; align-items: center;
+            justify-content: center; padding: 0; border: 0; border-radius: 50%;
+            background: transparent; color: #111; font-size: 21px; cursor: pointer;
         }
         .guru-notif-btn:hover { background: rgba(0,0,0,.06); }
         .guru-notif-badge {
-            position: absolute;
-            top: 2px;
-            right: 2px;
-            min-width: 18px;
-            height: 18px;
-            padding: 0 5px;
-            border-radius: 999px;
-            background: #dc2626;
-            color: #fff;
-            font-size: 11px;
-            font-weight: 700;
-            line-height: 18px;
-            text-align: center;
+            position: absolute; top: 2px; right: 2px; min-width: 18px; height: 18px;
+            padding: 0 5px; border-radius: 999px; background: #dc2626; color: #fff;
+            font-size: 11px; font-weight: 700; line-height: 18px; text-align: center;
         }
         .guru-notif-menu {
-            width: min(350px, 92vw);
-            padding: 0;
-            border: 1.5px solid #005C4B;
-            border-radius: 14px;
-            box-shadow: 0 8px 24px rgba(0,0,0,.15);
-            overflow: hidden;
-            background: #fff;
+            width: min(350px, 92vw); padding: 0; border: 1.5px solid #005C4B;
+            border-radius: 14px; box-shadow: 0 8px 24px rgba(0,0,0,.15);
+            overflow: hidden; background: #fff;
         }
         .guru-notif-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 12px 16px;
-            background: #005C4B;
-            color: #fff;
-            font-size: 14px;
-            font-weight: 700;
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 12px 16px; background: #005C4B; color: #fff;
+            font-size: 14px; font-weight: 700;
         }
         .guru-notif-clear {
-            border: 0;
-            background: rgba(255,255,255,.18);
-            color: #fff;
-            border-radius: 6px;
-            padding: 4px 10px;
-            font-size: 11px;
-            font-weight: 600;
-            cursor: pointer;
+            border: 0; background: rgba(255,255,255,.18); color: #fff;
+            border-radius: 6px; padding: 4px 10px; font-size: 11px; font-weight: 600; cursor: pointer;
         }
         .guru-notif-list { max-height: 320px; overflow-y: auto; }
         .guru-notif-item {
-            display: flex;
-            gap: 12px;
-            padding: 12px 14px;
-            border-bottom: 1px solid #eee;
-            color: #111;
-            text-decoration: none;
+            display: flex; gap: 12px; padding: 12px 14px; border-bottom: 1px solid #eee;
+            color: #111; text-decoration: none;
         }
         .guru-notif-item:last-child { border-bottom: 0; }
         .guru-notif-item:hover { background: #f4faf8; }
         .guru-notif-item.is-read { opacity: .5; }
         .guru-notif-icon {
-            display: flex;
-            width: 36px;
-            height: 36px;
-            flex: 0 0 36px;
-            align-items: center;
-            justify-content: center;
-            border-radius: 50%;
-            font-size: 16px;
+            display: flex; width: 36px; height: 36px; flex: 0 0 36px; align-items: center;
+            justify-content: center; border-radius: 50%; font-size: 16px;
         }
         .guru-notif-content { display: flex; flex-direction: column; min-width: 0; }
         .guru-notif-title { font-size: 13px; font-weight: 700; }
@@ -543,7 +445,6 @@
         </div>
     </div>
 
-    <!-- Bootstrap JS (PENTING) -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
     <script>
@@ -610,7 +511,6 @@
 
     @include('partials.bfcache-reload')
 
-    <!-- Stack untuk Script Tambahan -->
     @stack('scripts')
 </body>
 </html>

@@ -1,312 +1,432 @@
 @extends('layouts.app')
 
 @section('content')
+@php
+    $scoreSubjects = ['Tahsin', 'Tahfiz', 'Tafsir'];
+@endphp
+
 <style>
-    .absensi-santri-page {
-        --u: 1px;
-        width: calc(100% - 34px);
-        min-width: 0;
-        margin: 0 0 0 16px;
+    .nilai-santri-page {
+        width: calc(100% - 10px);
+        margin-left: 20px;
         color: #111;
     }
-    .absensi-santri-page .page-header {
+    .nilai-santri-page .page-header {
         display: flex;
         align-items: center;
-        gap: calc(14 * var(--u));
-        margin: 0 0 calc(22 * var(--u));
+        gap: 30px;
+        margin: 0 0 20px -8px;
     }
-    .absensi-santri-page .back-button {
-        display: inline-flex;
-        width: calc(54 * var(--u));
-        height: calc(54 * var(--u));
-        flex: 0 0 calc(54 * var(--u));
+    .nilai-santri-page .back-btn {
+        display: flex;
+        width: 62px;
+        height: 58px;
+        flex: 0 0 62px;
         align-items: center;
         justify-content: center;
-        border-radius: calc(15 * var(--u));
+        border-radius: 14px;
         background: #DCFCE7;
         color: #005C4B;
-        font-size: calc(26 * var(--u));
+        font-size: 32px;
         text-decoration: none;
     }
-    .absensi-santri-page .page-header h1 {
-        margin: 0;
-        color: #111;
-        font-size: calc(25 * var(--u));
-        font-weight: 700;
-        line-height: 1.2;
-    }
-    .absensi-santri-page .page-header p {
-        margin: calc(3 * var(--u)) 0 0;
-        color: #111;
-        font-size: calc(14 * var(--u));
-        font-weight: 600;
-    }
-    .absensi-santri-page .filter-card {
+    .nilai-santri-page .page-header h2 { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.25; }
+    .nilai-santri-page .page-header p { margin: 2px 0 0; font-size: 15px; font-weight: 600; }
+
+    .nilai-santri-page .filter-card {
         display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: calc(20 * var(--u));
-        margin-bottom: calc(12 * var(--u));
-        padding: calc(25 * var(--u)) calc(30 * var(--u));
+        grid-template-columns: minmax(0, 1.35fr) minmax(0, .95fr) minmax(0, .8fr);
+        gap: 26px;
+        margin-bottom: 12px;
+        padding: 20px 44px 22px;
         border: 1px solid #d5efdc;
-        border-radius: calc(10 * var(--u));
+        border-radius: 9px;
         background: #fff;
         box-shadow: 0 2px 4px rgba(0, 92, 75, .2);
     }
-    .absensi-santri-page .filter-field { min-width: 0; }
-    .absensi-santri-page .filter-field label {
+    .nilai-santri-page .filter-field { min-width: 0; }
+    .nilai-santri-page .filter-field label {
         display: block;
-        margin: 0 0 calc(6 * var(--u)) calc(3 * var(--u));
-        color: #111;
-        font-size: calc(13 * var(--u));
+        margin: 0 0 6px 3px;
+        font-size: 14px;
         font-weight: 600;
     }
-    .absensi-santri-page .filter-field select {
+    .nilai-santri-page .filter-field select,
+    .nilai-santri-page .filter-field input {
         width: 100%;
-        height: calc(42 * var(--u));
-        padding: 0 calc(11 * var(--u));
+        height: 42px;
+        padding: 0 12px;
         border: 1px solid #c9c9c9;
-        border-radius: calc(7 * var(--u));
+        border-radius: 8px;
         background: #fff;
         color: #111;
         font: inherit;
-        font-size: calc(13 * var(--u));
+        font-size: 14px;
         font-weight: 600;
     }
-    .absensi-santri-page .filter-actions {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) calc(190 * var(--u));
-        gap: calc(14 * var(--u));
-        margin-bottom: calc(15 * var(--u));
+    .nilai-santri-page .filter-field select:focus,
+    .nilai-santri-page .filter-field input:focus {
+        border-color: #24B896;
+        box-shadow: 0 0 0 3px rgba(36, 184, 150, .15);
+        outline: none;
     }
-    .absensi-santri-page .search-wrap { position: relative; min-width: 0; }
-    .absensi-santri-page .search-wrap i {
+    .nilai-santri-page .year-input-wrap { position: relative; }
+    .nilai-santri-page .year-input-wrap select {
+        padding-right: 40px;
+        appearance: none;
+    }
+    .nilai-santri-page .year-input-wrap i {
         position: absolute;
         top: 50%;
-        left: calc(15 * var(--u));
+        right: 12px;
         transform: translateY(-50%);
-        color: #777;
-        font-size: calc(19 * var(--u));
+        color: #111;
         pointer-events: none;
     }
-    .absensi-santri-page .search-input {
-        width: 100%;
-        height: calc(42 * var(--u));
-        padding: 0 calc(12 * var(--u)) 0 calc(44 * var(--u));
-        border: 1px solid #ddd;
-        border-radius: calc(7 * var(--u));
-        background: #fff;
-        color: #111;
-        font: inherit;
-        font-size: calc(12 * var(--u));
-    }
-    .absensi-santri-page .filter-button {
-        height: calc(42 * var(--u));
+    .nilai-santri-page .filter-submit-row { display: flex; justify-content: center; margin: 0 0 14px; }
+    .nilai-santri-page .btn-tampilkan {
+        width: 240px;
+        height: 46px;
         border: 0;
-        border-radius: calc(7 * var(--u));
+        border-radius: 7px;
         background: #005C4B;
         color: #fff;
         font: inherit;
-        font-size: calc(13 * var(--u));
+        font-size: 14px;
         font-weight: 700;
     }
-    .absensi-santri-page .filter-button:hover { background: #004b3d; }
-    .absensi-santri-page .schedule-list {
-        display: grid;
-        gap: calc(16 * var(--u));
-    }
-    .absensi-santri-page .schedule-card {
-        display: grid;
-        grid-template-columns: calc(62 * var(--u)) minmax(0, 1fr) calc(30 * var(--u));
-        align-items: center;
-        gap: calc(17 * var(--u));
-        min-height: calc(128 * var(--u));
-        padding: calc(14 * var(--u)) calc(20 * var(--u));
+    .nilai-santri-page .btn-tampilkan:hover,
+    .nilai-santri-page .btn-detail:hover { background: #004b3d; color: #fff; }
+
+    .nilai-santri-page .table-card {
+        overflow: hidden;
         border: 1px solid #d5efdc;
-        border-radius: calc(17 * var(--u));
+        border-radius: 9px;
         background: #fff;
         box-shadow: 0 2px 4px rgba(0, 92, 75, .2);
-        color: #111;
-        text-decoration: none;
-        transition: box-shadow .15s ease, transform .15s ease;
     }
-    .absensi-santri-page .schedule-card:hover {
-        color: #111;
-        box-shadow: 0 4px 10px rgba(0, 92, 75, .2);
-        transform: translateY(-1px);
-    }
-    .absensi-santri-page .schedule-icon {
+    .nilai-santri-page .table-heading {
+        min-height: 60px;
         display: flex;
-        width: calc(62 * var(--u));
-        height: calc(62 * var(--u));
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 8px 22px;
+    }
+    .nilai-santri-page .table-heading h3 { margin: 0; font-size: 16px; font-weight: 700; }
+    .nilai-santri-page .btn-export {
+        min-width: 198px;
+        height: 44px;
+        display: inline-flex;
         align-items: center;
         justify-content: center;
-        border-radius: 50%;
-        background: #DCFCE7;
-        color: #005C4B;
-        font-size: calc(22 * var(--u));
-    }
-    .absensi-santri-page .schedule-information {
-        display: block;
-        min-width: 0;
-    }
-    .absensi-santri-page .schedule-title {
-        margin: 0 0 calc(3 * var(--u));
-        font-size: calc(14 * var(--u));
-        font-weight: 700;
-        text-transform: uppercase;
-    }
-    .absensi-santri-page .schedule-facts {
-        display: grid;
-        gap: calc(2 * var(--u));
-    }
-    .absensi-santri-page .schedule-facts span {
-        display: flex;
-        align-items: center;
-        gap: calc(7 * var(--u));
-        color: #111;
-        font-size: calc(11 * var(--u));
-        font-weight: 600;
-        line-height: 1.3;
-    }
-    .absensi-santri-page .schedule-facts i {
-        width: calc(13 * var(--u));
-        text-align: center;
-    }
-    .absensi-santri-page .schedule-arrow {
-        color: #111;
-        font-size: calc(24 * var(--u));
-        text-align: center;
-    }
-    .absensi-santri-page .empty-state {
-        padding: calc(28 * var(--u));
-        border: 1px solid #d5efdc;
-        border-radius: calc(12 * var(--u));
+        gap: 12px;
+        border: 1px solid #005C4B;
+        border-radius: 6px;
         background: #fff;
-        color: #64716d;
-        text-align: center;
+        color: #111;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
     }
+    .nilai-santri-page .btn-export i { color: #111; font-size: 20px; }
+    .nilai-santri-page .table-responsive { overflow-x: auto; }
+    .nilai-santri-page .nilai-table { min-width: 840px; margin: 0; }
+    .nilai-santri-page .nilai-table thead th {
+        padding: 20px 12px;
+        border: 0;
+        background: #E7EFEB;
+        color: #111;
+        font-size: 14px;
+        font-weight: 700;
+        text-align: center;
+        white-space: nowrap;
+    }
+    .nilai-santri-page .nilai-table thead th:nth-child(2) { text-align: left; }
+    .nilai-santri-page .nilai-table tbody td {
+        padding: 16px 12px;
+        border-top: 1px solid #d7d7d7;
+        color: #111;
+        font-size: 13px;
+        font-weight: 600;
+        text-align: center;
+        vertical-align: middle;
+        white-space: nowrap;
+    }
+    .nilai-santri-page .nilai-table tbody tr[hidden] { display: none; }
+    .nilai-santri-page .nilai-table .student-name { text-align: left; }
+    .nilai-santri-page .status-badge {
+        min-width: 92px;
+        display: inline-block;
+        padding: 9px 12px;
+        border-radius: 7px;
+        font-size: 12px;
+        font-weight: 700;
+    }
+    .nilai-santri-page .status-passed { background: #DCFCE7; color: #005C4B; }
+    .nilai-santri-page .status-failed { background: #FEE2E2; color: #B91C1C; }
+    .nilai-santri-page .status-incomplete { background: #FEEDCF; color: #8A4B08; }
+    .nilai-santri-page .btn-detail {
+        padding: 6px 14px;
+        border: 0;
+        border-radius: 6px;
+        background: #005C4B;
+        color: #fff;
+        font-size: 12px;
+        font-weight: 600;
+    }
+    .nilai-santri-page .pagination-row { display: flex; justify-content: center; padding: 8px 12px 10px; }
+    .nilai-santri-page .pagination-controls { display: flex; align-items: center; gap: 4px; }
+    .nilai-santri-page .pagination-controls button {
+        min-width: 28px;
+        height: 28px;
+        padding: 0 6px;
+        border: 1px solid #c9c9c9;
+        border-radius: 2px;
+        background: #fff;
+        color: #555;
+        font-size: 13px;
+    }
+    .nilai-santri-page .pagination-controls button[aria-current="page"] { color: #111; }
+    .nilai-santri-page .pagination-controls button:disabled { color: #aaa; cursor: default; }
+    .nilai-santri-page .nilai-detail-list { margin: 0; padding: 0; list-style: none; }
+    .nilai-santri-page .nilai-detail-list li { display: flex; justify-content: space-between; gap: 20px; padding: 8px 0; border-bottom: 1px solid #eee; }
+
     @media (max-width: 900px) {
-        .absensi-santri-page { width: 100%; margin: 0; }
-        .absensi-santri-page .filter-card { gap: 14px; padding: 16px; }
+        .nilai-santri-page { width: auto; margin-left: 0; }
+        .nilai-santri-page .page-header { margin-left: 0; }
+        .nilai-santri-page .filter-card { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; padding: 20px; }
     }
     @media (max-width: 575.98px) {
-        .absensi-santri-page .page-header { gap: 12px; }
-        .absensi-santri-page .page-header h1 { font-size: 20px; }
-        .absensi-santri-page .page-header p { font-size: 12px; }
-        .absensi-santri-page .filter-card { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-        .absensi-santri-page .filter-actions { grid-template-columns: 1fr; gap: 10px; }
-        .absensi-santri-page .schedule-card { grid-template-columns: 44px minmax(0, 1fr) 22px; gap: 10px; padding: 12px; }
-        .absensi-santri-page .schedule-icon { width: 42px; height: 42px; font-size: 18px; }
-        .absensi-santri-page .schedule-title { font-size: 12px; }
-        .absensi-santri-page .schedule-facts span { font-size: 10px; }
+        .nilai-santri-page .page-header { gap: 12px; }
+        .nilai-santri-page .back-btn { width: 48px; height: 48px; flex-basis: 48px; font-size: 24px; }
+        .nilai-santri-page .page-header h2 { font-size: 21px; }
+        .nilai-santri-page .page-header p { font-size: 12px; }
+        .nilai-santri-page .filter-card { grid-template-columns: 1fr; gap: 12px; padding: 16px; }
+        .nilai-santri-page .btn-tampilkan { width: 100%; }
+        .nilai-santri-page .table-heading { align-items: flex-start; flex-direction: column; padding: 14px; }
+        .nilai-santri-page .btn-export { width: 100%; }
     }
 </style>
 
-<div class="absensi-santri-page">
-    <header class="page-header">
-        <a href="{{ url('/admin/laporan') }}" class="back-button" aria-label="Kembali ke Laporan">
-            <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+<div class="nilai-santri-page">
+    <div class="page-header">
+        <a href="{{ route('admin.nilai') }}" class="back-btn" aria-label="Kembali ke pilihan kelas nilai">
+            <i class="fa-solid fa-arrow-left"></i>
         </a>
         <div>
-            <h1>Absensi Santri</h1>
-            <p>Kelola dan Lihat Data Kehadiran Santri</p>
+            <h2>Nilai Santri</h2>
+            <p>Kelola Nilai Santri TQA Darussalam</p>
         </div>
-    </header>
+    </div>
 
-    <form method="GET" action="{{ route('absensi.santri.index') }}">
+    <form method="GET" action="{{ route('admin.nilai.detail', $kelasId) }}">
         <div class="filter-card">
             <div class="filter-field">
-                <label for="attendanceClass">Kelas</label>
-                <select id="attendanceClass" name="kelas">
-                    <option value="Semua" @selected($selectedKelas === 'Semua')>Semua Kelas</option>
+                <label for="nilaiClass">Kelas</label>
+                <select id="nilaiClass" name="kelas">
                     @foreach ($kelasOptions as $kelasOption)
                         <option value="{{ $kelasOption }}" @selected($selectedKelas === $kelasOption)>{{ $kelasOption }}</option>
                     @endforeach
                 </select>
             </div>
             <div class="filter-field">
-                <label for="attendanceSubject">Mata Pelajaran</label>
-                <select id="attendanceSubject" name="mata_pelajaran">
-                    <option value="Semua" @selected($selectedMapel === 'Semua')>Semua Mata Pelajaran</option>
-                    @foreach ($mapelOptions as $mapelOption)
-                        <option value="{{ $mapelOption }}" @selected($selectedMapel === $mapelOption)>{{ $mapelOption }}</option>
-                    @endforeach
-                </select>
+                <label for="nilaiYear">Tahun</label>
+                <div class="year-input-wrap">
+                    <select id="nilaiYear" name="tahun" aria-label="Tahun">
+                        <option value="Semua" @selected($tahun === 'Semua')>Semua</option>
+                        @foreach ($yearOptions as $yearOption)
+                            <option value="{{ $yearOption }}" @selected($tahun === (string) $yearOption)>{{ $yearOption }}</option>
+                        @endforeach
+                    </select>
+                    <i class="fa-regular fa-calendar" aria-hidden="true"></i>
+                </div>
             </div>
             <div class="filter-field">
-                <label for="attendanceDay">Hari</label>
-                <select id="attendanceDay" name="hari">
-                    <option value="Semua" @selected($selectedHari === 'Semua')>Semua Hari</option>
-                    @foreach ($hariOptions as $hariOption)
-                        <option value="{{ $hariOption }}" @selected($selectedHari === $hariOption)>{{ $hariOption }}</option>
+                <label for="nilaiSemester">Semester</label>
+                <select id="nilaiSemester" name="semester" aria-label="Semester">
+                    @foreach (['Semua', 'Ganjil', 'Genap'] as $semesterOption)
+                        <option value="{{ $semesterOption }}" @selected($semester === $semesterOption)>{{ $semesterOption }}</option>
                     @endforeach
-                </select>
-            </div>
-            <div class="filter-field">
-                <label for="attendanceSemester">Semester</label>
-                <select id="attendanceSemester" name="semester">
-                    <option value="Semua" @selected($selectedSemester === 'Semua')>Semua</option>
-                    <option value="Ganjil" @selected($selectedSemester === 'Ganjil')>Ganjil</option>
-                    <option value="Genap" @selected($selectedSemester === 'Genap')>Genap</option>
                 </select>
             </div>
         </div>
-        <div class="filter-actions">
-            <div class="search-wrap">
-                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-                <input id="classSearch" class="search-input" type="search" placeholder="Cari Kelas..." aria-label="Cari Kelas">
-            </div>
-            <button type="submit" class="filter-button">
+        <div class="filter-submit-row">
+            <button type="submit" class="btn-tampilkan">
                 <i class="fa-solid fa-filter me-2" aria-hidden="true"></i>Tampilkan
             </button>
         </div>
     </form>
 
-    <div class="schedule-list" id="scheduleList">
-        @forelse ($jadwals as $jadwal)
-            <a
-                href="{{ route('absensi.santri.detail', ['jadwal_id' => $jadwal->id]) }}"
-                class="schedule-card"
-                data-schedule-card
-                data-class="{{ $jadwal->kelas }}"
-            >
-                <span class="schedule-icon"><i class="fa-solid fa-chalkboard-user" aria-hidden="true"></i></span>
-                <span class="schedule-information">
-                    <span class="schedule-title">{{ strtoupper($jadwal->kelas) }} - {{ strtoupper($jadwal->mata_pelajaran) }}</span>
-                    <span class="schedule-facts">
-                        <span><i class="fa-regular fa-calendar" aria-hidden="true"></i>{{ $jadwal->hari }}</span>
-                        <span><i class="fa-regular fa-clock" aria-hidden="true"></i>{{ \Carbon\Carbon::parse($jadwal->waktu_mulai)->format('H.i') }} - {{ \Carbon\Carbon::parse($jadwal->waktu_selesai)->format('H.i') }}</span>
-                        <span><i class="fa-solid fa-user" aria-hidden="true"></i>{{ $jadwal->guru }}</span>
-                    </span>
-                </span>
-                <span class="schedule-arrow"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></span>
+    <div class="table-card">
+        <div class="table-heading">
+            <h3>Daftar Nilai Santri</h3>
+            <a href="{{ route('admin.nilai.export', [
+                'kelas' => $selectedKelas,
+                'mata_pelajaran' => $selectedMapel ?? 'Semua',
+                'tahun' => $tahun,
+                'semester' => $semester,
+            ]) }}" class="btn-export">
+                <i class="fa-solid fa-download" aria-hidden="true"></i> Export
             </a>
-        @empty
-            <div class="empty-state">Tidak ada jadwal dengan pertemuan yang sesuai filter.</div>
-        @endforelse
+        </div>
+        <div class="table-responsive">
+            <table class="table nilai-table" id="nilaiTable">
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Nama Santri</th>
+                        @foreach ($scoreSubjects as $subject)
+                            <th>{{ $subject }}</th>
+                        @endforeach
+                        <th>Status</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @forelse ($santris as $index => $santri)
+                        @php
+                            $scoresBySubject = [];
+                            foreach ($scoreSubjects as $subject) {
+                                $subjectScores = $santri->nilais
+                                    ->filter(fn ($nilai) => strcasecmp(trim($nilai->jadwal->mata_pelajaran ?? ''), $subject) === 0)
+                                    ->pluck('nilai')
+                                    ->filter(fn ($score) => is_numeric($score));
+                                $scoresBySubject[$subject] = $subjectScores->isEmpty() ? null : $subjectScores->avg();
+                            }
+                            $availableScores = collect($scoresBySubject)->filter(fn ($score) => $score !== null);
+                            $averageScore = $availableScores->count() === count($scoreSubjects)
+                                ? $availableScores->avg()
+                                : null;
+                            $statusKelulusan = $averageScore === null
+                                ? 'Belum Lengkap'
+                                : ($averageScore >= 75 ? 'Lulus' : 'Tidak Lulus');
+                            $statusClass = match ($statusKelulusan) {
+                                'Lulus' => 'status-passed',
+                                'Tidak Lulus' => 'status-failed',
+                                default => 'status-incomplete',
+                            };
+                        @endphp
+                        <tr data-nilai-row>
+                            <td>{{ $index + 1 }}</td>
+                            <td class="student-name">{{ $santri->nama }}</td>
+                            @foreach ($scoreSubjects as $subject)
+                                @php($score = $scoresBySubject[$subject])
+                                <td>{{ $score === null ? '-' : rtrim(rtrim(number_format($score, 1, ',', '.'), '0'), ',') }}</td>
+                            @endforeach
+                            <td><span class="status-badge {{ $statusClass }}">{{ $statusKelulusan }}</span></td>
+                            <td>
+                                <button
+                                    type="button"
+                                    class="btn-detail"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#nilaiDetailModal"
+                                    data-student-name="{{ $santri->nama }}"
+                                    data-scores="{{ json_encode($scoresBySubject) }}"
+                                    data-status="{{ $statusKelulusan }}"
+                                >Detail</button>
+                            </td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="7" class="text-center text-muted py-4">Belum ada data santri.</td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+        <nav class="pagination-row" aria-label="Pagination nilai santri">
+            <div class="pagination-controls" id="nilaiPagination"></div>
+        </nav>
+    </div>
+</div>
+
+<div class="modal fade" id="nilaiDetailModal" tabindex="-1" aria-labelledby="nilaiDetailTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title fw-bold" id="nilaiDetailTitle">Detail Nilai Santri</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+            </div>
+            <div class="modal-body">
+                <p class="mb-1"><strong>Nama:</strong> <span data-detail-name></span></p>
+                <p class="mb-3"><strong>Status:</strong> <span data-detail-status></span></p>
+                <ul class="nilai-detail-list">
+                    @foreach ($scoreSubjects as $subject)
+                        <li><span>{{ $subject }}</span><strong data-detail-score="{{ $subject }}"></strong></li>
+                    @endforeach
+                </ul>
+            </div>
+        </div>
     </div>
 </div>
 
 @push('scripts')
 <script>
     (() => {
-        const page = document.querySelector('.absensi-santri-page');
-        const cards = Array.from(page.querySelectorAll('[data-schedule-card]'));
-        const search = document.getElementById('classSearch');
-        const updateUnit = () => {
-            const unit = Math.min(1, Math.max(.7, page.clientWidth / 802));
-            page.style.setProperty('--u', `${unit}px`);
-        };
-        const resizeObserver = new ResizeObserver(updateUnit);
-        resizeObserver.observe(page);
-        updateUnit();
+        const table = document.getElementById('nilaiTable');
+        const pagination = document.getElementById('nilaiPagination');
+        const rows = Array.from(table.querySelectorAll('[data-nilai-row]'));
+        const pageSize = 5;
+        let currentPage = 1;
 
-        search.addEventListener('input', () => {
-            const value = search.value.trim().toLocaleLowerCase('id');
-            cards.forEach((card) => {
-                card.hidden = !card.dataset.class.toLocaleLowerCase('id').includes(value);
+        const addPageButton = (label, page, options = {}) => {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.textContent = label;
+            button.disabled = Boolean(options.disabled);
+            if (options.current) button.setAttribute('aria-current', 'page');
+            button.addEventListener('click', () => {
+                currentPage = page;
+                renderPagination();
             });
-        });
+            pagination.appendChild(button);
+        };
+
+        const renderPagination = () => {
+            const pageCount = Math.max(1, Math.ceil(rows.length / pageSize));
+            currentPage = Math.min(currentPage, pageCount);
+            const firstRow = (currentPage - 1) * pageSize;
+            rows.forEach((row, index) => {
+                row.hidden = index < firstRow || index >= firstRow + pageSize;
+            });
+            pagination.replaceChildren();
+            addPageButton('‹', currentPage - 1, { disabled: currentPage === 1 });
+            const pages = pageCount <= 5
+                ? Array.from({ length: pageCount }, (_, index) => index + 1)
+                : [...new Set([1, currentPage, currentPage + 1, currentPage + 2, pageCount])].filter((page) => page <= pageCount).sort((a, b) => a - b);
+            let previousPage = 0;
+            pages.forEach((page) => {
+                if (previousPage && page - previousPage > 1) {
+                    const ellipsis = document.createElement('span');
+                    ellipsis.textContent = '...';
+                    ellipsis.className = 'px-1';
+                    pagination.appendChild(ellipsis);
+                }
+                addPageButton(String(page), page, { current: page === currentPage });
+                previousPage = page;
+            });
+            addPageButton('›', currentPage + 1, { disabled: currentPage === pageCount });
+        };
+
+        const modalEl = document.getElementById('nilaiDetailModal');
+        if (modalEl) {
+            modalEl.addEventListener('show.bs.modal', (event) => {
+                const trigger = event.relatedTarget;
+                const modal = event.currentTarget;
+                const scores = JSON.parse(trigger.dataset.scores);
+                modal.querySelector('[data-detail-name]').textContent = trigger.dataset.studentName;
+                modal.querySelector('[data-detail-status]').textContent = trigger.dataset.status;
+                Object.entries(scores).forEach(([subject, score]) => {
+                    const formattedScore = score === null
+                        ? '-'
+                        : `${Number(score).toLocaleString('id-ID', { maximumFractionDigits: 1 })}`;
+                    modal.querySelector(`[data-detail-score="${subject}"]`).textContent = formattedScore;
+                });
+            });
+        }
+
+        renderPagination();
     })();
 </script>
 @endpush

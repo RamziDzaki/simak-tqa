@@ -141,8 +141,22 @@
         color: #005C4B;
         font-size: 27px;
     }
-    .guru-dashboard-page .page-header h2 { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.2; }
-    .guru-dashboard-page .page-header p { margin: 2px 0 0; color: #111; font-size: 15px; font-weight: 600; }
+    .guru-dashboard-page .page-header h2 {
+        margin: 0;
+        font-family: 'Poppins', sans-serif;
+        font-size: 26px;
+        font-weight: 700;
+        line-height: 1.1;
+        color: #000;
+    }
+    .guru-dashboard-page .page-header p {
+        margin: 2px 0 0;
+        color: #000;
+        font-family: 'Poppins', sans-serif;
+        font-size: 15px;
+        font-weight: 600;
+        line-height: 1.1;
+    }
     .guru-dashboard-page .stat-grid {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));

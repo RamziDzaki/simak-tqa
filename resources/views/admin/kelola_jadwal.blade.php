@@ -1,72 +1,455 @@
 @extends('layouts.app')
 
 @section('content')
-<div class="p-6 md:p-8 bg-gray-200 min-h-screen font-sans">
-    <!-- Header Section -->
-    <div class="flex items-center gap-4 mb-8">
-        <div class="bg-green-100 p-4 rounded-full flex items-center justify-center">
-            <svg class="w-7 h-7 text-green-800" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path>
-            </svg>
-        </div>
+<style>
+    .jadwal-page {
+        font-family: var(--font-family-base);
+        padding: calc(24 * var(--u-figma));
+        background: #f5f7f6;
+        min-height: 100vh;
+    }
+
+    .jadwal-page .page-header {
+        display: flex;
+        align-items: center;
+        gap: calc(20 * var(--u-figma));
+        margin-bottom: calc(28 * var(--u-figma));
+    }
+    .jadwal-page .page-header .icon-box {
+        width: calc(82.5 * var(--u-figma));
+        height: calc(82.5 * var(--u-figma));
+        flex: 0 0 auto;
+        background: #dcfce7;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: #005c4b;
+        font-size: calc(40 * var(--u-figma));
+    }
+    .jadwal-page .page-header h2 {
+        margin: 0;
+        color: #000;
+        font-size: calc(32 * var(--u-figma));
+        font-weight: 700;
+        line-height: 1.2;
+    }
+    .jadwal-page .page-header p {
+        margin: calc(4 * var(--u-figma)) 0 0;
+        color: #000;
+        font-size: calc(20 * var(--u-figma));
+        font-weight: 600;
+    }
+
+    .jadwal-page .section-title {
+        margin: 0 0 calc(18 * var(--u-figma));
+        color: #000;
+        font-size: calc(25 * var(--u-figma));
+        font-weight: 600;
+        line-height: 1;
+    }
+
+    /* Baris filter: semua dalam 1 baris, search & select boleh menyusut */
+    .jadwal-page .filter-row {
+        display: flex;
+        align-items: center;
+        gap: calc(14 * var(--u-figma));
+        flex-wrap: nowrap;
+        margin-bottom: calc(24 * var(--u-figma));
+        width: 100%;
+    }
+    .jadwal-page .search-wrap {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        flex: 1 1 auto;
+        min-width: 0;
+        max-width: calc(383 * var(--u-figma));
+        height: calc(57 * var(--u-figma));
+        border-radius: calc(10 * var(--u-figma));
+        background: #fff;
+        border: 1px solid #B2B2B2;
+        box-sizing: border-box;
+    }
+    .jadwal-page .search-submit {
+        position: absolute;
+        left: calc(10 * var(--u-figma));
+        top: 50%;
+        transform: translateY(-50%);
+        width: calc(41 * var(--u-figma));
+        height: calc(41 * var(--u-figma));
+        padding: 0;
+        border: 0;
+        border-radius: calc(6 * var(--u-figma));
+        background: transparent;
+        color: #777171;
+        font-size: calc(22 * var(--u-figma));
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+    }
+    .jadwal-page .search-submit:hover {
+        color: #005c4b;
+        background: #f1f5f3;
+    }
+    .jadwal-page .search-input {
+        width: 100%;
+        height: 100%;
+        padding: 0 calc(14 * var(--u-figma)) 0 calc(63 * var(--u-figma));
+        border: none;
+        border-radius: calc(10 * var(--u-figma));
+        background: transparent;
+        color: #111;
+        font-size: calc(16 * var(--u-figma));
+        font-weight: 500;
+        font-family: var(--font-family-base);
+        box-shadow: none;
+    }
+    .jadwal-page .search-input::placeholder {
+        color: #777171;
+        opacity: 1;
+        font-weight: 500;
+    }
+    .jadwal-page .search-input:focus { outline: none; box-shadow: none; }
+
+    .jadwal-page .filter-select {
+        flex: 0 1 calc(196 * var(--u-figma));
+        min-width: 0;
+        width: calc(196 * var(--u-figma));
+        height: calc(57 * var(--u-figma));
+        padding: 0 calc(40 * var(--u-figma)) 0 calc(14 * var(--u-figma));
+        border: 1px solid #B2B2B2;
+        border-radius: calc(10 * var(--u-figma));
+        background-color: #fff;
+        color: #111;
+        font-size: calc(16 * var(--u-figma));
+        font-weight: 500;
+        font-family: var(--font-family-base);
+        appearance: none;
+        -webkit-appearance: none;
+        background-image: url("{{ asset('icons/figma/chevron-topbar.svg') }}");
+        background-repeat: no-repeat;
+        background-position: right calc(14 * var(--u-figma)) center;
+        background-size: calc(24 * var(--u-figma)) calc(12 * var(--u-figma));
+        box-shadow: none;
+    }
+    .jadwal-page .filter-select:focus { outline: none; box-shadow: none; }
+
+    .jadwal-page .btn-cari {
+        flex: 0 0 auto;
+        height: calc(57 * var(--u-figma));
+        padding: 0 calc(20 * var(--u-figma));
+        border: none;
+        border-radius: calc(7 * var(--u-figma));
+        background: #005c4b;
+        color: #fff;
+        font-size: calc(16 * var(--u-figma));
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+    }
+    .jadwal-page .btn-cari:hover { background: #004a3d; }
+
+    .jadwal-page .btn-tambah-jadwal {
+        flex: 0 0 auto;
+        margin-left: auto;
+        height: calc(57 * var(--u-figma));
+        padding: 0 calc(20 * var(--u-figma));
+        border: none;
+        border-radius: calc(7 * var(--u-figma));
+        background: #005c4b;
+        color: #fff;
+        font-size: calc(16 * var(--u-figma));
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: calc(8 * var(--u-figma));
+        white-space: nowrap;
+        cursor: pointer;
+    }
+    .jadwal-page .btn-tambah-jadwal:hover { background: #004a3d; }
+
+    /* Card kelas */
+    .jadwal-page .class-card {
+        margin-bottom: calc(16 * var(--u-figma));
+        padding: calc(22 * var(--u-figma)) calc(18 * var(--u-figma));
+        display: flex;
+        align-items: center;
+        gap: calc(18 * var(--u-figma));
+        border: 1px solid #d5efdc;
+        border-radius: calc(10 * var(--u-figma));
+        background: #fff;
+        box-shadow: 0 3px 5px rgba(0, 100, 60, .32);
+    }
+    .jadwal-page .class-card .left {
+        display: flex;
+        align-items: center;
+        gap: calc(16 * var(--u-figma));
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+    .jadwal-page .class-icon {
+        width: calc(58 * var(--u-figma));
+        height: calc(58 * var(--u-figma));
+        flex: 0 0 calc(58 * var(--u-figma));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: #DCFCE7;
+        color: #005C4B;
+        font-size: calc(28 * var(--u-figma));
+    }
+    .jadwal-page .class-info h5 {
+        margin: 0 0 calc(5 * var(--u-figma));
+        color: #111;
+        font-size: calc(16 * var(--u-figma));
+        font-weight: 700;
+    }
+    .jadwal-page .class-details {
+        display: grid;
+        gap: calc(2 * var(--u-figma));
+        color: #111;
+        font-size: calc(11 * var(--u-figma));
+        font-weight: 600;
+        line-height: 1.3;
+    }
+    .jadwal-page .class-detail {
+        display: flex;
+        align-items: center;
+        gap: calc(6 * var(--u-figma));
+    }
+    .jadwal-page .class-detail i {
+        width: calc(14 * var(--u-figma));
+        flex: 0 0 calc(14 * var(--u-figma));
+        text-align: center;
+        font-size: calc(11 * var(--u-figma));
+    }
+    .jadwal-page .class-details-top {
+        display: flex;
+        flex-wrap: wrap;
+        column-gap: calc(18 * var(--u-figma));
+        row-gap: calc(3 * var(--u-figma));
+    }
+    .jadwal-page .class-actions { flex: 0 0 calc(244 * var(--u-figma)); }
+    .jadwal-page .badge-pertemuan {
+        width: fit-content;
+        display: flex;
+        align-items: center;
+        gap: calc(6 * var(--u-figma));
+        margin: 0 0 calc(7 * var(--u-figma)) auto;
+        padding: calc(5 * var(--u-figma)) calc(12 * var(--u-figma));
+        border-radius: 20px;
+        background: #DCFCE7;
+        color: #005C4B;
+        font-size: calc(11 * var(--u-figma));
+        font-weight: 700;
+        white-space: nowrap;
+    }
+    .jadwal-page .action-row {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: calc(6 * var(--u-figma));
+    }
+    .jadwal-page .btn-icon {
+        width: calc(44 * var(--u-figma));
+        height: calc(35 * var(--u-figma));
+        flex: 0 0 calc(44 * var(--u-figma));
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: 0;
+        border-radius: calc(4 * var(--u-figma));
+        font-size: calc(18 * var(--u-figma));
+        cursor: pointer;
+        text-decoration: none;
+    }
+    .jadwal-page .btn-edit { background: #FEEDCF; color: #E98800; }
+    .jadwal-page .btn-delete { background: #FEE2E2; color: #B91C1C; }
+    .jadwal-page .btn-atur {
+        min-height: calc(35 * var(--u-figma));
+        padding: calc(7 * var(--u-figma)) calc(12 * var(--u-figma));
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: calc(8 * var(--u-figma));
+        border: 1px solid #005C4B;
+        border-radius: calc(6 * var(--u-figma));
+        background: #fff;
+        color: #111;
+        font-size: calc(12 * var(--u-figma));
+        font-weight: 600;
+        text-decoration: none;
+        white-space: nowrap;
+    }
+    .jadwal-page .btn-atur:hover { background: #005C4B; color: #fff; }
+
+    @media (max-width: 767.98px) {
+        .jadwal-page .filter-row { flex-wrap: wrap; }
+        .jadwal-page .search-wrap,
+        .jadwal-page .filter-select,
+        .jadwal-page .btn-tambah-jadwal { flex: 1 1 100%; width: 100%; margin-left: 0; }
+        .jadwal-page .class-card { flex-direction: column; align-items: flex-start; }
+        .jadwal-page .class-actions { width: 100%; flex-basis: auto; }
+    }
+</style>
+
+<div class="jadwal-page">
+
+    @if(session('error'))
+        <div class="alert alert-danger" role="alert">{{ session('error') }}</div>
+    @endif
+    @if(session('success'))
+        <div class="alert alert-success" role="alert">{{ session('success') }}</div>
+    @endif
+
+    <div class="page-header">
+        <div class="icon-box"><i class="fa-regular fa-calendar-check"></i></div>
         <div>
-            <h1 class="text-3xl font-bold text-gray-800">Kelola Jadwal</h1>
-            <p class="text-gray-600 font-medium">Kelola data Jadwal TQA Darussalam</p>
+            <h2>Kelola Jadwal</h2>
+            <p>Kelola data Jadwal TQA Darussalam</p>
         </div>
     </div>
 
-    <!-- Daftar Kelas Section -->
-    <div class="mb-6">
-        <h2 class="text-xl font-bold text-gray-800 mb-4">Daftar Kelas</h2>
-        <div class="relative w-full mb-6">
-            <div class="absolute inset-y-0 left-0 flex items-center pl-4 pointer-events-none">
-                <svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
-                </svg>
-            </div>
-            <input type="text" class="bg-white border-none text-gray-900 text-sm rounded-xl focus:ring-2 focus:ring-green-500 block w-full pl-12 p-4 shadow-sm" placeholder="Cari Kelas...">
-        </div>
-    </div>
+    <h3 class="section-title">Daftar Kelas</h3>
 
-    <!-- List Card Kelas -->
-    <div class="bg-white rounded-xl shadow-sm border border-gray-300 p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 transition hover:shadow-md">
-        <!-- Sisi Kiri: Icon & Info Detail -->
-        <div class="flex items-center gap-5">
-            <div class="bg-green-100 p-5 rounded-full flex items-center justify-center shrink-0">
-                <svg class="w-8 h-8 text-green-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.51 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
-                </svg>
-            </div>
-            <div>
-                <h3 class="text-xl font-bold text-gray-900 mb-2">MUTAWASSIT A</h3>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-1.5 text-sm text-gray-700 font-medium">
-                    <div class="flex items-center gap-2"><svg class="w-4 h-4 text-gray-500" fill="currentColor" viewBox="0 0 20 20"><path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z"></path></svg><span>Kapasitas : 23</span></div>
-                    <div class="flex items-center gap-2"><svg class="w-4 h-4 text-gray-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"></path></svg><span>Jumlah Santri : 20</span></div>
-                    <div class="flex items-center gap-2"><svg class="w-4 h-4 text-gray-500" fill="currentColor" viewBox="0 0 20 20"><path d="M10.394 2.831a.75.75 0 01.413.272l7.5 9.75a.75.75 0 01-.585 1.22H2.278a.75.75 0 01-.585-1.22l7.5-9.75a.75.75 0 011.201 0zM10 13a1 1 0 100-2 1 1 0 000 2z"></path></svg><span>R1 (Dalam Masjid)</span></div>
-                    <div class="flex items-center gap-2"><svg class="w-4 h-4 text-gray-500" fill="currentColor" viewBox="0 0 20 20"><path d="M9 4.804A7.968 7.968 0 005.5 4c-1.255 0-2.443.29-3.5.804v10A7.969 7.969 0 015.5 14c1.669 0 3.218.51 4.5 1.385A7.962 7.962 0 0114.5 14c1.255 0 2.443.29 3.5.804v-10A7.968 7.968 0 0114.5 4c-1.255 0-2.443.29-3.5.804V12a1 1 0 11-2 0V4.804z"></path></svg><span>Mapel : Tafsir</span></div>
-                    <div class="flex items-center gap-2"><svg class="w-4 h-4 text-gray-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"></path></svg><span>Guru : Welly</span></div>
+    <form method="GET" action="{{ url('/admin/jadwal') }}" class="filter-row">
+        <div class="search-wrap">
+            <button type="submit" class="search-submit" aria-label="Cari">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+            <input type="text" name="q" value="{{ request('q') }}" class="search-input" placeholder="Cari Kelas...">
+        </div>
+
+        <select name="mapel" class="filter-select" onchange="this.form.submit()">
+            <option value="">Semua Mapel</option>
+            @foreach($mapelList ?? [] as $m)
+                <option value="{{ $m }}" {{ request('mapel') == $m ? 'selected' : '' }}>{{ $m }}</option>
+            @endforeach
+        </select>
+
+        <button type="submit" class="btn-cari">Cari</button>
+
+        <button type="button" class="btn-tambah-jadwal" data-bs-toggle="modal" data-bs-target="#tambahJadwalModal">
+            <i class="fa-solid fa-plus"></i> Tambah Jadwal baru
+        </button>
+    </form>
+
+    @forelse ($kelas as $item)
+        <article class="class-card">
+            <div class="left">
+                <div class="class-icon"><i class="fa-solid fa-door-open"></i></div>
+                <div class="class-info">
+                    <h5>{{ strtoupper($item->nama_kelas) }}</h5>
+                    <div class="class-details">
+                        <div class="class-details-top">
+                            <span class="class-detail"><i class="fa-solid fa-users"></i> Kapasitas: {{ $item->kapasitas }}</span>
+                            <span class="class-detail"><i class="fa-solid fa-user-group"></i> Jumlah Santri: {{ $item->jumlah_santri ?? 0 }}</span>
+                        </div>
+                        <div class="class-detail">
+                            <i class="fa-solid fa-location-dot"></i>
+                            <em>
+                                @if($item->ruangan)
+                                    {{ $item->ruangan }} (Dalam Masjid)
+                                @else
+                                    Belum diatur
+                                @endif
+                            </em>
+                        </div>
+                        <div class="class-detail"><i class="fa-solid fa-book"></i> Mapel: {{ $item->mata_pelajaran ?? '-' }}</div>
+                        <div class="class-detail"><i class="fa-solid fa-user"></i> Guru: {{ $item->guru ?? '-' }}</div>
+                    </div>
                 </div>
             </div>
-        </div>
-        <!-- Sisi Kanan: Badge & Tombol Aksi -->
-        <div class="flex flex-col items-end gap-3 w-full md:w-auto mt-4 md:mt-0">
-            <div class="bg-green-100 text-green-800 text-xs font-bold px-3 py-1.5 rounded-full flex items-center gap-1.5 border border-green-200">
-                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
-                16 Pertemuan
+
+            <div class="class-actions">
+                <div class="badge-pertemuan">
+                    <i class="fa-solid fa-calendar-day"></i>
+                    {{ $item->jumlah_pertemuan ?? 0 }} Pertemuan
+                </div>
+                <div class="action-row">
+                    <a href="{{ url('/admin/kelas/'.$item->id.'/edit') }}" class="btn-icon btn-edit" title="Edit Kelas">
+                        <i class="fa-solid fa-pencil"></i>
+                    </a>
+                    <form action="{{ url('/admin/kelas/'.$item->id) }}" method="POST" onsubmit="return confirm('Yakin ingin menghapus kelas ini?')">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" class="btn-icon btn-delete" title="Hapus Kelas">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </form>
+                    <a href="{{ url('/admin/jadwal/'.$item->id.'/atur') }}" class="btn-atur">
+                        Atur Jadwal <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
             </div>
-            <div class="flex items-center gap-2">
-                <button class="bg-orange-100 text-orange-500 hover:bg-orange-200 p-2.5 rounded-lg transition" title="Edit Kelas">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
-                </button>
-                <button class="bg-red-100 text-red-500 hover:bg-red-200 p-2.5 rounded-lg transition" title="Hapus Jadwal">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
-                </button>
-                <a href="#" class="border border-green-800 text-green-900 hover:bg-green-50 font-bold rounded-lg text-sm px-5 py-2.5 flex items-center gap-2 transition">
-                    Atur Jadwal
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
-                </a>
-            </div>
-        </div>
-    </div>
+        </article>
+    @empty
+        <div class="alert alert-info">Belum ada data kelas. Silakan tambah kelas terlebih dahulu di menu Kelola Kelas.</div>
+    @endforelse
+
 </div>
+
+<!-- Modal Tambah Jadwal Baru -->
+<div class="modal fade" id="tambahJadwalModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Tambah Jadwal Baru</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <form action="{{ url('/admin/jadwal') }}" method="POST">
+          @csrf
+          <div class="modal-body">
+              <div class="mb-3">
+                  <label class="form-label">Kelas</label>
+                  <select name="kelas_id" class="form-select" required>
+                      @foreach($kelas as $item)
+                          <option value="{{ $item->id }}">{{ $item->nama_kelas }}</option>
+                      @endforeach
+                  </select>
+              </div>
+              <div class="mb-3">
+                  <label class="form-label">Mata Pelajaran</label>
+                  <select name="mata_pelajaran" class="form-select" required>
+                      @foreach($mapelList ?? [] as $m)
+                          <option value="{{ $m }}">{{ $m }}</option>
+                      @endforeach
+                  </select>
+              </div>
+              <div class="mb-3">
+                  <label class="form-label">Guru</label>
+                  <input type="text" name="guru" class="form-control" required>
+              </div>
+              <div class="mb-3">
+                  <label class="form-label">Hari</label>
+                  <select name="hari" class="form-select" required>
+                      <option value="Senin">Senin</option>
+                      <option value="Selasa">Selasa</option>
+                      <option value="Rabu">Rabu</option>
+                      <option value="Kamis">Kamis</option>
+                      <option value="Jumat">Jumat</option>
+                      <option value="Sabtu">Sabtu</option>
+                  </select>
+              </div>
+              <div class="mb-3">
+                  <label class="form-label">Waktu Mulai</label>
+                  <input type="time" name="waktu_mulai" class="form-control" required>
+              </div>
+              <div class="mb-3">
+                  <label class="form-label">Waktu Selesai</label>
+                  <input type="time" name="waktu_selesai" class="form-control" required>
+              </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+            <button type="submit" class="btn btn-success" style="background-color: #0b6b4f;">Simpan</button>
+          </div>
+      </form>
+    </div>
+  </div>
+</div>
+
 @endsection

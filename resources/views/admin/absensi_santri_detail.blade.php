@@ -121,6 +121,7 @@
         font: inherit;
         font-size: calc(13 * var(--u));
         font-weight: 700;
+        cursor: pointer;
     }
     .attendance-detail-page .filter-button:hover { background: #004b3d; }
     .attendance-detail-page .table-card { overflow: hidden; }
@@ -179,16 +180,15 @@
     }
     .attendance-detail-page .attendance-table .student-name { text-align: left; }
     .attendance-detail-page .attendance-table tbody tr[hidden] { display: none; }
-    .attendance-detail-page .detail-disabled {
+    .attendance-detail-page .detail-btn {
         padding: calc(6 * var(--u)) calc(13 * var(--u));
         border: 0;
         border-radius: calc(5 * var(--u));
         background: #005C4B;
         color: #fff;
-        cursor: not-allowed;
+        cursor: pointer;
         font-size: calc(11 * var(--u));
         font-weight: 600;
-        opacity: .6;
     }
     .attendance-detail-page .empty-row {
         padding: calc(24 * var(--u));
@@ -221,6 +221,7 @@
         font-weight: 700;
     }
     .attendance-detail-page .pagination-row button:disabled { color: #aaa; cursor: default; }
+
     @media (max-width: 900px) {
         .attendance-detail-page { width: 100%; margin: 0; }
         .attendance-detail-page .filter-card { gap: 14px; padding: 16px; }
@@ -283,7 +284,7 @@
         <div class="filter-actions">
             <div class="search-wrap">
                 <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-                <input id="studentSearch" class="search-input" type="search" placeholder="Cari Nama Santri..." aria-label="Cari Nama Santri">
+                <input id="studentSearch" name="q" value="{{ request('q') }}" class="search-input" type="search" placeholder="Cari Nama Santri..." aria-label="Cari Nama Santri">
             </div>
             <button type="submit" class="filter-button">
                 <i class="fa-solid fa-filter me-2" aria-hidden="true"></i>Tampilkan
@@ -338,7 +339,7 @@
                             <td>{{ $attendanceCounts['Izin'] }}</td>
                             <td>{{ $attendanceCounts['Sakit'] }}</td>
                             <td>{{ $attendanceCounts['Alpha'] }}</td>
-                            <td><button type="button" class="detail-disabled" style="opacity:1; cursor:pointer;">Detail</button></td>
+                            <td><button type="button" class="detail-btn">Detail</button></td>
                         </tr>
                     @empty
                         <tr>
@@ -352,78 +353,6 @@
     </section>
 </div>
 
-@push('scripts')
-<script>
-    (() => {
-        const page = document.querySelector('.attendance-detail-page');
-        const table = document.getElementById('attendanceTable');
-        const searchInput = document.getElementById('studentSearch');
-        const pagination = document.getElementById('studentPagination');
-        const rows = Array.from(table.querySelectorAll('[data-student-row]'));
-        const pageSize = 10;
-        let currentPage = 1;
-        let filteredRows = rows;
-
-        const updateUnit = () => {
-            const unit = Math.min(1, Math.max(.7, page.clientWidth / 802));
-            page.style.setProperty('--u', `${unit}px`);
-        };
-        const resizeObserver = new ResizeObserver(updateUnit);
-        resizeObserver.observe(page);
-        updateUnit();
-
-        const renderPage = () => {
-            const pageCount = Math.max(1, Math.ceil(filteredRows.length / pageSize));
-            currentPage = Math.min(currentPage, pageCount);
-            const start = (currentPage - 1) * pageSize;
-            const visibleRows = new Set(filteredRows.slice(start, start + pageSize));
-            rows.forEach((row) => {
-                row.hidden = !visibleRows.has(row);
-            });
-
-            pagination.replaceChildren();
-            const addButton = (label, pageNumber, disabled, current) => {
-                const button = document.createElement('button');
-                button.type = 'button';
-                button.textContent = label;
-                button.disabled = disabled;
-                if (current) button.setAttribute('aria-current', 'page');
-                button.addEventListener('click', () => {
-                    currentPage = pageNumber;
-                    renderPage();
-                });
-                pagination.appendChild(button);
-            };
-            const pages = pageCount <= 5
-                ? Array.from({ length: pageCount }, (_, index) => index + 1)
-                : [...new Set([1, currentPage, currentPage + 1, pageCount])].filter((pageNumber) => pageNumber <= pageCount).sort((a, b) => a - b);
-            let previous = 0;
-            addButton('‹', currentPage - 1, currentPage === 1, false);
-            pages.forEach((pageNumber) => {
-                if (previous && pageNumber - previous > 1) {
-                    const ellipsis = document.createElement('span');
-                    ellipsis.textContent = '…';
-                    pagination.appendChild(ellipsis);
-                }
-                addButton(String(pageNumber), pageNumber, false, pageNumber === currentPage);
-                previous = pageNumber;
-            });
-            addButton('›', currentPage + 1, currentPage === pageCount, false);
-        };
-
-        searchInput.addEventListener('input', () => {
-            const query = searchInput.value.trim().toLocaleLowerCase('id');
-            filteredRows = rows.filter((row) => row.querySelector('.student-name').textContent.toLocaleLowerCase('id').includes(query));
-            currentPage = 1;
-            renderPage();
-        });
-
-        renderPage();
-    })();
-</script>
-@endpush
-@endsection
-@push('scripts')
 <dialog id="detailSantri" style="border:3px solid #005C4B; border-radius:18px; padding:24px; width:min(380px, 90vw);">
     <h5 style="font-weight:700; margin-bottom:16px;">Detail Absensi</h5>
     <div id="isiSantri"></div>
@@ -431,20 +360,94 @@
         <button style="background:#005C4B; color:#fff; border:none; border-radius:8px; padding:8px 24px;">Tutup</button>
     </form>
 </dialog>
+@endsection
 
+@push('scripts')
 <script>
-    document.getElementById('attendanceTable').addEventListener('click', function (e) {
+(() => {
+    const page = document.querySelector('.attendance-detail-page');
+    const table = document.getElementById('attendanceTable');
+    const searchInput = document.getElementById('studentSearch');
+    const pagination = document.getElementById('studentPagination');
+    const rows = Array.from(table.querySelectorAll('[data-student-row]'));
+    const pageSize = 10;
+    let currentPage = 1;
+    let filteredRows = rows;
+
+    const updateUnit = () => {
+        const unit = Math.min(1, Math.max(.7, page.clientWidth / 802));
+        page.style.setProperty('--u', `${unit}px`);
+    };
+    const resizeObserver = new ResizeObserver(updateUnit);
+    resizeObserver.observe(page);
+    updateUnit();
+
+    const renderPage = () => {
+        const pageCount = Math.max(1, Math.ceil(filteredRows.length / pageSize));
+        currentPage = Math.min(currentPage, pageCount);
+        const start = (currentPage - 1) * pageSize;
+        const visibleRows = new Set(filteredRows.slice(start, start + pageSize));
+        rows.forEach((row) => { row.hidden = !visibleRows.has(row); });
+
+        pagination.replaceChildren();
+        const addButton = (label, pageNumber, disabled, current) => {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.textContent = label;
+            button.disabled = disabled;
+            if (current) button.setAttribute('aria-current', 'page');
+            button.addEventListener('click', () => {
+                currentPage = pageNumber;
+                renderPage();
+            });
+            pagination.appendChild(button);
+        };
+
+        const pages = pageCount <= 5
+            ? Array.from({ length: pageCount }, (_, i) => i + 1)
+            : [...new Set([1, currentPage, currentPage + 1, pageCount])]
+                .filter((p) => p <= pageCount)
+                .sort((a, b) => a - b);
+
+        let previous = 0;
+        addButton('‹', currentPage - 1, currentPage === 1, false);
+        pages.forEach((pageNumber) => {
+            if (previous && pageNumber - previous > 1) {
+                const ellipsis = document.createElement('span');
+                ellipsis.textContent = '…';
+                pagination.appendChild(ellipsis);
+            }
+            addButton(String(pageNumber), pageNumber, false, pageNumber === currentPage);
+            previous = pageNumber;
+        });
+        addButton('›', currentPage + 1, currentPage === pageCount, false);
+    };
+
+    if (searchInput) {
+        searchInput.addEventListener('input', () => {
+            const query = searchInput.value.trim().toLocaleLowerCase('id');
+            filteredRows = rows.filter((row) => {
+                const nameEl = row.querySelector('.student-name');
+                return !nameEl || nameEl.textContent.toLocaleLowerCase('id').includes(query);
+            });
+            currentPage = 1;
+            renderPage();
+        });
+    }
+
+    renderPage();
+
+    // Dialog Detail
+    const dialog = document.getElementById('detailSantri');
+    const isi = document.getElementById('isiSantri');
+    table.addEventListener('click', function (e) {
         const tombol = e.target.closest('td button');
         if (!tombol) return;
-
-        const judul = this.querySelectorAll('thead th');
-        const isi = document.getElementById('isiSantri');
+        const judul = table.querySelectorAll('thead th');
         isi.replaceChildren();
-
-        tombol.closest('tr').querySelectorAll('td').forEach(function (td, i) {
+        tombol.closest('tr').querySelectorAll('td').forEach((td, i) => {
             const nama = judul[i].textContent.trim();
             if (nama === 'No' || nama === 'Aksi') return;
-
             const baris = document.createElement('p');
             baris.style.marginBottom = '8px';
             const label = document.createElement('strong');
@@ -452,8 +455,8 @@
             baris.append(label, td.textContent.trim());
             isi.appendChild(baris);
         });
-
-        document.getElementById('detailSantri').showModal();
+        dialog.showModal();
     });
+})();
 </script>
 @endpush
