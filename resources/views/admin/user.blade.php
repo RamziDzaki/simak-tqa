@@ -559,13 +559,13 @@
                             <td class="col-center cell-aksi">
                                 <div class="action-group">
                                     <a href="{{ url('/admin/user/'.$item->id.'/edit?tab='.$tab) }}" class="btn-icon btn-edit" title="Edit" aria-label="Edit">
-                                        <i class="fa-solid fa-pencil"></i>
+                                        <img src="{{ asset('icons/figma/edit.svg') }}" alt="" aria-hidden="true" style="width: calc(34 * var(--u-figma)); height: auto; display:block;">
                                     </a>
 
                                     <form action="{{ url('/admin/user/'.$item->id) }}?tab={{ $tab }}" method="POST" style="display:inline;">
                                         @csrf
                                         @method('DELETE')
-                                        <button type="submit" class="btn-icon btn-delete" onclick="return confirm('Yakin hapus data ini?')" title="Hapus" aria-label="Hapus"><i class="fa-solid fa-trash"></i></button>
+                                        <button type="submit" class="btn-icon btn-delete" onclick="return confirm('Yakin hapus data ini?')" title="Hapus" aria-label="Hapus"><img src="{{ asset('icons/figma/hapus.svg') }}" alt="" aria-hidden="true" style="width: calc(27 * var(--u-figma)); height: auto; display:block;"></button>
                                     </form>
                                 </div>
                             </td>
