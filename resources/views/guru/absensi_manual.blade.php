@@ -63,7 +63,7 @@
         font-size: 0.85rem;
     }
 
-    /* TOMBOL EXPORT (DI KANAN ATAS) */
+    /* TOMBOL EXPORT DI KANAN ATAS */
     .absensi .btn-export {
         flex: 0 0 170px;
         height: 40px;
@@ -167,63 +167,132 @@
         font-size: 1.4rem;
     }
 
-    /* LAYOUT QR: 3 KOLOM */
-    .absensi .qr-layout {
-        display: grid;
-        grid-template-columns: 360px 1fr 1fr;
+    /* SEARCH DAN SIMPAN */
+    .absensi form .search-wrapper {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        align-items: stretch !important;
+        justify-content: space-between;
         gap: 16px;
-        align-items: start;
-    }
-
-    .absensi .qr-card,
-    .absensi .table-card {
-        background: #fff;
-        border: 1px solid var(--border);
-        border-radius: 10px;
-        box-shadow: var(--bayangan);
-        overflow: hidden;
-    }
-
-    /* KARTU QR */
-    .absensi .qr-card {
-        padding: 20px 16px;
-        text-align: center;
-    }
-
-    .absensi .qr-card img {
-        width: 230px;
-        height: 230px;
-        margin: 0 auto 18px;
-        display: block;
-    }
-
-    .absensi .qr-camera-icon {
-        font-size: 2.4rem;
-        color: #111;
+        width: 100%;
         margin-bottom: 10px;
     }
 
-    .absensi .qr-card h4 {
+    .absensi form .search-input {
+        flex: 1 1 auto;
+        min-width: 0;
+        position: relative;
+    }
+
+    .absensi form .search-input input {
+        display: block;
+        width: 100%;
+        height: 40px;
+        padding: 8px 12px 8px 42px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        background: #fff;
+        outline: none;
+        font-size: 0.8rem;
+    }
+
+    .absensi form .search-input input:focus {
+        border-color: var(--hijau);
+        box-shadow: 0 0 0 2px rgba(49, 95, 80, 0.1);
+    }
+
+    .absensi .search-input i {
+        position: absolute;
+        left: 14px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #555;
         font-size: 1rem;
+        pointer-events: none;
+    }
+
+    .absensi form .btn-simpan {
+        flex: 0 0 170px;
+        width: 170px;
+        height: 40px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 12px;
+        background: var(--hijau);
+        color: #fff;
+        border: none;
+        border-radius: 6px;
         font-weight: 700;
-        margin: 0 0 6px;
-    }
-
-    .absensi .qr-card p {
-        font-size: 0.75rem;
-        font-weight: 500;
+        font-size: 0.85rem;
+        white-space: nowrap;
         margin: 0;
+        cursor: pointer;
+        transition: 0.2s;
     }
 
-    /* TABEL KANAN */
+    .absensi .btn-simpan:hover {
+        background: #234b3e;
+    }
+
+    .absensi .btn-simpan i {
+        font-size: 1.15rem;
+    }
+
+    /* TABEL */
+    .absensi .table-card {
+        width: 100%;
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        box-shadow: var(--bayangan);
+        overflow: hidden;
+        padding-bottom: 8px;
+    }
+
     .absensi .table-title {
-        padding: 14px 15px 10px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 14px 15px;
     }
 
     .absensi .table-title h5 {
-        font-size: 0.95rem;
+        font-size: 0.9rem;
         font-weight: 700;
         margin: 0;
+    }
+
+    .absensi .table-title .form-check {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 0;
+        padding: 0;
+    }
+
+    .absensi .table-title .form-check-input {
+        width: 16px;
+        height: 16px;
+        margin: 0;
+        float: none;
+        border: 1.5px solid #111;
+        cursor: pointer;
+    }
+
+    .absensi .table-title .form-check-input:checked {
+        background-color: var(--hijau);
+        border-color: var(--hijau);
+    }
+
+    .absensi .table-title .form-check-label {
+        font-size: 0.75rem;
+        font-weight: 600;
+        cursor: pointer;
     }
 
     .absensi .table {
@@ -245,14 +314,14 @@
     .absensi .table tbody td {
         text-align: center;
         vertical-align: middle;
-        padding: 12px 10px;
+        padding: 10px;
         font-size: 0.75rem;
         font-weight: 500;
         border-bottom: 1px solid #c9c9c9;
-        min-height: 44px;
     }
 
-    .absensi .table tbody td.col-nama {
+    .absensi .table th.col-nama,
+    .absensi .table td.col-nama {
         text-align: left;
     }
 
@@ -260,57 +329,67 @@
         border-bottom: none;
     }
 
-    .absensi .empty-row td {
-        height: 52px;
-        color: #444;
+    .absensi .table tbody tr:hover {
+        background: #fafcfb;
     }
 
-    /* FOOTER TOMBOL SIMPAN */
-    .absensi .footer-actions {
-        display: flex;
-        justify-content: center;
-        margin-top: 16px;
+    /* RADIO STATUS */
+    .absensi .custom-radio {
+        appearance: none;
+        -webkit-appearance: none;
+        width: 14px;
+        height: 14px;
+        border: 1.5px solid #111;
+        border-radius: 50%;
+        outline: none;
+        cursor: pointer;
+        vertical-align: middle;
+        margin: 0;
+        background: white;
     }
 
-    .absensi .btn-simpan {
-        min-width: 260px;
-        height: 44px;
-        display: inline-flex;
-        justify-content: center;
-        align-items: center;
-        gap: 10px;
-        padding: 8px 18px;
+    .absensi .custom-radio:focus-visible {
+        outline: 2px solid var(--hijau);
+        outline-offset: 3px;
+    }
+
+    .absensi .custom-radio.hadir:checked {
+        border-color: var(--hijau);
+        background: var(--hijau);
+    }
+
+    .absensi .custom-radio.izin:checked {
+        border-color: #e99b38;
+        background: #e99b38;
+    }
+
+    .absensi .custom-radio.sakit:checked {
+        border-color: #d63384;
+        background: #d63384;
+    }
+
+    .absensi .custom-radio.alpha:checked {
+        border-color: #dc3545;
+        background: #dc3545;
+    }
+
+    /* TOMBOL DETAIL */
+    .absensi .btn-detail {
         background: var(--hijau);
         color: #fff;
         border: none;
-        border-radius: 6px;
-        font-weight: 700;
-        font-size: 0.9rem;
-        white-space: nowrap;
+        padding: 4px 12px;
+        border-radius: 5px;
+        font-size: 0.7rem;
+        font-weight: 600;
         cursor: pointer;
-        transition: 0.2s;
     }
 
-    .absensi .btn-simpan:hover {
+    .absensi .btn-detail:hover {
         background: #234b3e;
     }
 
-    .absensi .btn-simpan i {
-        font-size: 1.15rem;
-    }
-
     /* RESPONSIVE */
-    @media (max-width: 992px) {
-        .absensi .qr-layout {
-            grid-template-columns: 1fr;
-        }
-
-        .absensi .qr-card img {
-            width: 200px;
-            height: 200px;
-        }
-    }
-
     @media (max-width: 768px) {
         .absensi .info-card {
             flex-wrap: wrap;
@@ -349,16 +428,26 @@
 
         .absensi .btn-export {
             margin-left: auto;
-            flex: 0 0 auto;
-            padding: 0 14px;
+        }
+
+        .absensi form .search-wrapper {
+            flex-wrap: wrap !important;
+        }
+
+        .absensi form .search-input {
+            flex: 1 1 100%;
+        }
+
+        .absensi form .btn-simpan {
+            flex: 1 1 100%;
+            width: 100%;
         }
     }
 </style>
 
-
 <div class="absensi">
 
-    <!-- HEADER: JUDUL KIRI, EXPORT KANAN ATAS -->
+    <!-- HEADER -->
     <div class="page-header">
 
         <div class="header-left">
@@ -369,8 +458,8 @@
             </a>
 
             <div class="title-area">
-                <h2>Absensi QR Code</h2>
-                <p>Scan QR Code Santri TQA Darussalam</p>
+                <h2>Absensi Manual</h2>
+                <p>Kelola Absensi Santri TQA Darussalam</p>
             </div>
 
         </div>
@@ -379,14 +468,11 @@
         <a href="{{ url('/guru/jadwal/'.$jadwal->id.'/absensi/'.$pertemuan->id.'/cetak') }}"
            target="_blank"
            class="btn-export">
-
             <i class="fa-solid fa-download"></i>
             Export
-
         </a>
 
     </div>
-
 
     <!-- NOTIFIKASI -->
     @if(session('success'))
@@ -396,11 +482,14 @@
         </div>
     @endif
 
-
     <!-- INFORMASI JADWAL -->
     <div class="info-card">
 
         <div class="info-item">
+            <a href="{{ url('/guru/jadwal/'.$jadwal->id.'/absensi/'.$pertemuan->id) }}"
+               class="btn-back-circle">
+                <i class="fa-solid fa-arrow-left"></i>
+            </a>
             <div class="icon-circle">
                 <i class="fa-solid fa-door-open"></i>
             </div>
@@ -434,114 +523,157 @@
 
     </div>
 
+    <!-- FORM ABSENSI -->
+    <form action="{{ url('/guru/jadwal/'.$jadwal->id.'/absensi/'.$pertemuan->id.'/manual') }}"
+          method="POST">
 
-    <!-- LAYOUT 3 KOLOM -->
-    <div class="qr-layout">
+        @csrf
 
-        <!-- KOLOM 1: QR + SCAN -->
-        <div class="qr-card">
+        <!-- PENCARIAN DAN SIMPAN -->
+        <div class="search-wrapper">
 
-            <img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data={{ urlencode(url('/guru/jadwal/'.$jadwal->id.'/absensi/'.$pertemuan->id.'/qr')) }}"
-                 alt="QR Code Absensi">
-
-            <div class="qr-camera-icon">
-                <i class="fa-solid fa-camera"></i>
+            <div class="search-input">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text"
+                       id="searchInput"
+                       placeholder="Cari Nama Santri..."
+                       onkeyup="filterTable()"
+                       onkeydown="if (event.key === 'Enter') event.preventDefault()">
             </div>
 
-            <h4>Scan QR Code</h4>
-            <p>Arahkan kamera ke Barcode Santri untuk melakukan Absensi</p>
-
-        </div>
-
-
-        <!-- KOLOM 2: TERIDENTIFIKASI HADIR -->
-        <div class="table-card">
-
-            <div class="table-title">
-                <h5>Teridentifikasi Hadir</h5>
-            </div>
-
-            <table class="table">
-                <thead>
-                    <tr>
-                        <th>No</th>
-                        <th class="col-nama">Nama</th>
-                        <th>Status</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @forelse($hadir as $index => $h)
-                        <tr>
-                            <td>{{ $index + 1 }}</td>
-                            <td class="col-nama">{{ $h->nama }}</td>
-                            <td>{{ $h->status }}</td>
-                        </tr>
-                    @empty
-                        <tr class="empty-row">
-                            <td colspan="3">Belum ada santri hadir.</td>
-                        </tr>
-                        @for($i = 0; $i < 7; $i++)
-                            <tr class="empty-row"><td colspan="3"></td></tr>
-                        @endfor
-                    @endforelse
-                </tbody>
-            </table>
-
-        </div>
-
-
-        <!-- KOLOM 3: TIDAK HADIR HARI INI -->
-        <div class="table-card">
-
-            <div class="table-title">
-                <h5>Tidak Hadir Hari Ini</h5>
-            </div>
-
-            <table class="table">
-                <thead>
-                    <tr>
-                        <th>No</th>
-                        <th class="col-nama">Nama</th>
-                        <th>Status</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @forelse($tidakHadir as $index => $t)
-                        <tr>
-                            <td>{{ $index + 1 }}</td>
-                            <td class="col-nama">{{ $t->nama }}</td>
-                            <td>{{ $t->status }}</td>
-                        </tr>
-                    @empty
-                        <tr class="empty-row">
-                            <td colspan="3">Semua santri sudah hadir.</td>
-                        </tr>
-                        @for($i = 0; $i < 7; $i++)
-                            <tr class="empty-row"><td colspan="3"></td></tr>
-                        @endfor
-                    @endforelse
-                </tbody>
-            </table>
-
-        </div>
-
-    </div>
-
-
-    <!-- TOMBOL SIMPAN DI BAWAH (EXPORT SUDAH DI ATAS) -->
-    <div class="footer-actions">
-
-        <form action="{{ url('/guru/jadwal/'.$jadwal->id.'/absensi/'.$pertemuan->id.'/qr/simpan') }}"
-              method="POST">
-            @csrf
             <button type="submit" class="btn-simpan">
                 <i class="fa-regular fa-floppy-disk"></i>
                 Simpan Absensi
             </button>
-        </form>
 
-    </div>
+        </div>
+
+        <!-- TABEL ABSENSI -->
+        <div class="table-card">
+
+            <div class="table-title">
+
+                <h5>Daftar Absensi Santri</h5>
+
+                <div class="form-check">
+                    <input class="form-check-input"
+                           type="checkbox"
+                           id="hadirSemua"
+                           onclick="tandaiHadirSemua()">
+                    <label class="form-check-label" for="hadirSemua">
+                        Tandai Hadir Semua
+                    </label>
+                </div>
+
+            </div>
+
+            <div class="table-responsive">
+
+                <table class="table" id="absensiTable">
+
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th class="col-nama">Nama Santri</th>
+                            <th>Hadir</th>
+                            <th>Izin</th>
+                            <th>Sakit</th>
+                            <th>Alpha</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @forelse($santris as $index => $s)
+                            <tr>
+                                <td>{{ $index + 1 }}</td>
+                                <td class="col-nama fw-bold">{{ $s->nama }}</td>
+
+                                <td>
+                                    <input type="radio"
+                                           name="status[{{ $s->id }}]"
+                                           value="Hadir"
+                                           class="custom-radio hadir"
+                                           {{ (isset($absensi[$s->id]) && $absensi[$s->id]->status == 'Hadir') ? 'checked' : '' }}>
+                                </td>
+
+                                <td>
+                                    <input type="radio"
+                                           name="status[{{ $s->id }}]"
+                                           value="Izin"
+                                           class="custom-radio izin"
+                                           {{ (isset($absensi[$s->id]) && $absensi[$s->id]->status == 'Izin') ? 'checked' : '' }}>
+                                </td>
+
+                                <td>
+                                    <input type="radio"
+                                           name="status[{{ $s->id }}]"
+                                           value="Sakit"
+                                           class="custom-radio sakit"
+                                           {{ (isset($absensi[$s->id]) && $absensi[$s->id]->status == 'Sakit') ? 'checked' : '' }}>
+                                </td>
+
+                                <td>
+                                    <input type="radio"
+                                           name="status[{{ $s->id }}]"
+                                           value="Alfa"
+                                           class="custom-radio alpha"
+                                           {{ (isset($absensi[$s->id]) && $absensi[$s->id]->status == 'Alfa') ? 'checked' : '' }}>
+                                </td>
+
+                                <td>
+                                    <button type="button" class="btn-detail">
+                                        Detail
+                                    </button>
+                                </td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="7" class="text-center text-muted">
+                                    Belum ada data santri di kelas ini.
+                                </td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </form>
 
 </div>
+
+@push('scripts')
+<script>
+    // TANDAI HADIR SEMUA
+    function tandaiHadirSemua() {
+        const checked = document.getElementById('hadirSemua').checked;
+        const radios = document.querySelectorAll('.custom-radio.hadir');
+        radios.forEach(radio => {
+            radio.checked = checked;
+        });
+    }
+
+    // PENCARIAN NAMA SANTRI
+    function filterTable() {
+        const input = document.getElementById('searchInput');
+        const filter = input.value.toLowerCase();
+        const table = document.getElementById('absensiTable');
+        const rows = table.getElementsByTagName('tr');
+
+        for (let i = 1; i < rows.length; i++) {
+            const nama = rows[i].getElementsByTagName('td')[1];
+            if (nama) {
+                const textValue = nama.textContent || nama.innerText;
+                rows[i].style.display =
+                    textValue.toLowerCase().indexOf(filter) > -1 ? '' : 'none';
+            }
+        }
+    }
+</script>
+@endpush
 
 @endsection
