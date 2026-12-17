@@ -140,7 +140,7 @@
     }
 
     .kelola-mapel-page .table-container {
-        width: calc(963 * var(--u-figma));
+        width: 100%;
         max-width: calc(963 * var(--u-figma));
         background: #fff;
         border-radius: calc(10 * var(--u-figma));
@@ -232,7 +232,12 @@
     .kelola-mapel-page .action-group {
         display: flex;
         justify-content: center;
+        align-items: center;
         gap: calc(10 * var(--u-figma));
+    }
+    .kelola-mapel-page .action-group form {
+        margin: 0;
+        display: inline-flex;
     }
 
     @media (max-width: 767.98px) {
@@ -273,17 +278,17 @@
     </button>
 </div>
 
-<div class="table-container kelola-mapel-page">
+<div class="table-container">
     <div class="table-responsive">
-        <table class="table mapel-table kelola-mapel-page">
+        <table class="table mapel-table">
+            <colgroup>
+                <col class="col-no">
+                <col class="col-nama">
+                <col class="col-desc">
+                <col class="col-status">
+                <col class="col-aksi">
+            </colgroup>
             <thead>
-                <colgroup>
-                    <col class="col-no">
-                    <col class="col-nama">
-                    <col class="col-desc">
-                    <col class="col-status">
-                    <col class="col-aksi">
-                </colgroup>
                 <tr>
                     <th class="col-center col-no">NO</th>
                     <th class="col-nama">Nama Mata Pelajaran</th>
@@ -302,15 +307,15 @@
                             <span class="{{ $item->status == 'Aktif' ? 'badge-aktif' : 'badge-nonaktif' }}">{{ $item->status }}</span>
                         </td>
                         <td class="col-center col-aksi">
-                            <div class="action-group kelola-mapel-page">
-                                <a href="{{ url('/admin/mata-pelajaran/'.$item->id.'/edit') }}" class="btn-icon kelola-mapel-page btn-edit" title="Edit" aria-label="Edit">
+                            <div class="action-group">
+                                <a href="{{ url('/admin/mata-pelajaran/'.$item->id.'/edit') }}" class="btn-icon btn-edit" title="Edit" aria-label="Edit">
                                     <img src="{{ asset('icons/figma/edit.svg') }}" alt="" aria-hidden="true" style="width: calc(34 * var(--u-figma)); height: auto; display:block;">
                                 </a>
 
-                                <form action="{{ url('/admin/mata-pelajaran/'.$item->id) }}" method="POST" style="display:inline;">
+                                <form action="{{ url('/admin/mata-pelajaran/'.$item->id) }}" method="POST">
                                     @csrf
                                     @method('DELETE')
-                                    <button type="submit" class="btn-icon kelola-mapel-page btn-delete" onclick="return confirm('Yakin hapus data ini?')" title="Hapus" aria-label="Hapus">
+                                    <button type="submit" class="btn-icon btn-delete" onclick="return confirm('Yakin hapus data ini?')" title="Hapus" aria-label="Hapus">
                                         <img src="{{ asset('icons/figma/hapus.svg') }}" alt="" aria-hidden="true" style="width: calc(33 * var(--u-figma)); height: auto; display:block;">
                                     </button>
                                 </form>
@@ -324,7 +329,7 @@
         </table>
     </div>
 </div>
-</div><!-- /user-shell --></div><!-- /kelola-mapel-page -->
+</div></div>
 
 <!-- Modal Tambah Mata Pelajaran -->
 <div class="modal fade" id="tambahMapelModal" tabindex="-1" aria-hidden="true">

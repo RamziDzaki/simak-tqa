@@ -2,7 +2,7 @@
 
 @section('content')
 <style>
-    .dashboard-admin-page { color: #111; }
+    .dashboard-admin-page { color: #111; background: #f5f7f6; }
 
     .dash-header {
         display: flex;
@@ -204,17 +204,19 @@
         .dash-header > div:last-child { padding-top: calc(10 * var(--u-figma)); width: calc(487 * var(--u-figma)); }
         .dash-header h2 {
             color: #000000;
+            font-family: 'Poppins', sans-serif;
             font-size: calc(32 * var(--u-figma));
             font-weight: 700;
-            line-height: 1.2;
+            line-height: 1;
             text-decoration: none;
         }
         .dash-header p {
             margin: 0;
             color: #000000;
+            font-family: 'Poppins', sans-serif;
             font-size: calc(20 * var(--u-figma));
             font-weight: 600;
-            line-height: 1.2;
+            line-height: 1;
             text-decoration: none;
         }
 
@@ -348,7 +350,7 @@
         .table-card .header-table a {
             position: absolute;
             top: calc(31 * var(--u-figma));
-            left: calc(822 * var(--u-figma));
+            right: calc(28 * var(--u-figma));
             display: inline-flex;
             align-items: center;
             gap: calc(7 * var(--u-figma));
@@ -429,7 +431,7 @@
         <div class="icon-box"><img src="{{ asset('icons/figma/dashboard-header.svg') }}" alt="" aria-hidden="true"></div>
         <div>
             <h2>Dashboard Admin</h2>
-            <p>Selamat datang, {{ Auth::user()->name }}...</p>
+            <p>Selamat datang, Admin...</p>
         </div>
     </div>
 

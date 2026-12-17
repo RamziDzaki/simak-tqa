@@ -7,8 +7,8 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-    
-        <!-- Flatpickr CSS & JS (TAMBAHAN) -->
+
+    <!-- Flatpickr CSS & JS -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
     <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
     <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/id.js"></script>
@@ -17,7 +17,7 @@
         :root {
             --font-family-base: 'Poppins', sans-serif;
             --font-weight-semibold: 600;
-            --u-figma: clamp(0.55px, 0.06944vw, 1.25px);
+            --u-figma: clamp(0.65px, 0.06944vw, 1.25px);
 
             --color-sidebar-bg: #005C4B;
             --color-sidebar-text: #FFFFFF;
@@ -60,9 +60,11 @@
             display: flex;
             width: var(--sidebar-width);
             height: 100vh;
+            min-height: 100vh;
             flex: 0 0 var(--sidebar-width);
             flex-direction: column;
             overflow-y: auto;
+            overflow-x: hidden;
             background-color: var(--color-sidebar-bg);
             color: var(--color-sidebar-text);
         }
@@ -129,7 +131,9 @@
             margin: 0 calc(16 * var(--u-figma)) calc(10 * var(--u-figma));
             padding: calc(4 * var(--u-figma));
             color: var(--color-sidebar-text);
-            overflow: hidden;
+            overflow: visible;
+            min-height: var(--account-avatar-height);
+            flex-shrink: 0;
         }
         .sidebar-account .account-avatar {
             display: flex;
@@ -138,6 +142,7 @@
             flex: 0 0 var(--account-avatar-width);
             align-items: center;
             justify-content: center;
+            overflow: visible;
         }
         .sidebar-account .account-avatar svg,
         .sidebar-account .account-avatar img {
@@ -146,7 +151,12 @@
             height: 100%;
         }
         .sidebar-account strong,
-        .sidebar-account small { display: block; overflow: hidden; text-overflow: ellipsis; }
+        .sidebar-account small {
+            display: block;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
         .sidebar-account strong {
             font-size: var(--font-size-sidebar-account-name);
             font-weight: var(--font-weight-semibold);
@@ -157,11 +167,17 @@
             font-size: var(--font-size-sidebar-account-email);
             font-weight: var(--font-weight-semibold);
         }
+
+        /* ==== MENU SIDEBAR: jarak antar item ==== */
         .sidebar .menu {
+            display: flex;
+            flex-direction: column;
+            gap: calc(6 * var(--u-figma));
             margin: calc(13 * var(--u-figma)) 0 0;
             padding: 0 calc(22 * var(--u-figma)) calc(20 * var(--u-figma)) 0;
             list-style: none;
         }
+        .sidebar .menu li { width: 100%; }
         .sidebar .menu li a,
         .sidebar .menu li button {
             display: flex;
@@ -227,7 +243,11 @@
         }
         .sidebar .menu li a:hover,
         .sidebar .menu li button:hover,
-        .sidebar .menu li a.active { background: var(--color-sidebar-active); color: var(--color-sidebar-text); }
+        .sidebar .menu li a.active {
+            background: var(--color-sidebar-active);
+            color: var(--color-sidebar-text);
+            border-radius: 0 calc(5 * var(--u-figma)) calc(5 * var(--u-figma)) 0;
+        }
         .sidebar-backdrop { display: none; }
         .main-content {
             display: flex;
@@ -496,7 +516,7 @@
         @media (max-width: 380px) {
             .topbar-account { display: none; }
         }
-            /* Dropdown Notifikasi */
+        /* Dropdown Notifikasi */
         .notif-btn {
             position: relative;
             display: flex;
@@ -657,112 +677,110 @@
                 <div class="date">{{ \Carbon\Carbon::now()->locale('id')->translatedFormat('l, d F Y') }}</div>
                 <div class="topbar-actions">
                     @php
-    $notifList = [];
+                        $notifList = [];
 
-    // 1. Cek kelas yang belum punya jadwal
-    try {
-        $daftarKelas = \App\Models\Kelas::limit(5)->get();
-        foreach ($daftarKelas as $k) {
-            $jmlJadwal = \App\Models\Jadwal::where('kelas', $k->nama_kelas)->count();
-            $jmlSantri = \App\Models\Santri::where('kelas', $k->nama_kelas)->count();
-            if ($jmlJadwal === 0) {
-                $notifList[] = [
-                    'id' => 'kelas-jadwal-'.$k->id,
-                    'icon' => 'fa-calendar-plus',
-                    'color' => '#d97706',
-                    'title' => 'Kelas '.$k->nama_kelas.' belum punya jadwal',
-                    'desc' => 'Jumlah santri: '.$jmlSantri.'. Segera atur jadwal kelas ini.',
-                    'url' => url('/admin/jadwal'),
-                    'time' => 'Perlu tindakan',
-                ];
-            }
-        }
-    } catch (\Throwable $e) {}
+                        try {
+                            $daftarKelas = \App\Models\Kelas::limit(5)->get();
+                            foreach ($daftarKelas as $k) {
+                                $jmlJadwal = \App\Models\Jadwal::where('kelas', $k->nama_kelas)->count();
+                                $jmlSantri = \App\Models\Santri::where('kelas', $k->nama_kelas)->count();
+                                if ($jmlJadwal === 0) {
+                                    $notifList[] = [
+                                        'id' => 'kelas-jadwal-'.$k->id,
+                                        'icon' => 'fa-calendar-plus',
+                                        'color' => '#d97706',
+                                        'title' => 'Kelas '.$k->nama_kelas.' belum punya jadwal',
+                                        'desc' => 'Jumlah santri: '.$jmlSantri.'. Segera atur jadwal kelas ini.',
+                                        'url' => url('/admin/jadwal'),
+                                        'time' => 'Perlu tindakan',
+                                    ];
+                                }
+                            }
+                        } catch (\Throwable $e) {}
 
-    // 2. Cek jadwal hari ini
-    try {
-        $hariIni = \Carbon\Carbon::now()->locale('id')->translatedFormat('l');
-        $jadwalHariIni = \App\Models\Jadwal::whereRaw('LOWER(hari) = ?', [strtolower($hariIni)])->count();
-        if ($jadwalHariIni > 0) {
-            $notifList[] = [
-                'id' => 'jadwal-hari-ini-'.date('Y-m-d'),
-                'icon' => 'fa-calendar-day',
-                'color' => '#005C4B',
-                'title' => 'Jadwal Hari Ini ('.$hariIni.')',
-                'desc' => 'Ada '.$jadwalHariIni.' jadwal aktif hari ini.',
-                'url' => url('/admin/jadwal'),
-                'time' => 'Hari ini',
-            ];
-        } else {
-            $notifList[] = [
-                'id' => 'jadwal-kosong-'.date('Y-m-d'),
-                'icon' => 'fa-calendar-xmark',
-                'color' => '#6b7280',
-                'title' => 'Tidak ada jadwal hari ini',
-                'desc' => 'Belum ada jadwal yang terdaftar untuk hari '.$hariIni.'.',
-                'url' => url('/admin/jadwal'),
-                'time' => 'Hari ini',
-            ];
-        }
-    } catch (\Throwable $e) {}
+                        try {
+                            $hariIni = \Carbon\Carbon::now()->locale('id')->translatedFormat('l');
+                            $jadwalHariIni = \App\Models\Jadwal::whereRaw('LOWER(hari) = ?', [strtolower($hariIni)])->count();
+                            if ($jadwalHariIni > 0) {
+                                $notifList[] = [
+                                    'id' => 'jadwal-hari-ini-'.date('Y-m-d'),
+                                    'icon' => 'fa-calendar-day',
+                                    'color' => '#005C4B',
+                                    'title' => 'Jadwal Hari Ini ('.$hariIni.')',
+                                    'desc' => 'Ada '.$jadwalHariIni.' jadwal aktif hari ini.',
+                                    'url' => url('/admin/jadwal'),
+                                    'time' => 'Hari ini',
+                                ];
+                            } else {
+                                $notifList[] = [
+                                    'id' => 'jadwal-kosong-'.date('Y-m-d'),
+                                    'icon' => 'fa-calendar-xmark',
+                                    'color' => '#6b7280',
+                                    'title' => 'Tidak ada jadwal hari ini',
+                                    'desc' => 'Belum ada jadwal yang terdaftar untuk hari '.$hariIni.'.',
+                                    'url' => url('/admin/jadwal'),
+                                    'time' => 'Hari ini',
+                                ];
+                            }
+                        } catch (\Throwable $e) {}
 
-    // 3. Pesan sukses / error terakhir
-    if (session('success')) {
-        $notifList[] = [
-            'id' => 'flash-success-'.md5(session('success')),
-            'icon' => 'fa-circle-check',
-            'color' => '#005C4B',
-            'title' => 'Berhasil',
-            'desc' => session('success'),
-            'url' => '#',
-            'time' => 'Baru saja',
-        ];
-    }
-    if (session('error') || session('akses_ditolak')) {
-        $msgErr = session('error') ?? session('akses_ditolak');
-        $notifList[] = [
-            'id' => 'flash-error-'.md5($msgErr),
-            'icon' => 'fa-circle-exclamation',
-            'color' => '#dc2626',
-            'title' => 'Peringatan',
-            'desc' => $msgErr,
-            'url' => '#',
-            'time' => 'Baru saja',
-        ];
-    }
+                        if (session('success')) {
+                            $notifList[] = [
+                                'id' => 'flash-success-'.md5(session('success')),
+                                'icon' => 'fa-circle-check',
+                                'color' => '#005C4B',
+                                'title' => 'Berhasil',
+                                'desc' => session('success'),
+                                'url' => '#',
+                                'time' => 'Baru saja',
+                            ];
+                        }
+                        if (session('error') || session('akses_ditolak')) {
+                            $msgErr = session('error') ?? session('akses_ditolak');
+                            $notifList[] = [
+                                'id' => 'flash-error-'.md5($msgErr),
+                                'icon' => 'fa-circle-exclamation',
+                                'color' => '#dc2626',
+                                'title' => 'Peringatan',
+                                'desc' => $msgErr,
+                                'url' => '#',
+                                'time' => 'Baru saja',
+                            ];
+                        }
 
-    $notifList = array_slice($notifList, 0, 6);
-@endphp
+                        $notifList = array_slice($notifList, 0, 6);
+                    @endphp
 
-<div class="dropdown notif-dropdown">
-    <button type="button" class="notif-btn" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false" aria-label="Notifikasi">
-        <img src="{{ asset('icons/figma/bell.svg') }}" alt="" aria-hidden="true">
-        <span id="notifBadge" class="notif-badge" style="display:none;">0</span>
-    </button>
-    <div class="dropdown-menu dropdown-menu-end notif-menu">
-        <div class="notif-header">
-            <span>Notifikasi</span>
-            <button type="button" id="markAllRead" class="notif-clear-btn">Tandai dibaca</button>
-        </div>
-        <div class="notif-list" id="notifList">
-            @forelse ($notifList as $n)
-                <a href="{{ $n['url'] }}" class="notif-item" data-notif-id="{{ $n['id'] }}">
-                    <span class="notif-icon" style="background: {{ $n['color'] }}18; color: {{ $n['color'] }};">
-                        <i class="fa-solid {{ $n['icon'] }}"></i>
-                    </span>
-                    <span class="notif-content">
-                        <span class="notif-title">{{ $n['title'] }}</span>
-                        <span class="notif-desc">{{ $n['desc'] }}</span>
-                        <span class="notif-time">{{ $n['time'] }}</span>
-                    </span>
-                </a>
-            @empty
-                <div class="notif-empty">Belum ada notifikasi.</div>
-            @endforelse
-        </div>
-    </div>
-</div>
-                                        <div class="dropdown topbar-account-dropdown">
+                    <div class="dropdown notif-dropdown">
+                        <button type="button" class="notif-btn" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false" aria-label="Notifikasi">
+                            <img src="{{ asset('icons/figma/bell.svg') }}" alt="" aria-hidden="true">
+                            <span id="notifBadge" class="notif-badge" style="display:none;">0</span>
+                        </button>
+                        <div class="dropdown-menu dropdown-menu-end notif-menu">
+                            <div class="notif-header">
+                                <span>Notifikasi</span>
+                                <button type="button" id="markAllRead" class="notif-clear-btn">Tandai dibaca</button>
+                            </div>
+                            <div class="notif-list" id="notifList">
+                                @forelse ($notifList as $n)
+                                    <a href="{{ $n['url'] }}" class="notif-item" data-notif-id="{{ $n['id'] }}">
+                                        <span class="notif-icon" style="background: {{ $n['color'] }}18; color: {{ $n['color'] }};">
+                                            <i class="fa-solid {{ $n['icon'] }}"></i>
+                                        </span>
+                                        <span class="notif-content">
+                                            <span class="notif-title">{{ $n['title'] }}</span>
+                                            <span class="notif-desc">{{ $n['desc'] }}</span>
+                                            <span class="notif-time">{{ $n['time'] }}</span>
+                                        </span>
+                                    </a>
+                                @empty
+                                    <div class="notif-empty">Belum ada notifikasi.</div>
+                                @endforelse
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dropdown topbar-account-dropdown">
                         <button type="button" class="topbar-account-button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Menu akun">
                             <span class="topbar-profile-avatar" aria-hidden="true"><img src="{{ asset('icons/figma/avatar-topbar.svg') }}" alt=""></span>
                             <span class="topbar-account">
@@ -780,18 +798,17 @@
                 </div>
             </header>
             <section class="content-area">
-            @if (session('akses_ditolak'))
-                <div class="alert alert-danger alert-dismissible fade show" role="alert">
-                    {{ session('akses_ditolak') }}
-                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                </div>
-            @endif
-            @yield('content')
+                @if (session('akses_ditolak'))
+                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                        {{ session('akses_ditolak') }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                @endif
+                @yield('content')
             </section>
         </main>
     </div>
 
-    <!-- MODAL KONFIRMASI LOGOUT -->
     <div class="modal fade" id="logoutModal" tabindex="-1" aria-labelledby="logoutModalTitle" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
@@ -809,7 +826,6 @@
         </div>
     </div>
 
-    <!-- Bootstrap JS (PENTING) -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script>
         (() => {
@@ -828,77 +844,78 @@
             });
         })();
     </script>
-    
+
     @include('partials.bfcache-reload')
-<script>
-(() => {
-    const STORAGE_KEY = 'tqa_read_notifs_v1';
-    const badge = document.getElementById('notifBadge');
-    const items = document.querySelectorAll('.notif-item');
-    const markAllBtn = document.getElementById('markAllRead');
 
-    function getReadIds() {
-        try {
-            return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-        } catch (e) {
-            return [];
+    <script>
+    (() => {
+        const STORAGE_KEY = 'tqa_read_notifs_v1';
+        const badge = document.getElementById('notifBadge');
+        const items = document.querySelectorAll('.notif-item');
+        const markAllBtn = document.getElementById('markAllRead');
+
+        function getReadIds() {
+            try {
+                return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+            } catch (e) {
+                return [];
+            }
         }
-    }
 
-    function saveReadIds(ids) {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(ids));
-    }
+        function saveReadIds(ids) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(ids));
+        }
 
-    function refresh() {
-        const readIds = getReadIds();
-        let unread = 0;
+        function refresh() {
+            const readIds = getReadIds();
+            let unread = 0;
+
+            items.forEach((el) => {
+                const id = el.getAttribute('data-notif-id');
+                if (readIds.includes(id)) {
+                    el.classList.add('is-read');
+                } else {
+                    el.classList.remove('is-read');
+                    unread++;
+                }
+            });
+
+            if (unread > 0) {
+                badge.textContent = unread > 9 ? '9+' : unread;
+                badge.style.display = 'block';
+            } else {
+                badge.style.display = 'none';
+            }
+        }
 
         items.forEach((el) => {
-            const id = el.getAttribute('data-notif-id');
-            if (readIds.includes(id)) {
-                el.classList.add('is-read');
-            } else {
-                el.classList.remove('is-read');
-                unread++;
-            }
+            el.addEventListener('click', () => {
+                const id = el.getAttribute('data-notif-id');
+                const readIds = getReadIds();
+                if (!readIds.includes(id)) {
+                    readIds.push(id);
+                    saveReadIds(readIds);
+                    refresh();
+                }
+            });
         });
 
-        if (unread > 0) {
-            badge.textContent = unread > 9 ? '9+' : unread;
-            badge.style.display = 'block';
-        } else {
-            badge.style.display = 'none';
-        }
-    }
-
-    items.forEach((el) => {
-        el.addEventListener('click', () => {
-            const id = el.getAttribute('data-notif-id');
-            const readIds = getReadIds();
-            if (!readIds.includes(id)) {
-                readIds.push(id);
+        if (markAllBtn) {
+            markAllBtn.addEventListener('click', () => {
+                const allIds = Array.from(items).map((el) => el.getAttribute('data-notif-id'));
+                const readIds = getReadIds();
+                allIds.forEach((id) => {
+                    if (id && !readIds.includes(id)) readIds.push(id);
+                });
                 saveReadIds(readIds);
                 refresh();
-            }
-        });
-    });
-
-    if (markAllBtn) {
-        markAllBtn.addEventListener('click', () => {
-            const allIds = Array.from(items).map((el) => el.getAttribute('data-notif-id'));
-            const readIds = getReadIds();
-            allIds.forEach((id) => {
-                if (id && !readIds.includes(id)) readIds.push(id);
             });
-            saveReadIds(readIds);
-            refresh();
-        });
-    }
+        }
 
-    refresh();
-})();
-</script>
-    <!-- Stack untuk Script Tambahan per Halaman -->
+        refresh();
+    })();
+    </script>
+
     @stack('scripts')
 </body>
 </html>
