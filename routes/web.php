@@ -138,7 +138,7 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::post('/admin/absensi-guru/{id}/absen', [AbsensiGuruController::class, 'absenHariIni']);
     Route::post('/admin/absensi-guru', [AbsensiGuruController::class, 'store']);
 
-    // RUTE NILAI (ADMIN)
+        // RUTE NILAI (ADMIN)
     Route::get('/admin/nilai', [LaporanController::class, 'nilai'])
         ->name('admin.nilai');
     Route::get('/admin/nilai/export', [LaporanController::class, 'exportNilai'])

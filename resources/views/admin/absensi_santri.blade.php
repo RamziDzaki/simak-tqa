@@ -3,6 +3,13 @@
 @section('content')
 @php
     $scoreSubjects = ['Tahsin', 'Tahfiz', 'Tafsir'];
+    $kelasId = $kelasId ?? $selectedKelas ?? '';
+    $selectedKelas = $selectedKelas ?? $kelasId;
+    $tahun = $tahun ?? 'Semua';
+    $semester = $semester ?? 'Semua';
+    $selectedMapel = $selectedMapel ?? 'Semua';
+    $kelasOptions = $kelasOptions ?? [];
+    $yearOptions = $yearOptions ?? [];
 @endphp
 
 <style>
@@ -220,14 +227,16 @@
         </div>
     </div>
 
-    <form method="GET" action="{{ route('admin.nilai.detail', $kelasId) }}">
+    <form method="GET" action="{{ route('admin.nilai.detail', ['kelas' => $kelasId]) }}">
         <div class="filter-card">
             <div class="filter-field">
                 <label for="nilaiClass">Kelas</label>
                 <select id="nilaiClass" name="kelas">
-                    @foreach ($kelasOptions as $kelasOption)
+                    @forelse ($kelasOptions as $kelasOption)
                         <option value="{{ $kelasOption }}" @selected($selectedKelas === $kelasOption)>{{ $kelasOption }}</option>
-                    @endforeach
+                    @empty
+                        <option value="">Belum ada kelas</option>
+                    @endforelse
                 </select>
             </div>
             <div class="filter-field">
@@ -262,8 +271,8 @@
         <div class="table-heading">
             <h3>Daftar Nilai Santri</h3>
             <a href="{{ route('admin.nilai.export', [
-                'kelas' => $selectedKelas,
-                'mata_pelajaran' => $selectedMapel ?? 'Semua',
+                'kelas' => $kelasId,
+                'mata_pelajaran' => $selectedMapel,
                 'tahun' => $tahun,
                 'semester' => $semester,
             ]) }}" class="btn-export">
@@ -284,7 +293,7 @@
                     </tr>
                 </thead>
                 <tbody>
-                    @forelse ($santris as $index => $santri)
+                    @forelse ($santris ?? [] as $index => $santri)
                         @php
                             $scoresBySubject = [];
                             foreach ($scoreSubjects as $subject) {
