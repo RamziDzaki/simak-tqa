@@ -89,6 +89,11 @@ Tanggal: 2026-12-19
    - **USR12**: charter meminta pilihan role Super Admin/Admin; kode hanya membuat role `admin` tanpa pilihan role.
    - **USR02**: tabel santri tidak menampilkan jenis kelamin (kolom tidak ada di DB/UI).
 
+6. **Audit perilaku tabel m–n** (detail di `docs/audit-perilaku-m-n.md`):
+   - **AGR02**: kartu guru hanya memakai satu jadwal pertama, sehingga guru dengan beberapa jadwal tidak terwakili lengkap saat difilter.
+   - **AGR03**: halaman detail memuat riwayat absensi, bukan daftar pertemuan; pertemuan tanpa absensi tidak tampil sebagai "Tidak Hadir" dan nomor pertemuan memakai nomor urut baris.
+   - **AGR05**: alur menu Absensi Guru milik Guru berbeda dari charter — tombol "Lakukan Absensi" dan tabel pertemuan tidak ada di halaman menu, sedangkan tombol "Absen Guru" baru muncul di halaman detail.
+
 ---
 
 ## Variasi ERD (tidak diubah)
