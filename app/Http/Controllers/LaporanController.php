@@ -386,7 +386,7 @@ class LaporanController extends Controller
             ->orderBy('waktu_mulai')
             ->get();
 
-        return view('admin.absensi_santri', [
+        return view('admin.absensi_santri_index', [
             'jadwals' => $jadwals,
             'kelasOptions' => Jadwal::query()->whereNotNull('kelas')->distinct()->orderBy('kelas')->pluck('kelas'),
             'mapelOptions' => Jadwal::query()->whereNotNull('mata_pelajaran')->distinct()->orderBy('mata_pelajaran')->pluck('mata_pelajaran'),
