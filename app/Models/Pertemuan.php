@@ -14,12 +14,9 @@ class Pertemuan extends Model
         'tanggal',
         'pertemuan_ke',
         'sub_materi',
-        'qr_token',
-        'qr_token_expires_at',
     ];
 
     protected $casts = [
-        'qr_token_expires_at' => 'datetime',
     ];
 
     public function jadwal()

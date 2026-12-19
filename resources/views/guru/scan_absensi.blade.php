@@ -752,7 +752,7 @@
                 <video id="qr-video" playsinline muted></video>
 
                 <div class="camera-placeholder" id="camera-placeholder">
-                    <div class="qr-live" data-url="{{ route('absensi.scan', $pertemuan->qr_token) }}">{!! $qrSesi !!}</div>
+                    <div class="qr-live"></div>
                 </div>
 
                 <div class="scan-frame"></div>
@@ -767,7 +767,7 @@
             <h2 class="scan-heading">Scan QR Code</h2>
             </div>
 
-            <p class="scan-copy">Pindai QR ini dengan kamera HP untuk absensi, atau ketuk area QR untuk memindai Barcode Santri</p>
+            <p class="scan-copy">Arahkan kamera ke Barcode Santri untuk melakukan Absensi</p>
 
             <button type="button" id="btn-stop" class="btn-stop d-none">
                 <i class="fa-solid fa-stop"></i> Hentikan Kamera

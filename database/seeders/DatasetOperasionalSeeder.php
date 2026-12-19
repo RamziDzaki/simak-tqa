@@ -463,7 +463,6 @@ class DatasetOperasionalSeeder extends Seeder
                     [
                         'tanggal' => $tgl,
                         'sub_materi' => $materi[$jadwal['mapel']][$index],
-                        'qr_token' => null,
                     ]
                 );
 

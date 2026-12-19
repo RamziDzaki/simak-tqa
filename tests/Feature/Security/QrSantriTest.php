@@ -8,7 +8,6 @@ use App\Models\Santri;
 use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Support\Str;
 use Tests\TestCase;
 
 /**
@@ -38,8 +37,6 @@ class QrSantriTest extends TestCase
             'jadwal_id' => $jadwal->id,
             'tanggal' => Carbon::now('Asia/Jakarta')->toDateString(),
             'pertemuan_ke' => 1,
-            'qr_token' => Str::random(40),
-            'qr_token_expires_at' => Carbon::now('Asia/Jakarta')->endOfDay(),
         ]);
     }
 
@@ -62,49 +59,8 @@ class QrSantriTest extends TestCase
     }
 
     // ---------------------------------------------------------
-    // 1. QR pertemuan dipakai santri untuk absensi mandiri
+    // 1. Route lama (santri QR publik) tidak bisa diakses
     // ---------------------------------------------------------
-
-    public function test_santri_dapat_membuka_halaman_absensi_dari_qr_pertemuan(): void
-    {
-        $jadwal = $this->jadwal();
-        $pertemuan = $this->pertemuan($jadwal);
-
-        $this->santri();
-
-        $this->get('/absensi/scan/'.$pertemuan->qr_token)
-            ->assertOk()
-            ->assertSee('Absensi Santri')
-            ->assertSee('Ahmad Fadil')
-            ->assertSee('Mubtadi A');
-    }
-
-    public function test_santri_dapat_mencatat_kehadiran_dari_qr_pertemuan(): void
-    {
-        $jadwal = $this->jadwal();
-        $pertemuan = $this->pertemuan($jadwal);
-        $santri = $this->santri();
-
-        $this->post('/absensi/scan/'.$pertemuan->qr_token, [
-            'santri_id' => $santri->id,
-        ])
-            ->assertOk()
-            ->assertSee('Absensi berhasil');
-
-        $this->assertDatabaseHas('absensi_santris', [
-            'pertemuan_id' => $pertemuan->id,
-            'santri_id' => $santri->id,
-            'status' => 'Hadir',
-            'keterangan' => 'Scan QR',
-        ]);
-    }
-
-    public function test_qr_pertemuan_tidak_dikenal_ditolak(): void
-    {
-        $this->get('/absensi/scan/token-apa-saja')
-            ->assertOk()
-            ->assertSee('QR Code pertemuan tidak dikenali.');
-    }
 
     public function test_route_scan_qr_santri_publik_tidak_bisa_diakses(): void
     {

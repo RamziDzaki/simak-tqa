@@ -322,28 +322,20 @@ class GuruController extends Controller
             ->with('santri')
             ->get();
 
-        // QR pertemuan dipakai santri untuk absensi mandiri lewat kamera HP
-        // tanpa akun. Token dibuat sekali dan berlaku sampai akhir hari.
-        if (blank($pertemuan->qr_token)) {
-            $pertemuan->qr_token = Str::random(40);
+        // Pastikan semua santri punya QR code (SANTRI-XXXXX) untuk referensi visual di UI
+        foreach ($santris as $santri) {
+            if (blank($santri->qr_code)) {
+                $santri->qr_code = 'SANTRI-' . str_pad($santri->id, 5, '0', STR_PAD_LEFT);
+                $santri->save();
+            }
         }
-
-        $pertemuan->qr_token_expires_at = Carbon::parse($pertemuan->tanggal)->endOfDay();
-        $pertemuan->save();
-
-        $qrSesi = QrCode::format('svg')
-            ->size(320)
-            ->margin(4)
-            ->errorCorrection('M')
-            ->generate(route('absensi.scan', $pertemuan->qr_token));
 
         return view('guru.scan_absensi', compact(
             'guru',
             'jadwal',
             'pertemuan',
             'santris',
-            'absensi',
-            'qrSesi'
+            'absensi'
         ));
     }
 
