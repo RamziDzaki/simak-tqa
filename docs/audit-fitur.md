@@ -84,6 +84,11 @@ Tanggal: 2026-12-19
 
 4. **AGR06**: charter meminta ikon pensil untuk mengubah data kehadiran guru. Di kode, ikon pensil ada di `guru/absensi_detail.blade.php` tetapi mengedit sub materi (route `subbab/edit`), bukan kehadiran. Fitur ubah data kehadiran guru (`AbsensiGuru`) belum ada. Status: Belum ada / perlu klarifikasi pembimbing (apakah pensil untuk status kehadiran atau subbab).
 
+5. **Audit perilaku tabel c–f** (detail di `docs/audit-perilaku-c-f.md`):
+   - **JDW02–JDW04**: alur generate jadwal berbeda dari charter — halaman pengaturan tidak punya pilihan guru, dan Generate hanya membuat pertemuan untuk jadwal yang sudah ada (bukan membentuk jadwal dari guru + periode). Perlu klarifikasi pembimbing.
+   - **USR12**: charter meminta pilihan role Super Admin/Admin; kode hanya membuat role `admin` tanpa pilihan role.
+   - **USR02**: tabel santri tidak menampilkan jenis kelamin (kolom tidak ada di DB/UI).
+
 ---
 
 ## Variasi ERD (tidak diubah)
@@ -98,6 +103,23 @@ Implementasi memiliki variasi struktur dari ERD charter, namun **tidak diubah** 
 | **Absensi Guru** | Jam_Masuk, Jam_Keluar, Pertemuan_ke | Migration sudah punya kolom, model/controller tidak pakai | Kolom ada di DB (migrasi lama), fillable/model tidak pakai; non-breaking |
 
 **Keputusan**: Variasi ini **tidak diubah** karena: (1) sistem berjalan production-ready, (2) semua test fungsional lolos (97+ test), (3) perubahan ERD butuh migrasi besar & risiko regresi tinggi, (4) arsitektur internal konsisten (string FK, pertemuan sebagai pivot).
+
+---
+
+## Variasi (tidak diubah)
+
+**Guard riwayat hapus/ubah**: operasi berikut berhasil pada data normal, tetapi sengaja ditolak bila data masih direferensikan atau punya riwayat, agar absensi/nilai tidak hilang dan tidak ada data yatim. Tidak diubah karena melindungi integritas data dan bukan pelanggaran fungsi inti:
+
+| Operasi | Guard | File:baris |
+|---|---|---|
+| Hapus santri (USR06) | Ditolak bila punya absensi/nilai | `app/Http/Controllers/UserController.php:312-322` |
+| Hapus guru (USR11) | Ditolak bila masih punya jadwal atau absensi guru | `app/Http/Controllers/UserController.php:330-347` |
+| Ganti nama mapel (MPL04) | Ditolak bila dipakai jadwal/guru | `app/Http/Controllers/MataPelajaranController.php:65-79` |
+| Hapus mapel (MPL05) | Ditolak bila dipakai jadwal/guru | `app/Http/Controllers/MataPelajaranController.php:90-102` |
+| Ubah kapasitas kelas (KLS04) | Ditolak bila kapasitas < jumlah santri saat ini | `app/Http/Controllers/KelasController.php:87-95` |
+| Hapus ruangan (KLS11) | Ditolak bila masih dipakai kelas | `app/Http/Controllers/RuanganController.php:85-93` |
+| Ubah hari/mapel/guru jadwal (JDW07) | Ditolak bila sudah ada absensi/nilai/absensi guru; perubahan waktu tetap boleh | `app/Http/Controllers/JadwalController.php:73-105` |
+| Hapus jadwal (JDW08) | Ditolak bila ada absensi/nilai/absensi guru/subbab | `app/Http/Controllers/JadwalController.php:261-269` |
 
 ---
 
