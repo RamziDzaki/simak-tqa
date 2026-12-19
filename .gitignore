@@ -28,3 +28,5 @@ Homestead.yaml
 Thumbs.db
 figma-desktop-*.json
 figma-desktop-*-ringkas.txt
+
+.specify-backup/
