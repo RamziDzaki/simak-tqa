@@ -68,3 +68,14 @@ Tanggal: 2026-12-19
 **Catatan KF-07 (Nilai)**: Migrasi `nilais` pakai `mapel_id` tapi implementasi controller/model pakai `jadwal_id`. Perlu diselaraskan (status **Sebagian**).
 
 **Catatan KF-10 (Registrasi)**: Checkbox persetujuan di view tidak divalidasi di controller. **Koreksi**: Absensi Guru ADA di charter (ERD baris 1063 tabel `ABSENSI_GURU`), Registrasi ADA di charter (uji nomor 1 Login/Registrasi dan nomor 13 Hak Akses).
+
+---
+
+## Ditunda (Belum Diperbaiki)
+
+1. **CetakAbsensiPertemuanTest** gagal: test mengharapkan label "Cetak Rekap" pada tombol cetak di halaman absensi manual, padahal tombol berlabel "Export" (ikon download) sesuai desain Figma.
+   - *Perbaikan nanti*: Ubah assertion test dari `'Cetak Rekap'` menjadi `'Export'` agar sesuai UI.
+
+2. **HiddenSearchTest** (2 test), **DeadLinkTest** (1 test), **DaftarPertemuanTest** (1 test), **MasterDataValidationTest** (2 test), **CetakAbsensiPertemuanTest** (1 test), **DeadLinkTest** (1 test):
+   - Bug lama (pre-existing), bersifat kosmetik/UI (search placeholder, link mati, teks tombol, session key missing, teks "Cetak Rekap" vs "Export").
+   - Tidak memblokir fungsionalitas inti. Di-debug nanti.
