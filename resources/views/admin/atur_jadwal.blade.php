@@ -173,7 +173,15 @@
     }
     .atur-jadwal-page .btn-simpan { background: #A5ACA7; color: #fff; }
     .atur-jadwal-page .btn-simpan:hover { background: #8f9691; }
-    .atur-jadwal-page .btn-generate { background: #005C4B; color: #fff; }
+    .atur-jadwal-page .btn-generate {
+        width: auto;
+        min-width: max-content;
+        padding: 0 12px;
+        justify-self: start;
+        white-space: nowrap;
+        background: #005C4B;
+        color: #fff;
+    }
     .atur-jadwal-page .btn-generate:hover { background: #004b3d; }
 
     .atur-jadwal-page .form-field { min-width: 0; }
@@ -400,9 +408,6 @@
                         <label for="jumlah_pertemuan">Jumlah Pertemuan</label>
                         <input type="number" id="jumlah_pertemuan" name="jumlah_pertemuan" min="1" value="{{ old('jumlah_pertemuan', 16) }}" class="form-control" required>
                     </div>
-                    <button type="button" class="btn-simpan" id="<button type="button" class="btn-simpan" id="btnSimpanPeriode" disabled title="Fitur belum tersedia">">
-                        <i class="fa-regular fa-floppy-disk" aria-hidden="true"></i> Simpan
-                    </button>
                     <button type="submit" class="btn-generate"><i class="fa-solid fa-rotate" aria-hidden="true"></i> Generate Jadwal</button>
                     <p class="generate-note" id="generate-note">*Sistem akan membuat pertemuan otomatis.</p>
                 </div>
