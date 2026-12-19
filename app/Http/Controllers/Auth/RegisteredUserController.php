@@ -21,6 +21,10 @@ class RegisteredUserController extends Controller
             'name' => ['required', 'string', 'max:255', new NamaGuruUnik],
             'email' => ['required', 'email', 'unique:users,email'],
             'password' => ['required', 'string', 'confirmed', 'min:8'],
+            'terms' => ['required', 'accepted'],
+        ], [
+            'terms.required' => 'Anda harus menyetujui Syarat dan Ketentuan.',
+            'terms.accepted' => 'Anda harus menyetujui Syarat dan Ketentuan.',
         ]);
 
         $user = User::create([
@@ -31,9 +35,6 @@ class RegisteredUserController extends Controller
             'status' => 'Aktif',
         ]);
 
-        Auth::login($user);
-        $request->session()->regenerate();
-
-        return redirect('/guru/dashboard');
+        return redirect()->route('login')->with('status', 'Registrasi berhasil, silakan login');
     }
 }
