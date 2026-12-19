@@ -435,9 +435,9 @@
           <div class="modal-body">
               <div class="mb-3">
                   <label class="form-label">Kelas</label>
-                  <select name="kelas_id" class="form-select" required>
+                  <select name="kelas" class="form-select" required>
                       @foreach($kelas as $item)
-                          <option value="{{ $item->id }}">{{ $item->nama_kelas }}</option>
+                          <option value="{{ $item->nama_kelas }}">{{ $item->nama_kelas }}</option>
                       @endforeach
                   </select>
               </div>

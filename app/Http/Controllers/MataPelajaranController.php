@@ -2,17 +2,22 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Jadwal;
+use App\Models\MataPelajaran;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
-use App\Models\MataPelajaran;
-use App\Models\Jadwal;
-use App\Models\User;
 
 class MataPelajaranController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $mapels = MataPelajaran::all();
+        $mapels = MataPelajaran::query()
+            ->when($request->filled('q'), function ($query) use ($request) {
+                $query->where('nama', 'like', '%'.$request->query('q').'%');
+            })
+            ->get();
+
         return view('admin.mata_pelajaran', compact('mapels'));
     }
 
@@ -40,6 +45,7 @@ class MataPelajaranController extends Controller
     public function edit($id)
     {
         $mapel = MataPelajaran::findOrFail($id);
+
         return view('admin.edit_mata_pelajaran', compact('mapel'));
     }
 
