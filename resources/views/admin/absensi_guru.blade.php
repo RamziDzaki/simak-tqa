@@ -169,7 +169,8 @@
         white-space: nowrap;
     }
     .absensi-guru-detail .badge-hadir,
-    .absensi-guru-detail .badge-tidak {
+    .absensi-guru-detail .badge-tidak,
+    .absensi-guru-detail .badge-belum {
         display: inline-flex;
         min-width: calc(100 * var(--u));
         min-height: calc(30 * var(--u));
@@ -182,6 +183,7 @@
     }
     .absensi-guru-detail .badge-hadir { background: #DCFCE7; color: #005C4B; }
     .absensi-guru-detail .badge-tidak { background: #FECACA; color: #DC2626; }
+    .absensi-guru-detail .badge-belum { background: #E5E7EB; color: #374151; }
     .absensi-guru-detail .btn-detail {
         min-width: calc(58 * var(--u));
         padding: calc(6 * var(--u)) calc(10 * var(--u));
@@ -321,22 +323,24 @@
                     </tr>
                 </thead>
                 <tbody>
-                    @forelse ($absensis as $index => $absen)
+                    @forelse ($pertemuans as $pertemuan)
                         <tr>
-                            <td>{{ $absensis->firstItem() + $index }}</td>
-                            <td>{{ \Carbon\Carbon::parse($absen->tanggal)->locale('id')->isoFormat('D MMM YYYY') }}</td>
+                            <td>{{ $pertemuan->pertemuan_ke }}</td>
+                            <td>{{ \Carbon\Carbon::parse($pertemuan->tanggal)->locale('id')->isoFormat('D MMM YYYY') }}</td>
                             <td>
-                                @if ($absen->jadwal)
-                                    {{ \Carbon\Carbon::parse($absen->jadwal->waktu_mulai)->format('H.i') }} - {{ \Carbon\Carbon::parse($absen->jadwal->waktu_selesai)->format('H.i') }}
+                                @if ($pertemuan->jadwal)
+                                    {{ \Carbon\Carbon::parse($pertemuan->jadwal->waktu_mulai)->format('H.i') }} - {{ \Carbon\Carbon::parse($pertemuan->jadwal->waktu_selesai)->format('H.i') }}
                                 @else
                                     -
                                 @endif
                             </td>
                             <td>
-                                @if ($absen->status === 'Hadir')
+                                @if ($pertemuan->status_kehadiran === 'Hadir')
                                     <span class="badge-hadir">Hadir</span>
-                                @else
+                                @elseif ($pertemuan->status_kehadiran === 'Tidak Hadir')
                                     <span class="badge-tidak">Tidak Hadir</span>
+                                @else
+                                    <span class="badge-belum">Belum Absen</span>
                                 @endif
                             </td>
                             <td>
@@ -346,8 +350,8 @@
                                     data-bs-toggle="modal"
                                     data-bs-target="#modalDetail"
                                     data-nama="{{ $guru->name }}"
-                                    data-tanggal="{{ \Carbon\Carbon::parse($absen->tanggal)->locale('id')->isoFormat('D MMM YYYY') }}"
-                                    data-status="{{ $absen->status }}"
+                                    data-tanggal="{{ \Carbon\Carbon::parse($pertemuan->tanggal)->locale('id')->isoFormat('D MMM YYYY') }}"
+                                    data-status="{{ $pertemuan->status_kehadiran }}"
                                 >Detail</button>
                             </td>
                         </tr>
@@ -362,10 +366,10 @@
                 </tbody>
             </table>
         </div>
-        @if ($absensis->hasPages())
+        @if ($pertemuans->hasPages())
             @php
-                $lastPage = $absensis->lastPage();
-                $currentPage = $absensis->currentPage();
+                $lastPage = $pertemuans->lastPage();
+                $currentPage = $pertemuans->currentPage();
 
                 if ($lastPage <= 4) {
                     $pagesToShow = range(1, $lastPage);
@@ -379,10 +383,10 @@
             @endphp
             <nav class="pagination-container" aria-label="Pagination absensi guru">
                 <div class="pagination-controls">
-                    @if ($absensis->onFirstPage())
+                    @if ($pertemuans->onFirstPage())
                         <span class="disabled" aria-disabled="true">‹</span>
                     @else
-                        <a href="{{ $absensis->previousPageUrl() }}" aria-label="Halaman sebelumnya">‹</a>
+                        <a href="{{ $pertemuans->previousPageUrl() }}" aria-label="Halaman sebelumnya">‹</a>
                     @endif
 
                     @foreach ($pagesToShow as $page)
@@ -391,12 +395,12 @@
                         @elseif ($page === $currentPage)
                             <span aria-current="page">{{ $page }}</span>
                         @else
-                            <a href="{{ $absensis->url($page) }}">{{ $page }}</a>
+                            <a href="{{ $pertemuans->url($page) }}">{{ $page }}</a>
                         @endif
                     @endforeach
 
-                    @if ($absensis->hasMorePages())
-                        <a href="{{ $absensis->nextPageUrl() }}" aria-label="Halaman berikutnya">›</a>
+                    @if ($pertemuans->hasMorePages())
+                        <a href="{{ $pertemuans->nextPageUrl() }}" aria-label="Halaman berikutnya">›</a>
                     @else
                         <span class="disabled" aria-disabled="true">›</span>
                     @endif

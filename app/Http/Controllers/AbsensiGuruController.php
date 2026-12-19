@@ -2,11 +2,12 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use App\Models\AbsensiGuru;
-use App\Models\User;
 use App\Models\Jadwal;
+use App\Models\Pertemuan;
+use App\Models\User;
 use Carbon\Carbon;
+use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
 
 class AbsensiGuruController extends Controller
@@ -15,14 +16,17 @@ class AbsensiGuruController extends Controller
     public function daftarGuru()
     {
         $gurus = User::where('role', 'guru')->get();
-        return view('admin.absensi_guru_list', compact('gurus'));
+        $jadwalsByGuru = Jadwal::orderBy('id')->get()->groupBy('guru');
+
+        return view('admin.absensi_guru_list', compact('gurus', 'jadwalsByGuru'));
     }
 
     // HALAMAN 2: Detail Absensi Guru Tertentu
     public function index($id)
     {
         $guru = User::findOrFail($id);
-        $jadwal = Jadwal::where('guru', $guru->name)->first();
+        $jadwals = Jadwal::where('guru', $guru->name)->orderBy('id')->get();
+        $jadwal = $jadwals->first();
 
         $jadwalsHariIni = $this->jadwalHariIni($guru);
         $jadwalHariIni = $jadwalsHariIni->first();
@@ -36,17 +40,38 @@ class AbsensiGuruController extends Controller
             fn (Jadwal $j) => ! in_array($j->id, $sudahAbsenIds, true)
         );
 
-        $absensis = AbsensiGuru::with('jadwal')
-            ->where('user_id', $guru->id)
+        $absensisByJadwalTanggal = AbsensiGuru::where('user_id', $guru->id)
+            ->get()
+            ->groupBy(fn (AbsensiGuru $absensi) => $absensi->jadwal_id.'|'.Carbon::parse($absensi->tanggal)->toDateString());
+
+        $hariIni = Carbon::now()->toDateString();
+
+        $pertemuans = Pertemuan::with('jadwal')
+            ->whereIn('jadwal_id', $jadwals->pluck('id'))
             ->orderBy('tanggal', 'desc')
-            ->paginate(10);
+            ->orderBy('pertemuan_ke', 'desc')
+            ->paginate(10)
+            ->through(function (Pertemuan $pertemuan) use ($absensisByJadwalTanggal, $hariIni) {
+                $tanggal = Carbon::parse($pertemuan->tanggal)->toDateString();
+                $records = $absensisByJadwalTanggal->get($pertemuan->jadwal_id.'|'.$tanggal);
+
+                if ($records) {
+                    $status = $records->contains('status', 'Hadir') ? 'Hadir' : 'Tidak Hadir';
+                } else {
+                    $status = $tanggal < $hariIni ? 'Tidak Hadir' : 'Belum Absen';
+                }
+
+                $pertemuan->setAttribute('status_kehadiran', $status);
+
+                return $pertemuan;
+            });
 
         return view('admin.absensi_guru', compact(
             'guru',
             'jadwal',
             'jadwalHariIni',
             'jadwalBelumAbsen',
-            'absensis'
+            'pertemuans'
         ));
     }
 
@@ -100,16 +125,16 @@ class AbsensiGuruController extends Controller
             ->orderBy('tanggal', 'desc')
             ->get();
 
-        $filename = 'laporan_absensi_' . str_replace(' ', '_', $guru->name) . '_' . date('Y-m-d') . '.csv';
+        $filename = 'laporan_absensi_'.str_replace(' ', '_', $guru->name).'_'.date('Y-m-d').'.csv';
 
         $headers = [
-            "Content-type"        => "text/csv",
-            "Content-Disposition" => "attachment; filename=$filename",
+            'Content-type' => 'text/csv',
+            'Content-Disposition' => "attachment; filename=$filename",
         ];
 
         $columns = ['No', 'Nama Guru', 'Tanggal', 'Jam', 'Status', 'Keterangan'];
 
-        $callback = function() use($absensis, $columns) {
+        $callback = function () use ($absensis, $columns) {
             $file = fopen('php://output', 'w');
             fputcsv($file, $columns);
             $no = 1;
@@ -118,13 +143,14 @@ class AbsensiGuruController extends Controller
                     $no++,
                     $row->user->name ?? '-',
                     Carbon::parse($row->tanggal)->format('d/m/Y'),
-                    ($row->jadwal->waktu_mulai ?? '') . ' - ' . ($row->jadwal->waktu_selesai ?? ''),
+                    ($row->jadwal->waktu_mulai ?? '').' - '.($row->jadwal->waktu_selesai ?? ''),
                     $row->status,
-                    $row->keterangan ?? '-'
+                    $row->keterangan ?? '-',
                 ]);
             }
             fclose($file);
         };
+
         return response()->stream($callback, 200, $headers);
     }
 

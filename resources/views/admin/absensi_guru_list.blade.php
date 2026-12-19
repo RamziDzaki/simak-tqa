@@ -252,28 +252,31 @@
     <div class="guru-list" id="guruList">
         @forelse ($gurus as $guru)
             @php
-                $jadwalGuru = \App\Models\Jadwal::where('guru', $guru->name)->first();
+                $jadwalsGuru = $jadwalsByGuru->get($guru->name, collect());
+                $kelasGuru = $jadwalsGuru->pluck('kelas')->filter()->unique()->values();
+                $mapelGuru = $jadwalsGuru->pluck('mata_pelajaran')->filter()->unique()->values();
+                $hariGuru = $jadwalsGuru->pluck('hari')->filter()->unique()->values();
             @endphp
             <a
                 href="{{ url('/admin/absensi-guru/'.$guru->id.'/detail') }}"
                 class="guru-card"
                 data-guru-card
-                data-kelas="{{ $jadwalGuru->kelas ?? '' }}"
-                data-mapel="{{ $jadwalGuru->mata_pelajaran ?? '' }}"
-                data-hari="{{ $jadwalGuru->hari ?? '' }}"
+                data-kelas="{{ $kelasGuru->toJson() }}"
+                data-mapel="{{ $mapelGuru->toJson() }}"
+                data-hari="{{ $hariGuru->toJson() }}"
             >
                 <div class="avatar-circle"><i class="fa-solid fa-chalkboard-user" aria-hidden="true"></i></div>
                 <div class="guru-details">
                     <h3 class="guru-name">{{ $guru->name }}</h3>
                     <div class="guru-meta">
-                        @if ($jadwalGuru)
+                        @forelse ($jadwalsGuru as $jadwalGuru)
                             <span><i class="fa-regular fa-calendar" aria-hidden="true"></i>{{ $jadwalGuru->hari }}</span>
                             <span><i class="fa-solid fa-door-open" aria-hidden="true"></i>{{ $jadwalGuru->kelas }}</span>
                             <span><i class="fa-solid fa-book" aria-hidden="true"></i>{{ $jadwalGuru->mata_pelajaran }}</span>
                             <span><i class="fa-regular fa-clock" aria-hidden="true"></i>{{ \Carbon\Carbon::parse($jadwalGuru->waktu_mulai)->format('H.i') }} - {{ \Carbon\Carbon::parse($jadwalGuru->waktu_selesai)->format('H.i') }}</span>
-                        @else
+                        @empty
                             <span><i class="fa-regular fa-calendar" aria-hidden="true"></i>Belum ada jadwal</span>
-                        @endif
+                        @endforelse
                     </div>
                 </div>
                 <i class="fa-solid fa-chevron-right card-arrow" aria-hidden="true"></i>
@@ -295,6 +298,14 @@
         const dayFilter = document.getElementById('guruDayFilter');
         const emptySearch = document.getElementById('emptyGuruSearch');
         const page = document.querySelector('.absensi-guru-page');
+        const parseList = (value) => {
+            try {
+                const parsed = JSON.parse(value || '[]');
+                return Array.isArray(parsed) ? parsed : [];
+            } catch {
+                return [];
+            }
+        };
 
         const updateUnit = () => {
             const unit = Math.min(1.5, Math.max(.9, page.clientWidth / 802));
@@ -310,9 +321,9 @@
 
             cards.forEach((card) => {
                 const nameMatches = card.querySelector('.guru-name').textContent.toLocaleLowerCase('id').includes(query);
-                const classMatches = !classFilter.value || card.dataset.kelas === classFilter.value;
-                const subjectMatches = !subjectFilter.value || card.dataset.mapel === subjectFilter.value;
-                const dayMatches = !dayFilter.value || card.dataset.hari === dayFilter.value;
+                const classMatches = !classFilter.value || parseList(card.dataset.kelas).includes(classFilter.value);
+                const subjectMatches = !subjectFilter.value || parseList(card.dataset.mapel).includes(subjectFilter.value);
+                const dayMatches = !dayFilter.value || parseList(card.dataset.hari).includes(dayFilter.value);
                 const visible = nameMatches && classMatches && subjectMatches && dayMatches;
 
                 card.hidden = !visible;
