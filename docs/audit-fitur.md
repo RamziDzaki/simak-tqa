@@ -82,6 +82,8 @@ Tanggal: 2026-12-19
 
 3. **LAP02/LAP03: halaman Laporan Absensi Santri** saat ini berupa daftar jadwal lalu Detail (tabel santri), sedangkan charter dan Figma Desktop-17 langsung menampilkan tabel santri dengan filter. Fungsi benar, hanya alur satu langkah lebih panjang. Perbaiki di tahap desain jika waktu tersisa.
 
+4. **AGR06**: charter meminta ikon pensil untuk mengubah data kehadiran guru. Di kode, ikon pensil ada di `guru/absensi_detail.blade.php` tetapi mengedit sub materi (route `subbab/edit`), bukan kehadiran. Fitur ubah data kehadiran guru (`AbsensiGuru`) belum ada. Status: Belum ada / perlu klarifikasi pembimbing (apakah pensil untuk status kehadiran atau subbab).
+
 ---
 
 ## Variasi ERD (tidak diubah)
