@@ -138,23 +138,24 @@ class MasterDataValidationTest extends TestCase
         $this->assertDatabaseHas('kelas', ['id' => $kelas->id, 'ruangan' => 'R1']);
     }
 
-    public function test_kelas_cannot_be_deleted_when_used_by_jadwal(): void
+    public function test_kelas_deletion_removes_related_jadwal(): void
     {
         $kelas = $this->kelas('Mubtadi A');
-        $this->jadwal('Mubtadi A');
+        $jadwal = $this->jadwal('Mubtadi A');
 
         $this->actingAs($this->admin())
             ->from('/admin/kelas')
             ->delete('/admin/kelas/'.$kelas->id)
-            ->assertSessionHas('error');
+            ->assertSessionHas('success');
 
-        $this->assertDatabaseHas('kelas', ['id' => $kelas->id]);
+        $this->assertDatabaseMissing('kelas', ['id' => $kelas->id]);
+        $this->assertDatabaseMissing('jadwals', ['id' => $jadwal->id]);
     }
 
-    public function test_kelas_cannot_be_deleted_when_used_by_santri(): void
+    public function test_kelas_deletion_clears_santri_kelas(): void
     {
         $kelas = $this->kelas('Mubtadi A');
-        Santri::create([
+        $santri = Santri::create([
             'nama' => 'Santri Uji',
             'kelas' => 'Mubtadi A',
             'status' => 'Aktif',
@@ -163,9 +164,10 @@ class MasterDataValidationTest extends TestCase
         $this->actingAs($this->admin())
             ->from('/admin/kelas')
             ->delete('/admin/kelas/'.$kelas->id)
-            ->assertSessionHas('error');
+            ->assertSessionHas('success');
 
-        $this->assertDatabaseHas('kelas', ['id' => $kelas->id]);
+        $this->assertDatabaseMissing('kelas', ['id' => $kelas->id]);
+        $this->assertDatabaseHas('santris', ['id' => $santri->id, 'kelas' => '']);
     }
 
     public function test_kelas_can_be_deleted_when_unused(): void
