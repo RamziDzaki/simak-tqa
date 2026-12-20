@@ -71,6 +71,8 @@ Tanggal: 2026-12-19
 
 **Catatan AGR02/AGR03 (Audit Perilaku m–n)**: Status **Sesuai** setelah perbaikan — kartu guru mencakup semua jadwal guru, dan tabel detail menampilkan seluruh pertemuan dengan nomor pertemuan (`pertemuan_ke`), tanggal, jam jadwal, serta status kehadiran. Keputusan status: pertemuan lampau tanpa record `absensi_gurus` ditampilkan **"Tidak Hadir"**, sedangkan pertemuan hari ini atau mendatang tanpa record ditampilkan **"Belum Absen"**.
 
+**Catatan KLS06 (Audit Perilaku c–f)**: **Sesuai**: hapus kelas langsung berhasil (jadwal terkait ikut terhapus, kelas santri dikosongkan) atas permintaan PM; test `MasterDataValidationTest` disesuaikan. Saran opsional: dialog konfirmasi sebelum hapus kelas (saat ini form hapus sudah memakai `confirm()` bawaan browser).
+
 ---
 
 ## Ditunda (Belum Diperbaiki)
@@ -78,8 +80,8 @@ Tanggal: 2026-12-19
 1. **CetakAbsensiPertemuanTest** gagal: test mengharapkan label "Cetak Rekap" pada tombol cetak di halaman absensi manual, padahal tombol berlabel "Export" (ikon download) sesuai desain Figma.
    - *Perbaikan nanti*: Ubah assertion test dari `'Cetak Rekap'` menjadi `'Export'` agar sesuai UI.
 
-2. **HiddenSearchTest** (2 test), **DeadLinkTest** (1 test), **DaftarPertemuanTest** (1 test), **MasterDataValidationTest** (2 test), **CetakAbsensiPertemuanTest** (1 test), **DeadLinkTest** (1 test):
-    - Bug lama (pre-existing), bersifat kosmetik/UI (search placeholder, link mati, teks tombol, session key missing, teks "Cetak Rekap" vs "Export").
+2. **HiddenSearchTest** (2 test), **DeadLinkTest** (1 test), **DaftarPertemuanTest** (1 test), **CetakAbsensiPertemuanTest** (1 test), **DeadLinkTest** (1 test):
+    - Bug lama (pre-existing), bersifat kosmetik/UI (search placeholder, link mati, teks tombol, teks "Cetak Rekap" vs "Export").
     - Tidak memblokir fungsionalitas inti. Di-debug nanti.
 
 3. **LAP02/LAP03: halaman Laporan Absensi Santri** saat ini berupa daftar jadwal lalu Detail (tabel santri), sedangkan charter dan Figma Desktop-17 langsung menampilkan tabel santri dengan filter. Fungsi benar, hanya alur satu langkah lebih panjang. Perbaiki di tahap desain jika waktu tersisa.
