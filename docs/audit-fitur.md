@@ -69,6 +69,8 @@ Tanggal: 2026-12-19
 
 **Catatan KF-10 (Registrasi)**: Checkbox persetujuan di view tidak divalidasi di controller. **Koreksi**: Absensi Guru ADA di charter (ERD baris 1063 tabel `ABSENSI_GURU`), Registrasi ADA di charter (uji nomor 1 Login/Registrasi dan nomor 13 Hak Akses).
 
+**Catatan AGR02/AGR03 (Audit Perilaku m–n)**: Status **Sesuai** setelah perbaikan — kartu guru mencakup semua jadwal guru, dan tabel detail menampilkan seluruh pertemuan dengan nomor pertemuan (`pertemuan_ke`), tanggal, jam jadwal, serta status kehadiran. Keputusan status: pertemuan lampau tanpa record `absensi_gurus` ditampilkan **"Tidak Hadir"**, sedangkan pertemuan hari ini atau mendatang tanpa record ditampilkan **"Belum Absen"**.
+
 ---
 
 ## Ditunda (Belum Diperbaiki)
@@ -90,9 +92,11 @@ Tanggal: 2026-12-19
    - **USR02**: tabel santri tidak menampilkan jenis kelamin (kolom tidak ada di DB/UI).
 
 6. **Audit perilaku tabel m–n** (detail di `docs/audit-perilaku-m-n.md`):
-   - **AGR02**: kartu guru hanya memakai satu jadwal pertama, sehingga guru dengan beberapa jadwal tidak terwakili lengkap saat difilter.
-   - **AGR03**: halaman detail memuat riwayat absensi, bukan daftar pertemuan; pertemuan tanpa absensi tidak tampil sebagai "Tidak Hadir" dan nomor pertemuan memakai nomor urut baris.
    - **AGR05**: alur menu Absensi Guru milik Guru berbeda dari charter — tombol "Lakukan Absensi" dan tabel pertemuan tidak ada di halaman menu, sedangkan tombol "Absen Guru" baru muncul di halaman detail.
+
+7. **Kosmetik Absensi Guru (detail admin)**:
+   - Kartu profil di halaman detail guru hanya menampilkan jadwal pertama, bukan seluruh jadwal guru.
+   - Tabel pertemuan tidak menampilkan kelas, sehingga nomor pertemuan (`pertemuan_ke`) terlihat berulang antar jadwal.
 
 ---
 
