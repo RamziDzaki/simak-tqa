@@ -296,6 +296,19 @@
             height: calc(77 * var(--u-figma));
             padding: 0 calc(12 * var(--u-figma));
         }
+        /* Desktop - 5: header tabel tab Guru 17px (tab lain tetap 19px) */
+        .kelola-user-page.tab-guru .user-table thead th { font-size: calc(17 * var(--u-figma)); }
+        /* Desktop - 5: grid kolom tab Guru = 57+145+93+205+205+129+129 = 963 */
+        .kelola-user-page.tab-guru .user-table { table-layout: fixed; }
+        .kelola-user-page.tab-guru .user-table th:nth-child(1) { width: 5.92%; }
+        .kelola-user-page.tab-guru .user-table th:nth-child(2) { width: 15.06%; }
+        .kelola-user-page.tab-guru .user-table th:nth-child(3) { width: 9.66%; }
+        .kelola-user-page.tab-guru .user-table th:nth-child(4) { width: 21.29%; }
+        .kelola-user-page.tab-guru .user-table th:nth-child(5) { width: 21.29%; }
+        .kelola-user-page.tab-guru .user-table th:nth-child(6) { width: 13.40%; }
+        .kelola-user-page.tab-guru .user-table th:nth-child(7) { width: 13.40%; }
+        .kelola-user-page.tab-guru .user-table thead th:first-child { padding-left: calc(20 * var(--u-figma)); }
+        .kelola-user-page.tab-guru .user-table tbody td:first-child { padding-left: calc(34 * var(--u-figma)); text-align: left; }
         .kelola-user-page .user-table thead th:first-child { padding-left: calc(41 * var(--u-figma)); }
         .kelola-user-page .user-table tbody td {
             height: calc(63 * var(--u-figma));
@@ -311,6 +324,7 @@
             border-radius: calc(7 * var(--u-figma));
             font-size: calc(18 * var(--u-figma));
         }
+        .kelola-user-page .btn-icon { flex: 0 0 auto; }
         .kelola-user-page .btn-edit,
         .kelola-user-page .btn-delete {
             width: calc(55 * var(--u-figma));
