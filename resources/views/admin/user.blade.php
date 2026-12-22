@@ -404,6 +404,8 @@
             padding: 0 calc(12 * var(--u-figma));
             font-size: calc(19 * var(--u-figma));
         }
+        /* Tab Admin mengikuti Figma "Desktop - 7": header tabel 17px */
+        .kelola-user-page.tab-admin .user-table thead th { font-size: calc(17 * var(--u-figma)); }
         .kelola-user-page .user-table thead th:first-child { padding-left: calc(41 * var(--u-figma)); }
         .kelola-user-page .user-table tbody td {
             height: calc(63 * var(--u-figma));
@@ -446,7 +448,7 @@
 @php
     $colspan = match ($tab) {
         'guru' => 7,
-        'admin' => 7,
+        'admin' => 6,
         'santri' => 6,
         default => 5,
     };
@@ -516,7 +518,6 @@
                             <th>Jenis Kelamin</th>
                         @elseif($tab == 'admin')
                             <th>Jenis Kelamin</th>
-                            <th>Role</th>
                         @elseif($tab == 'santri')
                             <th>Kelas</th>
                         @endif
@@ -544,7 +545,6 @@
                                 <td>{{ $item->jenis_kelamin ?? '-' }}</td>
                             @elseif($tab == 'admin')
                                 <td>{{ $item->jenis_kelamin ?? '-' }}</td>
-                                <td>{{ ucfirst($item->role) }}</td>
                             @elseif($tab == 'santri')
                                 <td>{{ $item->kelas }}</td>
                             @endif
