@@ -10,20 +10,19 @@
         width: 100%;
         max-width: 100%;
         margin-inline: auto;
-        padding-left: calc(27 * var(--u-figma));
     }
 
     .kelola-mapel-page .page-header {
         display: flex;
         align-items: center;
-        gap: calc(20 * var(--u-figma));
-        margin-bottom: calc(28 * var(--u-figma));
+        gap: calc(2 * var(--u-figma));
+        margin-bottom: calc(30 * var(--u-figma));
     }
     .kelola-mapel-page .page-header .icon-box {
-        width: calc(82.5 * var(--u-figma));
-        height: calc(82.5 * var(--u-figma));
+        width: calc(99 * var(--u-figma));
+        height: calc(99 * var(--u-figma));
         flex: 0 0 auto;
-        background-color: #dcfce7;
+        background-color: #e5f4f1;
         color: #111;
         border-radius: 50%;
         display: inline-flex;
@@ -42,12 +41,12 @@
         margin: 0;
         font-size: calc(32 * var(--u-figma));
         line-height: 1.2;
-        color: #000;
+        color: #182433;
         text-decoration: none;
     }
     .kelola-mapel-page .page-header p {
         margin: calc(4 * var(--u-figma)) 0 0;
-        color: #000;
+        color: #182433;
         font-weight: 600;
         font-size: calc(20 * var(--u-figma));
     }
@@ -56,21 +55,27 @@
         display: flex;
         align-items: center;
         gap: calc(20 * var(--u-figma));
-        margin-bottom: calc(26 * var(--u-figma));
+        margin-bottom: calc(49 * var(--u-figma));
         max-width: calc(963 * var(--u-figma));
+    }
+    .kelola-mapel-page .search-form {
+        flex: 1 1 auto;
+        min-width: 0;
+        max-width: calc(573 * var(--u-figma));
     }
     .kelola-mapel-page .search-wrap {
         position: relative;
         display: inline-flex;
         align-items: center;
-        width: calc(573 * var(--u-figma));
+        width: 100%;
         height: calc(57 * var(--u-figma));
+        border: 1px solid #dce2e7;
         border-radius: calc(10 * var(--u-figma));
         background-color: #fff;
     }
     .kelola-mapel-page .search-submit {
         position: absolute;
-        left: calc(12 * var(--u-figma));
+        left: calc(6 * var(--u-figma));
         top: 50%;
         transform: translateY(-50%);
         width: calc(41 * var(--u-figma));
@@ -78,7 +83,7 @@
         border: none;
         border-radius: calc(6 * var(--u-figma));
         background: transparent;
-        color: #777171;
+        color: #465362;
         font-size: calc(22 * var(--u-figma));
         display: inline-flex;
         align-items: center;
@@ -90,7 +95,7 @@
         background-color: #f1f5f3;
     }
     .kelola-mapel-page .search-input {
-        height: calc(57 * var(--u-figma));
+        height: 100%;
         padding: 0 calc(14 * var(--u-figma)) 0 calc(65 * var(--u-figma));
         border: none;
         border-radius: calc(10 * var(--u-figma));
@@ -101,7 +106,7 @@
         box-shadow: none;
     }
     .kelola-mapel-page .search-input::placeholder {
-        color: #777171;
+        color: #647182;
         opacity: 1;
         font-weight: 500;
     }
@@ -115,7 +120,7 @@
         height: calc(57 * var(--u-figma));
         padding: 0 calc(12 * var(--u-figma));
         border-radius: calc(7 * var(--u-figma));
-        background-color: #005c4b;
+        background-color: #0c6b53;
         color: #fff;
         font-weight: 600;
         font-size: calc(19 * var(--u-figma));
@@ -131,7 +136,7 @@
         margin-left: auto;
     }
     .kelola-mapel-page .btn-tambah:hover {
-        background-color: #004a3d;
+        background-color: #0a5a46;
         color: #fff;
     }
     .kelola-mapel-page .btn-tambah i {
@@ -145,13 +150,14 @@
         background: #fff;
         border-radius: calc(10 * var(--u-figma));
         overflow: hidden;
+        padding-bottom: calc(31 * var(--u-figma));
         box-shadow: 0 calc(4 * var(--u-figma)) calc(4 * var(--u-figma)) rgba(97, 181, 92, .5);
     }
     .kelola-mapel-page .table-responsive { overflow-x: auto; }
     .kelola-mapel-page .mapel-table { width: 100%; margin: 0; border-collapse: collapse; table-layout: fixed; }
     .kelola-mapel-page .mapel-table thead > tr > th {
-        background-color: #e7efea;
-        color: #000;
+        background-color: #f1f7f5;
+        color: #0c6b53;
         font-family: var(--font-family-base);
         font-weight: 700;
         font-size: calc(19 * var(--u-figma));
@@ -168,19 +174,19 @@
         padding: 0 calc(12 * var(--u-figma));
         font-size: calc(16 * var(--u-figma));
         font-weight: 600;
-        color: #000;
+        color: #182433;
         text-align: left;
         vertical-align: middle;
         background-color: #fff;
         height: calc(66 * var(--u-figma));
         line-height: calc(66 * var(--u-figma));
-        border-bottom: calc(2 * var(--u-figma)) solid #b2b2b2;
+        border-bottom: calc(2 * var(--u-figma)) solid #e9edf0;
     }
-    .kelola-mapel-page .mapel-table .col-no { width: calc(68 * var(--u-figma)); }
-    .kelola-mapel-page .mapel-table .col-nama { width: calc(296 * var(--u-figma)); }
-    .kelola-mapel-page .mapel-table .col-desc { width: calc(291 * var(--u-figma)); white-space: normal; overflow-wrap: anywhere; line-height: 1.3; }
-    .kelola-mapel-page .mapel-table .col-status { width: calc(176 * var(--u-figma)); white-space: nowrap; padding-right: calc(6 * var(--u-figma)); }
-    .kelola-mapel-page .mapel-table .col-aksi { width: calc(132 * var(--u-figma)); padding-left: calc(6 * var(--u-figma)); }
+    .kelola-mapel-page .mapel-table .col-no { width: 7.06%; }
+    .kelola-mapel-page .mapel-table .col-nama { width: 30.74%; }
+    .kelola-mapel-page .mapel-table .col-desc { width: 30.22%; white-space: normal; overflow-wrap: anywhere; line-height: 1.3; }
+    .kelola-mapel-page .mapel-table .col-status { width: 18.28%; white-space: nowrap; padding-right: calc(6 * var(--u-figma)); }
+    .kelola-mapel-page .mapel-table .col-aksi { width: 13.70%; padding-left: calc(6 * var(--u-figma)); }
     .kelola-mapel-page .mapel-table .col-center { text-align: center; }
 
     .kelola-mapel-page .badge-aktif,
@@ -196,8 +202,8 @@
         text-align: center;
         padding: 0;
     }
-    .kelola-mapel-page .badge-aktif { background-color: #dcfce7; color: #005c4b; }
-    .kelola-mapel-page .badge-nonaktif { background-color: #ffdada; color: #ff0000; }
+    .kelola-mapel-page .badge-aktif { background-color: #e6f8ec; color: #096147; }
+    .kelola-mapel-page .badge-nonaktif { background-color: #fee2e2; color: #a51f23; }
 
     .kelola-mapel-page .btn-icon {
         display: inline-flex;
@@ -217,23 +223,23 @@
         width: calc(55 * var(--u-figma));
         height: calc(44 * var(--u-figma));
         border-radius: calc(5 * var(--u-figma));
-        background-color: #FEEDCF;
-        color: #FF8E00;
+        background-color: #fef3c7;
+        color: #fbbc05;
         font-size: calc(34 * var(--u-figma));
     }
     .kelola-mapel-page .btn-delete {
         width: calc(55 * var(--u-figma));
         height: calc(44 * var(--u-figma));
         border-radius: calc(5 * var(--u-figma));
-        background-color: #FFDADA;
-        color: #FF0000;
+        background-color: #fee2e2;
+        color: #a51f23;
         font-size: calc(33 * var(--u-figma));
     }
     .kelola-mapel-page .action-group {
         display: flex;
         justify-content: center;
         align-items: center;
-        gap: calc(10 * var(--u-figma));
+        gap: calc(6 * var(--u-figma));
     }
     .kelola-mapel-page .action-group form {
         margin: 0;
@@ -267,7 +273,7 @@
 @include('partials.alerts')
 
 <div class="top-actions">
-    <form method="GET" action="{{ url('/admin/mata-pelajaran') }}" class="search-form" style="flex: 0 0 auto;">
+    <form method="GET" action="{{ url('/admin/mata-pelajaran') }}" class="search-form">
         <div class="search-wrap">
             <button type="submit" class="search-submit" aria-label="Cari"><i class="fa-solid fa-magnifying-glass"></i></button>
             <input type="text" name="q" value="{{ request('q') }}" class="search-input" placeholder="Cari Mata Pelajaran...">
