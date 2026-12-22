@@ -13,6 +13,19 @@
     }
 
     /* ---------- Header halaman (gaya bersama admin-page-head) ---------- */
+    /* Nilai eksak Desktop - 4: ikon di x=393, judul x=493, jarak ke toolbar 30 */
+    .kelola-mapel-page .admin-page-head {
+        gap: calc(1 * var(--u-figma));
+        margin: calc(5 * var(--u-figma)) 0 calc(30 * var(--u-figma)) calc(-22 * var(--u-figma));
+    }
+    .kelola-mapel-page .admin-page-head .icon-box img {
+        width: calc(52 * var(--u-figma));
+        max-height: calc(52 * var(--u-figma));
+    }
+
+    .kelola-mapel-page .admin-page-head > div:last-child {
+        padding-top: calc(7 * var(--u-figma));
+    }
 
     .kelola-mapel-page .top-actions {
         display: flex;
@@ -25,6 +38,7 @@
         flex: 1 1 auto;
         min-width: 0;
         max-width: calc(573 * var(--u-figma));
+        margin-left: calc(7 * var(--u-figma));
     }
     .kelola-mapel-page .search-wrap {
         position: relative;
@@ -42,15 +56,19 @@
         border: none;
         border-radius: calc(6 * var(--u-figma));
         background: transparent;
-        color: #465362;
-        font-size: calc(22 * var(--u-figma));
         display: inline-flex;
         align-items: center;
         justify-content: center;
+        padding: 0;
         cursor: pointer;
     }
+    .kelola-mapel-page .search-submit img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
     .kelola-mapel-page .search-submit:hover {
-        color: #005c4b;
         background-color: #f1f5f3;
     }
     .kelola-mapel-page .search-input {
@@ -77,13 +95,16 @@
         flex: 0 0 auto;
         width: calc(343 * var(--u-figma));
         margin-left: auto;
+        margin-right: calc(8 * var(--u-figma));
+        font-size: calc(19 * var(--u-figma));
     }
 
     .kelola-mapel-page .table-container {
         width: 100%;
         max-width: calc(963 * var(--u-figma));
+        margin-left: calc(2 * var(--u-figma));
         overflow: hidden;
-        padding-bottom: calc(31 * var(--u-figma));
+        padding-bottom: calc(33 * var(--u-figma));
     }
     .kelola-mapel-page .table-responsive { overflow-x: auto; }
     .kelola-mapel-page .mapel-table { table-layout: fixed; }
@@ -91,7 +112,7 @@
         text-align: left;
         height: calc(77 * var(--u-figma));
         line-height: calc(77 * var(--u-figma));
-        padding: 0 calc(12 * var(--u-figma));
+        padding: 0;
         vertical-align: middle;
         white-space: nowrap;
         border-top: none;
@@ -106,12 +127,16 @@
         line-height: calc(66 * var(--u-figma));
         border-bottom: calc(2 * var(--u-figma)) solid #e9edf0;
     }
-    .kelola-mapel-page .mapel-table .col-no { width: 7.06%; }
+    /* Kolom eksak 1440: 84 + 296 + 291 + 182 + 110 = 963 (Desktop - 4) */
+    .kelola-mapel-page .mapel-table .col-no { width: 8.72%; }
     .kelola-mapel-page .mapel-table .col-nama { width: 30.74%; }
     .kelola-mapel-page .mapel-table .col-desc { width: 30.22%; white-space: normal; overflow-wrap: anywhere; line-height: 1.3; }
-    .kelola-mapel-page .mapel-table .col-status { width: 18.28%; white-space: nowrap; padding-right: calc(6 * var(--u-figma)); }
-    .kelola-mapel-page .mapel-table .col-aksi { width: 13.70%; padding-left: calc(6 * var(--u-figma)); }
+    .kelola-mapel-page .mapel-table .col-status { width: 18.90%; white-space: nowrap; }
+    .kelola-mapel-page .mapel-table .col-aksi { width: 11.42%; }
     .kelola-mapel-page .mapel-table .col-center { text-align: center; }
+    /* Teks kolom pertama eksak: header NO x=449 (32 dari kiri), baris x=458 (41 dari kiri) */
+    .kelola-mapel-page .mapel-table thead > tr > th:first-child { padding-left: calc(32 * var(--u-figma)); text-align: left; }
+    .kelola-mapel-page .mapel-table tbody > tr > td:first-child { padding-left: calc(41 * var(--u-figma)); text-align: left; }
 
     .kelola-mapel-page .badge-aktif,
     .kelola-mapel-page .badge-nonaktif {
@@ -133,6 +158,7 @@
         display: inline-flex;
         align-items: center;
         justify-content: center;
+        flex: 0 0 auto;
         border: none;
         border-radius: 0;
         cursor: pointer;
@@ -199,12 +225,12 @@
 <div class="top-actions">
     <form method="GET" action="{{ url('/admin/mata-pelajaran') }}" class="search-form">
         <div class="search-wrap admin-field">
-            <button type="submit" class="search-submit" aria-label="Cari"><i class="fa-solid fa-magnifying-glass"></i></button>
+            <button type="submit" class="search-submit" aria-label="Cari"><img src="{{ asset('icons/figma/search.svg') }}" alt="" aria-hidden="true"></button>
             <input type="text" name="q" value="{{ request('q') }}" class="search-input" placeholder="Cari Mata Pelajaran...">
         </div>
     </form>
     <button class="btn-tambah admin-btn" data-bs-toggle="modal" data-bs-target="#tambahMapelModal">
-        <i class="fa-solid fa-plus"></i> Tambah Mata Pelajaran
+        + Tambah Mata Pelajaran
     </button>
 </div>
 
@@ -220,11 +246,11 @@
             </colgroup>
             <thead>
                 <tr>
-                    <th class="col-center col-no">NO</th>
+                    <th class="col-no">NO</th>
                     <th class="col-nama">Nama Mata Pelajaran</th>
                     <th class="col-desc">Deskripsi</th>
-                    <th class="col-center col-status">Status</th>
-                    <th class="col-center col-aksi">Aksi</th>
+                    <th class="col-status">Status</th>
+                    <th class="col-aksi">Aksi</th>
                 </tr>
             </thead>
             <tbody>

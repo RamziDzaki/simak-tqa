@@ -370,7 +370,7 @@
             position: absolute;
             inset: 5px;
             border-radius: 50%;
-            background: #DCFCE7;
+            background: #e5f4f1;
         }
         .admin-page-head .icon-box img,
         .admin-page-head .icon-box i {
@@ -451,7 +451,7 @@
             .admin-page-head {
                 height: calc(99 * var(--u-figma));
                 gap: calc(10 * var(--u-figma));
-                margin-bottom: calc(23 * var(--u-figma));
+                margin: 0 0 calc(23 * var(--u-figma)) calc(-27 * var(--u-figma));
             }
             .admin-page-head .icon-box {
                 width: calc(99 * var(--u-figma));
@@ -486,7 +486,7 @@
                 box-shadow: 0 calc(4 * var(--u-figma)) calc(4 * var(--u-figma)) rgba(97, 181, 92, .5);
             }
             .admin-table thead > tr > th { font-size: calc(19 * var(--u-figma)); }
-            .admin-table tbody > tr > td { font-size: calc(18 * var(--u-figma)); }
+            .admin-table tbody > tr > td { font-size: calc(16 * var(--u-figma)); }
         }
 
         /* ==================== MODAL LOGOUT ==================== */

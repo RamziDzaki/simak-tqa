@@ -189,6 +189,8 @@
     .kelola-user-page .btn-icon:hover { filter: brightness(.94); }
     .kelola-user-page .btn-qr { width: 32px; height: 32px; color: #182433; font-size: 26px; }
     .kelola-user-page .btn-print { width: 32px; height: 32px; color: #182433; font-size: 24px; }
+    .kelola-user-page .btn-qr img,
+    .kelola-user-page .btn-print img { display: block; width: 100%; height: 100%; object-fit: contain; }
     .kelola-user-page .btn-edit {
         width: 44px;
         height: 36px;
@@ -239,6 +241,10 @@
 
     /* ==================== Skala 1440 px (nilai dari Figma Desktop - 3) ==================== */
     @media (min-width: 992px) {
+        /* Desktop - 3: jarak header ke tab 41u dan tinggi filter 51u */
+        .kelola-user-page .admin-page-head { margin-bottom: calc(41 * var(--u-figma)); }
+        .kelola-user-page .admin-field { height: calc(51 * var(--u-figma)); }
+
         .kelola-user-page .tab-row { margin-bottom: calc(38 * var(--u-figma)); gap: 0; }
         .kelola-user-page .tabs { flex-wrap: nowrap; }
         .kelola-user-page .tab-btn {
@@ -271,7 +277,7 @@
         .kelola-user-page .search-submit img { width: calc(41 * var(--u-figma)); height: calc(41 * var(--u-figma)); }
         .kelola-user-page .search-input {
             height: calc(49 * var(--u-figma));
-            padding: 0 calc(14 * var(--u-figma)) 0 calc(65 * var(--u-figma));
+            padding: 0 calc(14 * var(--u-figma)) 0 calc(75 * var(--u-figma));
             font-size: calc(16 * var(--u-figma));
         }
         .kelola-user-page .filter-select {
@@ -311,12 +317,13 @@
             height: calc(44 * var(--u-figma));
             border-radius: calc(5 * var(--u-figma));
         }
-        .kelola-user-page .btn-qr { width: calc(40 * var(--u-figma)); height: calc(40 * var(--u-figma)); font-size: calc(34 * var(--u-figma)); }
-        .kelola-user-page .btn-print { width: calc(44 * var(--u-figma)); height: calc(44 * var(--u-figma)); font-size: calc(34 * var(--u-figma)); }
+        .kelola-user-page .btn-qr,
+        .kelola-user-page .btn-print { width: calc(40 * var(--u-figma)); height: calc(40 * var(--u-figma)); }
+        .kelola-user-page .action-group { gap: calc(11 * var(--u-figma)); }
 
         .kelola-user-page .visual-pagination {
             gap: calc(7 * var(--u-figma));
-            padding: calc(15 * var(--u-figma)) 0 0 calc(349 * var(--u-figma));
+            padding: calc(15 * var(--u-figma)) 0 0 calc(307 * var(--u-figma));
         }
         .kelola-user-page .visual-pagination span,
         .kelola-user-page .visual-pagination a,
@@ -444,10 +451,10 @@
                                 <td class="col-center cell-qr">
                                     <div class="action-group">
                                         <a href="{{ url('/admin/santri/'.$item->id.'/qr') }}" class="btn-icon btn-qr" target="_blank" title="Lihat QR" aria-label="Lihat QR">
-                                            <i class="fa-solid fa-qrcode"></i>
+                                            <img src="{{ asset('icons/figma/qr-view.svg') }}" alt="" aria-hidden="true">
                                         </a>
                                         <a href="{{ url('/admin/santri/'.$item->id.'/qr') }}" class="btn-icon btn-print" target="_blank" title="Cetak QR" aria-label="Cetak QR">
-                                            <i class="fa-solid fa-print"></i>
+                                            <img src="{{ asset('icons/figma/printer.svg') }}" alt="" aria-hidden="true">
                                         </a>
                                     </div>
                                 </td>
@@ -456,7 +463,7 @@
                             <td class="col-center cell-aksi">
                                 <div class="action-group">
                                     <a href="{{ url('/admin/user/'.$item->id.'/edit?tab='.$tab) }}" class="btn-icon btn-edit" title="Edit" aria-label="Edit">
-                                        <img src="{{ asset('icons/figma/edit.svg') }}" alt="" aria-hidden="true" style="width: calc(23 * var(--u-figma)); height: auto; display:block;">
+                                        <img src="{{ asset('icons/figma/edit.svg') }}" alt="" aria-hidden="true" style="width: calc(34 * var(--u-figma)); height: auto; display:block;">
                                     </a>
 
                                     <form action="{{ url('/admin/user/'.$item->id) }}?tab={{ $tab }}" method="POST" style="display:inline;">
