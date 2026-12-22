@@ -10,10 +10,10 @@
     <style>
         :root {
             --u: calc(100vh / 1024);
-            --green: #005c4b;
-            --border: #b2b2b2;
-            --muted: #777171;
-            --link: #005ce6;
+            --green: #0c6b53;
+            --border: #dce2e7;
+            --muted: #647182;
+            --link: #1d4ed8;
         }
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
@@ -33,18 +33,19 @@
         }
         .hero-brand {
             position: absolute;
-            top: 0;
+            top: calc(-24 * var(--u));
             left: 50%;
             transform: translateX(-50%);
-            width: 323px;
+            width: calc(323 * var(--u));
             max-width: 70%;
             text-align: center;
         }
         .hero-brand img { display: block; width: 100%; height: auto; }
         .hero-tagline {
-            margin-top: -28px;
+            margin-top: calc(-4 * var(--u));
             font-weight: 600;
             font-size: 20px;
+            color: #ffffff;
             display: flex;
             justify-content: center;
             gap: 16px;
@@ -140,7 +141,7 @@
         .input-box input::placeholder { color: var(--muted); }
         .toggle {
             position: absolute;
-            right: calc(23 * var(--u));
+            right: calc(21 * var(--u));
             top: 50%;
             transform: translateY(-50%);
             width: max(28px, calc(41 * var(--u)));
@@ -170,10 +171,11 @@
         .terms {
             margin-top: calc(7 * var(--u));
             margin-bottom: 0;
+            padding-left: calc(17 * var(--u));
             display: flex;
             align-items: center;
             gap: max(4px, calc(6 * var(--u)));
-            color: var(--muted);
+            color: #182433;
             font-size: max(9px, calc(11 * var(--u)));
             line-height: max(14px, calc(17 * var(--u)));
             font-weight: 500;
@@ -185,7 +187,7 @@
             height: max(15px, calc(21 * var(--u)));
             flex: none;
             background: #fff;
-            border: 1px solid var(--border);
+            border: 1px solid #000000;
             border-radius: 2px;
             cursor: pointer;
             position: relative;
@@ -204,6 +206,7 @@
         }
         a { color: var(--link); text-decoration: none; }
         a:hover { text-decoration: underline; }
+        .terms a { color: inherit; }
 
         .btn {
             margin-top: calc(28 * var(--u));
