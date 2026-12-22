@@ -6,50 +6,6 @@
     .kelola-user-page { font-family: var(--font-family-base); color: #182433; }
     .kelola-user-page .user-shell { width: 100%; max-width: 100%; }
 
-    /* ---------- Header halaman ---------- */
-    .kelola-user-page .page-header {
-        display: flex;
-        align-items: flex-start;
-        gap: 12px;
-        margin-bottom: 22px;
-    }
-    .kelola-user-page .page-header .icon-box {
-        position: relative;
-        display: inline-flex;
-        width: 52px;
-        height: 52px;
-        flex: 0 0 52px;
-        align-items: center;
-        justify-content: center;
-    }
-    .kelola-user-page .page-header .icon-box::before {
-        content: '';
-        position: absolute;
-        inset: 5px;
-        border-radius: 50%;
-        background-color: #DCFCE7;
-    }
-    .kelola-user-page .page-header .icon-box img {
-        position: relative;
-        z-index: 1;
-        display: block;
-        max-height: 30px;
-        width: auto;
-    }
-    .kelola-user-page .page-header h2 {
-        margin: 0;
-        color: #182433;
-        font-size: 1.4rem;
-        font-weight: 700;
-        line-height: 1.2;
-    }
-    .kelola-user-page .page-header p {
-        margin: 2px 0 0;
-        color: #182433;
-        font-size: .85rem;
-        font-weight: 600;
-    }
-
     /* ---------- Tab role ---------- */
     .kelola-user-page .tab-row {
         display: flex;
@@ -93,25 +49,7 @@
         font-size: 24px;
         line-height: 1;
     }
-    .kelola-user-page .btn-tambah {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 9px;
-        height: 44px;
-        margin-left: auto;
-        padding: 0 14px;
-        border: none;
-        border-radius: 7px;
-        background-color: #0c6b53;
-        color: #fff;
-        font-size: .85rem;
-        font-weight: 600;
-        white-space: nowrap;
-        cursor: pointer;
-        transition: background-color .2s;
-    }
-    .kelola-user-page .btn-tambah:hover { background-color: #095640; }
+    .kelola-user-page .btn-tambah { margin-left: auto; }
     .kelola-user-page .btn-tambah i { font-size: .85rem; color: #fff; }
 
     /* ---------- Filter bar ---------- */
@@ -128,10 +66,6 @@
         align-items: center;
         flex: 1 1 240px;
         max-width: 471px;
-        height: 44px;
-        border: 1px solid #dce2e7;
-        border-radius: 10px;
-        background-color: #fff;
     }
     .kelola-user-page .search-submit {
         position: absolute;
@@ -169,15 +103,9 @@
     .kelola-user-page .filter-select {
         flex: 1 1 160px;
         max-width: 226px;
-        height: 44px;
         min-width: 0;
         padding: 0 32px 0 14px;
-        border: 1px solid #dce2e7;
-        border-radius: 10px;
-        background-color: #fff;
         color: #647182;
-        font-family: var(--font-family-base);
-        font-size: 15px;
         font-weight: 500;
         appearance: none;
         -webkit-appearance: none;
@@ -205,21 +133,12 @@
         width: 100%;
         max-width: 963px;
         overflow: hidden;
-        border-radius: 10px;
-        background: #fff;
-        box-shadow: 0 4px 4px rgba(97, 181, 92, .5);
     }
     .kelola-user-page .table-responsive { overflow-x: auto; }
-    .kelola-user-page .user-table { width: 100%; margin: 0; border-collapse: collapse; }
     .kelola-user-page .user-table thead th {
         height: 60px;
         padding: 0 14px;
         border: 0;
-        background-color: #f1f7f5;
-        color: #0c6b53;
-        font-family: var(--font-family-base);
-        font-size: 15px;
-        font-weight: 700;
         line-height: 1.2;
         text-align: left;
         vertical-align: middle;
@@ -231,10 +150,6 @@
         border: 0;
         border-bottom: 2px solid #e9edf0;
         background-color: #fff;
-        color: #182433;
-        font-family: var(--font-family-base);
-        font-size: 14px;
-        font-weight: 600;
         text-align: left;
         vertical-align: middle;
     }
@@ -324,24 +239,6 @@
 
     /* ==================== Skala 1440 px (nilai dari Figma Desktop - 3) ==================== */
     @media (min-width: 992px) {
-        .kelola-user-page .user-shell { padding-left: calc(1 * var(--u-figma)); }
-
-        .kelola-user-page .page-header {
-            height: calc(99 * var(--u-figma));
-            gap: calc(10 * var(--u-figma));
-            margin: 0 0 calc(41 * var(--u-figma)) calc(-28 * var(--u-figma));
-        }
-        .kelola-user-page .page-header .icon-box {
-            width: calc(99 * var(--u-figma));
-            height: calc(99 * var(--u-figma));
-            flex: 0 0 calc(99 * var(--u-figma));
-        }
-        .kelola-user-page .page-header .icon-box::before { inset: calc(8.25 * var(--u-figma)); }
-        .kelola-user-page .page-header .icon-box img { max-height: calc(54 * var(--u-figma)); }
-        .kelola-user-page .page-header > div:last-child { width: calc(487 * var(--u-figma)); padding-top: calc(10 * var(--u-figma)); }
-        .kelola-user-page .page-header h2 { font-size: calc(32 * var(--u-figma)); line-height: 1; }
-        .kelola-user-page .page-header p { margin: 0; font-size: calc(20 * var(--u-figma)); line-height: 1; }
-
         .kelola-user-page .tab-row { margin-bottom: calc(38 * var(--u-figma)); gap: 0; }
         .kelola-user-page .tabs { flex-wrap: nowrap; }
         .kelola-user-page .tab-btn {
@@ -357,10 +254,7 @@
         .kelola-user-page .tab-icon-admin { width: calc(33 * var(--u-figma)); height: calc(33 * var(--u-figma)); font-size: calc(30 * var(--u-figma)); }
         .kelola-user-page .btn-tambah {
             width: calc(228 * var(--u-figma));
-            height: calc(57 * var(--u-figma));
             margin-left: calc(42 * var(--u-figma));
-            border-radius: calc(7 * var(--u-figma));
-            font-size: calc(19 * var(--u-figma));
         }
 
         .kelola-user-page .filter-bar {
@@ -372,8 +266,6 @@
             flex: 0 0 calc(471 * var(--u-figma));
             width: calc(471 * var(--u-figma));
             max-width: none;
-            height: calc(51 * var(--u-figma));
-            border-radius: calc(10 * var(--u-figma));
         }
         .kelola-user-page .search-submit { left: calc(12 * var(--u-figma)); width: calc(41 * var(--u-figma)); height: calc(41 * var(--u-figma)); }
         .kelola-user-page .search-submit img { width: calc(41 * var(--u-figma)); height: calc(41 * var(--u-figma)); }
@@ -386,32 +278,23 @@
             flex: 0 0 calc(226 * var(--u-figma));
             width: calc(226 * var(--u-figma));
             max-width: none;
-            height: calc(51 * var(--u-figma));
             padding: 0 calc(48 * var(--u-figma)) 0 calc(14 * var(--u-figma));
-            border-radius: calc(10 * var(--u-figma));
-            font-size: calc(16 * var(--u-figma));
             background-position: right calc(14 * var(--u-figma)) center;
             background-size: calc(23 * var(--u-figma)) calc(12 * var(--u-figma));
         }
 
         .kelola-user-page .table-container {
             max-width: calc(963 * var(--u-figma));
-            border-radius: calc(10 * var(--u-figma));
-            box-shadow: 0 calc(4 * var(--u-figma)) calc(4 * var(--u-figma)) rgba(97, 181, 92, .5);
         }
         .kelola-user-page .user-table thead th {
             height: calc(77 * var(--u-figma));
             padding: 0 calc(12 * var(--u-figma));
-            font-size: calc(19 * var(--u-figma));
         }
-        /* Tab Admin mengikuti Figma "Desktop - 7": header tabel 17px */
-        .kelola-user-page.tab-admin .user-table thead th { font-size: calc(17 * var(--u-figma)); }
         .kelola-user-page .user-table thead th:first-child { padding-left: calc(41 * var(--u-figma)); }
         .kelola-user-page .user-table tbody td {
             height: calc(63 * var(--u-figma));
             padding: 0 calc(12 * var(--u-figma));
             border-bottom-width: calc(2 * var(--u-figma));
-            font-size: calc(16 * var(--u-figma));
         }
         .kelola-user-page .user-table tbody td:first-child { padding-left: calc(49 * var(--u-figma)); }
 
@@ -456,7 +339,7 @@
 
 <div class="kelola-user-page tab-{{ $tab }}">
     <div class="user-shell">
-    <div class="page-header">
+    <div class="admin-page-head">
         <div class="icon-box"><img src="{{ asset('icons/figma/kelola-user-header.svg') }}" alt="" aria-hidden="true"></div>
         <div>
             <h2>Kelola User</h2>
@@ -472,30 +355,30 @@
             <a href="{{ url('/admin/user?tab=guru') }}" class="tab-btn {{ $tab == 'guru' ? 'active' : 'inactive' }}"><img src="{{ asset('icons/figma/guru.svg') }}" alt="" class="tab-icon tab-icon-guru" aria-hidden="true"> Guru</a>
             <a href="{{ url('/admin/user?tab=admin') }}" class="tab-btn {{ $tab == 'admin' ? 'active' : 'inactive' }}"><i class="fa-solid fa-user-gear tab-icon tab-icon-admin" aria-hidden="true"></i> Admin</a>
         </div>
-        <button class="btn-tambah" data-bs-toggle="modal" data-bs-target="#tambahUserModal">
+        <button class="btn-tambah admin-btn" data-bs-toggle="modal" data-bs-target="#tambahUserModal">
             + Tambah {{ ucfirst($tab) }}
         </button>
     </div>
 
     <form method="GET" action="{{ url('/admin/user') }}" class="filter-bar">
         <input type="hidden" name="tab" value="{{ $tab }}">
-        <div class="search-wrap">
+        <div class="search-wrap admin-field">
             <button type="submit" class="search-submit" aria-label="Cari"><img src="{{ asset('icons/figma/search.svg') }}" alt="" aria-hidden="true"></button>
             <input type="text" name="q" value="{{ request('q') }}" class="form-control search-input" placeholder="Cari {{ ucfirst($tab) }}...">
         </div>
         @if($tab == 'santri')
-            <select name="kelas" class="form-select filter-select" onchange="this.form.submit()">
+            <select name="kelas" class="form-select filter-select admin-field" onchange="this.form.submit()">
                 <option value="">Semua Kelas</option>
                 @foreach ($kelasList as $kelas)
                     <option value="{{ $kelas->nama_kelas }}" {{ request('kelas') == $kelas->nama_kelas ? 'selected' : '' }}>{{ $kelas->nama_kelas }}</option>
                 @endforeach
             </select>
         @elseif($tab == 'guru' || $tab == 'admin')
-            <select class="form-select filter-select" aria-label="Filter kelas" disabled>
+            <select class="form-select filter-select admin-field" aria-label="Filter kelas" disabled>
                 <option>Semua Kelas</option>
             </select>
         @endif
-        <select name="status" class="form-select filter-select" onchange="this.form.submit()">
+        <select name="status" class="form-select filter-select admin-field" onchange="this.form.submit()">
             <option value="">Semua Status</option>
             @foreach (config('simak.status') as $st)
                 <option value="{{ $st }}" {{ request('status') == $st ? 'selected' : '' }}>{{ $st }}</option>
@@ -506,9 +389,9 @@
         @endif
     </form>
 
-    <div class="table-container">
+    <div class="table-container admin-card">
         <div class="table-responsive">
-            <table class="table user-table">
+            <table class="table user-table admin-table">
                 <thead>
                     <tr>
                         <th class="col-center col-no">NO</th>

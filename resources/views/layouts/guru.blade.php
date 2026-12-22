@@ -91,18 +91,19 @@
 
     <style>
         body { font-family: 'Poppins', sans-serif; background-color: #9e9e9e; margin: 0; overflow-x: hidden; }
-        .sidebar { width: 260px; height: 100vh; background-color: #005C4B; color: white; position: fixed; top: 0; left: 0; display: flex; flex-direction: column; z-index: 1000; }
+        .sidebar { width: 358px; height: 100vh; background-color: #005C4B; color: white; position: fixed; top: 0; left: 0; display: flex; flex-direction: column; z-index: 1000; }
         .sidebar .brand { padding: 20px; display: flex; align-items: center; gap: 15px; font-weight: 600; border-bottom: 1px solid rgba(255,255,255,0.1); }
         .sidebar .brand img { width: 32px; height: 32px; object-fit: contain; }
         .sidebar .menu { list-style: none; padding: 0; margin-top: 10px; }
-        .sidebar .menu li a, .sidebar .menu li button { display: flex; align-items: center; gap: 15px; padding: 15px 20px; color: white; text-decoration: none; font-weight: 500; transition: 0.3s; background: none; border: none; width: 100%; text-align: left; }
-        .sidebar .menu li a:hover, .sidebar .menu li a.active { background-color: #129b74; border-left: 4px solid #fff; }
-        .main-content { margin-left: 260px; min-height: 100vh; display: flex; flex-direction: column; }
+        .sidebar .menu li a, .sidebar .menu li button { display: flex; align-items: center; gap: 15px; padding: 15px 20px; color: white; text-decoration: none; font-weight: 600; transition: 0.3s; background: none; border: none; width: 100%; text-align: left; }
+        .sidebar .menu li a:hover { background-color: #129b74; }
+        .sidebar .menu li a.active { background-color: #2dd4c0; color: #182433; border-left: 4px solid #fff; }
+        .main-content { margin-left: 358px; min-height: 100vh; display: flex; flex-direction: column; }
         .topbar { background-color: #9e9e9e; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #888; }
         .content-area { padding: 30px; flex: 1; }
 
         .guru-shell-page { min-height: 100vh; background: #b7b7b7; }
-        .guru-shell-page .sidebar { width: 268px; background: #005C4B; }
+        .guru-shell-page .sidebar { width: 358px; background: #005C4B; }
         .guru-shell-page .sidebar-toggle {
             position: fixed; z-index: 1101; top: 16px; left: 16px; display: flex;
             width: 38px; height: 38px; align-items: center; justify-content: center;
@@ -147,22 +148,24 @@
             padding: 0 20px 0 29px;
             border: 0;
             border-radius: 0 5px 5px 0;
-            font-size: 16px;
+            font-size: 21px;
+            font-weight: 600;
         }
         .guru-shell-page .sidebar .menu li a i,
         .guru-shell-page .sidebar .menu li button i {
-            width: 23px; text-align: center; font-size: 22px;
+            display: inline-flex; width: 24px; flex: 0 0 24px; align-items: center;
+            justify-content: center; text-align: center; font-size: 22px; line-height: 1;
         }
         .guru-shell-page .sidebar .menu li a.active {
             border-left: 0;
-            background: #22b99a;
-            color: #fff;
+            background: #2dd4c0;
+            color: #182433;
         }
 
-        .guru-shell-page .main-content { margin-left: 268px; }
+        .guru-shell-page .main-content { margin-left: 358px; }
         .guru-shell-page .topbar {
-            height: 88px; min-height: 88px; align-items: center;
-            padding: 0 24px 0 26px; background: #fff; border-bottom-color: #e5e7eb;
+            height: 117px; min-height: 117px; align-items: center;
+            padding: 0 24px 0 26px; background: #fff; border-bottom: 2px solid #e5e7eb;
         }
         .guru-shell-page .topbar .date { color: #111; font-size: 16px; font-weight: 700; }
         .guru-shell-page .topbar-actions { display: flex; align-items: center; gap: 16px; }
@@ -175,7 +178,7 @@
             display: flex; width: 40px; height: 40px; align-items: center; justify-content: center;
             border: 2px solid #005C4B; border-radius: 50%; color: #005C4B; font-size: 21px;
         }
-        .guru-shell-page .topbar-user { display: flex; flex-direction: column; line-height: 1.2; }
+        .guru-shell-page .topbar-user { display: flex; flex-direction: column; justify-content: center; line-height: 1.2; }
         .guru-shell-page .topbar-name { font-size: 16px; font-weight: 700; }
         .guru-shell-page .topbar-email { margin-top: 3px; font-size: 11px; font-weight: 600; }
         .guru-shell-page .topbar-chevron { margin-left: 3px; font-size: 17px; }

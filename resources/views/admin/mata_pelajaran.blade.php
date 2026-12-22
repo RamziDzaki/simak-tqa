@@ -12,44 +12,7 @@
         margin-inline: auto;
     }
 
-    .kelola-mapel-page .page-header {
-        display: flex;
-        align-items: center;
-        gap: calc(2 * var(--u-figma));
-        margin-bottom: calc(30 * var(--u-figma));
-    }
-    .kelola-mapel-page .page-header .icon-box {
-        width: calc(99 * var(--u-figma));
-        height: calc(99 * var(--u-figma));
-        flex: 0 0 auto;
-        background-color: #e5f4f1;
-        color: #111;
-        border-radius: 50%;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-    }
-    .kelola-mapel-page .page-header .icon-box img,
-    .kelola-mapel-page .page-header .icon-box i {
-        width: calc(52 * var(--u-figma));
-        height: calc(52 * var(--u-figma));
-        font-size: calc(40 * var(--u-figma));
-        color: #005c4b;
-    }
-    .kelola-mapel-page .page-header h2 {
-        font-weight: 700;
-        margin: 0;
-        font-size: calc(32 * var(--u-figma));
-        line-height: 1.2;
-        color: #182433;
-        text-decoration: none;
-    }
-    .kelola-mapel-page .page-header p {
-        margin: calc(4 * var(--u-figma)) 0 0;
-        color: #182433;
-        font-weight: 600;
-        font-size: calc(20 * var(--u-figma));
-    }
+    /* ---------- Header halaman (gaya bersama admin-page-head) ---------- */
 
     .kelola-mapel-page .top-actions {
         display: flex;
@@ -68,10 +31,6 @@
         display: inline-flex;
         align-items: center;
         width: 100%;
-        height: calc(57 * var(--u-figma));
-        border: 1px solid #dce2e7;
-        border-radius: calc(10 * var(--u-figma));
-        background-color: #fff;
     }
     .kelola-mapel-page .search-submit {
         position: absolute;
@@ -117,50 +76,18 @@
     .kelola-mapel-page .btn-tambah {
         flex: 0 0 auto;
         width: calc(343 * var(--u-figma));
-        height: calc(57 * var(--u-figma));
-        padding: 0 calc(12 * var(--u-figma));
-        border-radius: calc(7 * var(--u-figma));
-        background-color: #0c6b53;
-        color: #fff;
-        font-weight: 600;
-        font-size: calc(19 * var(--u-figma));
-        border: none;
-        white-space: nowrap;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: calc(10 * var(--u-figma));
-        text-decoration: none;
-        transition: background-color .2s;
-        cursor: pointer;
         margin-left: auto;
-    }
-    .kelola-mapel-page .btn-tambah:hover {
-        background-color: #0a5a46;
-        color: #fff;
-    }
-    .kelola-mapel-page .btn-tambah i {
-        font-size: calc(19 * var(--u-figma));
-        color: #fff;
     }
 
     .kelola-mapel-page .table-container {
         width: 100%;
         max-width: calc(963 * var(--u-figma));
-        background: #fff;
-        border-radius: calc(10 * var(--u-figma));
         overflow: hidden;
         padding-bottom: calc(31 * var(--u-figma));
-        box-shadow: 0 calc(4 * var(--u-figma)) calc(4 * var(--u-figma)) rgba(97, 181, 92, .5);
     }
     .kelola-mapel-page .table-responsive { overflow-x: auto; }
-    .kelola-mapel-page .mapel-table { width: 100%; margin: 0; border-collapse: collapse; table-layout: fixed; }
+    .kelola-mapel-page .mapel-table { table-layout: fixed; }
     .kelola-mapel-page .mapel-table thead > tr > th {
-        background-color: #f1f7f5;
-        color: #0c6b53;
-        font-family: var(--font-family-base);
-        font-weight: 700;
-        font-size: calc(19 * var(--u-figma));
         text-align: left;
         height: calc(77 * var(--u-figma));
         line-height: calc(77 * var(--u-figma));
@@ -172,9 +99,6 @@
     }
     .kelola-mapel-page .mapel-table tbody > tr > td {
         padding: 0 calc(12 * var(--u-figma));
-        font-size: calc(16 * var(--u-figma));
-        font-weight: 600;
-        color: #182433;
         text-align: left;
         vertical-align: middle;
         background-color: #fff;
@@ -262,7 +186,7 @@
 </style>
 
 <div class="kelola-mapel-page"><div class="user-shell">
-<div class="page-header">
+<div class="admin-page-head">
     <div class="icon-box"><img src="{{ asset('icons/figma/mapel.svg') }}" alt="" aria-hidden="true"></div>
     <div>
         <h2>Kelola Mata Pelajaran</h2>
@@ -274,19 +198,19 @@
 
 <div class="top-actions">
     <form method="GET" action="{{ url('/admin/mata-pelajaran') }}" class="search-form">
-        <div class="search-wrap">
+        <div class="search-wrap admin-field">
             <button type="submit" class="search-submit" aria-label="Cari"><i class="fa-solid fa-magnifying-glass"></i></button>
             <input type="text" name="q" value="{{ request('q') }}" class="search-input" placeholder="Cari Mata Pelajaran...">
         </div>
     </form>
-    <button class="btn-tambah" data-bs-toggle="modal" data-bs-target="#tambahMapelModal">
+    <button class="btn-tambah admin-btn" data-bs-toggle="modal" data-bs-target="#tambahMapelModal">
         <i class="fa-solid fa-plus"></i> Tambah Mata Pelajaran
     </button>
 </div>
 
-<div class="table-container">
+<div class="table-container admin-card">
     <div class="table-responsive">
-        <table class="table mapel-table">
+        <table class="table mapel-table admin-table">
             <colgroup>
                 <col class="col-no">
                 <col class="col-nama">

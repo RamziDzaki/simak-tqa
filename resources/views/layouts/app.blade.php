@@ -34,23 +34,23 @@
             top: 0;
             z-index: 1000;
             display: flex;
-            width: 360px;
+            width: 358px;
             height: 100vh;
             min-height: 100vh;
-            flex: 0 0 360px;
+            flex: 0 0 358px;
             flex-direction: column;
             overflow-y: auto;
             overflow-x: hidden;
-            background-color: #005c4b;
+            background-color: #0c6b53;
             color: #FFFFFF;
         }
         .sidebar-toggle-button {
             position: absolute;
-            top: 35px;
-            left: 25px;
+            top: 26px;
+            left: 20px;
             display: flex;
-            width: 46px;
-            height: 46px;
+            width: 54px;
+            height: 54px;
             align-items: center;
             justify-content: center;
             padding: 0;
@@ -63,8 +63,8 @@
         .sidebar-toggle-button:hover { background: rgba(255, 255, 255, .12); }
         .sidebar-toggle-button img {
             display: block;
-            width: 46px;
-            height: 46px;
+            width: 54px;
+            height: 54px;
             object-fit: contain;
         }
         .sidebar .brand {
@@ -72,32 +72,39 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 10px;
-            padding: 85px 20px 0;
+            gap: 2px;
+            padding: 106px 20px 0;
             color: #FFFFFF;
             text-align: center;
         }
         .sidebar .brand-logo {
+            position: relative;
             display: flex;
-            width: 61px;
-            height: 61px;
-            flex: 0 0 61px;
+            width: 69px;
+            height: 69px;
+            flex: 0 0 69px;
             align-items: center;
             justify-content: center;
-            overflow: hidden;
-            padding: 8px;
+        }
+        .sidebar .brand-logo::before {
+            content: '';
+            position: absolute;
+            inset: 5.75px;
             border-radius: 50%;
             background: #FFFFFF;
         }
         .sidebar .brand-logo img {
+            position: relative;
+            z-index: 1;
             display: block;
-            width: 100%;
-            height: 100%;
+            width: auto;
+            height: 63px;
+            max-width: 100%;
             object-fit: contain;
         }
         .sidebar .brand-name {
             color: #FFFFFF;
-            font-size: 24px;
+            font-size: 25px;
             font-weight: 600;
             line-height: 1.3;
             white-space: nowrap;
@@ -106,8 +113,8 @@
             display: flex;
             align-items: center;
             gap: 17px;
-            margin-top: 30px;
-            padding: 0 25px;
+            margin-top: 38px;
+            padding: 0 20px;
             color: #FFFFFF;
             min-width: 0;
             flex-shrink: 0;
@@ -155,7 +162,7 @@
             display: flex;
             flex-direction: column;
             gap: 4px;
-            margin: 28px 0 0;
+            margin: 22px 0 0;
             padding: 0 0 24px;
             list-style: none;
         }
@@ -166,7 +173,7 @@
             grid-template-columns: 40px minmax(0, 1fr);
             column-gap: 29px;
             align-items: center;
-            width: calc(100% - 23px);
+            width: calc(100% - 13px);
             height: 70px;
             padding: 0 14px 0 40px;
             border: 0;
@@ -175,7 +182,7 @@
             color: #FFFFFF;
             cursor: pointer;
             font-family: inherit;
-            font-size: 20px;
+            font-size: 21px;
             font-weight: 600;
             line-height: 1.2;
             text-align: left;
@@ -183,10 +190,16 @@
             transition: background-color .2s;
         }
         .sidebar .menu li a:hover,
-        .sidebar .menu li button:hover,
-        .sidebar .menu li a.active {
+        .sidebar .menu li button:hover {
             background-color: #22b494;
             color: #FFFFFF;
+        }
+        .sidebar .menu li a.active {
+            background-color: #2dd4c0;
+            color: #FFFFFF;
+        }
+        .sidebar .menu li a.active .menu-icon {
+            filter: brightness(0) invert(1);
         }
         .sidebar .menu .menu-icon {
             display: block;
@@ -194,6 +207,7 @@
             height: 40px;
             max-width: 40px;
             max-height: 40px;
+            flex: 0 0 40px;
             object-fit: contain;
             justify-self: center;
         }
@@ -211,15 +225,15 @@
         }
         .topbar {
             display: flex;
-            height: 115px;
-            min-height: 115px;
-            flex: 0 0 115px;
+            height: 117px;
+            min-height: 117px;
+            flex: 0 0 117px;
             align-items: center;
             justify-content: space-between;
             gap: 24px;
             padding: 0 34px;
-            border-bottom: 2px solid #c8c8c8;
-            background-color: rgba(244, 244, 244, .75);
+            border-bottom: 2px solid #dce2e7;
+            background-color: #f9fafc;
         }
         .topbar-left {
             display: flex;
@@ -228,8 +242,8 @@
             min-width: 0;
         }
         .topbar .date {
-            color: #000000;
-            font-size: 22px;
+            color: #182433;
+            font-size: 24px;
             font-weight: 600;
             line-height: 1.3;
             white-space: nowrap;
@@ -250,7 +264,7 @@
             padding: 0;
             border: 0;
             border-radius: 10px;
-            background: #005c4b;
+            background: #0c6b53;
             cursor: pointer;
         }
         .mobile-sidebar-toggle-button img {
@@ -282,6 +296,7 @@
             min-width: 0;
             max-width: 260px;
             flex-direction: column;
+            justify-content: center;
             line-height: 1.25;
         }
         .topbar-account strong,
@@ -292,14 +307,14 @@
             white-space: nowrap;
         }
         .topbar-account strong {
-            color: #000000;
+            color: #182433;
             font-size: 20px;
             font-weight: 700;
             line-height: 1.3;
         }
         .topbar-account small {
             margin-top: 2px;
-            color: #000000;
+            color: #182433;
             font-size: 16px;
             font-weight: 500;
             line-height: 1.3;
@@ -321,6 +336,7 @@
             height: 23px;
             flex: 0 0 auto;
             margin-left: 0;
+            align-self: center;
             object-fit: contain;
         }
         .content-area {
@@ -330,7 +346,147 @@
             overflow-y: auto;
             overflow-x: hidden;
             padding: 8px 57px 30px;
-            background-color: rgba(244, 244, 244, .75);
+            background-color: #f9fafc;
+        }
+
+        /* ==================== GAYA BERSAMA HALAMAN ADMIN (patokan: Dashboard Admin) ==================== */
+        .admin-page-head {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+        .admin-page-head .icon-box {
+            position: relative;
+            display: flex;
+            width: 52px;
+            height: 52px;
+            flex: 0 0 52px;
+            align-items: center;
+            justify-content: center;
+        }
+        .admin-page-head .icon-box::before {
+            content: '';
+            position: absolute;
+            inset: 5px;
+            border-radius: 50%;
+            background: #DCFCE7;
+        }
+        .admin-page-head .icon-box img,
+        .admin-page-head .icon-box i {
+            position: relative;
+            z-index: 1;
+            display: block;
+            width: auto;
+            max-height: 30px;
+            color: #0c6b53;
+            font-size: 1.5rem;
+        }
+        .admin-page-head h2 {
+            margin: 0;
+            color: #182433;
+            font-size: 1.4rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+        .admin-page-head p {
+            margin: 2px 0 0;
+            color: #182433;
+            font-size: .85rem;
+            font-weight: 600;
+        }
+
+        .admin-field {
+            height: 57px;
+            border: 1px solid #dce2e7;
+            border-radius: 10px;
+            background: #fff;
+            color: #182433;
+            font-family: var(--font-family-base);
+            font-size: 16px;
+        }
+        .admin-field:focus { outline: none; box-shadow: none; }
+        .admin-btn {
+            display: inline-flex;
+            height: 57px;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 0 16px;
+            border: none;
+            border-radius: 7px;
+            background-color: #0c6b53;
+            color: #fff;
+            font-family: var(--font-family-base);
+            font-size: 17px;
+            font-weight: 600;
+            white-space: nowrap;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background-color .2s;
+        }
+        .admin-btn:hover { background-color: #0a5a46; color: #fff; }
+
+        .admin-card {
+            border-radius: 10px;
+            background: #fff;
+            box-shadow: 0 4px 4px rgba(97, 181, 92, .5);
+        }
+        .admin-table { width: 100%; margin: 0; border-collapse: collapse; }
+        .admin-table thead > tr > th {
+            background-color: #f1f7f5;
+            color: #0c6b53;
+            font-family: var(--font-family-base);
+            font-size: 15px;
+            font-weight: 700;
+        }
+        .admin-table tbody > tr > td {
+            color: #182433;
+            font-family: var(--font-family-base);
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        @media (min-width: 992px) {
+            .admin-page-head {
+                height: calc(99 * var(--u-figma));
+                gap: calc(10 * var(--u-figma));
+                margin-bottom: calc(23 * var(--u-figma));
+            }
+            .admin-page-head .icon-box {
+                width: calc(99 * var(--u-figma));
+                height: calc(99 * var(--u-figma));
+                flex: 0 0 calc(99 * var(--u-figma));
+            }
+            .admin-page-head .icon-box::before { inset: calc(8.25 * var(--u-figma)); }
+            .admin-page-head .icon-box img,
+            .admin-page-head .icon-box i {
+                max-height: calc(57 * var(--u-figma));
+                font-size: calc(40 * var(--u-figma));
+            }
+            .admin-page-head > div:last-child {
+                width: calc(487 * var(--u-figma));
+                padding-top: calc(10 * var(--u-figma));
+            }
+            .admin-page-head h2 { font-size: calc(32 * var(--u-figma)); line-height: 1; }
+            .admin-page-head p { margin: 0; font-size: calc(20 * var(--u-figma)); line-height: 1; }
+
+            .admin-field {
+                height: calc(57 * var(--u-figma));
+                border-radius: calc(10 * var(--u-figma));
+                font-size: calc(16 * var(--u-figma));
+            }
+            .admin-btn {
+                height: calc(57 * var(--u-figma));
+                border-radius: calc(7 * var(--u-figma));
+                font-size: calc(17 * var(--u-figma));
+            }
+            .admin-card {
+                border-radius: calc(10 * var(--u-figma));
+                box-shadow: 0 calc(4 * var(--u-figma)) calc(4 * var(--u-figma)) rgba(97, 181, 92, .5);
+            }
+            .admin-table thead > tr > th { font-size: calc(19 * var(--u-figma)); }
+            .admin-table tbody > tr > td { font-size: calc(18 * var(--u-figma)); }
         }
 
         /* ==================== MODAL LOGOUT ==================== */
@@ -488,9 +644,9 @@
                 bottom: 0;
                 left: 0;
                 z-index: 1100;
-                width: min(360px, 86vw);
+                width: min(358px, 86vw);
                 height: 100vh;
-                flex-basis: min(360px, 86vw);
+                flex-basis: min(358px, 86vw);
                 transform: translateX(-100%);
                 transition: transform .25s ease;
                 box-shadow: 8px 0 24px rgba(0, 0, 0, .18);
@@ -569,7 +725,7 @@
             </button>
             <div class="brand">
                 <span class="brand-logo">
-                    <img src="{{ asset('icons/figma/logo-13-128.png') }}" alt="Logo TQA Darussalam">
+                    <img src="{{ asset('images/logo-tqa.png') }}" alt="Logo TQA Darussalam">
                 </span>
                 <span class="brand-name">TQA Darussalam</span>
             </div>

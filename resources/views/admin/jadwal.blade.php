@@ -4,44 +4,12 @@
 <style>
     .jadwal-admin-page { padding-bottom: 30px; font-family: var(--font-family-base); }
 
-    .jadwal-admin-page .page-header {
-        display: flex;
-        align-items: center;
-        gap: 14px;
-        margin: 27px 0 30px 32px;
-    }
-    .jadwal-admin-page .page-header .icon-box {
-        width: 66px;
-        height: 66px;
-        flex: 0 0 66px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        border-radius: 50%;
-        background: #DCFCE7;
-        color: #005C4B;
-        font-size: 1.8rem;
-    }
-    .jadwal-admin-page .page-header h2 {
-        margin: 0;
-        color: #111;
-        font-size: 30px;
-        font-weight: 700;
-        line-height: 1.2;
-    }
-    .jadwal-admin-page .page-header p {
-        margin: 2px 0 0;
-        color: #111;
-        font-size: 16px;
-        font-weight: 600;
-    }
-
     .jadwal-admin-page .section-heading {
-        margin: 22px 18px 18px 50px;
+        margin: 0 0 27px;
     }
     .jadwal-admin-page .section-heading h3 {
         margin: 0;
-        color: #000;
+        color: #182433;
         font-family: 'Poppins', var(--font-family-base);
         font-size: 25px;
         font-weight: 600;
@@ -52,10 +20,9 @@
     .jadwal-admin-page .filter-row {
         display: flex;
         align-items: center;
-        gap: 10px;
-        margin: 0 18px 24px 50px;
+        gap: 9px;
+        margin: 0 0 33px;
         flex-wrap: nowrap;
-        width: calc(100% - 68px);
     }
     .jadwal-admin-page .search-wrap {
         position: relative;
@@ -64,10 +31,6 @@
         flex: 1 1 200px;
         min-width: 0;
         max-width: 383px;
-        height: 57px;
-        border-radius: 10px;
-        background: #FFFFFF;
-        border: 1px solid #B2B2B2;
         box-sizing: border-box;
     }
     .jadwal-admin-page .search-submit {
@@ -81,7 +44,7 @@
         border: none;
         border-radius: 6px;
         background: transparent;
-        color: #777171;
+        color: #465362;
         font-size: 20px;
         display: inline-flex;
         align-items: center;
@@ -89,7 +52,7 @@
         cursor: pointer;
     }
     .jadwal-admin-page .search-submit:hover {
-        color: #005c4b;
+        color: #0c6b53;
         background-color: #f1f5f3;
     }
     .jadwal-admin-page .search-input {
@@ -107,7 +70,7 @@
         box-shadow: none;
     }
     .jadwal-admin-page .search-input::placeholder {
-        color: #777171;
+        color: #647182;
         opacity: 1;
         font-weight: 500;
         font-size: 16px;
@@ -119,18 +82,12 @@
     }
 
     .jadwal-admin-page .filter-select {
-        flex: 0 1 170px;
+        flex: 0 1 191px;
         min-width: 0;
-        max-width: 196px;
-        height: 57px;
+        max-width: 191px;
         padding: 0 36px 0 12px;
-        border-radius: 10px;
-        border: 1px solid #B2B2B2;
-        background-color: #FFFFFF;
-        color: #111;
-        font-size: 16px;
+        color: #647182;
         font-weight: 500;
-        font-family: var(--font-family-base);
         appearance: none;
         -webkit-appearance: none;
         background-image: url("{{ asset('icons/figma/chevron-topbar.svg') }}");
@@ -145,54 +102,26 @@
     }
 
     .jadwal-admin-page .btn-cari {
-        flex: 0 0 auto;
-        height: 57px;
-        padding: 0 16px;
-        border-radius: 7px;
-        border: none;
-        background-color: #005c4b;
-        color: #fff;
-        font-weight: 600;
-        font-size: 16px;
-        white-space: nowrap;
-        cursor: pointer;
+        flex: 0 0 62px;
+        width: 62px;
     }
 
     .jadwal-admin-page .btn-tambah {
-        flex: 0 0 auto;
+        flex: 0 0 228px;
+        width: 228px;
         margin-left: auto;
-        height: 57px;
-        padding: 0 16px;
-        border-radius: 7px;
-        border: none;
-        background-color: #005c4b;
-        color: #fff;
-        font-weight: 600;
-        font-size: 16px;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 8px;
-        white-space: nowrap;
-        cursor: pointer;
-    }
-    .jadwal-admin-page .btn-tambah:hover {
-        background-color: #004a3d;
     }
 
-    .jadwal-admin-page .class-list { margin: 0 18px 0 45px; }
+    .jadwal-admin-page .class-list { margin: 0; }
 
     .jadwal-admin-page .class-card {
-        min-height: 146px;
+        min-height: 181px;
         margin-bottom: 16px;
-        padding: 22px 18px;
+        padding: 24px 18px;
         display: flex;
         align-items: center;
         gap: 18px;
-        border: 1px solid #d5efdc;
-        border-radius: 10px;
-        background: #fff;
-        box-shadow: 0 3px 5px rgba(0, 100, 60, .32);
+        border: 1px solid #dce2e7;
     }
     .jadwal-admin-page .class-card .left {
         display: flex;
@@ -202,28 +131,28 @@
         min-width: 0;
     }
     .jadwal-admin-page .class-icon {
-        width: 58px;
-        height: 58px;
-        flex: 0 0 58px;
+        width: 85px;
+        height: 85px;
+        flex: 0 0 85px;
         display: flex;
         align-items: center;
         justify-content: center;
         border-radius: 50%;
-        background: #DCFCE7;
-        color: #005C4B;
-        font-size: 1.8rem;
+        background: #e5f4f1;
+        color: #0c6b53;
+        font-size: 2.2rem;
     }
     .jadwal-admin-page .class-info { min-width: 0; }
     .jadwal-admin-page .class-info h5 {
         margin: 0 0 5px;
-        color: #111;
-        font-size: 16px;
+        color: #182433;
+        font-size: 20px;
         font-weight: 700;
     }
     .jadwal-admin-page .class-details {
         display: grid;
         gap: 2px;
-        color: #111;
+        color: #182433;
         font-size: 11px;
         font-weight: 600;
         line-height: 1.3;
@@ -247,17 +176,17 @@
     }
     .jadwal-admin-page .room-detail { font-style: italic; }
 
-    .jadwal-admin-page .class-actions { flex: 0 0 244px; }
+    .jadwal-admin-page .class-actions { flex: 0 0 276px; }
     .jadwal-admin-page .badge-pertemuan {
         width: fit-content;
         display: flex;
         align-items: center;
         gap: 6px;
-        margin: 0 0 7px auto;
+        margin: 0 0 5px auto;
         padding: 5px 12px;
         border-radius: 20px;
-        background: #DCFCE7;
-        color: #005C4B;
+        background: #e5f4f1;
+        color: #0c6b53;
         font-size: 11px;
         font-weight: 700;
         white-space: nowrap;
@@ -266,55 +195,53 @@
         display: flex;
         align-items: center;
         justify-content: flex-end;
-        gap: 6px;
+        gap: 5px;
     }
     .jadwal-admin-page .btn-icon {
-        width: 44px;
-        height: 35px;
-        flex: 0 0 44px;
+        width: 55px;
+        height: 44px;
+        flex: 0 0 55px;
         display: inline-flex;
         align-items: center;
         justify-content: center;
         border: 0;
-        border-radius: 4px;
+        border-radius: 5px;
         text-decoration: none;
-        font-size: 18px;
+        font-size: 20px;
         cursor: pointer;
     }
-    .jadwal-admin-page .btn-edit { background: #FEEDCF; color: #E98800; }
-    .jadwal-admin-page .btn-delete { background: #FEE2E2; color: #B91C1C; }
+    .jadwal-admin-page .btn-edit { background: #fef3c7; color: #fbbc05; }
+    .jadwal-admin-page .btn-delete { background: #fee2e2; color: #a51f23; }
     .jadwal-admin-page .btn-atur {
-        min-height: 35px;
-        padding: 7px 12px;
+        width: 156px;
+        min-height: 40px;
+        padding: 0 12px;
         display: inline-flex;
         align-items: center;
         justify-content: center;
         gap: 8px;
-        border: 1px solid #005C4B;
-        border-radius: 6px;
-        background: #fff;
-        color: #111;
-        font-size: 12px;
+        border: 2px solid #0c6b53;
+        border-radius: 10px;
+        background: #e5f4f1;
+        color: #0c6b53;
+        font-size: 13px;
         font-weight: 600;
         text-decoration: none;
         white-space: nowrap;
         transition: background-color .2s, color .2s;
     }
-    .jadwal-admin-page .btn-atur:hover { background: #005C4B; color: #fff; }
+    .jadwal-admin-page .btn-atur:hover { background: #0c6b53; color: #fff; }
 
     @media (max-width: 767.98px) {
-        .jadwal-admin-page .page-header { margin: 8px 0 22px; }
-        .jadwal-admin-page .page-header .icon-box { width: 50px; height: 50px; flex-basis: 50px; font-size: 1.35rem; }
-        .jadwal-admin-page .page-header h2 { font-size: 1.4rem; }
-        .jadwal-admin-page .page-header p { font-size: .85rem; }
         .jadwal-admin-page .section-heading { margin: 0 0 10px; }
         .jadwal-admin-page .section-heading h3 { font-size: 20px; }
         .jadwal-admin-page .filter-row { flex-wrap: wrap; margin: 0 0 20px; width: 100%; }
         .jadwal-admin-page .search-wrap,
         .jadwal-admin-page .filter-select,
+        .jadwal-admin-page .btn-cari,
         .jadwal-admin-page .btn-tambah { flex: 1 1 100%; width: 100%; max-width: none; margin-left: 0; }
         .jadwal-admin-page .class-list { margin: 0; }
-        .jadwal-admin-page .class-card { align-items: flex-start; flex-direction: column; padding: 16px; }
+        .jadwal-admin-page .class-card { align-items: flex-start; flex-direction: column; min-height: 0; padding: 16px; }
         .jadwal-admin-page .class-card .left { width: 100%; align-items: flex-start; }
         .jadwal-admin-page .class-icon { width: 48px; height: 48px; flex-basis: 48px; font-size: 1.4rem; }
         .jadwal-admin-page .class-details-top { flex-direction: column; gap: 3px; }
@@ -332,7 +259,7 @@
         <div class="alert alert-success" role="alert">{{ session('success') }}</div>
     @endif
 
-    <div class="page-header">
+    <div class="admin-page-head">
         <div class="icon-box"><i class="fa-regular fa-calendar-check"></i></div>
         <div>
             <h2>Kelola Jadwal</h2>
@@ -345,30 +272,30 @@
     </div>
 
     <form method="GET" action="{{ url('/admin/jadwal') }}" class="filter-row">
-        <div class="search-wrap">
+        <div class="search-wrap admin-field">
             <button type="submit" class="search-submit" aria-label="Cari">
                 <i class="fa-solid fa-magnifying-glass"></i>
             </button>
             <input type="text" name="q" value="{{ request('q') }}" class="search-input" placeholder="Cari Kelas...">
         </div>
 
-        <select name="mapel" class="filter-select" onchange="this.form.submit()">
+        <select name="mapel" class="filter-select admin-field" onchange="this.form.submit()">
             <option value="">Semua Mapel</option>
             @foreach($mapelList ?? [] as $m)
                 <option value="{{ $m }}" {{ request('mapel') == $m ? 'selected' : '' }}>{{ $m }}</option>
             @endforeach
         </select>
 
-        <button type="submit" class="btn-cari">Cari</button>
+        <button type="submit" class="btn-cari admin-btn">Cari</button>
 
-        <button type="button" class="btn-tambah" data-bs-toggle="modal" data-bs-target="#tambahJadwalModal">
+        <button type="button" class="btn-tambah admin-btn" data-bs-toggle="modal" data-bs-target="#tambahJadwalModal">
             <i class="fa-solid fa-plus"></i> Tambah Jadwal baru
         </button>
     </form>
 
     <div class="class-list">
         @forelse ($kelas as $item)
-            <article class="class-card">
+            <article class="class-card admin-card">
                 <div class="left">
                     <div class="class-icon"><i class="fa-solid fa-door-open" aria-hidden="true"></i></div>
                     <div class="class-info">
