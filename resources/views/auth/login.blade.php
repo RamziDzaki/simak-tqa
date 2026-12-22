@@ -16,13 +16,13 @@
          * tanpa ada ukuran piksel tetap.
          */
         :root {
-            --hijau: #005C4B;
-            --biru: #005CE6;
-            --border-input: #B2B2B2;
-            --border-google: #505050;
+            --hijau: #0c6b53;
+            --biru: #1d4ed8;
+            --border-input: #dce2e7;
+            --border-google: #dce2e7;
             --ikon: #505050;
-            --teks-abu: #777171;
-            --garis: rgba(178, 178, 178, 0.75);
+            --teks-abu: #647182;
+            --garis: rgba(233, 237, 240, 0.75);
 
             --u: clamp(0.6px, min(0.08636vw, 0.1215vh), 1.75px);
         }
@@ -92,7 +92,7 @@
             margin-top: calc(-22.5 * var(--u));
             font-size: calc(16.1 * var(--u));
             font-weight: 600;
-            color: var(--hijau);
+            color: #ffffff;
             white-space: nowrap;
         }
 
@@ -113,7 +113,8 @@
             min-height: 100vh;
             background: #fff;
             display: flex;
-            justify-content: center;
+            justify-content: flex-start;
+            padding-left: calc(56.3 * var(--u));
         }
 
         .form-wrap {
@@ -292,7 +293,7 @@
             width: calc(371 * var(--u));
             max-width: 100%;
             height: calc(53 * var(--u));
-            margin: calc(32.8 * var(--u)) auto 0;
+            margin: calc(32.8 * var(--u)) 0 0 calc(52.3 * var(--u));
             border: 0;
             border-radius: calc(4 * var(--u));
             background: var(--hijau);
@@ -314,7 +315,7 @@
             align-items: center;
             gap: calc(19.3 * var(--u));
             width: calc(100% + 92 * var(--u));
-            margin-left: calc(-46 * var(--u));
+            margin-left: calc(-37 * var(--u));
             margin-top: calc(19.4 * var(--u));
         }
 
@@ -331,7 +332,7 @@
             font-size: calc(11.3 * var(--u));
             line-height: 1;
             font-weight: 500;
-            color: var(--teks-abu);
+            color: #182433;
         }
 
         .btn-google {
@@ -342,7 +343,7 @@
             width: calc(371 * var(--u));
             max-width: 100%;
             height: calc(51.5 * var(--u));
-            margin: calc(16.9 * var(--u)) auto 0;
+            margin: calc(16.9 * var(--u)) 0 0 calc(52.3 * var(--u));
             border: 1px solid var(--border-google);
             border-radius: calc(4 * var(--u));
             background: #fff;
@@ -394,7 +395,7 @@
             font-size: calc(8 * var(--u));
             font-weight: 500;
             line-height: 1;
-            color: var(--teks-abu);
+            color: #182433;
         }
 
         .footer-text svg {
