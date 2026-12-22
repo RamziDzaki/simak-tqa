@@ -15,54 +15,46 @@
         padding-bottom: 30px;
     }
 
-    .page-header {
-        display: flex;
-        align-items: center;
-        gap: 14px;
-        margin: 27px 0 30px 32px;
+    /* Header halaman: nilai eksak Desktop - 10 (ikon di x=393, judul di x=493) */
+    .kelas-page .admin-page-head {
+        gap: calc(1 * var(--u-figma));
+        margin: calc(5 * var(--u-figma)) 0 calc(30 * var(--u-figma)) calc(-22 * var(--u-figma));
     }
-
-    .page-header .icon-box {
-        background: var(--simak-soft);
-        color: var(--simak-green);
-        width: 66px;
-        height: 66px;
-        flex: 0 0 66px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        border-radius: 50%;
-        font-size: 1.8rem;
-        flex-shrink: 0;
+    .kelas-page .admin-page-head .icon-box {
+        background: transparent;
+        color: #0c6b53;
     }
-
-    .page-header h2 {
-        font-weight: 700;
-        margin: 0;
-        font-size: 30px;
-        line-height: 1.2;
-        color: #111;
+    .kelas-page .admin-page-head .icon-box img {
+        display: block;
+        width: calc(59 * var(--u-figma));
+        height: calc(59 * var(--u-figma));
+        max-height: calc(59 * var(--u-figma));
+        object-fit: contain;
     }
-
-    .page-header p {
-        margin: 2px 0 0;
-        color: #111;
-        font-size: 16px;
-        font-weight: 600;
+    .kelas-page .admin-page-head > div:last-child {
+        padding-top: calc(7 * var(--u-figma));
+    }
+    .kelas-page .admin-page-head h2,
+    .kelas-page .admin-page-head p {
+        text-decoration: none;
+    }
+    .kelas-page .admin-page-head p {
+        margin-top: calc(12 * var(--u-figma));
     }
 
     .tabs {
         display: flex;
         gap: 0;
-        margin: 0 0 24px 48px;
+        margin: 0 0 calc(30 * var(--u-figma)) calc(6 * var(--u-figma));
     }
 
     .tab-btn {
-        width: 130px;
-        height: 46px;
-        padding: 0 16px;
-        border-radius: 6px;
+        width: calc(162 * var(--u-figma));
+        height: calc(57 * var(--u-figma));
+        padding: 0;
+        border-radius: calc(7 * var(--u-figma));
         font-weight: 600;
+        font-size: calc(17 * var(--u-figma));
         border: none;
         text-decoration: none;
         display: inline-flex;
@@ -73,123 +65,95 @@
     }
 
     .tab-btn.active {
-        background: #005C4B;
-        color: white;
+        background: #0c6b53;
+        color: #ffffff;
     }
 
     .tab-btn.inactive {
-        background: #DCFCE7;
-        color: #005C4B;
+        background: #747480;
+        color: #465362;
+        border: 1px solid #dce2e7;
     }
 
     .tab-btn.inactive:hover {
-        background: var(--simak-soft);
-        color: var(--simak-green);
+        background: #747480;
+        color: #465362;
     }
 
     .top-actions {
         display: flex;
         align-items: center;
-        gap: 26px;
-        margin: 0 24px 17px 48px;
+        gap: calc(32 * var(--u-figma));
+        margin: 0 0 calc(22 * var(--u-figma)) calc(4 * var(--u-figma));
+        max-width: calc(948 * var(--u-figma));
     }
 
     .search-box {
         position: relative;
         flex: 1 1 auto;
         min-width: 0;
+        max-width: calc(573 * var(--u-figma));
     }
 
-    .search-box i {
+    .search-box img {
         position: absolute;
-        left: 12px;
+        left: calc(6 * var(--u-figma));
         top: 50%;
         transform: translateY(-50%);
-        color: #777171;
-        font-size: 21px;
+        width: calc(41 * var(--u-figma));
+        height: calc(41 * var(--u-figma));
         pointer-events: none;
     }
 
     .search-box input {
         width: 100%;
-        height: 46px;
-        padding: 0 14px 0 50px;
-        border-radius: 8px;
-        border: 1px solid #ddd;
-        background: #fff;
+        padding: 0 calc(14 * var(--u-figma)) 0 calc(65 * var(--u-figma));
         color: #111;
         font: inherit;
-        font-size: 14px;
+        font-size: calc(16 * var(--u-figma));
         outline: none;
         transition: .2s;
     }
 
-    .search-box input:focus {
-        border-color: #9fd8c8;
-        box-shadow: 0 0 0 3px rgba(36, 184, 150, .15);
-    }
-
     .btn-tambah {
-        flex: 0 0 276px;
-        height: 46px;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 8px;
-        background: #005C4B;
-        color: #fff;
-        padding: 0 20px;
-        border-radius: 6px;
-        font-weight: 600;
-        border: none;
-        text-decoration: none;
-        font-size: 15px;
-        white-space: nowrap;
-        transition: background-color .2s;
-    }
-
-    .btn-tambah:hover {
-        background: var(--simak-dark);
-        color: #fff;
+        flex: 0 0 calc(343 * var(--u-figma));
+        width: calc(343 * var(--u-figma));
+        font-size: calc(19 * var(--u-figma));
+        margin-left: auto;
     }
 
     .table-container {
-        margin: 0 18px 0 45px;
-        padding: 0;
+        margin: 0 0 0 calc(2 * var(--u-figma));
+        max-width: calc(963 * var(--u-figma));
+        padding: 0 0 calc(33 * var(--u-figma));
         overflow: hidden;
-        border-radius: 10px;
-        background: #fff;
-        box-shadow: 0 3px 5px rgba(0, 100, 60, .32);
     }
 
     .table {
-        width: 100%;
-        margin-bottom: 0;
         min-width: 800px;
         table-layout: fixed;
-        border-collapse: collapse;
     }
 
-    .table thead th {
-        background: #E7EFEB;
-        color: #111;
-        font-weight: 700;
-        text-align: center;
-        padding: 20px 10px;
+    .kelas-page .table thead th {
+        height: calc(77 * var(--u-figma));
+        text-align: left;
+        padding: 0;
         border: 0;
-        font-size: 14px;
-        line-height: 1.4;
+        font-size: calc(17 * var(--u-figma));
+        line-height: 1.2;
         white-space: nowrap;
+    }
+
+    .table thead th:first-child {
+        padding-left: calc(32 * var(--u-figma));
     }
 
     .table tbody td {
         text-align: center;
         vertical-align: middle;
-        padding: 8px 10px;
-        height: 53px;
-        border-bottom: 1px solid #bcbcbc;
-        font-size: 13px;
-        color: #334155;
+        padding: 0;
+        height: calc(66 * var(--u-figma));
+        border-bottom: calc(2 * var(--u-figma)) solid #e9edf0;
         line-height: 1.2;
     }
 
@@ -197,56 +161,57 @@
         background: #f8fcfa;
     }
 
-    .table th:nth-child(1) { width: 9%; }
-    .table th:nth-child(2) { width: 19%; }
-    .table th:nth-child(3) { width: 14%; }
-    .table th:nth-child(4) { width: 11%; }
-    .table th:nth-child(5) { width: 17%; }
-    .table th:nth-child(6) { width: 13%; }
-    .table th:nth-child(7) { width: 17%; }
+    .table th:nth-child(1) { width: 5.82%; }
+    .table th:nth-child(2) { width: 24.09%; }
+    .table th:nth-child(3) { width: 13.50%; }
+    .table th:nth-child(4) { width: 11.42%; }
+    .table th:nth-child(5) { width: 19.42%; }
+    .table th:nth-child(6) { width: 14.33%; }
+    .table th:nth-child(7) { width: 11.42%; }
     .table.ruangan-table th:nth-child(1) { width: 10%; }
     .table.ruangan-table th:nth-child(2) { width: 27%; }
     .table.ruangan-table th:nth-child(3) { width: 28%; }
     .table.ruangan-table th:nth-child(4) { width: 20%; }
     .table.ruangan-table th:nth-child(5) { width: 15%; }
-    .room-name { display: block; color: #111; font-weight: 600; }
-    .room-type { display: block; margin-top: 2px; color: #111; font-size: 11px; font-style: italic; }
+    .room-name { display: block; color: #182433; font-weight: 600; white-space: nowrap; }
+    .room-type { display: inline; margin-top: 0; color: #182433; font-size: 11px; font-style: italic; white-space: nowrap; }
 
     .badge-tersedia,
     .badge-tidak {
-        width: 92px;
-        min-height: 34px;
+        width: calc(115 * var(--u-figma));
+        height: calc(42 * var(--u-figma));
+        min-height: 0;
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        padding: 6px 8px;
-        border-radius: 6px;
-        font-size: 13px;
+        padding: 0;
+        border-radius: calc(7 * var(--u-figma));
+        font-size: calc(18 * var(--u-figma));
         font-weight: 600;
         line-height: 1.15;
     }
 
     .badge-tersedia {
-        background: #DCFCE7;
-        color: #005C4B;
+        background: #e6f8ec;
+        color: #096147;
     }
 
     .badge-tidak {
-        background: #FEE2E2;
-        color: #B91C1C;
+        background: #fee2e2;
+        color: #a51f23;
     }
 
     .btn-icon {
-        width: 44px;
-        height: 35px;
-        border-radius: 4px;
+        width: calc(55 * var(--u-figma));
+        height: calc(44 * var(--u-figma));
+        border-radius: calc(5 * var(--u-figma));
         display: inline-flex;
         align-items: center;
         justify-content: center;
         border: none;
         cursor: pointer;
         text-decoration: none;
-        font-size: 18px;
+        font-size: calc(20 * var(--u-figma));
         transition: filter .2s;
     }
 
@@ -255,13 +220,20 @@
     }
 
     .btn-edit {
-        background: #FEEDCF;
-        color: #E98800;
+        background: #fef3c7;
+        color: #fbbc05;
     }
 
     .btn-delete {
-        background: #FEE2E2;
-        color: #B91C1C;
+        background: #fee2e2;
+        color: #a51f23;
+    }
+
+    .action-group {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: calc(6 * var(--u-figma));
     }
 
     .empty-state {
@@ -340,18 +312,6 @@
     }
 
     @media (max-width: 767.98px) {
-        .page-header h2 {
-            font-size: 1.4rem;
-        }
-
-        .page-header { margin: 8px 0 22px; }
-        .page-header .icon-box {
-            width: 50px;
-            height: 50px;
-            flex-basis: 50px;
-            font-size: 1.35rem;
-        }
-
         .top-actions {
             flex-direction: column;
             align-items: stretch;
@@ -383,9 +343,9 @@
 
 <div class="kelas-page">
     <!-- Header -->
-    <div class="page-header">
+    <div class="admin-page-head">
         <div class="icon-box">
-            <i class="fa-solid fa-door-open"></i>
+            <img src="{{ asset('icons/figma/conference-room.svg') }}" alt="" aria-hidden="true">
         </div>
         <div>
             <h2>Kelola Kelas</h2>
@@ -410,28 +370,29 @@
     <!-- Search dan Tambah -->
     <div class="top-actions">
         <div class="search-box">
-            <i class="fa-solid fa-magnifying-glass"></i>
+            <img src="{{ asset('icons/figma/search.svg') }}" alt="" aria-hidden="true">
             <input
                 type="text"
                 id="searchKelas"
+                class="admin-field"
                 placeholder="Cari Kelas..."
             >
         </div>
 
         <button
-            class="btn-tambah"
+            class="btn-tambah admin-btn"
             type="button"
             data-bs-toggle="modal"
             data-bs-target="{{ $activeTab === 'ruangan' ? '#tambahRuanganModal' : '#tambahKelasModal' }}"
         >
-            <i class="fa-solid fa-plus me-1"></i> Tambah {{ $activeTab === 'ruangan' ? 'Ruangan' : 'kelas' }}
+            + Tambah {{ $activeTab === 'ruangan' ? 'Ruangan' : 'kelas' }}
         </button>
     </div>
 
     <!-- Tabel Kelas atau Ruangan -->
-    <div class="table-container">
+    <div class="table-container admin-card">
         <div class="table-responsive">
-            <table class="table table-hover {{ $activeTab === 'ruangan' ? 'ruangan-table' : '' }}" id="tabel{{ ucfirst($activeTab) }}">
+            <table class="table table-hover admin-table {{ $activeTab === 'ruangan' ? 'ruangan-table' : '' }}" id="tabel{{ ucfirst($activeTab) }}">
                 <thead>
                     @if($activeTab === 'ruangan')
                         <tr>
@@ -467,14 +428,14 @@
                                     </span>
                                 </td>
                                 <td>
-                                    <div class="d-flex justify-content-center gap-2">
+                                    <div class="action-group">
                                         <a
                                             href="{{ url('/admin/ruangan/'.$item->id.'/edit') }}"
                                             class="btn-icon btn-edit"
                                             title="Edit ruangan"
                                             aria-label="Edit ruangan"
                                         >
-                                            <i class="fa-solid fa-pencil"></i>
+                                            <img src="{{ asset('icons/figma/edit.svg') }}" alt="" aria-hidden="true" style="width: calc(34 * var(--u-figma)); height: auto; display: block;">
                                         </a>
 
                                         <form
@@ -491,7 +452,7 @@
                                                 title="Hapus ruangan"
                                                 aria-label="Hapus ruangan"
                                             >
-                                                <i class="fa-solid fa-trash"></i>
+                                                <img src="{{ asset('icons/figma/hapus.svg') }}" alt="" aria-hidden="true" style="width: calc(27 * var(--u-figma)); height: auto; display: block;">
                                             </button>
                                         </form>
                                     </div>
@@ -543,13 +504,13 @@
                                 </td>
 
                                 <td>
-                                    <div class="d-flex justify-content-center gap-2">
+                                    <div class="action-group">
                                         <a
                                             href="{{ url('/admin/kelas/'.$item->id.'/edit') }}"
                                             class="btn-icon btn-edit"
                                             title="Edit kelas"
                                         >
-                                            <i class="fa-solid fa-pencil"></i>
+                                            <img src="{{ asset('icons/figma/edit.svg') }}" alt="" aria-hidden="true" style="width: calc(34 * var(--u-figma)); height: auto; display: block;">
                                         </a>
 
                                         <form
@@ -565,7 +526,7 @@
                                                 class="btn-icon btn-delete"
                                                 title="Hapus kelas"
                                             >
-                                                <i class="fa-solid fa-trash"></i>
+                                                <img src="{{ asset('icons/figma/hapus.svg') }}" alt="" aria-hidden="true" style="width: calc(27 * var(--u-figma)); height: auto; display: block;">
                                             </button>
                                         </form>
                                     </div>

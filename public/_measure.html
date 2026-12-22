@@ -1,0 +1,1916 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIMAK TQA Darussalam</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Flatpickr CSS & JS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/id.js"></script>
+
+    <style>
+        :root {
+            --font-family-base: 'Poppins', sans-serif;
+            --font-weight-semibold: 600;
+            --u-figma: clamp(0.65px, 0.06944vw, 1.25px);
+        }
+        * { box-sizing: border-box; }
+        html, body { width: 100%; min-height: 100%; margin: 0; }
+        body {
+            overflow: hidden;
+            background: #FFFFFF;
+            font-family: var(--font-family-base);
+        }
+        .admin-layout { display: flex; width: 100%; height: 100vh; min-height: 100vh; }
+
+        /* ==================== SIDEBAR ==================== */
+        .sidebar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            width: 358px;
+            height: 100vh;
+            min-height: 100vh;
+            flex: 0 0 358px;
+            flex-direction: column;
+            overflow-y: auto;
+            overflow-x: hidden;
+            background-color: #0c6b53;
+            color: #FFFFFF;
+        }
+        .sidebar-toggle-button {
+            position: absolute;
+            top: 26px;
+            left: 20px;
+            display: flex;
+            width: 54px;
+            height: 54px;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            border: 0;
+            border-radius: 8px;
+            background: transparent;
+            color: #FFFFFF;
+            cursor: pointer;
+        }
+        .sidebar-toggle-button:hover { background: rgba(255, 255, 255, .12); }
+        .sidebar-toggle-button img {
+            display: block;
+            width: 54px;
+            height: 54px;
+            object-fit: contain;
+        }
+        .sidebar .brand {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+            padding: 106px 20px 0;
+            color: #FFFFFF;
+            text-align: center;
+        }
+        .sidebar .brand-logo {
+            position: relative;
+            display: flex;
+            width: 69px;
+            height: 69px;
+            flex: 0 0 69px;
+            align-items: center;
+            justify-content: center;
+        }
+        .sidebar .brand-logo::before {
+            content: '';
+            position: absolute;
+            inset: 5.75px;
+            border-radius: 50%;
+            background: #FFFFFF;
+        }
+        .sidebar .brand-logo img {
+            position: relative;
+            z-index: 1;
+            display: block;
+            width: auto;
+            height: 63px;
+            max-width: 100%;
+            object-fit: contain;
+        }
+        .sidebar .brand-name {
+            color: #FFFFFF;
+            font-size: 25px;
+            font-weight: 600;
+            line-height: 1.3;
+            white-space: nowrap;
+        }
+        .sidebar-account {
+            display: flex;
+            align-items: center;
+            gap: 17px;
+            margin-top: 38px;
+            padding: 0 20px;
+            color: #FFFFFF;
+            min-width: 0;
+            flex-shrink: 0;
+        }
+        .sidebar-account .account-avatar {
+            display: flex;
+            width: 60px;
+            height: 60px;
+            flex: 0 0 60px;
+            align-items: center;
+            justify-content: center;
+        }
+        .sidebar-account .account-avatar img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        .sidebar-account .account-meta {
+            display: block;
+            min-width: 0;
+            overflow: hidden;
+        }
+        .sidebar-account strong,
+        .sidebar-account small {
+            display: block;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .sidebar-account strong {
+            color: #FFFFFF;
+            font-size: 24px;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+        .sidebar-account small {
+            margin-top: 4px;
+            color: #FFFFFF;
+            font-size: 18px;
+            font-weight: 500;
+            line-height: 1.35;
+        }
+        .sidebar .menu {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            margin: 22px 0 0;
+            padding: 0 0 24px;
+            list-style: none;
+        }
+        .sidebar .menu li { width: 100%; }
+        .sidebar .menu li a,
+        .sidebar .menu li button {
+            display: grid;
+            grid-template-columns: 40px minmax(0, 1fr);
+            column-gap: 29px;
+            align-items: center;
+            width: calc(100% - 13px);
+            height: 70px;
+            padding: 0 14px 0 40px;
+            border: 0;
+            border-radius: 0 5px 5px 0;
+            background: transparent;
+            color: #FFFFFF;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 21px;
+            font-weight: 600;
+            line-height: 1.2;
+            text-align: left;
+            text-decoration: none;
+            transition: background-color .2s;
+        }
+        .sidebar .menu li a:hover,
+        .sidebar .menu li button:hover {
+            background-color: #22b494;
+            color: #FFFFFF;
+        }
+        .sidebar .menu li a.active {
+            background-color: #2dd4c0;
+            color: #FFFFFF;
+        }
+        .sidebar .menu li a.active .menu-icon {
+            filter: brightness(0) invert(1);
+        }
+        .sidebar .menu .menu-icon {
+            display: block;
+            width: 40px;
+            height: 40px;
+            max-width: 40px;
+            max-height: 40px;
+            flex: 0 0 40px;
+            object-fit: contain;
+            justify-self: center;
+        }
+        .sidebar-backdrop { display: none; }
+
+        /* ==================== TOPBAR & KONTEN ==================== */
+        .main-content {
+            display: flex;
+            min-width: 0;
+            height: 100vh;
+            flex: 1;
+            flex-direction: column;
+            overflow: hidden;
+            background-color: #FFFFFF;
+        }
+        .topbar {
+            display: flex;
+            height: 117px;
+            min-height: 117px;
+            flex: 0 0 117px;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            padding: 0 34px;
+            border-bottom: 2px solid #dce2e7;
+            background-color: #f9fafc;
+        }
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            min-width: 0;
+        }
+        .topbar .date {
+            color: #182433;
+            font-size: 24px;
+            font-weight: 600;
+            line-height: 1.3;
+            white-space: nowrap;
+        }
+        .topbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            min-width: 0;
+        }
+        .mobile-sidebar-toggle-button {
+            display: none;
+            width: 42px;
+            height: 42px;
+            flex: 0 0 42px;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            border: 0;
+            border-radius: 10px;
+            background: #0c6b53;
+            cursor: pointer;
+        }
+        .mobile-sidebar-toggle-button img {
+            display: block;
+            width: 24px;
+            height: 24px;
+            object-fit: contain;
+        }
+        .topbar-profile-avatar {
+            display: flex;
+            width: 51px;
+            height: 51px;
+            flex: 0 0 51px;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border: 0;
+            border-radius: 50%;
+            background: transparent;
+        }
+        .topbar-profile-avatar img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        .topbar-account {
+            display: flex;
+            min-width: 0;
+            max-width: 260px;
+            flex-direction: column;
+            justify-content: center;
+            line-height: 1.25;
+        }
+        .topbar-account strong,
+        .topbar-account small {
+            display: block;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .topbar-account strong {
+            color: #182433;
+            font-size: 20px;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+        .topbar-account small {
+            margin-top: 2px;
+            color: #182433;
+            font-size: 16px;
+            font-weight: 500;
+            line-height: 1.3;
+        }
+        .topbar-account-button {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            min-width: 0;
+            padding: 0;
+            border: 0;
+            background: transparent;
+            text-align: left;
+            cursor: pointer;
+        }
+        img.topbar-chevron {
+            display: block;
+            width: 46px;
+            height: 23px;
+            flex: 0 0 auto;
+            margin-left: 0;
+            align-self: center;
+            object-fit: contain;
+        }
+        .content-area {
+            width: 100%;
+            flex: 1;
+            min-height: 0;
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding: 8px 57px 30px;
+            background-color: #f9fafc;
+        }
+
+        /* ==================== GAYA BERSAMA HALAMAN ADMIN (patokan: Dashboard Admin) ==================== */
+        .admin-page-head {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+        .admin-page-head .icon-box {
+            position: relative;
+            display: flex;
+            width: 52px;
+            height: 52px;
+            flex: 0 0 52px;
+            align-items: center;
+            justify-content: center;
+        }
+        .admin-page-head .icon-box::before {
+            content: '';
+            position: absolute;
+            inset: 5px;
+            border-radius: 50%;
+            background: #e5f4f1;
+        }
+        .admin-page-head .icon-box img,
+        .admin-page-head .icon-box i {
+            position: relative;
+            z-index: 1;
+            display: block;
+            width: auto;
+            max-height: 30px;
+            color: #0c6b53;
+            font-size: 1.5rem;
+        }
+        .admin-page-head h2 {
+            margin: 0;
+            color: #182433;
+            font-size: 1.4rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+        .admin-page-head p {
+            margin: 2px 0 0;
+            color: #182433;
+            font-size: .85rem;
+            font-weight: 600;
+        }
+
+        .admin-field {
+            height: 57px;
+            border: 1px solid #dce2e7;
+            border-radius: 10px;
+            background: #fff;
+            color: #182433;
+            font-family: var(--font-family-base);
+            font-size: 16px;
+        }
+        .admin-field:focus { outline: none; box-shadow: none; }
+        .admin-btn {
+            display: inline-flex;
+            height: 57px;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 0 16px;
+            border: none;
+            border-radius: 7px;
+            background-color: #0c6b53;
+            color: #fff;
+            font-family: var(--font-family-base);
+            font-size: 17px;
+            font-weight: 600;
+            white-space: nowrap;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background-color .2s;
+        }
+        .admin-btn:hover { background-color: #0a5a46; color: #fff; }
+
+        .admin-card {
+            border-radius: 10px;
+            background: #fff;
+            box-shadow: 0 4px 4px rgba(97, 181, 92, .5);
+        }
+        .admin-table { width: 100%; margin: 0; border-collapse: collapse; }
+        .admin-table thead > tr > th {
+            background-color: #f1f7f5;
+            color: #0c6b53;
+            font-family: var(--font-family-base);
+            font-size: 15px;
+            font-weight: 700;
+        }
+        .admin-table tbody > tr > td {
+            color: #182433;
+            font-family: var(--font-family-base);
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        @media (min-width: 992px) {
+            .admin-page-head {
+                height: calc(99 * var(--u-figma));
+                gap: calc(10 * var(--u-figma));
+                margin: 0 0 calc(23 * var(--u-figma)) calc(-27 * var(--u-figma));
+            }
+            .admin-page-head .icon-box {
+                width: calc(99 * var(--u-figma));
+                height: calc(99 * var(--u-figma));
+                flex: 0 0 calc(99 * var(--u-figma));
+            }
+            .admin-page-head .icon-box::before { inset: calc(8.25 * var(--u-figma)); }
+            .admin-page-head .icon-box img,
+            .admin-page-head .icon-box i {
+                max-height: calc(57 * var(--u-figma));
+                font-size: calc(40 * var(--u-figma));
+            }
+            .admin-page-head > div:last-child {
+                width: calc(487 * var(--u-figma));
+                padding-top: calc(10 * var(--u-figma));
+            }
+            .admin-page-head h2 { font-size: calc(32 * var(--u-figma)); line-height: 1; }
+            .admin-page-head p { margin: 0; font-size: calc(20 * var(--u-figma)); line-height: 1; }
+
+            .admin-field {
+                height: calc(57 * var(--u-figma));
+                border-radius: calc(10 * var(--u-figma));
+                font-size: calc(16 * var(--u-figma));
+            }
+            .admin-btn {
+                height: calc(57 * var(--u-figma));
+                border-radius: calc(7 * var(--u-figma));
+                font-size: calc(17 * var(--u-figma));
+            }
+            .admin-card {
+                border-radius: calc(10 * var(--u-figma));
+                box-shadow: 0 calc(4 * var(--u-figma)) calc(4 * var(--u-figma)) rgba(97, 181, 92, .5);
+            }
+            .admin-table thead > tr > th { font-size: calc(19 * var(--u-figma)); }
+            .admin-table tbody > tr > td { font-size: calc(16 * var(--u-figma)); }
+        }
+
+        /* ==================== MODAL LOGOUT ==================== */
+        .modal-content { border: 2px solid #005C4B; border-radius: 15px; }
+        .modal-header { justify-content: center; border-bottom: none; }
+        .modal-footer { justify-content: center; gap: 10px; border-top: none; }
+        .btn-tidak { padding: 8px 30px; border: none; border-radius: 8px; background-color: #fce4c4; color: #333; font-weight: 600; }
+        .btn-ya { padding: 8px 30px; border: none; border-radius: 8px; background-color: #2563eb; color: white; font-weight: 600; }
+        #logoutModal .modal-dialog { width: calc(100% - 32px); max-width: 404px; }
+        #logoutModal .modal-content {
+            overflow: hidden;
+            border: 4px solid #005C4B;
+            border-radius: 20px;
+            box-shadow: 0 4px 8px rgba(0, 92, 75, .2);
+        }
+        #logoutModal .modal-body { padding: 36px 24px; }
+        #logoutModal .modal-body h5 { margin-bottom: 30px !important; font-size: 17px; font-weight: 700; }
+        #logoutModal .logout-actions { display: flex; justify-content: center; gap: 38px; }
+        #logoutModal .logout-actions form { margin: 0; }
+        #logoutModal .btn-tidak,
+        #logoutModal .btn-ya {
+            width: 90px;
+            height: 50px;
+            padding: 0;
+            border: 0;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 700;
+        }
+        #logoutModal .btn-tidak { background: #FFD83D; color: #111; }
+        #logoutModal .btn-ya { background: #0866E8; color: #fff; }
+        #logoutModal .btn-tidak:hover { background: #f2ca2f; }
+        #logoutModal .btn-ya:hover { background: #0758c9; }
+        .modal-backdrop.logout-modal-backdrop { opacity: .35; backdrop-filter: blur(4px); }
+
+        /* ==================== DROPDOWN NOTIFIKASI ==================== */
+        .notif-btn {
+            position: relative;
+            display: flex;
+            width: 40px;
+            height: 40px;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            border: 0;
+            border-radius: 50%;
+            background: transparent;
+            color: #111;
+            font-size: 22px;
+            cursor: pointer;
+            transition: background .15s;
+        }
+        .notif-btn:hover { background: rgba(0,0,0,.06); }
+        .notif-btn img {
+            display: block;
+            width: 40px;
+            height: 40px;
+            object-fit: contain;
+        }
+        .notif-badge {
+            position: absolute;
+            top: 2px;
+            right: 2px;
+            min-width: 18px;
+            height: 18px;
+            padding: 0 5px;
+            border-radius: 999px;
+            background: #dc2626;
+            color: #fff;
+            font-size: 11px;
+            font-weight: 700;
+            line-height: 18px;
+            text-align: center;
+        }
+        .notif-menu {
+            width: min(360px, 92vw);
+            padding: 0;
+            border: 1.5px solid #005C4B;
+            border-radius: 14px;
+            box-shadow: 0 8px 24px rgba(0,0,0,.15);
+            overflow: hidden;
+        }
+        .notif-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 16px;
+            background: #005C4B;
+            color: #fff;
+            font-size: 14px;
+            font-weight: 700;
+        }
+        .notif-clear-btn {
+            border: 0;
+            background: rgba(255,255,255,.18);
+            color: #fff;
+            border-radius: 6px;
+            padding: 4px 10px;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .notif-clear-btn:hover { background: rgba(255,255,255,.3); }
+        .notif-list {
+            max-height: 320px;
+            overflow-y: auto;
+            background: #fff;
+        }
+        .notif-item {
+            display: flex;
+            gap: 12px;
+            padding: 12px 14px;
+            border-bottom: 1px solid #eee;
+            color: #111;
+            text-decoration: none;
+            transition: background .15s;
+        }
+        .notif-item:last-child { border-bottom: 0; }
+        .notif-item:hover { background: #f4faf8; }
+        .notif-item.is-read { opacity: .5; }
+        .notif-icon {
+            display: flex;
+            width: 36px;
+            height: 36px;
+            flex: 0 0 36px;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-size: 16px;
+        }
+        .notif-content { display: flex; flex-direction: column; min-width: 0; }
+        .notif-title { font-size: 13px; font-weight: 700; }
+        .notif-desc { font-size: 12px; color: #444; margin-top: 2px; line-height: 1.35; }
+        .notif-time { font-size: 11px; color: #888; margin-top: 4px; }
+        .notif-empty { padding: 24px 16px; text-align: center; font-size: 13px; color: #777; }
+
+        /* ==================== RESPONSIF ==================== */
+        @media (max-width: 1279.98px) and (min-width: 1024px) {
+            .topbar { padding: 0 20px; gap: 12px; }
+            .topbar-left { gap: 10px; }
+            .topbar .date { font-size: 16px; }
+            .topbar-actions { gap: 12px; }
+            .topbar-account-button { gap: 12px; }
+            .topbar-profile-avatar { width: 40px; height: 40px; flex-basis: 40px; }
+            .topbar-account strong { font-size: 15px; }
+            .topbar-account small { font-size: 12px; }
+            img.topbar-chevron { width: 26px; height: 13px; }
+            .notif-btn,
+            .notif-btn img { width: 32px; height: 32px; }
+        }
+        @media (max-width: 1023.98px) {
+            .sidebar {
+                position: fixed;
+                top: 0;
+                bottom: 0;
+                left: 0;
+                z-index: 1100;
+                width: min(358px, 86vw);
+                height: 100vh;
+                flex-basis: min(358px, 86vw);
+                transform: translateX(-100%);
+                transition: transform .25s ease;
+                box-shadow: 8px 0 24px rgba(0, 0, 0, .18);
+            }
+            .sidebar.is-open { transform: translateX(0); }
+            .sidebar-backdrop {
+                position: fixed;
+                z-index: 1050;
+                inset: 0;
+                display: block;
+                background: rgba(0, 0, 0, .35);
+                opacity: 0;
+                visibility: hidden;
+                transition: opacity .25s ease, visibility .25s ease;
+            }
+            .sidebar-backdrop.is-open { opacity: 1; visibility: visible; }
+            .mobile-sidebar-toggle-button { display: flex; }
+            .main-content { width: 100%; height: 100vh; }
+            .topbar {
+                height: 80px;
+                min-height: 80px;
+                flex-basis: 80px;
+                padding: 0 18px;
+                gap: 12px;
+            }
+            .topbar .date { font-size: 15px; }
+            .topbar-actions { gap: 12px; }
+            .topbar-account-button { gap: 12px; }
+            .topbar-profile-avatar { width: 42px; height: 42px; flex-basis: 42px; }
+            .topbar-account strong { font-size: 14px; }
+            .topbar-account small { font-size: 11px; }
+            img.topbar-chevron { width: 26px; height: 13px; }
+            .notif-btn,
+            .notif-btn img { width: 32px; height: 32px; }
+            .content-area { padding: 20px 18px 24px; }
+        }
+        @media (max-width: 640px) {
+            .topbar {
+                height: 68px;
+                min-height: 68px;
+                flex-basis: 68px;
+                padding: 0 14px;
+            }
+            .topbar-left { gap: 10px; }
+            .topbar .date { font-size: 12.5px; }
+            .topbar-account small { display: none; }
+            img.topbar-chevron { display: none; }
+            .topbar-profile-avatar { width: 36px; height: 36px; flex-basis: 36px; }
+            .topbar-account strong { font-size: 13px; }
+            .mobile-sidebar-toggle-button { width: 36px; height: 36px; flex-basis: 36px; }
+            .mobile-sidebar-toggle-button img { width: 20px; height: 20px; }
+        }
+        @media (max-width: 420px) {
+            .topbar-account { display: none; }
+        }
+    </style>
+<script id="browser-logger-active">
+(function() {
+    const ENDPOINT = 'http://localhost:8000/_boost/browser-logs';
+    const logQueue = [];
+    let flushTimeout = null;
+    const captureTypes = ["error","warning","info","log","debug","table"];
+
+    console.log('🔍 Browser logger active (MCP server detected). Posting to: ' + ENDPOINT);
+
+    // Store original console methods
+    const originalConsole = {
+        log: console.log,
+        debug: console.debug,
+        info: console.info,
+        error: console.error,
+        warn: console.warn,
+        table: console.table
+    };
+
+    // Walk own enumerable keys so JSON.stringify cannot auto-invoke a proxy fake toJSON (e.g. Livewire's `$wire`) and fire a real request.
+    function toSafeValue(value, seen) {
+        if (value === null || typeof value !== 'object') {
+            return value;
+        }
+        if (value instanceof Error) {
+            return { name: value.name, message: value.message, stack: value.stack };
+        }
+        // Date has no own enumerable keys, so the walk below would collapse it to {}.
+        if (value instanceof Date) {
+            return value.toISOString();
+        }
+        if (seen.has(value)) {
+            return '[Circular]';
+        }
+        seen.add(value);
+        if (Array.isArray(value)) {
+            return value.map((item) => toSafeValue(item, seen));
+        }
+        const plain = {};
+        for (const key of Object.keys(value)) {
+            if (key === 'toJSON') continue;
+            try {
+                plain[key] = toSafeValue(value[key], seen);
+            } catch (e) {
+                plain[key] = '[Unreadable]';
+            }
+        }
+        return plain;
+    }
+
+    // Helper to safely stringify values
+    function safeStringify(obj) {
+        return JSON.stringify(toSafeValue(obj, new WeakSet()));
+    }
+
+    // Normalize log type for consistency (e.g., 'warn' to 'warning')
+    function normalizeType(type) {
+        return type === 'warn' ? 'warning' : type;
+    }
+
+    // Determine if a log type should be captured based on configured levels
+    function shouldCapture(type) {
+        return captureTypes.includes(normalizeType(type));
+    }
+
+    // Batch and send logs
+    function flushLogs() {
+        if (logQueue.length === 0) return;
+
+        const batch = logQueue.splice(0, logQueue.length);
+
+        fetch(ENDPOINT, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-Requested-With': 'XMLHttpRequest'
+            },
+            body: JSON.stringify({ logs: batch })
+        }).catch(err => {
+            // Silently fail to avoid infinite loops
+            originalConsole.error('Failed to send logs:', err);
+        });
+    }
+
+    // Debounced flush (100ms)
+    function scheduleFlush() {
+        if (flushTimeout) clearTimeout(flushTimeout);
+        flushTimeout = setTimeout(flushLogs, 100);
+    }
+
+    // Intercept console methods
+    ['log', 'debug', 'info', 'error', 'warn', 'table'].forEach(method => {
+        console[method] = function(...args) {
+            // Call original method
+            originalConsole[method].apply(console, args);
+
+            // Capture log data
+            try {
+                if (!shouldCapture(method)) {
+                    return;
+                }
+
+                logQueue.push({
+                    type: method,
+                    timestamp: new Date().toISOString(),
+                    data: args.map(arg => {
+                        try {
+                            return typeof arg === 'object' ? JSON.parse(safeStringify(arg)) : arg;
+                        } catch (e) {
+                            return String(arg);
+                        }
+                    }),
+                    url: window.location.href,
+                    userAgent: navigator.userAgent
+                });
+
+                scheduleFlush();
+            } catch (e) {
+                // Fail silently
+            }
+        };
+    });
+
+    // Global error handlers for uncaught errors
+    const originalOnError = window.onerror;
+    window.onerror = function boostErrorHandler(errorMsg, url, lineNumber, colNumber, error) {
+        try {
+            if (shouldCapture('error')) {
+                logQueue.push({
+                    type: 'uncaught_error',
+                    timestamp: new Date().toISOString(),
+                    data: [{
+                        message: errorMsg,
+                        filename: url,
+                        lineno: lineNumber,
+                        colno: colNumber,
+                        error: error ? {
+                            name: error.name,
+                            message: error.message,
+                            stack: error.stack
+                        } : null
+                    }],
+                    url: window.location.href,
+                    userAgent: navigator.userAgent
+                });
+
+                scheduleFlush();
+            }
+
+        } catch (e) {
+            // Fail silently
+        }
+
+        // Call original handler if it exists
+        if (originalOnError && typeof originalOnError === 'function') {
+            return originalOnError(errorMsg, url, lineNumber, colNumber, error);
+        }
+
+        // Let the error continue to propagate
+        return false;
+    }
+    window.addEventListener('error', (event) => {
+        try {
+            if (!shouldCapture('error')) {
+                return false;
+            }
+
+            logQueue.push({
+                type: 'window_error',
+                timestamp: new Date().toISOString(),
+                data: [{
+                    message: event.message,
+                    filename: event.filename,
+                    lineno: event.lineno,
+                    colno: event.colno,
+                    error: event.error ? {
+                        name: event.error.name,
+                        message: event.error.message,
+                        stack: event.error.stack
+                    } : null
+                }],
+                url: window.location.href,
+                userAgent: navigator.userAgent
+            });
+
+            scheduleFlush();
+        } catch (e) {
+            // Fail silently
+        }
+
+        // Let the error continue to propagate
+        return false;
+    });
+    window.addEventListener('unhandledrejection', (event) => {
+        try {
+            if (!shouldCapture('error')) {
+                return false;
+            }
+
+            logQueue.push({
+                type: 'error',
+                timestamp: new Date().toISOString(),
+                data: [{
+                    message: 'Unhandled Promise Rejection',
+                    reason: toSafeValue(event.reason, new WeakSet())
+                }],
+                url: window.location.href,
+                userAgent: navigator.userAgent
+            });
+
+            scheduleFlush();
+        } catch (e) {
+            // Fail silently
+        }
+
+        // Let the rejection continue to propagate
+        return false;
+    });
+
+    // Flush on page unload
+    window.addEventListener('beforeunload', () => {
+        if (logQueue.length > 0) {
+            navigator.sendBeacon(ENDPOINT, JSON.stringify({ logs: logQueue }));
+        }
+    });
+})();
+</script>
+</head>
+<body>
+
+    
+    <div class="admin-layout">
+        <aside class="sidebar" id="adminSidebar">
+            <button type="button" class="sidebar-toggle-button" id="sidebarToggle" aria-label="Buka atau tutup menu">
+                <img src="http://localhost:8000/icons/figma/hamburger.svg" alt="" aria-hidden="true">
+            </button>
+            <div class="brand">
+                <span class="brand-logo">
+                    <img src="http://localhost:8000/images/logo-tqa.png" alt="Logo TQA Darussalam">
+                </span>
+                <span class="brand-name">TQA Darussalam</span>
+            </div>
+            <div class="sidebar-account">
+                <span class="account-avatar">
+                    <img src="http://localhost:8000/icons/figma/avatar-sidebar.svg" alt="" aria-hidden="true">
+                </span>
+                <span class="account-meta">
+                    <strong>Admin TQA</strong>
+                    <small>admin@tqa.test</small>
+                </span>
+            </div>
+            <ul class="menu">
+                <li><a href="http://localhost:8000/admin/dashboard" class="menu-dashboard "><img class="menu-icon menu-icon-dashboard" src="http://localhost:8000/icons/figma/dashboard.svg" alt="" aria-hidden="true"> Dashboard</a></li>
+                <li><a href="http://localhost:8000/admin/user" class="menu-user "><img class="menu-icon menu-icon-user" src="http://localhost:8000/icons/figma/kelola-user.svg" alt="" aria-hidden="true"> Kelola User</a></li>
+                <li><a href="http://localhost:8000/admin/mata-pelajaran" class="menu-mapel "><img class="menu-icon menu-icon-book" src="http://localhost:8000/icons/figma/mata-pelajaran.svg" alt="" aria-hidden="true"> Mata Pelajaran</a></li>
+                <li><a href="http://localhost:8000/admin/kelas" class="menu-kelas active"><img class="menu-icon menu-icon-kelas" src="http://localhost:8000/icons/figma/kelola-kelas.svg" alt="" aria-hidden="true"> Kelola kelas</a></li>
+                <li><a href="http://localhost:8000/admin/jadwal" class="menu-jadwal "><img class="menu-icon menu-icon-jadwal" src="http://localhost:8000/icons/figma/kelola-jadwal.svg" alt="" aria-hidden="true"> Kelola Jadwal</a></li>
+                <li><a href="http://localhost:8000/admin/laporan" class="menu-laporan "><img class="menu-icon menu-icon-laporan" src="http://localhost:8000/icons/figma/laporan.svg" alt="" aria-hidden="true"> Laporan</a></li>
+                <li>
+                    <button type="button" class="menu-logout" data-bs-toggle="modal" data-bs-target="#logoutModal">
+                        <img class="menu-icon menu-icon-logout" src="http://localhost:8000/icons/figma/logout.svg" alt="" aria-hidden="true"> Logout
+                    </button>
+                </li>
+            </ul>
+        </aside>
+        <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button type="button" class="mobile-sidebar-toggle-button" id="mobileSidebarToggle" aria-label="Buka menu" aria-controls="adminSidebar" aria-expanded="false">
+                        <img src="http://localhost:8000/icons/figma/hamburger.svg" alt="" aria-hidden="true">
+                    </button>
+                    <div class="date">Selasa, 22 Desember 2026</div>
+                </div>
+                <div class="topbar-actions">
+                    
+                    <div class="dropdown notif-dropdown">
+                        <button type="button" class="notif-btn" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false" aria-label="Notifikasi">
+                            <img src="http://localhost:8000/icons/figma/bell.svg" alt="" aria-hidden="true">
+                            <span id="notifBadge" class="notif-badge" style="display:none;">0</span>
+                        </button>
+                        <div class="dropdown-menu dropdown-menu-end notif-menu">
+                            <div class="notif-header">
+                                <span>Notifikasi</span>
+                                <button type="button" id="markAllRead" class="notif-clear-btn">Tandai dibaca</button>
+                            </div>
+                            <div class="notif-list" id="notifList">
+                                                                    <a href="http://localhost:8000/admin/jadwal" class="notif-item" data-notif-id="jadwal-hari-ini-2026-12-22">
+                                        <span class="notif-icon" style="background: #005C4B18; color: #005C4B;">
+                                            <i class="fa-solid fa-calendar-day"></i>
+                                        </span>
+                                        <span class="notif-content">
+                                            <span class="notif-title">Jadwal Hari Ini (Selasa)</span>
+                                            <span class="notif-desc">Ada 1 jadwal aktif hari ini.</span>
+                                            <span class="notif-time">Hari ini</span>
+                                        </span>
+                                    </a>
+                                                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dropdown topbar-account-dropdown">
+                        <button type="button" class="topbar-account-button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Menu akun">
+                            <span class="topbar-profile-avatar" aria-hidden="true"><img src="http://localhost:8000/icons/figma/avatar-topbar.svg" alt=""></span>
+                            <span class="topbar-account">
+                                <strong>Admin TQA</strong>
+                                <small>admin@tqa.test</small>
+                            </span>
+                            <img src="http://localhost:8000/icons/figma/chevron-topbar.svg" class="topbar-chevron" alt="" aria-hidden="true">
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li>
+                                <button type="button" class="dropdown-item" data-bs-toggle="modal" data-bs-target="#logoutModal">Logout</button>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </header>
+            <section class="content-area">
+                                
+<style>
+    :root {
+        --simak-green: #005C4B;
+        --simak-light: #E7EFEB;
+        --simak-soft: #DCFCE7;
+        --simak-dark: #004B3D;
+    }
+
+    .kelas-page {
+        padding-bottom: 30px;
+    }
+
+    /* Header halaman: nilai eksak Desktop - 10 (ikon di x=393, judul di x=493) */
+    .kelas-page .admin-page-head {
+        gap: calc(1 * var(--u-figma));
+        margin: calc(5 * var(--u-figma)) 0 calc(30 * var(--u-figma)) calc(-22 * var(--u-figma));
+    }
+    .kelas-page .admin-page-head .icon-box {
+        background: transparent;
+        color: #0c6b53;
+    }
+    .kelas-page .admin-page-head .icon-box img {
+        display: block;
+        width: calc(59 * var(--u-figma));
+        height: calc(59 * var(--u-figma));
+        max-height: calc(59 * var(--u-figma));
+        object-fit: contain;
+    }
+    .kelas-page .admin-page-head > div:last-child {
+        padding-top: calc(7 * var(--u-figma));
+    }
+    .kelas-page .admin-page-head h2,
+    .kelas-page .admin-page-head p {
+        text-decoration: none;
+    }
+    .kelas-page .admin-page-head p {
+        margin-top: calc(12 * var(--u-figma));
+    }
+
+    .tabs {
+        display: flex;
+        gap: 0;
+        margin: 0 0 calc(30 * var(--u-figma)) calc(6 * var(--u-figma));
+    }
+
+    .tab-btn {
+        width: calc(162 * var(--u-figma));
+        height: calc(57 * var(--u-figma));
+        padding: 0;
+        border-radius: calc(7 * var(--u-figma));
+        font-weight: 600;
+        font-size: calc(17 * var(--u-figma));
+        border: none;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        transition: .2s;
+    }
+
+    .tab-btn.active {
+        background: #0c6b53;
+        color: #ffffff;
+    }
+
+    .tab-btn.inactive {
+        background: #747480;
+        color: #465362;
+        border: 1px solid #dce2e7;
+    }
+
+    .tab-btn.inactive:hover {
+        background: #747480;
+        color: #465362;
+    }
+
+    .top-actions {
+        display: flex;
+        align-items: center;
+        gap: calc(32 * var(--u-figma));
+        margin: 0 0 calc(22 * var(--u-figma)) calc(4 * var(--u-figma));
+        max-width: calc(948 * var(--u-figma));
+    }
+
+    .search-box {
+        position: relative;
+        flex: 1 1 auto;
+        min-width: 0;
+        max-width: calc(573 * var(--u-figma));
+    }
+
+    .search-box img {
+        position: absolute;
+        left: calc(6 * var(--u-figma));
+        top: 50%;
+        transform: translateY(-50%);
+        width: calc(41 * var(--u-figma));
+        height: calc(41 * var(--u-figma));
+        pointer-events: none;
+    }
+
+    .search-box input {
+        width: 100%;
+        padding: 0 calc(14 * var(--u-figma)) 0 calc(65 * var(--u-figma));
+        color: #111;
+        font: inherit;
+        font-size: calc(16 * var(--u-figma));
+        outline: none;
+        transition: .2s;
+    }
+
+    .btn-tambah {
+        flex: 0 0 calc(343 * var(--u-figma));
+        width: calc(343 * var(--u-figma));
+        font-size: calc(19 * var(--u-figma));
+        margin-left: auto;
+    }
+
+    .table-container {
+        margin: 0 0 0 calc(2 * var(--u-figma));
+        max-width: calc(963 * var(--u-figma));
+        padding: 0 0 calc(33 * var(--u-figma));
+        overflow: hidden;
+    }
+
+    .table {
+        min-width: 800px;
+        table-layout: fixed;
+    }
+
+    .kelas-page .table thead th {
+        height: calc(77 * var(--u-figma));
+        text-align: left;
+        padding: 0;
+        border: 0;
+        font-size: calc(17 * var(--u-figma));
+        line-height: 1.2;
+        white-space: nowrap;
+    }
+
+    .table thead th:first-child {
+        padding-left: calc(32 * var(--u-figma));
+    }
+
+    .table tbody td {
+        text-align: center;
+        vertical-align: middle;
+        padding: 0;
+        height: calc(66 * var(--u-figma));
+        border-bottom: calc(2 * var(--u-figma)) solid #e9edf0;
+        line-height: 1.2;
+    }
+
+    .table tbody tr:hover {
+        background: #f8fcfa;
+    }
+
+    .table th:nth-child(1) { width: 5.82%; }
+    .table th:nth-child(2) { width: 24.09%; }
+    .table th:nth-child(3) { width: 13.50%; }
+    .table th:nth-child(4) { width: 11.42%; }
+    .table th:nth-child(5) { width: 19.42%; }
+    .table th:nth-child(6) { width: 14.33%; }
+    .table th:nth-child(7) { width: 11.42%; }
+    .table.ruangan-table th:nth-child(1) { width: 10%; }
+    .table.ruangan-table th:nth-child(2) { width: 27%; }
+    .table.ruangan-table th:nth-child(3) { width: 28%; }
+    .table.ruangan-table th:nth-child(4) { width: 20%; }
+    .table.ruangan-table th:nth-child(5) { width: 15%; }
+    .room-name { display: block; color: #182433; font-weight: 600; white-space: nowrap; }
+    .room-type { display: inline; margin-top: 0; color: #182433; font-size: 11px; font-style: italic; white-space: nowrap; }
+
+    .badge-tersedia,
+    .badge-tidak {
+        width: calc(115 * var(--u-figma));
+        height: calc(42 * var(--u-figma));
+        min-height: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+        border-radius: calc(7 * var(--u-figma));
+        font-size: calc(18 * var(--u-figma));
+        font-weight: 600;
+        line-height: 1.15;
+    }
+
+    .badge-tersedia {
+        background: #e6f8ec;
+        color: #096147;
+    }
+
+    .badge-tidak {
+        background: #fee2e2;
+        color: #a51f23;
+    }
+
+    .btn-icon {
+        width: calc(55 * var(--u-figma));
+        height: calc(44 * var(--u-figma));
+        border-radius: calc(5 * var(--u-figma));
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: none;
+        cursor: pointer;
+        text-decoration: none;
+        font-size: calc(20 * var(--u-figma));
+        transition: filter .2s;
+    }
+
+    .btn-icon:hover {
+        filter: brightness(.95);
+    }
+
+    .btn-edit {
+        background: #fef3c7;
+        color: #fbbc05;
+    }
+
+    .btn-delete {
+        background: #fee2e2;
+        color: #a51f23;
+    }
+
+    .action-group {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: calc(6 * var(--u-figma));
+    }
+
+    .empty-state {
+        padding: 40px 15px !important;
+        color: #94a3b8 !important;
+    }
+
+    .empty-state i {
+        display: block;
+        font-size: 2rem;
+        margin-bottom: 10px;
+        color: #b8c9c1;
+    }
+
+    .modal-content {
+        border: none;
+        border-radius: 14px;
+        overflow: hidden;
+    }
+
+    .modal-header {
+        background: var(--simak-light);
+        border-bottom: 1px solid #d9ebe3;
+        padding: 18px 22px;
+    }
+
+    .modal-title {
+        font-weight: 700;
+        color: var(--simak-dark);
+    }
+
+    .modal-body {
+        padding: 22px;
+    }
+
+    .modal-footer {
+        padding: 15px 22px;
+        background: #fafcfb;
+    }
+
+    .form-label {
+        font-weight: 600;
+        color: #334155;
+        font-size: .9rem;
+    }
+
+    .form-control,
+    .form-select {
+        padding: 10px 12px;
+        border-radius: 8px;
+        border-color: #dce5e0;
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+        border-color: var(--simak-green);
+        box-shadow: 0 0 0 3px rgba(11, 107, 79, .09);
+    }
+
+    .btn-simpan {
+        background: var(--simak-green);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        padding: 9px 18px;
+        font-weight: 600;
+    }
+
+    .btn-simpan:hover {
+        background: var(--simak-dark);
+        color: white;
+    }
+
+    .alert {
+        border-radius: 9px;
+    }
+
+    @media (max-width: 767.98px) {
+        .top-actions {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 12px;
+            margin: 0 0 22px;
+        }
+
+        .tabs { margin: 0 0 18px; }
+        .tab-btn { flex: 1; width: auto; }
+        .search-box { width: 100%; }
+
+        .btn-tambah {
+            flex: 0 0 44px;
+            width: 100%;
+        }
+
+        .table-container { margin: 0; }
+        .table { min-width: 800px; }
+        .table thead th { padding: 14px 8px; font-size: .8rem; }
+        .table tbody td { padding: 8px; font-size: .8rem; }
+        .badge-tersedia, .badge-tidak { width: 82px; font-size: .75rem; }
+        .btn-icon { width: 38px; }
+    }
+</style>
+
+
+<div class="kelas-page">
+    <!-- Header -->
+    <div class="admin-page-head">
+        <div class="icon-box">
+            <img src="http://localhost:8000/icons/figma/conference-room.svg" alt="" aria-hidden="true">
+        </div>
+        <div>
+            <h2>Kelola Kelas</h2>
+            <p>Kelola kelas pelajaran TQA Darussalam.</p>
+        </div>
+    </div>
+
+    <!-- Notifikasi -->
+    
+    <!-- Tabs -->
+    <div class="tabs">
+        <a href="http://localhost:8000/admin/kelas" class="tab-btn active">
+            <i class="fa-solid fa-users"></i> Kelas
+        </a>
+
+        <a href="http://localhost:8000/admin/kelas?tab=ruangan" class="tab-btn inactive">
+            <i class="fa-solid fa-building"></i> Ruangan
+        </a>
+    </div>
+
+    <!-- Search dan Tambah -->
+    <div class="top-actions">
+        <div class="search-box">
+            <img src="http://localhost:8000/icons/figma/search.svg" alt="" aria-hidden="true">
+            <input
+                type="text"
+                id="searchKelas"
+                class="admin-field"
+                placeholder="Cari Kelas..."
+            >
+        </div>
+
+        <button
+            class="btn-tambah admin-btn"
+            type="button"
+            data-bs-toggle="modal"
+            data-bs-target="#tambahKelasModal"
+        >
+            + Tambah kelas
+        </button>
+    </div>
+
+    <!-- Tabel Kelas atau Ruangan -->
+    <div class="table-container admin-card">
+        <div class="table-responsive">
+            <table class="table table-hover admin-table " id="tabelKelas">
+                <thead>
+                                            <tr>
+                            <th>NO</th>
+                            <th>Nama kelas</th>
+                            <th>Ruangan</th>
+                            <th>Kapasitas</th>
+                            <th>Jumlah Santri</th>
+                            <th>Status</th>
+                            <th>Aksi</th>
+                        </tr>
+                                    </thead>
+
+                <tbody>
+                                                                        <tr class="baris-kelas">
+                                <td>1</td>
+
+                                <td class="fw-semibold">
+                                    Mubtadi A
+                                </td>
+
+                                <td>
+                                    <span class="room-name">R1 - Dalam Masjid</span>
+                                    <small class="room-type">(Dalam Masjid)</small>
+                                </td>
+
+                                <td>20</td>
+
+                                <td>6</td>
+
+                                <td>
+                                                                            <span class="badge-tersedia">
+                                            Tersedia
+                                        </span>
+                                                                    </td>
+
+                                <td>
+                                    <div class="action-group">
+                                        <a
+                                            href="http://localhost:8000/admin/kelas/8/edit"
+                                            class="btn-icon btn-edit"
+                                            title="Edit kelas"
+                                        >
+                                            <img src="http://localhost:8000/icons/figma/edit.svg" alt="" aria-hidden="true" style="width: calc(34 * var(--u-figma)); height: auto; display: block;">
+                                        </a>
+
+                                        <form
+                                            action="http://localhost:8000/admin/kelas/8"
+                                            method="POST"
+                                            onsubmit="return confirm('Yakin ingin menghapus kelas ini?')"
+                                        >
+                                            <input type="hidden" name="_token" value="JLc0vR1mwhCrvfZGoUrPiqYYfShOfGDeY6eymoAD" autocomplete="off">                                            <input type="hidden" name="_method" value="DELETE">
+                                            <button
+                                                type="submit"
+                                                class="btn-icon btn-delete"
+                                                title="Hapus kelas"
+                                            >
+                                                <img src="http://localhost:8000/icons/figma/hapus.svg" alt="" aria-hidden="true" style="width: calc(27 * var(--u-figma)); height: auto; display: block;">
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                                                    <tr class="baris-kelas">
+                                <td>2</td>
+
+                                <td class="fw-semibold">
+                                    Mubtadi B
+                                </td>
+
+                                <td>
+                                    <span class="room-name">R2 - Luar Masjid</span>
+                                    <small class="room-type">(Dalam Masjid)</small>
+                                </td>
+
+                                <td>20</td>
+
+                                <td>6</td>
+
+                                <td>
+                                                                            <span class="badge-tersedia">
+                                            Tersedia
+                                        </span>
+                                                                    </td>
+
+                                <td>
+                                    <div class="action-group">
+                                        <a
+                                            href="http://localhost:8000/admin/kelas/9/edit"
+                                            class="btn-icon btn-edit"
+                                            title="Edit kelas"
+                                        >
+                                            <img src="http://localhost:8000/icons/figma/edit.svg" alt="" aria-hidden="true" style="width: calc(34 * var(--u-figma)); height: auto; display: block;">
+                                        </a>
+
+                                        <form
+                                            action="http://localhost:8000/admin/kelas/9"
+                                            method="POST"
+                                            onsubmit="return confirm('Yakin ingin menghapus kelas ini?')"
+                                        >
+                                            <input type="hidden" name="_token" value="JLc0vR1mwhCrvfZGoUrPiqYYfShOfGDeY6eymoAD" autocomplete="off">                                            <input type="hidden" name="_method" value="DELETE">
+                                            <button
+                                                type="submit"
+                                                class="btn-icon btn-delete"
+                                                title="Hapus kelas"
+                                            >
+                                                <img src="http://localhost:8000/icons/figma/hapus.svg" alt="" aria-hidden="true" style="width: calc(27 * var(--u-figma)); height: auto; display: block;">
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                                                    <tr class="baris-kelas">
+                                <td>3</td>
+
+                                <td class="fw-semibold">
+                                    Mutawassit A
+                                </td>
+
+                                <td>
+                                    <span class="room-name">R3 - Aula</span>
+                                    <small class="room-type">(Dalam Masjid)</small>
+                                </td>
+
+                                <td>25</td>
+
+                                <td>6</td>
+
+                                <td>
+                                                                            <span class="badge-tidak">
+                                            Tidak Tersedia
+                                        </span>
+                                                                    </td>
+
+                                <td>
+                                    <div class="action-group">
+                                        <a
+                                            href="http://localhost:8000/admin/kelas/10/edit"
+                                            class="btn-icon btn-edit"
+                                            title="Edit kelas"
+                                        >
+                                            <img src="http://localhost:8000/icons/figma/edit.svg" alt="" aria-hidden="true" style="width: calc(34 * var(--u-figma)); height: auto; display: block;">
+                                        </a>
+
+                                        <form
+                                            action="http://localhost:8000/admin/kelas/10"
+                                            method="POST"
+                                            onsubmit="return confirm('Yakin ingin menghapus kelas ini?')"
+                                        >
+                                            <input type="hidden" name="_token" value="JLc0vR1mwhCrvfZGoUrPiqYYfShOfGDeY6eymoAD" autocomplete="off">                                            <input type="hidden" name="_method" value="DELETE">
+                                            <button
+                                                type="submit"
+                                                class="btn-icon btn-delete"
+                                                title="Hapus kelas"
+                                            >
+                                                <img src="http://localhost:8000/icons/figma/hapus.svg" alt="" aria-hidden="true" style="width: calc(27 * var(--u-figma)); height: auto; display: block;">
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        
+                        <tr id="hasilPencarianKosong" style="display:none;">
+                            <td colspan="7" class="text-center text-muted py-4">
+                                <i class="fa-solid fa-magnifying-glass me-2"></i>
+                                Kelas yang kamu cari tidak ditemukan.
+                            </td>
+                        </tr>
+                                    </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+<!-- Modal Tambah Kelas -->
+<div
+    class="modal fade"
+    id="tambahKelasModal"
+    tabindex="-1"
+    aria-labelledby="judulTambahKelas"
+    aria-hidden="true"
+>
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title" id="judulTambahKelas">
+                    <i class="fa-solid fa-circle-plus me-2"></i>
+                    Tambah Kelas
+                </h5>
+
+                <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                    aria-label="Tutup"
+                ></button>
+            </div>
+
+            <form action="http://localhost:8000/admin/kelas" method="POST">
+                <input type="hidden" name="_token" value="JLc0vR1mwhCrvfZGoUrPiqYYfShOfGDeY6eymoAD" autocomplete="off">
+                <div class="modal-body">
+
+                    <div class="mb-3">
+                        <label class="form-label">Nama Kelas</label>
+                        <input
+                            type="text"
+                            name="nama_kelas"
+                            class="form-control"
+                            placeholder="Contoh: Kelas A"
+                            value=""
+                            required
+                        >
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Ruangan</label>
+                        <select name="ruangan" class="form-select">
+                            <option value="">-- Pilih Ruangan --</option>
+
+                                                            <option
+                                    value="R1 - Dalam Masjid"
+                                    
+                                >
+                                    R1 - Dalam Masjid
+                                    (Tersedia)
+                                </option>
+                                                            <option
+                                    value="R2 - Luar Masjid"
+                                    
+                                >
+                                    R2 - Luar Masjid
+                                    (Tersedia)
+                                </option>
+                                                            <option
+                                    value="R3 - Aula"
+                                    
+                                >
+                                    R3 - Aula
+                                    (Tersedia)
+                                </option>
+                                                            <option
+                                    value="R4 - Ruang Kelas"
+                                    
+                                >
+                                    R4 - Ruang Kelas
+                                    (Tidak Tersedia)
+                                </option>
+                                                    </select>
+
+                                            </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Kapasitas Santri</label>
+                        <input
+                            type="number"
+                            name="kapasitas"
+                            class="form-control"
+                            placeholder="Contoh: 20"
+                            min="1"
+                            value=""
+                            required
+                        >
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Status Ketersediaan</label>
+                        <select name="status" class="form-select" required>
+                            <option value="Tersedia"
+                                selected>
+                                Tersedia
+                            </option>
+
+                            <option value="Tidak Tersedia"
+                                >
+                                Tidak Tersedia
+                            </option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="modal-footer">
+                    <button
+                        type="button"
+                        class="btn btn-secondary"
+                        data-bs-dismiss="modal"
+                    >
+                        Batal
+                    </button>
+
+                    <button type="submit" class="btn-simpan">
+                        <i class="fa-solid fa-floppy-disk me-1"></i>
+                        Simpan Kelas
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Tambah Ruangan -->
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    // Pencarian kelas atau ruangan
+    const searchInput = document.getElementById('searchKelas');
+    const rows = document.querySelectorAll('.baris-kelas');
+    const emptySearch = document.getElementById('hasilPencarianKosong');
+
+    if (searchInput) {
+        searchInput.addEventListener('input', function () {
+            const keyword = this.value.toLowerCase().trim();
+            let visibleCount = 0;
+
+            rows.forEach(function (row) {
+                const text = row.textContent.toLowerCase();
+                const match = text.includes(keyword);
+
+                row.style.display = match ? '' : 'none';
+
+                if (match) {
+                    visibleCount++;
+                }
+            });
+
+            if (emptySearch) {
+                emptySearch.style.display =
+                    (visibleCount === 0 && rows.length > 0) ? '' : 'none';
+            }
+        });
+    }
+
+    // Buka kembali modal jika validasi gagal
+    
+});
+</script>
+
+            </section>
+        </main>
+    </div>
+
+    <div class="modal fade" id="logoutModal" tabindex="-1" aria-labelledby="logoutModalTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-body text-center">
+                    <h5 id="logoutModalTitle" class="fw-bold mb-4">Apakah Anda Yakin ingin Keluar ?</h5>
+                    <div class="logout-actions">
+                        <button type="button" class="btn-tidak" data-bs-dismiss="modal">Tidak</button>
+                        <form action="http://localhost:8000/logout" method="POST">
+                            <input type="hidden" name="_token" value="JLc0vR1mwhCrvfZGoUrPiqYYfShOfGDeY6eymoAD" autocomplete="off">                            <button type="submit" class="btn-ya">Ya</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        (() => {
+            const sidebar = document.getElementById('adminSidebar');
+            const backdrop = document.getElementById('sidebarBackdrop');
+            const mobileToggle = document.getElementById('mobileSidebarToggle');
+            const sidebarToggle = document.getElementById('sidebarToggle');
+            const mobileQuery = window.matchMedia('(max-width: 1023.98px)');
+
+            if (!sidebar || !backdrop || !mobileToggle) {
+                return;
+            }
+
+            const setSidebarOpen = (open) => {
+                const shouldOpen = open && mobileQuery.matches;
+                sidebar.classList.toggle('is-open', shouldOpen);
+                backdrop.classList.toggle('is-open', shouldOpen);
+                mobileToggle.setAttribute('aria-expanded', String(shouldOpen));
+            };
+
+            mobileToggle.addEventListener('click', () => {
+                setSidebarOpen(!sidebar.classList.contains('is-open'));
+            });
+
+            if (sidebarToggle) {
+                sidebarToggle.addEventListener('click', () => {
+                    setSidebarOpen(false);
+                });
+            }
+
+            backdrop.addEventListener('click', () => {
+                setSidebarOpen(false);
+            });
+
+            document.addEventListener('keydown', (event) => {
+                if (event.key === 'Escape') {
+                    setSidebarOpen(false);
+                }
+            });
+
+            mobileQuery.addEventListener('change', () => {
+                setSidebarOpen(false);
+            });
+        })();
+    </script>
+    <script>
+        (() => {
+            const logoutModal = document.getElementById('logoutModal');
+
+            logoutModal.addEventListener('shown.bs.modal', () => {
+                document.querySelectorAll('.modal-backdrop').forEach((backdrop) => {
+                    backdrop.classList.add('logout-modal-backdrop');
+                });
+            });
+
+            logoutModal.addEventListener('hidden.bs.modal', () => {
+                document.querySelectorAll('.modal-backdrop.logout-modal-backdrop').forEach((backdrop) => {
+                    backdrop.classList.remove('logout-modal-backdrop');
+                });
+            });
+        })();
+    </script>
+
+    <script>
+    // Halaman yang dipulihkan dari bfcache harus dimuat ulang agar
+    // status login dan data terbaru tidak berasal dari cache browser.
+    window.addEventListener('pageshow', function (event) {
+        if (event.persisted) {
+            window.location.reload();
+        }
+    });
+</script>
+
+    <script>
+    (() => {
+        const STORAGE_KEY = 'tqa_read_notifs_v1';
+        const badge = document.getElementById('notifBadge');
+        const items = document.querySelectorAll('.notif-item');
+        const markAllBtn = document.getElementById('markAllRead');
+
+        function getReadIds() {
+            try {
+                return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveReadIds(ids) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(ids));
+        }
+
+        function refresh() {
+            const readIds = getReadIds();
+            let unread = 0;
+
+            items.forEach((el) => {
+                const id = el.getAttribute('data-notif-id');
+                if (readIds.includes(id)) {
+                    el.classList.add('is-read');
+                } else {
+                    el.classList.remove('is-read');
+                    unread++;
+                }
+            });
+
+            if (unread > 0) {
+                badge.textContent = unread > 9 ? '9+' : unread;
+                badge.style.display = 'block';
+            } else {
+                badge.style.display = 'none';
+            }
+        }
+
+        items.forEach((el) => {
+            el.addEventListener('click', () => {
+                const id = el.getAttribute('data-notif-id');
+                const readIds = getReadIds();
+                if (!readIds.includes(id)) {
+                    readIds.push(id);
+                    saveReadIds(readIds);
+                    refresh();
+                }
+            });
+        });
+
+        if (markAllBtn) {
+            markAllBtn.addEventListener('click', () => {
+                const allIds = Array.from(items).map((el) => el.getAttribute('data-notif-id'));
+                const readIds = getReadIds();
+                allIds.forEach((id) => {
+                    if (id && !readIds.includes(id)) readIds.push(id);
+                });
+                saveReadIds(readIds);
+                refresh();
+            });
+        }
+
+        refresh();
+    })();
+    </script>
+
+    </body>
+</html>

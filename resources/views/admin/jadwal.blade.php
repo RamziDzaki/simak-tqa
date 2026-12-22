@@ -154,6 +154,12 @@
         color: #0c6b53;
         font-size: 2.2rem;
     }
+    .jadwal-admin-page .class-icon img {
+        display: block;
+        width: 55px;
+        height: 55px;
+        object-fit: contain;
+    }
     .jadwal-admin-page .class-info { min-width: 0; }
     .jadwal-admin-page .class-info h5 {
         margin: 0 0 5px;
@@ -312,7 +318,7 @@
         @forelse ($kelas as $item)
             <article class="class-card admin-card">
                 <div class="left">
-                    <div class="class-icon"><i class="fa-solid fa-door-open" aria-hidden="true"></i></div>
+                    <div class="class-icon"><img src="{{ asset('icons/figma/conference-room.svg') }}" alt="" aria-hidden="true"></div>
                     <div class="class-info">
                         <h5>{{ strtoupper($item->nama_kelas) }}</h5>
                         <div class="class-details">
