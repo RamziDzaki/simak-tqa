@@ -11,730 +11,108 @@
     $scanUrl = route('guru.absensi.scan.simpan', [$jadwal->id, $pertemuan->id], false);
     $csrfToken = csrf_token();
 @endphp
-
 <style>
-    /* ============================================================
-       Shell khusus halaman scan (body.scan-absensi-page).
-       Halaman guru lain tidak terpengaruh.
-       ============================================================ */
-    body.scan-absensi-page {
-        --row-h: clamp(48px, 4.4vw, 64px);
-        background-color: #B7B7B7;
-    }
+    /* Scan Absensi - Figma Desktop - 24. u = 1 unit frame 1440px */
+    .scan-page { --u: calc(var(--u-figma) * .996); width:calc(1058 * var(--u)); margin:calc(19 * var(--u)) 0 0 calc(-42 * var(--u)); color:#182433; }
+    .scan-page a, .scan-page a:hover { text-decoration:none; }
+    .scan-page h2, .scan-page h3, .scan-page p { margin:0; }
 
-    .scan-absensi-page .sidebar {
-        width: 288px;
-        background-color: #005C4B;
-        padding-top: 104px;
-        transition: transform 0.25s ease;
-    }
-    .scan-absensi-page .main-content {
-        margin-left: 288px;
-    }
-    .scan-absensi-page .topbar {
-        background-color: #B7B7B7;
-        border-bottom: none;
-        min-height: clamp(92px, 8.6vw, 118px);
-        padding: 0 clamp(18px, 2vw, 30px) 0 clamp(20px, 2.6vw, 38px);
-    }
-    .scan-absensi-page .topbar .date {
-        color: #111;
-        font-size: clamp(1.05rem, 0.68vw + 0.72rem, 1.45rem);
-        font-weight: 700;
-    }
-    .scan-absensi-page .content-area {
-        padding: clamp(12px, 1vw, 22px) clamp(10px, 1.2vw, 26px) 30px;
-    }
+    .info-bar { display:grid; grid-template-columns:calc(370 * var(--u)) calc(318 * var(--u)) minmax(0,1fr); align-items:center; width:calc(963 * var(--u)); height:calc(158 * var(--u)); margin-left:calc(38 * var(--u)); background:#fff; border:1px solid #dce2e7; border-radius:calc(30 * var(--u)); box-shadow:0 calc(4 * var(--u)) calc(4 * var(--u)) rgba(97,181,92,.45); }
+    .info-item { display:flex; align-items:center; height:calc(130 * var(--u)); min-width:0; }
+    .info-item:nth-child(3) { border-left:2px solid #dce2e7; padding-left:calc(23 * var(--u)); }
+    .info-item:nth-child(2) { padding-left:calc(36 * var(--u)); }
+    .back-circle { display:flex; flex:none; align-items:center; justify-content:center; width:calc(83 * var(--u)); height:calc(83 * var(--u)); margin:0 calc(33 * var(--u)) 0 calc(19 * var(--u)); border-radius:50%; background:#e5f4f1; color:#0c6b53; }
+    .back-circle:hover { background:#d1f0ec; color:#0c6b53; }
+    .back-circle svg { width:calc(40 * var(--u)); height:calc(36 * var(--u)); }
+    .info-icon { display:flex; flex:none; align-items:center; justify-content:center; width:calc(56 * var(--u)); height:calc(54 * var(--u)); border-radius:50%; background:#e5f4f1; color:#0c6b53; }
+    .info-icon svg { width:calc(25 * var(--u)); height:calc(29 * var(--u)); }
+    .info-icon i { width:calc(30 * var(--u)); height:calc(30 * var(--u)); background:currentColor; -webkit-mask:var(--icon) center/contain no-repeat; mask:var(--icon) center/contain no-repeat; }
+    .info-icon .cal { width:calc(30 * var(--u)); height:calc(30 * var(--u)); }
+    .info-text { flex:1; min-width:0; padding:0 calc(10 * var(--u)); text-align:center; font-size:calc(20 * var(--u)); font-weight:700; line-height:calc(30 * var(--u)); overflow-wrap:anywhere; }
 
-    /* ---------- Sidebar ---------- */
-    .scan-absensi-page .sidebar .brand {
-        border-bottom: none;
-        padding: 0 20px;
-        font-size: clamp(1rem, 0.45vw + 0.75rem, 1.2rem);
-        font-weight: 700;
-        gap: 15px;
-    }
-    .scan-absensi-page .sidebar .brand i {
-        width: clamp(46px, 4.2vw, 58px);
-        height: clamp(46px, 4.2vw, 58px);
-        border: 0;
-        border-radius: 50%;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        background: #fff;
-        color: #005C4B;
-        font-size: clamp(1.1rem, 0.4vw + 0.85rem, 1.4rem) !important;
-        flex-shrink: 0;
-    }
-    .sidebar-profile {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        margin-top: clamp(24px, 2.4vw, 36px);
-        padding: 0 18px 24px;
-    }
-    .sidebar-avatar {
-        width: clamp(52px, 4.6vw, 62px);
-        height: clamp(52px, 4.6vw, 62px);
-        border: 3px solid #fff;
-        border-radius: 50%;
-        background: transparent;
-        color: #fff;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 1.5rem;
-        flex-shrink: 0;
-    }
-    .sidebar-name {
-        color: #fff;
-        font-weight: 700;
-        font-size: clamp(1rem, 0.45vw + 0.75rem, 1.2rem);
-        line-height: 1.25;
-    }
-    .sidebar-email {
-        color: rgba(255, 255, 255, 0.78);
-        font-size: clamp(0.68rem, 0.25vw + 0.56rem, 0.82rem);
-        line-height: 1.3;
-        white-space: nowrap;
-    }
-    .scan-absensi-page .sidebar .menu {
-        margin-top: clamp(26px, 2.8vw, 42px);
-    }
-    .scan-absensi-page .sidebar .menu li {
-        margin-bottom: 4px;
-    }
-    .scan-absensi-page .sidebar .menu li a,
-    .scan-absensi-page .sidebar .menu li button {
-        padding: clamp(14px, 1.3vw, 19px) 20px;
-        font-size: clamp(0.94rem, 0.35vw + 0.72rem, 1.12rem);
-        font-weight: 600;
-        gap: 18px;
-        border-left: none;
-        border-radius: 0 12px 12px 0;
-        margin-right: 20px;
-    }
-    .scan-absensi-page .sidebar .menu li i {
-        width: 28px;
-        font-size: clamp(1.15rem, 0.35vw + 0.95rem, 1.45rem);
-        text-align: center;
-        flex-shrink: 0;
-    }
-    .scan-absensi-page .sidebar .menu li a:hover,
-    .scan-absensi-page .sidebar .menu li a.active,
-    .scan-absensi-page .sidebar .menu li button:hover {
-        background-color: #24B896;
-        border-left: none;
-    }
+    .scan-flash { margin:calc(14 * var(--u)) 0 0 calc(38 * var(--u)); width:calc(963 * var(--u)); padding:calc(10 * var(--u)) calc(16 * var(--u)); border-radius:calc(10 * var(--u)); font-size:calc(15 * var(--u)); font-weight:600; }
+    .scan-flash-success { background:#e6f8ec; color:#096147; }
+    .scan-flash-error { background:#fee2e2; color:#a51f23; }
 
-    .sidebar-toggle {
-        position: fixed;
-        top: 30px;
-        left: 18px;
-        z-index: 1200;
-        background: transparent;
-        border: 0;
-        color: #fff;
-        font-size: 1.55rem;
-        line-height: 1;
-        padding: 4px;
-    }
-    .scan-absensi-page.sidebar-collapsed .sidebar {
-        transform: translateX(-100%);
-    }
-    .scan-absensi-page.sidebar-collapsed .main-content {
-        margin-left: 0;
-    }
-    .scan-absensi-page.sidebar-collapsed .sidebar-toggle {
-        color: #005C4B;
-    }
+    .scan-layout { display:grid; grid-template-columns:calc(362 * var(--u)) calc(347 * var(--u)) calc(349 * var(--u)); grid-template-areas:"scan hadir tidak" ". aksi aksi"; margin-top:calc(31 * var(--u)); }
+    .panel { min-width:0; background:#fff; box-shadow:0 calc(4 * var(--u)) calc(4 * var(--u)) rgba(97,181,92,.45); }
+    .scan-panel { grid-area:scan; display:flex; flex-direction:column; align-items:center; min-height:calc(569 * var(--u)); padding:calc(48 * var(--u)) 0 calc(24 * var(--u)); border:1px solid #dce2e7; border-radius:calc(30 * var(--u)); text-align:center; }
+    .scan-trigger { display:flex; flex-direction:column; align-items:center; width:100%; cursor:pointer; }
+    .scan-trigger:focus-visible { outline:3px solid #2dd4c0; outline-offset:4px; }
+    .camera-stage { position:relative; width:calc(291 * var(--u)); height:calc(291 * var(--u)); overflow:hidden; }
+    .camera-stage video { display:none; width:100%; height:100%; object-fit:cover; }
+    .camera-stage.is-active video { display:block; }
+    .camera-stage.is-active .camera-placeholder { display:none; }
+    .qr-live, .qr-live svg { display:block; width:calc(291 * var(--u)); height:calc(291 * var(--u)); color:#0c6b53; }
+    .scan-frame { display:none; position:absolute; inset:14%; border:3px solid #34d399; border-radius:calc(18 * var(--u)); box-shadow:0 0 0 999px rgba(15,23,42,.28); pointer-events:none; }
+    .camera-stage.is-active .scan-frame { display:block; }
+    .camera-outline { margin-top:calc(52 * var(--u)); width:calc(43 * var(--u)); height:calc(43 * var(--u)); color:#000; }
+    .camera-outline svg { display:block; width:100%; height:100%; }
+    .camera-stage.is-active + .camera-outline { visibility:hidden; }
+    .scan-heading { margin-top:calc(20 * var(--u)) !important; font-size:calc(17 * var(--u)); line-height:calc(24 * var(--u)); font-weight:800; }
+    .scan-copy { width:calc(260 * var(--u)); font-size:calc(13 * var(--u)); line-height:calc(20 * var(--u)); font-weight:600; }
+    .btn-stop { margin-top:calc(12 * var(--u)); padding:calc(8 * var(--u)) calc(20 * var(--u)); border:0; border-radius:calc(8 * var(--u)); background:#dc2626; color:#fff; font-size:calc(14 * var(--u)); font-weight:600; }
+    .scan-alert, .camera-fallback { width:calc(320 * var(--u)); margin-top:calc(12 * var(--u)); padding:calc(10 * var(--u)) calc(12 * var(--u)); border-radius:calc(10 * var(--u)); font-size:calc(13 * var(--u)); text-align:left; }
+    .scan-alert-success { background:#e6f8ec; color:#096147; }
+    .scan-alert-info { background:#e4efff; color:#1d4ed8; }
+    .scan-alert-warning, .camera-fallback { background:#fef3c7; color:#875006; }
+    .scan-alert-danger { background:#fee2e2; color:#a51f23; }
+    .btn-manual-small { display:inline-block; margin-top:calc(8 * var(--u)); padding:calc(7 * var(--u)) calc(12 * var(--u)); border-radius:calc(7 * var(--u)); background:#0c6b53; color:#fff; font-weight:600; }
 
-    /* ---------- Topbar profil ---------- */
-    .topbar-actions {
-        display: flex;
-        align-items: center;
-        gap: clamp(14px, 1.5vw, 24px);
-    }
-    .topbar-bell {
-        font-size: clamp(1.25rem, 0.5vw + 1rem, 1.7rem);
-        color: #111;
-    }
-    .topbar-profile-btn {
-        display: flex;
-        align-items: center;
-        gap: clamp(9px, 0.7vw, 14px);
-        background: none;
-        border: 0;
-        padding: 0;
-    }
-    .topbar-avatar {
-        width: clamp(38px, 3.2vw, 48px);
-        height: clamp(38px, 3.2vw, 48px);
-        border-radius: 50%;
-        background: #24B896;
-        color: #fff;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        font-size: clamp(0.95rem, 0.3vw + 0.75rem, 1.2rem);
-        flex-shrink: 0;
-    }
-    .topbar-user {
-        display: flex;
-        flex-direction: column;
-        text-align: left;
-        line-height: 1.2;
-        min-width: clamp(150px, 12vw, 190px);
-    }
-    .topbar-name {
-        font-weight: 700;
-        font-size: clamp(0.92rem, 0.4vw + 0.7rem, 1.12rem);
-        color: #111;
-    }
-    .topbar-email {
-        font-size: clamp(0.72rem, 0.25vw + 0.6rem, 0.85rem);
-        color: #4a4a4a;
-    }
-    .topbar-chevron {
-        font-size: 0.72rem;
-        color: #111;
-    }
+    .table-panel { display:flex; flex-direction:column; min-height:calc(566 * var(--u)); margin-left:calc(15 * var(--u)); border-radius:calc(10 * var(--u)); overflow:hidden; }
+    .table-panel.hadir { grid-area:hadir; } .table-panel.tidak { grid-area:tidak; margin-left:calc(17 * var(--u)); }
+    .table-panel + .table-panel { margin-right:0; }
+    .panel-title { padding:calc(26 * var(--u)) calc(16 * var(--u)) 0 calc(22 * var(--u)); height:calc(69 * var(--u)); font-size:calc(14 * var(--u)); font-weight:700; }
+    .scan-table { width:100%; table-layout:fixed; border-collapse:collapse; }
+    .scan-table th { height:calc(77 * var(--u)); background:#f1f7f5; color:#0c6b53; font-size:calc(16 * var(--u)); font-weight:700; text-align:left; }
+    .scan-table td { height:calc(66 * var(--u)); border-bottom:2px solid #e9edf0; font-size:calc(14 * var(--u)); font-weight:600; vertical-align:middle; }
+    .scan-table .col-no { width:calc(64 * var(--u)); padding-left:calc(22 * var(--u)); }
+    .scan-table .col-status { width:calc(112 * var(--u)); padding-right:calc(8 * var(--u)); }
+    .scan-table .col-nama { padding-right:calc(8 * var(--u)); overflow-wrap:anywhere; }
+    .scan-table .empty-cell { padding:calc(12 * var(--u)); text-align:center; color:#465362; }
+    .table-fill { flex:1; min-height:0; background-image:repeating-linear-gradient(to bottom, transparent 0 calc(calc(66 * var(--u)) - 2px), #e9edf0 calc(calc(66 * var(--u)) - 2px) calc(66 * var(--u))); margin:0 calc(12 * var(--u)) calc(24 * var(--u)); }
+    .status-pill { display:inline-flex; align-items:center; justify-content:center; gap:calc(4 * var(--u)); min-width:calc(83 * var(--u)); height:calc(34 * var(--u)); padding:0 calc(8 * var(--u)); border-radius:calc(17 * var(--u)); font-size:calc(14 * var(--u)); font-weight:700; white-space:nowrap; }
+    .status-hadir { background:#e6f8ec; color:#096147; }
+    .status-izin { background:#e4efff; color:#1d4ed8; }
+    .status-sakit { background:#fef3c7; color:#875006; }
+    .status-alfa { background:#fee2e2; color:#a51f23; }
+    .status-belum { background:#eef1f4; color:#465362; font-size:calc(12 * var(--u)); }
 
-    /* ---------- Kartu informasi ---------- */
-    .info-bar {
-        background: #fff;
-        border: 1px solid #C4E3C2;
-        border-radius: clamp(20px, 2vw, 30px);
-        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04);
-        display: grid;
-        grid-template-columns: clamp(56px, 5vw, 76px) 1fr 1fr 1fr;
-        align-items: center;
-        gap: 0;
-        width: calc(100% - clamp(48px, 5vw, 96px));
-        max-width: none;
-        min-height: clamp(108px, 10vw, 140px);
-        padding: clamp(14px, 1.4vw, 24px);
-        margin: 0 auto clamp(20px, 2vw, 32px);
-    }
-    .back-circle {
-        width: clamp(54px, 5vw, 72px);
-        height: clamp(54px, 5vw, 72px);
-        border-radius: 50%;
-        background: #DCFCE7;
-        color: #005C4B;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: clamp(1.1rem, 0.4vw + 0.85rem, 1.45rem);
-        text-decoration: none;
-        transition: 0.2s;
-    }
-    .back-circle:hover { background: #005C4B; color: #fff; }
-    .info-item {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: clamp(9px, 0.9vw, 16px);
-        padding: 0 clamp(8px, 0.9vw, 16px);
-        align-self: stretch;
-        min-width: 0;
-    }
-    .info-item + .info-item {
-        border-left: 1px solid #B6B6B6;
-    }
-    .info-icon {
-        width: clamp(38px, 3.4vw, 50px);
-        height: clamp(38px, 3.4vw, 50px);
-        border-radius: 50%;
-        background: #DCFCE7;
-        color: #005C4B;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        flex-shrink: 0;
-        font-size: clamp(0.9rem, 0.35vw + 0.7rem, 1.15rem);
-    }
-    .info-text {
-        min-width: 0;
-        text-align: center;
-    }
-    .info-label {
-        font-size: clamp(0.82rem, 0.4vw + 0.64rem, 1rem);
-        font-weight: 600;
-        color: #111;
-        line-height: 1.25;
-    }
-    .info-value {
-        font-size: clamp(0.9rem, 0.5vw + 0.68rem, 1.14rem);
-        font-weight: 700;
-        color: #111;
-        line-height: 1.3;
-        overflow-wrap: anywhere;
-    }
+    .bottom-actions { grid-area:aksi; display:flex; align-items:flex-start; gap:calc(18 * var(--u)); margin:calc(31 * var(--u)) 0 0 calc(119 * var(--u)); }
+    .bottom-form { margin:0; }
+    .btn-save-main, .btn-export-outline { font-family:inherit; display:flex; align-items:center; justify-content:center; gap:calc(14 * var(--u)); border-radius:calc(7 * var(--u)); font-weight:700; }
+    .btn-save-main { width:calc(228 * var(--u)); height:calc(57 * var(--u)); border:0; background:#0c6b53; color:#fff; font-size:calc(16 * var(--u)); }
+    .btn-save-main:hover { background:#0a5a46; color:#fff; }
+    .btn-export-outline { width:calc(245 * var(--u)); height:calc(54 * var(--u)); margin-top:calc(2 * var(--u)); background:#e5f4f1; border:2px solid #0c6b53; color:#0c6b53; font-size:calc(19 * var(--u)); gap:calc(30 * var(--u)); }
+    .btn-export-outline:hover { background:#d1f0ec; color:#0c6b53; }
+    .btn-save-main svg, .btn-export-outline svg { width:calc(31 * var(--u)); height:calc(31 * var(--u)); }
 
-    /* ---------- Grid kartu ---------- */
-    .scan-layout {
-        display: grid;
-        grid-template-columns: 292fr 267fr 267fr;
-        column-gap: clamp(12px, 1.1vw, 22px);
-        row-gap: clamp(16px, 1.4vw, 26px);
-        align-items: stretch;
-    }
-
-    .panel {
-        background: #fff;
-        border-radius: clamp(18px, 1.7vw, 28px);
-        box-shadow: 0 8px 22px rgba(0, 0, 0, 0.05);
-        overflow: hidden;
-        height: 100%;
-    }
-
-    /* ---------- Kartu scan ---------- */
-    .scan-panel {
-        border: 1px solid #D8EDD7;
-        padding: clamp(20px, 1.9vw, 34px) 0 clamp(16px, 1.5vw, 28px);
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-    }
-    .camera-stage {
-        position: relative;
-        width: 84%;
-        max-width: none;
-        aspect-ratio: 1 / 1;
-        background: #fff;
-        overflow: hidden;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
-    .camera-stage video {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        display: none;
-    }
-    .camera-stage.is-active video { display: block; }
-    .camera-placeholder {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 18px;
-        width: 100%;
-        padding: 0;
-    }
-    .camera-stage.is-active .camera-placeholder { display: none; }
-    .qr-live {
-        display: block;
-        width: 100%;
-        background: #fff;
-    }
-    .qr-live svg {
-        display: block;
-        width: 100%;
-        height: auto;
-    }
-    .camera-outline {
-        display: block;
-        width: clamp(44px, 4.3vw, 58px);
-        height: auto;
-        margin: clamp(12px, 1.4vw, 20px) auto 0;
-        color: #111;
-        flex-shrink: 0;
-    }
-    #camera-stage.is-active + .camera-outline { display: none; }
-    .scan-frame {
-        position: absolute;
-        inset: 14%;
-        border: 3px solid #34d399;
-        border-radius: 18px;
-        box-shadow: 0 0 0 9999px rgba(15, 23, 42, 0.28);
-        pointer-events: none;
-        display: none;
-    }
-    .camera-stage.is-active .scan-frame { display: block; }
-
-    .scan-heading {
-        font-size: clamp(1rem, 0.42vw + 0.75rem, 1.22rem);
-        font-weight: 700;
-        color: #111;
-        margin: clamp(14px, 1.5vw, 22px) 0 5px;
-        padding: 0 clamp(16px, 1.6vw, 28px);
-    }
-    .scan-copy {
-        font-size: clamp(0.8rem, 0.34vw + 0.58rem, 0.96rem);
-        font-weight: 600;
-        color: #111;
-        line-height: 1.5;
-        margin: 0 auto clamp(12px, 1.2vw, 18px);
-        max-width: min(90%, 340px);
-    }
-    .scan-trigger {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        width: 100%;
-        padding: 0;
-        border: 0;
-        background: none;
-        cursor: pointer;
-        border-radius: 18px;
-        -webkit-tap-highlight-color: transparent;
-    }
-    .scan-trigger:focus-visible {
-        outline: 3px solid #24B896;
-        outline-offset: 4px;
-    }
-    .btn-stop {
-        width: 86%;
-        margin: 0 auto;
-        max-width: clamp(220px, 20vw, 300px);
-        min-height: clamp(38px, 3.4vw, 46px);
-        border: none;
-        border-radius: 8px;
-        padding: 9px 18px;
-        font-weight: 700;
-        font-size: clamp(0.82rem, 0.3vw + 0.65rem, 0.98rem);
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 9px;
-        background: #dc2626;
-        color: #fff;
-    }
-    .btn-stop:hover { background: #b91c1c; color: #fff; }
-
-    .scan-alert {
-        width: calc(100% - clamp(32px, 3.2vw, 56px));
-        margin: clamp(10px, 1.2vw, 16px) auto 0;
-        padding: 11px 14px;
-        border-radius: 10px;
-        font-size: clamp(0.76rem, 0.25vw + 0.6rem, 0.9rem);
-        text-align: left;
-    }
-    .scan-alert-success { background: #DCFCE7; color: #005C4B; border: 1px solid #b9e4cf; }
-    .scan-alert-info { background: #e8f1ff; color: #1d4ed8; border: 1px solid #c7dcff; }
-    .scan-alert-warning { background: #FEEDCF; color: #8a5a00; border: 1px solid #f3d790; }
-    .scan-alert-danger { background: #FFDADA; color: #b42318; border: 1px solid #f5c2c0; }
-
-    .camera-fallback {
-        width: calc(100% - clamp(32px, 3.2vw, 56px));
-        margin: clamp(10px, 1.2vw, 16px) auto 0;
-        padding: 13px 14px;
-        border-radius: 10px;
-        background: #FEEDCF;
-        border: 1px solid #f3d790;
-        color: #8a5a00;
-        font-size: clamp(0.76rem, 0.25vw + 0.6rem, 0.9rem);
-        text-align: left;
-    }
-    .camera-fallback .btn-manual-small {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        margin-top: 9px;
-        padding: 8px 13px;
-        border-radius: 8px;
-        background: #005C4B;
-        color: #fff;
-        font-weight: 700;
-        font-size: 0.78rem;
-        text-decoration: none;
-    }
-
-    .scan-flash {
-        width: calc(100% - clamp(48px, 5vw, 96px));
-        margin: 0 auto clamp(14px, 1.4vw, 20px);
-        padding: 12px 16px;
-        border-radius: 10px;
-        font-size: clamp(0.8rem, 0.3vw + 0.64rem, 0.95rem);
-        font-weight: 600;
-        text-align: left;
-    }
-    .scan-flash-success { background: #DCFCE7; color: #005C4B; border: 1px solid #b9e4cf; }
-    .scan-flash-error { background: #FFDADA; color: #b42318; border: 1px solid #f5c2c0; }
-
-    /* ---------- Tabel ---------- */
-    .table-panel {
-        display: flex;
-        flex-direction: column;
-        border: 1px solid #3B8173;
-        border-radius: 10px;
-        box-shadow: 0 3px 8px rgba(0, 0, 0, 0.04);
-        height: 100%;
-    }
-    .panel-head {
-        padding: clamp(16px, 1.4vw, 24px) 16px clamp(14px, 1.3vw, 22px) clamp(14px, 1.3vw, 22px);
-    }
-    .panel-title {
-        font-size: clamp(0.95rem, 0.4vw + 0.72rem, 1.14rem);
-        font-weight: 600;
-        color: #111;
-        margin: 0;
-    }
-    .table-wrap {
-        display: flex;
-        flex-direction: column;
-        flex: 1 1 auto;
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-    }
-    .table-fill {
-        flex: 1 1 auto;
-        min-height: var(--row-h);
-        background-image: repeating-linear-gradient(
-            to bottom,
-            #B2B2B2 0 1px,
-            transparent 1px var(--row-h)
-        );
-    }
-    .scan-table {
-        width: 100%;
-        border-collapse: collapse;
-        min-width: 240px;
-        table-layout: fixed;
-        flex: 0 0 auto;
-    }
-    .scan-table th {
-        position: sticky;
-        top: 0;
-        z-index: 1;
-        background: #E7EFEA;
-        color: #111;
-        font-size: clamp(0.85rem, 0.4vw + 0.62rem, 1.04rem);
-        font-weight: 700;
-        text-align: left;
-        padding: clamp(16px, 1.5vw, 24px) 8px;
-        white-space: nowrap;
-    }
-    .scan-table td {
-        height: var(--row-h);
-        padding: 6px 8px;
-        border-top: 1px solid #B2B2B2;
-        font-size: clamp(0.8rem, 0.35vw + 0.6rem, 0.98rem);
-        line-height: 1.25;
-        color: #111;
-        vertical-align: middle;
-    }
-    .scan-table th.col-no,
-    .scan-table td.col-no {
-        padding-left: 18px;
-        padding-right: 0;
-        text-align: left;
-    }
-    .scan-table th.col-status,
-    .scan-table td.col-status {
-        padding-left: 4px;
-        padding-right: 6px;
-        white-space: nowrap;
-    }
-    .scan-table td.col-nama {
-        font-weight: 600;
-        color: #111;
-        overflow-wrap: anywhere;
-    }
-    .scan-table td.col-no {
-        font-weight: 600;
-    }
-    .empty-cell {
-        text-align: center !important;
-        color: #7b8b84 !important;
-        font-weight: 500 !important;
-        padding: 24px 16px !important;
-    }
-    .status-pill {
-        display: inline-flex;
-        align-items: center;
-        gap: 5px;
-        padding: 5px 9px;
-        border-radius: 999px;
-        font-size: clamp(0.7rem, 0.28vw + 0.54rem, 0.82rem);
-        font-weight: 700;
-        white-space: nowrap;
-    }
-    .status-pill i { font-size: 0.62rem; }
-    .status-hadir { background: #DCFCE7; color: #005C4B; }
-    .status-izin { background: #FEEDCF; color: #E08A00; }
-    .status-sakit { background: #FBDDEA; color: #DB2777; }
-    .status-alfa { background: #FFDADA; color: #EF2B2B; }
-    .status-belum { background: #E7EFEA; color: #6B7280; }
-
-    /* ---------- Tombol bawah ---------- */
-    .bottom-actions {
-        grid-column: 2 / 4;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        gap: clamp(12px, 1.2vw, 20px);
-        flex-wrap: wrap;
-    }
-    .btn-save-main,
-    .btn-export-outline {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 10px;
-        min-width: clamp(150px, 16vw, 200px);
-        min-height: clamp(42px, 3.8vw, 52px);
-        padding: 10px clamp(20px, 2.2vw, 34px);
-        border-radius: 8px;
-        font-weight: 700;
-        font-size: clamp(0.88rem, 0.32vw + 0.7rem, 1.04rem);
-        text-decoration: none;
-        cursor: pointer;
-    }
-    .btn-save-main { background: #005C4B; color: #fff; border: 2px solid #005C4B; }
-    .btn-save-main:hover { background: #004a3c; color: #fff; border-color: #004a3c; }
-    .btn-export-outline { background: #fff; color: #005C4B; border: 2px solid #005C4B; }
-    .btn-export-outline:hover { background: #005C4B; color: #fff; }
-    .bottom-form { margin: 0; display: flex; }
-    .bottom-form .btn-save-main { width: 100%; }
-
-    @media (max-width: 1024px) {
-        .info-bar { width: 100%; }
-        .scan-layout { grid-template-columns: 1fr 1fr; }
-        .scan-panel { grid-column: 1 / -1; }
-        .camera-stage { width: 84%; max-width: 420px; }
-        .bottom-actions { grid-column: 1 / -1; }
-    }
-
-    @media (max-width: 767.98px) {
-        .scan-layout { grid-template-columns: 1fr; }
-        .scan-panel { grid-column: auto; }
-        .btn-stop { max-width: 100%; }
-        .bottom-actions {
-            grid-column: 1 / -1;
-            flex-direction: column;
-        }
-        .bottom-actions a,
-        .bottom-actions .bottom-form { width: 100%; }
-    }
-
-    @media (max-width: 575.98px) {
-        .info-bar {
-            width: 100%;
-            grid-template-columns: 50px 1fr 1fr;
-            gap: 8px;
-            padding: 12px;
-            min-height: 0;
-            border-radius: 20px;
-            margin-bottom: 16px;
-        }
-        .back-circle { width: 46px; height: 46px; font-size: 1rem; }
-        .info-item {
-            padding: 0 2px;
-            gap: 4px;
-            flex-direction: column;
-            text-align: center;
-        }
-        .info-item--tanggal {
-            grid-column: 1 / -1;
-            border-left: none !important;
-            border-top: 1px solid #B6B6B6;
-            padding-top: 9px;
-            padding-left: 0;
-        }
-        .info-icon { width: 34px; height: 34px; border-radius: 50%; font-size: 0.8rem; }
-        .info-label { font-size: 0.72rem; }
-        .info-value { font-size: 0.82rem; }
-        .scan-heading { font-size: 1rem; }
-    }
-
-    /* Tampilan HP: sidebar horizontal agar konten scan tidak tertutup. */
-    @media (max-width: 991.98px) {
-        .sidebar-toggle { display: none; }
-        .scan-absensi-page .sidebar {
-            position: static;
-            width: 100%;
-            height: auto;
-            padding-top: 0;
-            flex-direction: row;
-            align-items: center;
-            overflow-x: auto;
-            transform: none;
-        }
-        .scan-absensi-page .sidebar .brand {
-            padding: 12px 16px;
-            white-space: nowrap;
-            flex-shrink: 0;
-            font-size: 0.95rem;
-        }
-        .scan-absensi-page .sidebar .brand i {
-            width: 36px;
-            height: 36px;
-            font-size: 0.95rem !important;
-        }
-        .scan-absensi-page .sidebar-profile { display: none; }
-        .scan-absensi-page .sidebar .menu {
-            display: flex;
-            flex-direction: row;
-            align-items: center;
-            margin: 0;
-            padding: 0 8px;
-        }
-        .scan-absensi-page .sidebar .menu li { margin-bottom: 0; }
-        .scan-absensi-page .sidebar .menu li a,
-        .scan-absensi-page .sidebar .menu li button {
-            padding: 12px 10px;
-            white-space: nowrap;
-            border-radius: 8px;
-            margin-right: 0;
-            font-size: 0.9rem;
-            gap: 8px;
-        }
-        .scan-absensi-page .sidebar .menu li i { width: auto; font-size: 1rem; }
-        .scan-absensi-page .main-content { margin-left: 0; }
-        .scan-absensi-page .topbar {
-            min-height: 70px;
-            padding: 12px 16px;
-        }
-        .scan-absensi-page .topbar .date { font-size: 1rem; }
-        .scan-absensi-page .content-area { padding: 14px; }
-    }
-
-    @media (max-width: 480px) {
-        .topbar-email { display: none; }
-        .topbar-actions { gap: 12px; }
-        .topbar-user { min-width: 0; }
-        .topbar-bell { font-size: 1.25rem; }
-        .topbar-avatar { width: 36px; height: 36px; }
-    }
-
-    @media (max-width: 575.98px) {
-        .scan-absensi-page .sidebar .brand-text { display: none; }
+    @media (max-width:1023.98px) {
+        .scan-page { --u:.85px; width:100%; margin:0; }
+        .info-bar { grid-template-columns:1fr; width:100%; height:auto; margin:0; padding:10px 0; }
+        .info-item { height:auto; padding:8px 14px !important; border:0 !important; }
+        .back-circle { margin:0 14px 0 0; }
+        .scan-flash { width:100%; margin-left:0; }
+        .scan-layout { grid-template-columns:minmax(0,1fr); grid-template-areas:"scan" "hadir" "tidak" "aksi"; gap:16px; margin-top:16px; }
+        .table-panel, .table-panel.tidak { margin:0; min-height:360px; }
+        .bottom-actions { flex-wrap:wrap; justify-content:center; margin:0; }
     }
 </style>
 
 <div class="scan-page">
     <div class="info-bar">
-        <a href="{{ $backUrl }}" class="back-circle" aria-label="Kembali ke pertemuan">
-            <i class="fa-solid fa-arrow-left"></i>
-        </a>
-
         <div class="info-item">
-            <span class="info-icon"><i class="fa-solid fa-door-open"></i></span>
-            <div class="info-text">
-                <div class="info-label">Kelas</div>
-                <div class="info-value">{{ $jadwal->kelas }}</div>
-            </div>
+            <a href="{{ $backUrl }}" class="back-circle" aria-label="Kembali ke pertemuan"><svg viewBox="0 0 40 36" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M36 18H4M18 4L4 18l14 14"/></svg></a>
+            <span class="info-icon"><svg viewBox="0 0 25 29" fill="currentColor"><path fill-rule="evenodd" d="M10 1L23 4V25L10 28ZM17 13a1.5 1.5 0 1 0 0 3 1.5 1.5 0 1 0 0-3ZM3 4H8V25H3Z"/></svg></span>
+            <div class="info-text"><div>Kelas</div><div>{{ $jadwal->kelas }}</div></div>
         </div>
-
         <div class="info-item">
-            <span class="info-icon"><i class="fa-solid fa-door-open"></i></span>
-            <div class="info-text">
-                <div class="info-label">Mata Pelajaran</div>
-                <div class="info-value">{{ $jadwal->mata_pelajaran }}</div>
-            </div>
+            <span class="info-icon"><svg viewBox="0 0 25 29" fill="currentColor"><path fill-rule="evenodd" d="M10 1L23 4V25L10 28ZM17 13a1.5 1.5 0 1 0 0 3 1.5 1.5 0 1 0 0-3ZM3 4H8V25H3Z"/></svg></span>
+            <div class="info-text"><div>Mata Pelajaran</div><div>{{ $jadwal->mata_pelajaran }}</div></div>
         </div>
-
-        <div class="info-item info-item--tanggal">
-            <span class="info-icon"><i class="fa-solid fa-door-open"></i></span>
-            <div class="info-text">
-                <div class="info-label">Tanggal</div>
-                <div class="info-value">{{ \Carbon\Carbon::parse($pertemuan->tanggal)->locale('id')->isoFormat('D MMM YYYY') }}</div>
-            </div>
+        <div class="info-item">
+            <span class="info-icon"><svg viewBox="0 0 25 29" fill="currentColor"><path fill-rule="evenodd" d="M10 1L23 4V25L10 28ZM17 13a1.5 1.5 0 1 0 0 3 1.5 1.5 0 1 0 0-3ZM3 4H8V25H3Z"/></svg></span>
+            <div class="info-text"><div>Tanggal</div><div>{{ \Carbon\Carbon::parse($pertemuan->tanggal)->locale('id')->isoFormat('D MMM YYYY') }}</div></div>
         </div>
     </div>
 
@@ -748,145 +126,78 @@
     <div class="scan-layout">
         <section class="panel scan-panel">
             <div class="scan-trigger" id="btn-start" role="button" tabindex="0" aria-label="Mulai kamera untuk memindai QR Code santri">
-            <div class="camera-stage" id="camera-stage">
-                <video id="qr-video" playsinline muted></video>
-
-                <div class="camera-placeholder" id="camera-placeholder">
-                    <div class="qr-live"></div>
+                <div class="camera-stage" id="camera-stage">
+                    <video id="qr-video" playsinline muted></video>
+                    <div class="camera-placeholder" id="camera-placeholder"><div class="qr-live"><svg viewBox="402 382 291 291" fill="none" aria-hidden="true"><path d="M511.125 382H402V491.125H511.125V382ZM492.938 472.938H420.188V400.188H492.938V472.938Z" fill="currentColor"></path><path d="M438.375 418.375H474.75V454.75H438.375V418.375ZM402 673H511.125V563.875H402V673ZM420.188 582.062H492.938V654.812H420.188V582.062Z" fill="currentColor"></path><path d="M438.375 600.25H474.75V636.625H438.375V600.25ZM583.875 382V491.125H693V382H583.875ZM674.812 472.938H602.062V400.188H674.812V472.938Z" fill="currentColor"></path><path d="M620.25 418.375H656.625V454.75H620.25V418.375ZM438.375 509.312H402V545.688H456.562V527.5H438.375V509.312ZM529.312 545.688H565.688V582.062H529.312V545.688ZM456.562 509.312H492.938V527.5H456.562V509.312ZM565.688 600.25H529.312V618.438H547.5V636.625H565.688V618.438V600.25ZM511.125 509.312V527.5H492.938V545.688H529.312V509.312H511.125ZM547.5 454.75H565.688V491.125H547.5V454.75ZM565.688 527.5V545.688H602.062V509.312H547.5V527.5H565.688ZM529.312 491.125H547.5V509.312H529.312V491.125ZM565.688 636.625H602.062V673H565.688V636.625ZM529.312 636.625H547.5V673H529.312V636.625ZM565.688 582.062H583.875V600.25H565.688V582.062ZM565.688 436.562V400.188H547.5V382H529.312V454.75H547.5V436.562H565.688ZM620.25 636.625H638.438V673H620.25V636.625ZM620.25 600.25H656.625V618.438H620.25V600.25ZM602.062 618.438H620.25V636.625H602.062V618.438ZM583.875 600.25H602.062V618.438H583.875V600.25ZM656.625 563.875V582.062H674.812V600.25H693V563.875H674.812H656.625ZM674.812 618.438H656.625V673H693V636.625H674.812V618.438ZM583.875 563.875V582.062H638.438V545.688H602.062V563.875H583.875ZM620.25 509.312V527.5H656.625V545.688H693V509.312H656.625H620.25Z" fill="currentColor"></path></svg></div></div>
+                    <div class="scan-frame"></div>
                 </div>
-
-                <div class="scan-frame"></div>
+                <div class="camera-outline"><svg viewBox="537 727 38 38" fill="none" aria-hidden="true"><path d="M544.946 734.182L545.799 729.915C545.973 729.046 546.443 728.264 547.128 727.702C547.814 727.14 548.673 726.833 549.56 726.833H562.44C563.326 726.833 564.185 727.14 564.871 727.702C565.557 728.264 566.026 729.046 566.2 729.915L567.053 734.182C567.187 734.85 567.508 735.467 567.979 735.96C568.449 736.454 569.05 736.803 569.712 736.969C571.269 737.359 572.652 738.259 573.641 739.525C574.629 740.791 575.166 742.351 575.166 743.957V757.5C575.166 759.533 574.359 761.484 572.921 762.921C571.483 764.359 569.533 765.167 567.5 765.167H544.5C542.466 765.167 540.516 764.359 539.079 762.921C537.641 761.484 536.833 759.533 536.833 757.5V743.957C536.834 742.351 537.371 740.791 538.359 739.525C539.347 738.259 540.73 737.359 542.288 736.969C542.949 736.803 543.55 736.454 544.021 735.96C544.491 735.467 544.812 734.85 544.946 734.182Z" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"></path><path d="M563.666 749.834C563.666 754.068 560.234 757.5 556 757.5C551.765 757.5 548.333 754.068 548.333 749.834C548.333 745.599 551.765 742.167 556 742.167C560.234 742.167 563.666 745.599 563.666 749.834Z" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"></path><path d="M554.083 734.5H557.916" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"></path></svg></div>
+                <h2 class="scan-heading">Scan QR Code</h2>
             </div>
-
-            <svg class="camera-outline" viewBox="0 0 48 40" fill="none" aria-hidden="true" focusable="false">
-                <rect x="4" y="10" width="40" height="27" rx="9" stroke="currentColor" stroke-width="3.2"/>
-                <path d="M16 10l2.6-4.6A3 3 0 0 1 21.2 4h5.6a3 3 0 0 1 2.6 1.4L32 10" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/>
-                <circle cx="24" cy="23.5" r="7.2" stroke="currentColor" stroke-width="3.2"/>
-            </svg>
-
-            <h2 class="scan-heading">Scan QR Code</h2>
-            </div>
-
             <p class="scan-copy">Arahkan kamera ke Barcode Santri untuk melakukan Absensi</p>
-
-            <button type="button" id="btn-stop" class="btn-stop d-none">
-                <i class="fa-solid fa-stop"></i> Hentikan Kamera
-            </button>
-
+            <button type="button" id="btn-stop" class="btn-stop d-none"><i class="fa-solid fa-stop"></i> Hentikan Kamera</button>
             <div id="scan-alert" class="scan-alert d-none" role="alert"></div>
-
             <div id="camera-fallback" class="camera-fallback d-none" role="alert">
                 <div id="camera-fallback-message"></div>
-                <a href="{{ $manualUrl }}" class="btn-manual-small">
-                    <i class="fa-solid fa-keyboard"></i> Gunakan Absensi Manual
-                </a>
+                <a href="{{ $manualUrl }}" class="btn-manual-small"><i class="fa-solid fa-keyboard"></i> Gunakan Absensi Manual</a>
             </div>
         </section>
 
-        <section class="panel table-panel">
-            <div class="panel-head">
-                <h3 class="panel-title">Teridentifikasi Hadir</h3>
-            </div>
-
-            <div class="table-wrap">
-                <table class="scan-table">
-                    <colgroup>
-                        <col style="width: 52px">
-                        <col>
-                        <col style="width: 84px">
-                    </colgroup>
-                    <thead>
-                        <tr>
-                            <th class="col-no">No</th>
-                            <th>Nama</th>
-                            <th class="col-status">Status</th>
+        <section class="panel table-panel hadir">
+            <h3 class="panel-title">Teridentifikasi Hadir</h3>
+            <table class="scan-table">
+                <thead><tr><th class="col-no">No</th><th class="col-nama">Nama</th><th class="col-status">Status</th></tr></thead>
+                <tbody id="table-hadir-body">
+                    @forelse($santriHadir as $s)
+                        <tr data-santri-id="{{ $s->id }}">
+                            <td class="col-no nomor">{{ $loop->iteration }}</td>
+                            <td class="col-nama">{{ $s->nama }}</td>
+                            <td class="col-status"><span class="status-pill status-hadir"><i class="fa-solid fa-check"></i> Hadir</span></td>
                         </tr>
-                    </thead>
-                    <tbody id="table-hadir-body">
-                        @forelse($santriHadir as $s)
-                            <tr data-santri-id="{{ $s->id }}">
-                                <td class="col-no nomor">{{ $loop->iteration }}</td>
-                                <td class="col-nama">{{ $s->nama }}</td>
-                                <td class="col-status">
-                                    <span class="status-pill status-hadir">
-                                        <i class="fa-solid fa-check"></i> Hadir
-                                    </span>
-                                </td>
-                            </tr>
-                        @empty
-                            <tr class="empty-row">
-                                <td colspan="3" class="empty-cell">Belum ada santri hadir.</td>
-                            </tr>
-                        @endforelse
-                    </tbody>
-                </table>
-                <div class="table-fill" aria-hidden="true"></div>
-            </div>
+                    @empty
+                        <tr class="empty-row"><td colspan="3" class="empty-cell">Belum ada santri hadir.</td></tr>
+                    @endforelse
+                </tbody>
+            </table>
+            <div class="table-fill" aria-hidden="true"></div>
         </section>
 
-        <section class="panel table-panel">
-            <div class="panel-head">
-                <h3 class="panel-title">Tidak Hadir Hari Ini</h3>
-            </div>
-
-            <div class="table-wrap">
-                <table class="scan-table">
-                    <colgroup>
-                        <col style="width: 44px">
-                        <col>
-                        <col style="width: 108px">
-                    </colgroup>
-                    <thead>
-                        <tr>
-                            <th class="col-no">No</th>
-                            <th>Nama</th>
-                            <th class="col-status">Status</th>
+        <section class="panel table-panel tidak">
+            <h3 class="panel-title">Tidak Hadir Hari ini</h3>
+            <table class="scan-table">
+                <thead><tr><th class="col-no">No</th><th class="col-nama">Nama</th><th class="col-status">Status</th></tr></thead>
+                <tbody id="table-tidak-hadir-body">
+                    @forelse($santriBelumHadir as $s)
+                        @php $statusSantri = $absensiBySantri[$s->id]->status ?? null; @endphp
+                        <tr data-santri-id="{{ $s->id }}">
+                            <td class="col-no nomor">{{ $loop->iteration }}</td>
+                            <td class="col-nama">{{ $s->nama }}</td>
+                            <td class="col-status">
+                                @if(in_array($statusSantri, ['Izin', 'Sakit', 'Alfa']))
+                                    <span class="status-pill status-{{ strtolower($statusSantri) }}">{{ $statusSantri }}</span>
+                                @else
+                                    <span class="status-pill status-belum">Belum Absen</span>
+                                @endif
+                            </td>
                         </tr>
-                    </thead>
-                    <tbody id="table-tidak-hadir-body">
-                        @forelse($santriBelumHadir as $s)
-                            @php $statusSantri = $absensiBySantri[$s->id]->status ?? null; @endphp
-                            <tr data-santri-id="{{ $s->id }}">
-                                <td class="col-no nomor">{{ $loop->iteration }}</td>
-                                <td class="col-nama">{{ $s->nama }}</td>
-                                <td class="col-status">
-                                    @if($statusSantri === 'Izin')
-                                        <span class="status-pill status-izin">Izin</span>
-                                    @elseif($statusSantri === 'Sakit')
-                                        <span class="status-pill status-sakit">Sakit</span>
-                                    @elseif($statusSantri === 'Alfa')
-                                        <span class="status-pill status-alfa">Alfa</span>
-                                    @else
-                                        <span class="status-pill status-belum">Belum Absen</span>
-                                    @endif
-                                </td>
-                            </tr>
-                        @empty
-                            <tr class="empty-row">
-                                <td colspan="3" class="empty-cell">Semua santri sudah hadir.</td>
-                            </tr>
-                        @endforelse
-                    </tbody>
-                </table>
-                <div class="table-fill" aria-hidden="true"></div>
-            </div>
+                    @empty
+                        <tr class="empty-row"><td colspan="3" class="empty-cell">Semua santri sudah hadir.</td></tr>
+                    @endforelse
+                </tbody>
+            </table>
+            <div class="table-fill" aria-hidden="true"></div>
         </section>
 
         <div class="bottom-actions">
             <form method="POST" action="{{ route('guru.absensi.simpan', [$jadwal->id, $pertemuan->id]) }}" class="bottom-form" id="form-simpan-absensi">
                 @csrf
-                <button type="submit" class="btn-save-main" id="btn-simpan-absensi">
-                    <i class="fa-solid fa-floppy-disk"></i> Simpan Absensi
-                </button>
+                <button type="submit" class="btn-save-main" id="btn-simpan-absensi"><svg viewBox="880 944 28 28" fill="none" aria-hidden="true"><path d="M885.792 971.375H901.208C902.844 971.375 904.412 970.725 905.569 969.569C906.725 968.412 907.375 966.844 907.375 965.208V950.43C907.375 950.021 907.212 949.629 906.923 949.34L901.66 944.077C901.371 943.788 900.979 943.625 900.57 943.625H885.792C884.156 943.625 882.588 944.275 881.431 945.431C880.275 946.588 879.625 948.156 879.625 949.792V965.208C879.625 966.844 880.275 968.412 881.431 969.569C882.588 970.725 884.156 971.375 885.792 971.375Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"></path><path d="M901.209 971.375V960.583C901.209 960.174 901.046 959.782 900.757 959.493C900.468 959.204 900.076 959.042 899.667 959.042H887.334C886.925 959.042 886.533 959.204 886.244 959.493C885.954 959.782 885.792 960.174 885.792 960.583V971.375M888.875 943.625H898.125V948.25C898.125 948.659 897.963 949.051 897.674 949.34C897.385 949.629 896.993 949.792 896.584 949.792H890.417C890.008 949.792 889.616 949.629 889.327 949.34C889.038 949.051 888.875 948.659 888.875 948.25V943.625Z" stroke-width="2" stroke="currentColor"></path><path d="M891.958 965.208H895.041" stroke-width="2" stroke-linecap="round" stroke="currentColor"></path></svg> Simpan Absensi</button>
             </form>
-            <a href="{{ route('guru.absensi.export', [$jadwal->id, $pertemuan->id]) }}" target="_blank" rel="noopener" class="btn-export-outline">
-                <i class="fa-solid fa-download"></i> Export
-            </a>
+            <a href="{{ route('guru.absensi.export', [$jadwal->id, $pertemuan->id]) }}" target="_blank" rel="noopener" class="btn-export-outline"><svg viewBox="1140 942 29 31" fill="none" aria-hidden="true"><path d="M1141.38 965.469C1141.75 965.469 1142.11 965.617 1142.37 965.881C1142.63 966.144 1142.78 966.502 1142.78 966.875V970.625C1142.78 970.884 1142.99 971.094 1143.25 971.094H1165.75C1165.87 971.094 1165.99 971.044 1166.08 970.956C1166.17 970.869 1166.22 970.749 1166.22 970.625V966.875C1166.22 966.502 1166.37 966.144 1166.63 965.881C1166.89 965.617 1167.25 965.469 1167.62 965.469C1168 965.469 1168.36 965.617 1168.62 965.881C1168.88 966.144 1169.03 966.502 1169.03 966.875V970.625C1169.03 971.495 1168.69 972.33 1168.07 972.945C1167.45 973.561 1166.62 973.906 1165.75 973.906H1143.25C1142.38 973.906 1141.55 973.561 1140.93 972.945C1140.31 972.33 1139.97 971.495 1139.97 970.625V966.875C1139.97 966.502 1140.12 966.144 1140.38 965.881C1140.64 965.617 1141 965.469 1141.38 965.469Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"></path><path d="M1152.13 942.031C1151.67 942.031 1151.22 942.205 1150.88 942.519C1150.53 942.834 1150.32 943.266 1150.28 943.73C1149.99 947.016 1149.94 950.318 1150.13 953.611C1149.66 953.636 1149.2 953.666 1148.74 953.699L1145.95 953.904C1145.7 953.922 1145.46 954.003 1145.26 954.141C1145.05 954.278 1144.89 954.466 1144.78 954.686C1144.67 954.907 1144.61 955.152 1144.63 955.399C1144.64 955.645 1144.72 955.884 1144.85 956.092C1146.84 959.207 1149.41 961.916 1152.41 964.076L1153.53 964.88C1153.81 965.083 1154.15 965.192 1154.5 965.192C1154.85 965.192 1155.19 965.083 1155.47 964.88L1156.59 964.076C1159.59 961.916 1162.16 959.207 1164.15 956.092C1164.28 955.884 1164.36 955.645 1164.37 955.399C1164.39 955.152 1164.33 954.907 1164.22 954.686C1164.11 954.466 1163.95 954.278 1163.74 954.141C1163.54 954.003 1163.3 953.922 1163.05 953.904L1160.26 953.699C1159.8 953.666 1159.33 953.637 1158.87 953.611C1159.06 950.318 1159.01 947.016 1158.72 943.73C1158.68 943.266 1158.47 942.833 1158.12 942.519C1157.78 942.204 1157.33 942.03 1156.87 942.031H1152.13Z" fill="currentColor"></path></svg> Export</a>
         </div>
     </div>
 </div>
 @endsection
-
 @push('scripts')
 <script src="/vendor/qr-scanner/qr-scanner.legacy.min.js"></script>
 <script>
