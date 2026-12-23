@@ -9,16 +9,17 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --green: #005c4b;
-            --card-border: #b7e3b3;
-            --card-glow: rgba(143, 206, 140, .55);
-            --input-border: #b2b2b2;
+            --green: #0c6b53;
+            --green-hover: #095642;
+            --card-border: #d5efdc;
+            --card-glow: rgba(0, 92, 75, .20);
+            --input-border: #d1d5db;
         }
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
             font-family: 'Poppins', sans-serif;
-            background: #fff;
-            color: #000;
+            background: #f9fafc;
+            color: #182433;
             min-height: 100vh;
             display: flex;
             align-items: center;
@@ -28,72 +29,106 @@
         .card {
             width: 100%;
             max-width: 536px;
-            background: #fff;
-            border: 2px solid var(--card-border);
-            border-radius: 40px;
-            box-shadow: 0 6px 14px var(--card-glow);
-            padding: 56px 55px 42px;
+            background: #ffffff;
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            box-shadow: 0 4px 10px var(--card-glow);
+            padding: 50px 52px 40px;
             text-align: center;
         }
-        h1 { font-weight: 700; font-size: 28px; line-height: normal; color: var(--green); }
-        .subtitle { margin-top: 8px; font-weight: 600; font-size: 16px; line-height: 24px; color: #000; }
-        form { margin-top: 36px; text-align: left; }
-        label { display: block; font-weight: 600; font-size: 16px; margin-bottom: 8px; color: #000; }
+        h1 {
+            font-weight: 700;
+            font-size: 26px;
+            line-height: 1.25;
+            color: var(--green);
+        }
+        .subtitle {
+            margin-top: 8px;
+            font-weight: 600;
+            font-size: 15px;
+            line-height: 23px;
+            color: #182433;
+        }
+        form {
+            margin-top: 34px;
+            text-align: left;
+        }
+        label {
+            display: block;
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 8px;
+            color: var(--green);
+        }
         input[type="email"] {
             width: 100%;
-            height: 64px;
-            padding: 0 18px;
-            background: #fff;
+            height: 54px;
+            padding: 0 16px;
+            background: #ffffff;
             border: 1px solid var(--input-border);
-            border-radius: 10px;
+            border-radius: 8px;
             font-family: inherit;
             font-weight: 500;
-            font-size: 16px;
-            color: #222;
+            font-size: 15px;
+            color: #182433;
             outline: 0;
+            transition: border-color .18s ease, box-shadow .18s ease;
         }
-        input[type="email"]:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(0, 92, 75, .15); }
+        input[type="email"]:focus {
+            border-color: var(--green);
+            box-shadow: 0 0 0 3px rgba(12, 107, 83, .14);
+        }
         .btn {
-            margin-top: 14px;
+            margin-top: 18px;
             width: 100%;
             height: 50px;
             border: 0;
-            border-radius: 5px;
+            border-radius: 6px;
             background: var(--green);
-            color: #fff;
+            color: #ffffff;
             font-family: inherit;
             font-weight: 600;
-            font-size: 16px;
+            font-size: 15.5px;
             cursor: pointer;
-            transition: filter .15s;
+            transition: background-color .18s ease;
         }
-        .btn:hover { filter: brightness(1.12); }
+        .btn:hover {
+            background: var(--green-hover);
+        }
         .back {
-            display: block;
-            margin-top: 26px;
+            display: inline-block;
+            margin-top: 22px;
             text-align: center;
             font-weight: 600;
-            font-size: 16px;
-            color: #000;
+            font-size: 15px;
+            color: #1d4ed8;
             text-decoration: none;
         }
-        .back:hover { color: var(--green); text-decoration: underline; }
+        .back:hover {
+            color: #1e40af;
+            text-decoration: underline;
+        }
         .status {
             margin-top: 20px;
             padding: 10px 14px;
             border-radius: 8px;
-            background: #e8f5f1;
+            background: #e2f6e9;
             color: var(--green);
             font-weight: 500;
             font-size: 14px;
             text-align: left;
         }
-        .error { margin-top: 6px; font-size: 13px; font-weight: 500; color: #c62828; }
+        .error {
+            margin-top: 6px;
+            font-size: 13px;
+            font-weight: 500;
+            color: #dc2626;
+        }
         @media (max-width: 560px) {
-            .card { border-radius: 28px; padding: 40px 24px 32px; }
-            h1 { font-size: 24px; }
-            .subtitle, label, .back, .btn { font-size: 15px; }
-            input[type="email"] { height: 56px; }
+            .card { border-radius: 20px; padding: 38px 24px 30px; }
+            h1 { font-size: 23px; }
+            .subtitle, .back, .btn { font-size: 14.5px; }
+            input[type="email"] { height: 48px; }
         }
     </style>
 </head>
