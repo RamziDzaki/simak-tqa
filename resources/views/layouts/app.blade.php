@@ -17,7 +17,11 @@
         :root {
             --font-family-base: 'Poppins', sans-serif;
             --font-weight-semibold: 600;
-            --u-figma: clamp(0.65px, 0.06944vw, 1.25px);
+            --u-figma: max(0.65px, calc(100vw / 1440));
+            --u-layout: 1px;
+        }
+        @media (min-width: 1024px) {
+            :root { --u-layout: var(--u-figma); }
         }
         * { box-sizing: border-box; }
         html, body { width: 100%; min-height: 100%; margin: 0; }
@@ -34,28 +38,30 @@
             top: 0;
             z-index: 1000;
             display: flex;
-            width: 358px;
+            width: calc(358 * var(--u-layout));
             height: 100vh;
             min-height: 100vh;
-            flex: 0 0 358px;
+            flex: 0 0 calc(358 * var(--u-layout));
             flex-direction: column;
             overflow-y: auto;
             overflow-x: hidden;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
             background-color: #0c6b53;
             color: #FFFFFF;
         }
         .sidebar-toggle-button {
             position: absolute;
-            top: 26px;
-            left: 20px;
+            top: calc(26 * var(--u-layout));
+            left: calc(20 * var(--u-layout));
             display: flex;
-            width: 54px;
-            height: 54px;
+            width: calc(54 * var(--u-layout));
+            height: calc(54 * var(--u-layout));
             align-items: center;
             justify-content: center;
             padding: 0;
             border: 0;
-            border-radius: 8px;
+            border-radius: calc(8 * var(--u-layout));
             background: transparent;
             color: #FFFFFF;
             cursor: pointer;
@@ -63,8 +69,8 @@
         .sidebar-toggle-button:hover { background: rgba(255, 255, 255, .12); }
         .sidebar-toggle-button img {
             display: block;
-            width: 54px;
-            height: 54px;
+            width: calc(54 * var(--u-layout));
+            height: calc(54 * var(--u-layout));
             object-fit: contain;
         }
         .sidebar .brand {
@@ -72,24 +78,24 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 2px;
-            padding: 106px 20px 0;
+            gap: calc(2 * var(--u-layout));
+            padding: calc(106 * var(--u-layout)) calc(20 * var(--u-layout)) 0;
             color: #FFFFFF;
             text-align: center;
         }
         .sidebar .brand-logo {
             position: relative;
             display: flex;
-            width: 69px;
-            height: 69px;
-            flex: 0 0 69px;
+            width: calc(69 * var(--u-layout));
+            height: calc(69 * var(--u-layout));
+            flex: 0 0 calc(69 * var(--u-layout));
             align-items: center;
             justify-content: center;
         }
         .sidebar .brand-logo::before {
             content: '';
             position: absolute;
-            inset: 5.75px;
+            inset: calc(5.75 * var(--u-layout));
             border-radius: 50%;
             background: #FFFFFF;
         }
@@ -98,13 +104,13 @@
             z-index: 1;
             display: block;
             width: auto;
-            height: 63px;
+            height: calc(63 * var(--u-layout));
             max-width: 100%;
             object-fit: contain;
         }
         .sidebar .brand-name {
             color: #FFFFFF;
-            font-size: 25px;
+            font-size: calc(25 * var(--u-layout));
             font-weight: 600;
             line-height: 1.3;
             white-space: nowrap;
@@ -112,18 +118,18 @@
         .sidebar-account {
             display: flex;
             align-items: center;
-            gap: 17px;
-            margin-top: 38px;
-            padding: 0 20px;
+            gap: calc(17 * var(--u-layout));
+            margin-top: calc(38 * var(--u-layout));
+            padding: 0 calc(20 * var(--u-layout));
             color: #FFFFFF;
             min-width: 0;
             flex-shrink: 0;
         }
         .sidebar-account .account-avatar {
             display: flex;
-            width: 60px;
-            height: 60px;
-            flex: 0 0 60px;
+            width: calc(60 * var(--u-layout));
+            height: calc(60 * var(--u-layout));
+            flex: 0 0 calc(60 * var(--u-layout));
             align-items: center;
             justify-content: center;
         }
@@ -147,42 +153,42 @@
         }
         .sidebar-account strong {
             color: #FFFFFF;
-            font-size: 24px;
+            font-size: calc(24 * var(--u-layout));
             font-weight: 600;
             line-height: 1.3;
         }
         .sidebar-account small {
-            margin-top: 4px;
+            margin-top: calc(4 * var(--u-layout));
             color: #FFFFFF;
-            font-size: 18px;
+            font-size: calc(18 * var(--u-layout));
             font-weight: 500;
             line-height: 1.35;
         }
         .sidebar .menu {
             display: flex;
             flex-direction: column;
-            gap: 4px;
-            margin: 22px 0 0;
-            padding: 0 0 24px;
+            gap: calc(4 * var(--u-layout));
+            margin: calc(22 * var(--u-layout)) 0 0;
+            padding: 0 0 calc(24 * var(--u-layout));
             list-style: none;
         }
         .sidebar .menu li { width: 100%; }
         .sidebar .menu li a,
         .sidebar .menu li button {
             display: grid;
-            grid-template-columns: 40px minmax(0, 1fr);
-            column-gap: 29px;
+            grid-template-columns: calc(40 * var(--u-layout)) minmax(0, 1fr);
+            column-gap: calc(29 * var(--u-layout));
             align-items: center;
-            width: calc(100% - 13px);
-            height: 70px;
-            padding: 0 14px 0 40px;
+            width: calc(100% - 13 * var(--u-layout));
+            height: calc(70 * var(--u-layout));
+            padding: 0 calc(14 * var(--u-layout)) 0 calc(40 * var(--u-layout));
             border: 0;
-            border-radius: 0 5px 5px 0;
+            border-radius: 0 calc(5 * var(--u-layout)) calc(5 * var(--u-layout)) 0;
             background: transparent;
             color: #FFFFFF;
             cursor: pointer;
             font-family: inherit;
-            font-size: 21px;
+            font-size: calc(21 * var(--u-layout));
             font-weight: 600;
             line-height: 1.2;
             text-align: left;
@@ -194,20 +200,22 @@
             background-color: #22b494;
             color: #FFFFFF;
         }
-        .sidebar .menu li a.active {
+        .sidebar .menu li a.active,
+        .sidebar .menu li button.is-active {
             background-color: #2dd4c0;
             color: #FFFFFF;
         }
-        .sidebar .menu li a.active .menu-icon {
+        .sidebar .menu li a.active .menu-icon,
+        .sidebar .menu li button.is-active .menu-icon {
             filter: brightness(0) invert(1);
         }
         .sidebar .menu .menu-icon {
             display: block;
-            width: 40px;
-            height: 40px;
-            max-width: 40px;
-            max-height: 40px;
-            flex: 0 0 40px;
+            width: calc(40 * var(--u-layout));
+            height: calc(40 * var(--u-layout));
+            max-width: calc(40 * var(--u-layout));
+            max-height: calc(40 * var(--u-layout));
+            flex: 0 0 calc(40 * var(--u-layout));
             object-fit: contain;
             justify-self: center;
         }
@@ -225,25 +233,25 @@
         }
         .topbar {
             display: flex;
-            height: 117px;
-            min-height: 117px;
-            flex: 0 0 117px;
+            height: calc(117 * var(--u-layout));
+            min-height: calc(117 * var(--u-layout));
+            flex: 0 0 calc(117 * var(--u-layout));
             align-items: center;
             justify-content: space-between;
-            gap: 24px;
-            padding: 0 34px;
-            border-bottom: 2px solid #dce2e7;
+            gap: calc(24 * var(--u-layout));
+            padding: 0 calc(34 * var(--u-layout));
+            border-bottom: calc(2 * var(--u-layout)) solid #dce2e7;
             background-color: #f9fafc;
         }
         .topbar-left {
             display: flex;
             align-items: center;
-            gap: 16px;
+            gap: calc(16 * var(--u-layout));
             min-width: 0;
         }
         .topbar .date {
             color: #182433;
-            font-size: 24px;
+            font-size: calc(24 * var(--u-layout));
             font-weight: 600;
             line-height: 1.3;
             white-space: nowrap;
@@ -251,7 +259,7 @@
         .topbar-actions {
             display: flex;
             align-items: center;
-            gap: 24px;
+            gap: calc(24 * var(--u-layout));
             min-width: 0;
         }
         .mobile-sidebar-toggle-button {
@@ -275,9 +283,9 @@
         }
         .topbar-profile-avatar {
             display: flex;
-            width: 51px;
-            height: 51px;
-            flex: 0 0 51px;
+            width: calc(51 * var(--u-layout));
+            height: calc(51 * var(--u-layout));
+            flex: 0 0 calc(51 * var(--u-layout));
             align-items: center;
             justify-content: center;
             overflow: hidden;
@@ -294,7 +302,7 @@
         .topbar-account {
             display: flex;
             min-width: 0;
-            max-width: 260px;
+            max-width: calc(260 * var(--u-layout));
             flex-direction: column;
             justify-content: center;
             line-height: 1.25;
@@ -308,21 +316,21 @@
         }
         .topbar-account strong {
             color: #182433;
-            font-size: 20px;
+            font-size: calc(20 * var(--u-layout));
             font-weight: 700;
             line-height: 1.3;
         }
         .topbar-account small {
-            margin-top: 2px;
+            margin-top: calc(2 * var(--u-layout));
             color: #182433;
-            font-size: 16px;
+            font-size: calc(16 * var(--u-layout));
             font-weight: 500;
             line-height: 1.3;
         }
         .topbar-account-button {
             display: flex;
             align-items: center;
-            gap: 24px;
+            gap: calc(24 * var(--u-layout));
             min-width: 0;
             padding: 0;
             border: 0;
@@ -332,8 +340,8 @@
         }
         img.topbar-chevron {
             display: block;
-            width: 46px;
-            height: 23px;
+            width: calc(46 * var(--u-layout));
+            height: calc(23 * var(--u-layout));
             flex: 0 0 auto;
             margin-left: 0;
             align-self: center;
@@ -345,7 +353,7 @@
             min-height: 0;
             overflow-y: auto;
             overflow-x: hidden;
-            padding: 8px 57px 30px;
+            padding: calc(8 * var(--u-layout)) calc(57 * var(--u-layout)) calc(30 * var(--u-layout));
             background-color: #f9fafc;
         }
 
@@ -364,6 +372,7 @@
             flex: 0 0 52px;
             align-items: center;
             justify-content: center;
+            text-decoration: none;
         }
         .admin-page-head .icon-box::before {
             content: '';
@@ -451,7 +460,7 @@
             .admin-page-head {
                 height: calc(99 * var(--u-figma));
                 gap: calc(10 * var(--u-figma));
-                margin: 0 0 calc(23 * var(--u-figma)) calc(-27 * var(--u-figma));
+                margin: calc(5 * var(--u-figma)) 0 calc(40 * var(--u-figma)) calc(-22 * var(--u-figma));
             }
             .admin-page-head .icon-box {
                 width: calc(99 * var(--u-figma));
@@ -466,7 +475,7 @@
             }
             .admin-page-head > div:last-child {
                 width: calc(487 * var(--u-figma));
-                padding-top: calc(10 * var(--u-figma));
+                padding-top: calc(7 * var(--u-figma));
             }
             .admin-page-head h2 { font-size: calc(32 * var(--u-figma)); line-height: 1; }
             .admin-page-head p { margin: 0; font-size: calc(20 * var(--u-figma)); line-height: 1; }
@@ -495,39 +504,46 @@
         .modal-footer { justify-content: center; gap: 10px; border-top: none; }
         .btn-tidak { padding: 8px 30px; border: none; border-radius: 8px; background-color: #fce4c4; color: #333; font-weight: 600; }
         .btn-ya { padding: 8px 30px; border: none; border-radius: 8px; background-color: #2563eb; color: white; font-weight: 600; }
-        #logoutModal .modal-dialog { width: calc(100% - 32px); max-width: 404px; }
+        #logoutModal .modal-dialog { width: calc(100% - 32px); max-width: 454px; }
         #logoutModal .modal-content {
             overflow: hidden;
-            border: 4px solid #005C4B;
+            min-height: 214px;
+            border: 2px solid #0c6b53;
             border-radius: 20px;
-            box-shadow: 0 4px 8px rgba(0, 92, 75, .2);
+            background: #ffffff;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, .18);
         }
-        #logoutModal .modal-body { padding: 36px 24px; }
-        #logoutModal .modal-body h5 { margin-bottom: 30px !important; font-size: 17px; font-weight: 700; }
-        #logoutModal .logout-actions { display: flex; justify-content: center; gap: 38px; }
+        #logoutModal .modal-body { padding: 34px 28px; }
+        #logoutModal .modal-body h5 {
+            margin-bottom: 28px !important;
+            color: #182433;
+            font-size: 18px;
+            font-weight: 700;
+        }
+        #logoutModal .logout-actions { display: flex; justify-content: center; gap: 36px; }
         #logoutModal .logout-actions form { margin: 0; }
         #logoutModal .btn-tidak,
         #logoutModal .btn-ya {
-            width: 90px;
-            height: 50px;
+            width: 102px;
+            height: 52px;
             padding: 0;
             border: 0;
             border-radius: 8px;
             font-size: 16px;
             font-weight: 700;
         }
-        #logoutModal .btn-tidak { background: #FFD83D; color: #111; }
-        #logoutModal .btn-ya { background: #0866E8; color: #fff; }
+        #logoutModal .btn-tidak { background: #facc16; color: #182433; }
+        #logoutModal .btn-ya { background: #1d4ed7; color: #fff; }
         #logoutModal .btn-tidak:hover { background: #f2ca2f; }
         #logoutModal .btn-ya:hover { background: #0758c9; }
-        .modal-backdrop.logout-modal-backdrop { opacity: .35; backdrop-filter: blur(4px); }
+        .modal-backdrop.logout-modal-backdrop { opacity: .4; backdrop-filter: blur(4px); }
 
         /* ==================== DROPDOWN NOTIFIKASI ==================== */
         .notif-btn {
             position: relative;
             display: flex;
-            width: 40px;
-            height: 40px;
+            width: calc(40 * var(--u-layout));
+            height: calc(40 * var(--u-layout));
             align-items: center;
             justify-content: center;
             padding: 0;
@@ -535,30 +551,30 @@
             border-radius: 50%;
             background: transparent;
             color: #111;
-            font-size: 22px;
+            font-size: calc(22 * var(--u-layout));
             cursor: pointer;
             transition: background .15s;
         }
         .notif-btn:hover { background: rgba(0,0,0,.06); }
         .notif-btn img {
             display: block;
-            width: 40px;
-            height: 40px;
+            width: calc(40 * var(--u-layout));
+            height: calc(40 * var(--u-layout));
             object-fit: contain;
         }
         .notif-badge {
             position: absolute;
-            top: 2px;
-            right: 2px;
-            min-width: 18px;
-            height: 18px;
-            padding: 0 5px;
+            top: calc(2 * var(--u-layout));
+            right: calc(2 * var(--u-layout));
+            min-width: calc(18 * var(--u-layout));
+            height: calc(18 * var(--u-layout));
+            padding: 0 calc(5 * var(--u-layout));
             border-radius: 999px;
             background: #dc2626;
             color: #fff;
-            font-size: 11px;
+            font-size: calc(11 * var(--u-layout));
             font-weight: 700;
-            line-height: 18px;
+            line-height: calc(18 * var(--u-layout));
             text-align: center;
         }
         .notif-menu {
@@ -961,6 +977,11 @@
     <script>
         (() => {
             const logoutModal = document.getElementById('logoutModal');
+            const logoutTrigger = document.querySelector('.sidebar .menu .menu-logout');
+
+            logoutModal.addEventListener('show.bs.modal', () => {
+                if (logoutTrigger) logoutTrigger.classList.add('is-active');
+            });
 
             logoutModal.addEventListener('shown.bs.modal', () => {
                 document.querySelectorAll('.modal-backdrop').forEach((backdrop) => {
@@ -972,6 +993,7 @@
                 document.querySelectorAll('.modal-backdrop.logout-modal-backdrop').forEach((backdrop) => {
                     backdrop.classList.remove('logout-modal-backdrop');
                 });
+                if (logoutTrigger) logoutTrigger.classList.remove('is-active');
             });
         })();
     </script>

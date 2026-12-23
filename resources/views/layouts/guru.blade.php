@@ -283,7 +283,12 @@
             background-color: #2dd4c0;
             color: #182433;
         }
-        .sidebar .menu li a.active .menu-icon {
+        .sidebar .menu li button.is-active {
+            background-color: #2dd4c0;
+            color: #FFFFFF;
+        }
+        .sidebar .menu li a.active .menu-icon,
+        .sidebar .menu li button.is-active .menu-icon {
             filter: brightness(0) invert(1);
         }
         .sidebar .menu .menu-icon {
@@ -541,22 +546,28 @@
         .modal-footer { justify-content: center; gap: 10px; border-top: none; }
         .btn-tidak { padding: 8px 30px; border: none; border-radius: 8px; background-color: #fce4c4; color: #333; font-weight: 600; }
         .btn-ya { padding: 8px 30px; border: none; border-radius: 8px; background-color: #2563eb; color: white; font-weight: 600; }
-        #logoutModal .modal-dialog { width: calc(100% - 32px); max-width: 502px; }
+        #logoutModal .modal-dialog { width: calc(100% - 32px); max-width: 454px; }
         #logoutModal .modal-content {
             overflow: hidden;
-            min-height: 232px;
-            border: 0;
+            min-height: 214px;
+            border: 2px solid #0c6b53;
             border-radius: 20px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, .16);
+            background: #ffffff;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, .18);
         }
-        #logoutModal .modal-body { padding: 36px 24px; }
-        #logoutModal .modal-body h5 { margin-bottom: 30px !important; font-size: 17px; font-weight: 700; }
-        #logoutModal .logout-actions { display: flex; justify-content: center; gap: 38px; }
+        #logoutModal .modal-body { padding: 34px 28px; }
+        #logoutModal .modal-body h5 {
+            margin-bottom: 28px !important;
+            color: #182433;
+            font-size: 18px;
+            font-weight: 700;
+        }
+        #logoutModal .logout-actions { display: flex; justify-content: center; gap: 36px; }
         #logoutModal .logout-actions form { margin: 0; }
         #logoutModal .btn-tidak,
         #logoutModal .btn-ya {
-            width: 111px;
-            height: 62px;
+            width: 102px;
+            height: 52px;
             padding: 0;
             border: 0;
             border-radius: 8px;
@@ -567,7 +578,7 @@
         #logoutModal .btn-ya { background: #1d4ed7; color: #fff; }
         #logoutModal .btn-tidak:hover { background: #f2ca2f; }
         #logoutModal .btn-ya:hover { background: #0758c9; }
-        .modal-backdrop.logout-modal-backdrop { opacity: .35; backdrop-filter: blur(4px); }
+        .modal-backdrop.logout-modal-backdrop { opacity: .4; backdrop-filter: blur(4px); }
 
         /* ==================== RESPONSIVE ==================== */
         @media (max-width: 1279.98px) and (min-width: 1024px) {
@@ -793,9 +804,9 @@
     <div class="modal fade" id="logoutModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
-                <div class="modal-body text-center py-4">
+                <div class="modal-body text-center">
                     <h5 class="fw-bold mb-4">Apakah Anda Yakin ingin Keluar ?</h5>
-                    <div class="logout-actions d-flex justify-content-center gap-3">
+                    <div class="logout-actions d-flex justify-content-center">
                         <button type="button" class="btn-tidak" data-bs-dismiss="modal">Tidak</button>
                         <form action="{{ route('logout') }}" method="POST">
                             @csrf
@@ -826,6 +837,31 @@
                     backdrop.classList.remove('is-open');
                 });
             }
+        })();
+    </script>
+
+    <script>
+        (() => {
+            const logoutModal = document.getElementById('logoutModal');
+            const logoutTrigger = document.querySelector('.sidebar .menu button[data-bs-target="#logoutModal"]');
+            if (!logoutModal) return;
+
+            logoutModal.addEventListener('show.bs.modal', () => {
+                if (logoutTrigger) logoutTrigger.classList.add('is-active');
+            });
+
+            logoutModal.addEventListener('shown.bs.modal', () => {
+                document.querySelectorAll('.modal-backdrop').forEach((backdrop) => {
+                    backdrop.classList.add('logout-modal-backdrop');
+                });
+            });
+
+            logoutModal.addEventListener('hidden.bs.modal', () => {
+                document.querySelectorAll('.modal-backdrop.logout-modal-backdrop').forEach((backdrop) => {
+                    backdrop.classList.remove('logout-modal-backdrop');
+                });
+                if (logoutTrigger) logoutTrigger.classList.remove('is-active');
+            });
         })();
     </script>
 
