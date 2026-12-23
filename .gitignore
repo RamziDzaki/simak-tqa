@@ -30,3 +30,5 @@ figma-desktop-*.json
 figma-desktop-*-ringkas.txt
 
 .specify-backup/
+
+opencode.jsonc
