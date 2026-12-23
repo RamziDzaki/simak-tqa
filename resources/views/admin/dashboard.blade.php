@@ -339,18 +339,18 @@
         .schedule-table th:nth-child(4) { width: calc(223 * var(--u-figma)); }
         .schedule-table th:nth-child(5) { width: calc(166 * var(--u-figma)); }
         .schedule-table td {
-            box-sizing: border-box;
-            height: calc(79 * var(--u-figma));
-            padding: 0;
-            border: 0;
-            border-bottom: calc(2 * var(--u-figma)) solid var(--dash-line);
-            font-size: calc(18 * var(--u-figma));
-            font-weight: 600;
-            text-align: left;
-            vertical-align: middle;
-            white-space: nowrap;
-        }
-        .schedule-table tr:last-child td { height: calc(78 * var(--u-figma)); }
+    box-sizing: border-box;
+    height: calc(66 * var(--u-figma));
+    padding: 0;
+    border: 0;
+    border-bottom: calc(2 * var(--u-figma)) solid var(--dash-line);
+    font-size: calc(16 * var(--u-figma));
+    font-weight: 600;
+    text-align: left;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+        .schedule-table tr:last-child td { height: calc(66 * var(--u-figma)); }
         .schedule-table td:nth-child(1) .schedule-cell { margin-left: calc(29 * var(--u-figma)); max-width: calc(179 * var(--u-figma)); }
         .schedule-table td:nth-child(2) .schedule-cell { margin-left: calc(-30 * var(--u-figma)); max-width: calc(212 * var(--u-figma)); }
         .schedule-table td:nth-child(3) .schedule-cell { margin-left: calc(26 * var(--u-figma)); max-width: calc(180 * var(--u-figma)); }
@@ -368,13 +368,13 @@
 </style>
 
 <div class="dashboard-admin-page">
-    <div class="dash-header">
-        <div class="icon-box"><img src="{{ asset('icons/figma/dashboard-header.svg') }}" alt="" aria-hidden="true"></div>
-        <div>
-            <h2>Dashboard Admin</h2>
-            <p>Selamat datang, Admin...</p>
-        </div>
+    <div class="admin-page-head">
+    <div class="icon-box"><img src="{{ asset('icons/figma/dashboard-header.svg') }}" alt="" aria-hidden="true"></div>
+    <div>
+        <h2>Dashboard Admin</h2>
+        <p>Selamat datang, Admin...</p>
     </div>
+</div>
 
     <div class="stats-grid">
         <div class="stat-card">
