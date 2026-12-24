@@ -206,6 +206,22 @@
     .kelola-nilai .nilai-wrapper {
         display: inline-flex;
         align-items: center;
+        gap: calc(40 * var(--u-figma));
+        min-height: calc(210 * var(--u-figma));
+        margin-bottom: calc(26 * var(--u-figma));
+        padding: calc(28 * var(--u-figma)) calc(42 * var(--u-figma)) calc(28 * var(--u-figma)) calc(36 * var(--u-figma));
+        border: 1px solid #d5efdc;
+        border-radius: calc(24 * var(--u-figma));
+        background: #ffffff;
+        box-shadow: 0 calc(4 * var(--u-figma)) calc(6 * var(--u-figma)) rgba(0, 92, 75, 0.25);
+    }
+
+    .btn-back {
+        display: flex;
+        width: calc(66 * var(--u-figma));
+        height: calc(66 * var(--u-figma));
+        flex: 0 0 calc(66 * var(--u-figma));
+        align-items: center;
         justify-content: center;
         gap: 4px;
         border: 1px solid #d5d5d5;
@@ -249,6 +265,13 @@
         display: flex;
         align-items: center;
         justify-content: center;
+        padding: 0;
+        border: 0;
+        border-radius: calc(4 * var(--u-figma));
+        background: transparent;
+        color: #182433;
+        cursor: pointer;
+        transition: color .15s ease, background-color .15s ease;
     }
     .kelola-nilai .btn-nilai-prev:hover,
     .kelola-nilai .btn-nilai-next:hover {
@@ -267,6 +290,15 @@
     .kelola-nilai .pagination a,
     .kelola-nilai .pagination span {
         display: flex;
+        align-items: center;
+        gap: calc(8 * var(--u-figma));
+    }
+
+    .pagination-controls button,
+    .pagination-controls .pagination-ellipsis {
+        display: inline-flex;
+        min-width: calc(34 * var(--u-figma));
+        height: calc(34 * var(--u-figma));
         align-items: center;
         justify-content: center;
         min-width: 30px;
@@ -293,7 +325,6 @@
         border: none;
         background: transparent;
         cursor: default;
-        color: #6b7280;
     }
     .kelola-nilai .pagination .dots:hover {
         background: transparent;
@@ -405,12 +436,62 @@
     function adjustNilai(button, delta) {
         const wrapper = button.closest('.nilai-wrapper');
         const input = wrapper.querySelector('.nilai-input');
-        let val = parseInt(input.value) || 0;
+        let val = parseInt(input.value, 10) || 0;
         val = Math.max(0, Math.min(100, val + delta));
         input.value = val;
         input.dispatchEvent(new Event('input'));
     }
+
+    (() => {
+        const table = document.getElementById('nilaiInputTable');
+        const pagination = document.getElementById('nilaiInputPagination');
+        if (!table || !pagination) return;
+
+        const rows = Array.from(table.querySelectorAll('[data-nilai-row]'));
+        const pageSize = 6;
+        let currentPage = 1;
+
+        const addPageButton = (label, page, options = {}) => {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.textContent = label;
+            button.disabled = Boolean(options.disabled);
+            if (options.current) button.setAttribute('aria-current', 'page');
+            button.addEventListener('click', () => {
+                currentPage = page;
+                renderPagination();
+            });
+            pagination.appendChild(button);
+        };
+
+        const renderPagination = () => {
+            const pageCount = Math.max(1, Math.ceil(rows.length / pageSize));
+            currentPage = Math.min(currentPage, pageCount);
+            const firstRow = (currentPage - 1) * pageSize;
+            rows.forEach((row, index) => {
+                row.hidden = index < firstRow || index >= firstRow + pageSize;
+            });
+            pagination.replaceChildren();
+            addPageButton('‹', currentPage - 1, { disabled: currentPage === 1 });
+            const pages = pageCount <= 5
+                ? Array.from({ length: pageCount }, (_, index) => index + 1)
+                : [...new Set([1, currentPage, currentPage + 1, currentPage + 2, pageCount])].filter((page) => page <= pageCount).sort((a, b) => a - b);
+            let previousPage = 0;
+            pages.forEach((page) => {
+                if (previousPage && page - previousPage > 1) {
+                    const ellipsis = document.createElement('span');
+                    ellipsis.textContent = '...';
+                    ellipsis.className = 'pagination-ellipsis';
+                    pagination.appendChild(ellipsis);
+                }
+                addPageButton(String(page), page, { current: page === currentPage });
+                previousPage = page;
+            });
+            addPageButton('›', currentPage + 1, { disabled: currentPage === pageCount });
+        };
+
+        renderPagination();
+    })();
 </script>
 @endpush
-
 @endsection

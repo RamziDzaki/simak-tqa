@@ -11,7 +11,6 @@
     $scanUrl = route('guru.absensi.scan.simpan', [$jadwal->id, $pertemuan->id], false);
     $csrfToken = csrf_token();
 @endphp
-
 <style>
     body.scan-absensi-page {
         --row-h: clamp(48px, 4.4vw, 64px);
@@ -493,32 +492,18 @@
 
 <div class="scan-page">
     <div class="info-bar">
-        <a href="{{ $backUrl }}" class="back-circle" aria-label="Kembali ke pertemuan">
-            <i class="fa-solid fa-arrow-left"></i>
-        </a>
-
         <div class="info-item">
-            <span class="info-icon"><i class="fa-solid fa-door-open"></i></span>
-            <div class="info-text">
-                <div class="info-label">Kelas</div>
-                <div class="info-value">{{ $jadwal->kelas }}</div>
-            </div>
+            <a href="{{ $backUrl }}" class="back-circle" aria-label="Kembali ke pertemuan"><svg viewBox="0 0 40 36" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M36 18H4M18 4L4 18l14 14"/></svg></a>
+            <span class="info-icon"><svg viewBox="0 0 25 29" fill="currentColor"><path fill-rule="evenodd" d="M10 1L23 4V25L10 28ZM17 13a1.5 1.5 0 1 0 0 3 1.5 1.5 0 1 0 0-3ZM3 4H8V25H3Z"/></svg></span>
+            <div class="info-text"><div>Kelas</div><div>{{ $jadwal->kelas }}</div></div>
         </div>
-
         <div class="info-item">
-            <span class="info-icon"><i class="fa-solid fa-door-open"></i></span>
-            <div class="info-text">
-                <div class="info-label">Mata Pelajaran</div>
-                <div class="info-value">{{ $jadwal->mata_pelajaran }}</div>
-            </div>
+            <span class="info-icon"><svg viewBox="0 0 25 29" fill="currentColor"><path fill-rule="evenodd" d="M10 1L23 4V25L10 28ZM17 13a1.5 1.5 0 1 0 0 3 1.5 1.5 0 1 0 0-3ZM3 4H8V25H3Z"/></svg></span>
+            <div class="info-text"><div>Mata Pelajaran</div><div>{{ $jadwal->mata_pelajaran }}</div></div>
         </div>
-
-        <div class="info-item info-item--tanggal">
-            <span class="info-icon"><i class="fa-solid fa-door-open"></i></span>
-            <div class="info-text">
-                <div class="info-label">Tanggal</div>
-                <div class="info-value">{{ \Carbon\Carbon::parse($pertemuan->tanggal)->locale('id')->isoFormat('D MMM YYYY') }}</div>
-            </div>
+        <div class="info-item">
+            <span class="info-icon"><svg viewBox="0 0 25 29" fill="currentColor"><path fill-rule="evenodd" d="M10 1L23 4V25L10 28ZM17 13a1.5 1.5 0 1 0 0 3 1.5 1.5 0 1 0 0-3ZM3 4H8V25H3Z"/></svg></span>
+            <div class="info-text"><div>Tanggal</div><div>{{ \Carbon\Carbon::parse($pertemuan->tanggal)->locale('id')->isoFormat('D MMM YYYY') }}</div></div>
         </div>
     </div>
 
@@ -558,119 +543,67 @@
             </button>
 
             <div id="scan-alert" class="scan-alert d-none" role="alert"></div>
-
             <div id="camera-fallback" class="camera-fallback d-none" role="alert">
                 <div id="camera-fallback-message"></div>
-                <a href="{{ $manualUrl }}" class="btn-manual-small">
-                    <i class="fa-solid fa-keyboard"></i> Gunakan Absensi Manual
-                </a>
+                <a href="{{ $manualUrl }}" class="btn-manual-small"><i class="fa-solid fa-keyboard"></i> Gunakan Absensi Manual</a>
             </div>
         </section>
 
-        <section class="panel table-panel">
-            <div class="panel-head">
-                <h3 class="panel-title">Teridentifikasi Hadir</h3>
-            </div>
-
-            <div class="table-wrap">
-                <table class="scan-table">
-                    <colgroup>
-                        <col style="width: 52px">
-                        <col>
-                        <col style="width: 84px">
-                    </colgroup>
-                    <thead>
-                        <tr>
-                            <th class="col-no">No</th>
-                            <th>Nama</th>
-                            <th class="col-status">Status</th>
+        <section class="panel table-panel hadir">
+            <h3 class="panel-title">Teridentifikasi Hadir</h3>
+            <table class="scan-table">
+                <thead><tr><th class="col-no">No</th><th class="col-nama">Nama</th><th class="col-status">Status</th></tr></thead>
+                <tbody id="table-hadir-body">
+                    @forelse($santriHadir as $s)
+                        <tr data-santri-id="{{ $s->id }}">
+                            <td class="col-no nomor">{{ $loop->iteration }}</td>
+                            <td class="col-nama">{{ $s->nama }}</td>
+                            <td class="col-status"><span class="status-pill status-hadir"><i class="fa-solid fa-check"></i> Hadir</span></td>
                         </tr>
-                    </thead>
-                    <tbody id="table-hadir-body">
-                        @forelse($santriHadir as $s)
-                            <tr data-santri-id="{{ $s->id }}">
-                                <td class="col-no nomor">{{ $loop->iteration }}</td>
-                                <td class="col-nama">{{ $s->nama }}</td>
-                                <td class="col-status">
-                                    <span class="status-pill status-hadir">
-                                        <i class="fa-solid fa-check"></i> Hadir
-                                    </span>
-                                </td>
-                            </tr>
-                        @empty
-                            <tr class="empty-row">
-                                <td colspan="3" class="empty-cell">Belum ada santri hadir.</td>
-                            </tr>
-                        @endforelse
-                    </tbody>
-                </table>
-                <div class="table-fill" aria-hidden="true"></div>
-            </div>
+                    @empty
+                        <tr class="empty-row"><td colspan="3" class="empty-cell">Belum ada santri hadir.</td></tr>
+                    @endforelse
+                </tbody>
+            </table>
+            <div class="table-fill" aria-hidden="true"></div>
         </section>
 
-        <section class="panel table-panel">
-            <div class="panel-head">
-                <h3 class="panel-title">Tidak Hadir Hari Ini</h3>
-            </div>
-
-            <div class="table-wrap">
-                <table class="scan-table">
-                    <colgroup>
-                        <col style="width: 44px">
-                        <col>
-                        <col style="width: 108px">
-                    </colgroup>
-                    <thead>
-                        <tr>
-                            <th class="col-no">No</th>
-                            <th>Nama</th>
-                            <th class="col-status">Status</th>
+        <section class="panel table-panel tidak">
+            <h3 class="panel-title">Tidak Hadir Hari ini</h3>
+            <table class="scan-table">
+                <thead><tr><th class="col-no">No</th><th class="col-nama">Nama</th><th class="col-status">Status</th></tr></thead>
+                <tbody id="table-tidak-hadir-body">
+                    @forelse($santriBelumHadir as $s)
+                        @php $statusSantri = $absensiBySantri[$s->id]->status ?? null; @endphp
+                        <tr data-santri-id="{{ $s->id }}">
+                            <td class="col-no nomor">{{ $loop->iteration }}</td>
+                            <td class="col-nama">{{ $s->nama }}</td>
+                            <td class="col-status">
+                                @if(in_array($statusSantri, ['Izin', 'Sakit', 'Alfa']))
+                                    <span class="status-pill status-{{ strtolower($statusSantri) }}">{{ $statusSantri }}</span>
+                                @else
+                                    <span class="status-pill status-belum">Belum Absen</span>
+                                @endif
+                            </td>
                         </tr>
-                    </thead>
-                    <tbody id="table-tidak-hadir-body">
-                        @forelse($santriBelumHadir as $s)
-                            @php $statusSantri = $absensiBySantri[$s->id]->status ?? null; @endphp
-                            <tr data-santri-id="{{ $s->id }}">
-                                <td class="col-no nomor">{{ $loop->iteration }}</td>
-                                <td class="col-nama">{{ $s->nama }}</td>
-                                <td class="col-status">
-                                    @if($statusSantri === 'Izin')
-                                        <span class="status-pill status-izin">Izin</span>
-                                    @elseif($statusSantri === 'Sakit')
-                                        <span class="status-pill status-sakit">Sakit</span>
-                                    @elseif($statusSantri === 'Alfa')
-                                        <span class="status-pill status-alfa">Alfa</span>
-                                    @else
-                                        <span class="status-pill status-belum">Belum Absen</span>
-                                    @endif
-                                </td>
-                            </tr>
-                        @empty
-                            <tr class="empty-row">
-                                <td colspan="3" class="empty-cell">Semua santri sudah hadir.</td>
-                            </tr>
-                        @endforelse
-                    </tbody>
-                </table>
-                <div class="table-fill" aria-hidden="true"></div>
-            </div>
+                    @empty
+                        <tr class="empty-row"><td colspan="3" class="empty-cell">Semua santri sudah hadir.</td></tr>
+                    @endforelse
+                </tbody>
+            </table>
+            <div class="table-fill" aria-hidden="true"></div>
         </section>
 
         <div class="bottom-actions">
             <form method="POST" action="{{ route('guru.absensi.simpan', [$jadwal->id, $pertemuan->id]) }}" class="bottom-form" id="form-simpan-absensi">
                 @csrf
-                <button type="submit" class="btn-save-main" id="btn-simpan-absensi">
-                    <i class="fa-solid fa-floppy-disk"></i> Simpan Absensi
-                </button>
+                <button type="submit" class="btn-save-main" id="btn-simpan-absensi"><svg viewBox="880 944 28 28" fill="none" aria-hidden="true"><path d="M885.792 971.375H901.208C902.844 971.375 904.412 970.725 905.569 969.569C906.725 968.412 907.375 966.844 907.375 965.208V950.43C907.375 950.021 907.212 949.629 906.923 949.34L901.66 944.077C901.371 943.788 900.979 943.625 900.57 943.625H885.792C884.156 943.625 882.588 944.275 881.431 945.431C880.275 946.588 879.625 948.156 879.625 949.792V965.208C879.625 966.844 880.275 968.412 881.431 969.569C882.588 970.725 884.156 971.375 885.792 971.375Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"></path><path d="M901.209 971.375V960.583C901.209 960.174 901.046 959.782 900.757 959.493C900.468 959.204 900.076 959.042 899.667 959.042H887.334C886.925 959.042 886.533 959.204 886.244 959.493C885.954 959.782 885.792 960.174 885.792 960.583V971.375M888.875 943.625H898.125V948.25C898.125 948.659 897.963 949.051 897.674 949.34C897.385 949.629 896.993 949.792 896.584 949.792H890.417C890.008 949.792 889.616 949.629 889.327 949.34C889.038 949.051 888.875 948.659 888.875 948.25V943.625Z" stroke-width="2" stroke="currentColor"></path><path d="M891.958 965.208H895.041" stroke-width="2" stroke-linecap="round" stroke="currentColor"></path></svg> Simpan Absensi</button>
             </form>
-            <a href="{{ route('guru.absensi.export', [$jadwal->id, $pertemuan->id]) }}" target="_blank" rel="noopener" class="btn-export-outline">
-                <i class="fa-solid fa-download"></i> Export
-            </a>
+            <a href="{{ route('guru.absensi.export', [$jadwal->id, $pertemuan->id]) }}" target="_blank" rel="noopener" class="btn-export-outline"><svg viewBox="1140 942 29 31" fill="none" aria-hidden="true"><path d="M1141.38 965.469C1141.75 965.469 1142.11 965.617 1142.37 965.881C1142.63 966.144 1142.78 966.502 1142.78 966.875V970.625C1142.78 970.884 1142.99 971.094 1143.25 971.094H1165.75C1165.87 971.094 1165.99 971.044 1166.08 970.956C1166.17 970.869 1166.22 970.749 1166.22 970.625V966.875C1166.22 966.502 1166.37 966.144 1166.63 965.881C1166.89 965.617 1167.25 965.469 1167.62 965.469C1168 965.469 1168.36 965.617 1168.62 965.881C1168.88 966.144 1169.03 966.502 1169.03 966.875V970.625C1169.03 971.495 1168.69 972.33 1168.07 972.945C1167.45 973.561 1166.62 973.906 1165.75 973.906H1143.25C1142.38 973.906 1141.55 973.561 1140.93 972.945C1140.31 972.33 1139.97 971.495 1139.97 970.625V966.875C1139.97 966.502 1140.12 966.144 1140.38 965.881C1140.64 965.617 1141 965.469 1141.38 965.469Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"></path><path d="M1152.13 942.031C1151.67 942.031 1151.22 942.205 1150.88 942.519C1150.53 942.834 1150.32 943.266 1150.28 943.73C1149.99 947.016 1149.94 950.318 1150.13 953.611C1149.66 953.636 1149.2 953.666 1148.74 953.699L1145.95 953.904C1145.7 953.922 1145.46 954.003 1145.26 954.141C1145.05 954.278 1144.89 954.466 1144.78 954.686C1144.67 954.907 1144.61 955.152 1144.63 955.399C1144.64 955.645 1144.72 955.884 1144.85 956.092C1146.84 959.207 1149.41 961.916 1152.41 964.076L1153.53 964.88C1153.81 965.083 1154.15 965.192 1154.5 965.192C1154.85 965.192 1155.19 965.083 1155.47 964.88L1156.59 964.076C1159.59 961.916 1162.16 959.207 1164.15 956.092C1164.28 955.884 1164.36 955.645 1164.37 955.399C1164.39 955.152 1164.33 954.907 1164.22 954.686C1164.11 954.466 1163.95 954.278 1163.74 954.141C1163.54 954.003 1163.3 953.922 1163.05 953.904L1160.26 953.699C1159.8 953.666 1159.33 953.637 1158.87 953.611C1159.06 950.318 1159.01 947.016 1158.72 943.73C1158.68 943.266 1158.47 942.833 1158.12 942.519C1157.78 942.204 1157.33 942.03 1156.87 942.031H1152.13Z" fill="currentColor"></path></svg> Export</a>
         </div>
     </div>
 </div>
 @endsection
-
 @push('scripts')
 <script src="/vendor/qr-scanner/qr-scanner.legacy.min.js"></script>
 <script>

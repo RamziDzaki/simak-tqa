@@ -410,10 +410,10 @@ class ScanAbsensiSantriTest extends TestCase
     }
 
     // ---------------------------------------------------------
-    // 13c. Halaman scan menampilkan QR asli untuk absensi santri
+    // 13c. Halaman scan menampilkan kamera untuk scan QR santri (tanpa QR sesi)
     // ---------------------------------------------------------
 
-    public function test_halaman_scan_menampilkan_qr_asli_untuk_absensi_santri(): void
+    public function test_halaman_scan_menampilkan_kamera_untuk_scan_qr_santri(): void
     {
         $guru = $this->guru();
         $jadwal = $this->jadwal();
@@ -423,12 +423,18 @@ class ScanAbsensiSantriTest extends TestCase
 
         $response->assertOk()
             ->assertSee('class="qr-live"', false)
-            ->assertSee('data-url="'.route('absensi.scan', $pertemuan->refresh()->qr_token).'"', false)
+            ->assertDontSee('data-url="', false)
             ->assertSee('<svg', false)
-            ->assertDontSee('class="qr-illustration"', false);
+            ->assertDontSee('class="qr-illustration"', false)
+            ->assertSee('Arahkan kamera ke Barcode Santri', false)
+            ->assertSee('id="btn-start"', false)
+            ->assertSee('id="btn-stop"', false)
+            ->assertSee('id="camera-fallback"', false)
+            ->assertSee('Gunakan Absensi Manual', false)
+            ->assertSee($manualUrl = '/guru/jadwal/'.$jadwal->id.'/absensi/'.$pertemuan->id.'/manual', false);
 
-        $this->assertNotNull($pertemuan->qr_token);
-        $this->assertNotNull($pertemuan->qr_token_expires_at);
+        $this->assertNull($pertemuan->qr_token);
+        $this->assertNull($pertemuan->qr_token_expires_at);
     }
 
     // ---------------------------------------------------------

@@ -2,83 +2,102 @@
 
 @section('content')
 <style>
-    .laporan-page { padding-bottom: 30px; }
+    /* ==================== Desktop - 14 (87:2407) ==================== */
+    .laporan-page { padding-bottom: 30px; font-family: var(--font-family-base); color: #182433; }
     .laporan-page .page-header {
-        display: flex;
-        align-items: center;
-        gap: 14px;
-        margin: 2px 0 38px 4px;
-    }
+    display: flex;
+    align-items: flex-start;
+    gap: calc(10 * var(--u-figma));
+    margin: calc(5 * var(--u-figma)) 0 calc(40 * var(--u-figma)) calc(-22 * var(--u-figma));
+}
     .laporan-page .page-header .icon-box {
-        width: 66px;
-        height: 66px;
-        flex: 0 0 66px;
+        position: relative;
+        width: calc(99 * var(--u-figma));
+        height: calc(99 * var(--u-figma));
+        flex: 0 0 calc(99 * var(--u-figma));
         display: flex;
         align-items: center;
         justify-content: center;
+        color: #0c6b53;
+        font-size: calc(44 * var(--u-figma));
+    }
+    .laporan-page .page-header .icon-box::before {
+        content: '';
+        position: absolute;
+        inset: calc(8.25 * var(--u-figma));
         border-radius: 50%;
-        background: #DCFCE7;
-        color: #005C4B;
-        font-size: 1.8rem;
+        background: #e5f4f1;
     }
-    .laporan-page .page-header h2 {
-        margin: 0;
-        color: #111;
-        font-size: 30px;
-        font-weight: 700;
-        line-height: 1.2;
-    }
-    .laporan-page .page-header p { margin: 2px 0 0; color: #111; font-size: 16px; font-weight: 600; }
-    .laporan-page .report-list { width: min(100%, 730px); margin-left: 4px; }
+    .laporan-page .page-header .icon-box i { position: relative; z-index: 1; }
+    .laporan-page .page-header > div:last-child { padding-top: calc(7 * var(--u-figma)); }
+    .laporan-page .page-header h2 { margin: 0; color: #182433; font-size: calc(32 * var(--u-figma)); font-weight: 700; line-height: 1; }
+    .laporan-page .page-header p { margin: calc(12 * var(--u-figma)) 0 0; color: #182433; font-size: calc(20 * var(--u-figma)); font-weight: 600; line-height: 1; }
+    .laporan-page .report-list { width: 100%; max-width: calc(907 * var(--u-figma)); margin-left: calc(-14 * var(--u-figma)); }
     .laporan-page .report-card {
-        min-height: 105px;
+        min-height: calc(129 * var(--u-figma));
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 18px;
-        margin-bottom: 12px;
-        padding: 16px 27px;
-        border: 1px solid #d5efdc;
-        border-radius: 9px;
+        gap: 0;
+        margin-bottom: calc(16 * var(--u-figma));
+        padding: 0;
+        border: 1px solid #dce2e7;
+        border-radius: calc(10 * var(--u-figma));
         background: #fff;
-        box-shadow: 0 3px 5px rgba(0, 100, 60, .32);
+        box-shadow: 0 calc(4 * var(--u-figma)) calc(4 * var(--u-figma)) rgba(97, 181, 92, .5);
         color: inherit;
         text-decoration: none;
-        transition: background-color .2s, transform .2s;
+        transition: background-color .2s;
     }
-    .laporan-page .report-card:hover { background: #fbfefc; transform: translateX(3px); }
-    .laporan-page .report-card .left { display: flex; align-items: center; gap: 27px; min-width: 0; }
+    .laporan-page .report-card:hover { background: #fbfefc; }
+    .laporan-page .report-card .left { display: flex; align-items: center; gap: 0; min-width: 0; }
     .laporan-page .report-icon {
-        width: 70px;
-        height: 64px;
-        flex: 0 0 70px;
+        width: calc(87 * var(--u-figma));
+        height: calc(79 * var(--u-figma));
+        flex: 0 0 calc(87 * var(--u-figma));
         display: flex;
         align-items: center;
         justify-content: center;
-        border-radius: 16px;
-        background: #DCFCE7;
-        color: #005C4B;
-        font-size: 2rem;
+        margin-left: calc(34 * var(--u-figma));
+        border-radius: calc(20 * var(--u-figma));
+        background: #e5f4f1;
+        color: #0c6b53;
+        font-size: calc(42 * var(--u-figma));
     }
+    .laporan-page .report-info { padding-left: calc(33 * var(--u-figma)); }
+    .laporan-page .report-icon-img { display: block; object-fit: contain; }
+    .laporan-page .report-icon i {
+        display: flex;
+        width: calc(55 * var(--u-figma));
+        height: calc(42 * var(--u-figma));
+        align-items: center;
+        justify-content: center;
+        font-size: calc(30 * var(--u-figma));
+    }
+    .laporan-page .report-icon-img-1 { width: calc(55 * var(--u-figma)); height: calc(42 * var(--u-figma)); }
+    .laporan-page .report-icon-img-2 { width: calc(57 * var(--u-figma)); height: calc(46 * var(--u-figma)); }
+    .laporan-page .report-icon-img-3 { width: calc(56 * var(--u-figma)); height: calc(56 * var(--u-figma)); }
     .laporan-page .report-info h5 {
         margin: 0;
-        color: #111;
-        font-size: 18px;
+        color: #182433;
+        font-size: calc(24 * var(--u-figma));
         font-weight: 700;
         text-transform: uppercase;
+        line-height: 1.2;
     }
-    .laporan-page .report-info p { margin: 4px 0 0; color: #111; font-size: 12px; font-weight: 600; }
+    .laporan-page .report-info p { margin: calc(6 * var(--u-figma)) 0 0; color: #182433; font-size: calc(14 * var(--u-figma)); font-weight: 600; }
     .laporan-page .arrow-btn {
-        width: 58px;
-        height: 58px;
-        flex: 0 0 58px;
+        width: calc(85 * var(--u-figma));
+        height: calc(85 * var(--u-figma));
+        flex: 0 0 calc(85 * var(--u-figma));
         display: flex;
         align-items: center;
         justify-content: center;
+        margin-right: calc(47 * var(--u-figma));
         border-radius: 50%;
-        background: #005C4B;
-        color: #fff;
-        font-size: 1.35rem;
+        background: radial-gradient(circle, #e5f4f1 0 calc(35.42 * var(--u-figma)), #ffffff calc(35.42 * var(--u-figma)));
+        color: #0c6b53;
+        font-size: calc(41 * var(--u-figma));
     }
 
     @media (max-width: 767.98px) {
@@ -98,7 +117,7 @@
 
 <div class="laporan-page">
     <div class="page-header">
-        <div class="icon-box"><i class="fa-solid fa-chart-simple"></i></div>
+        <div class="icon-box"><img src="{{ asset('icons/figma/laporan-buku.svg') }}" alt="" aria-hidden="true" class="report-icon-img" style="width:calc(44 * var(--u-figma));height:calc(44 * var(--u-figma));"></div>
         <div>
             <h2>Kelola Laporan</h2>
             <p>Kelola Semua laporan TQA Darussalam</p>
@@ -108,7 +127,7 @@
     <div class="report-list">
         <a href="{{ url('/admin/absensi-santri') }}" class="report-card">
             <div class="left">
-                <div class="report-icon"><i class="fa-solid fa-users"></i></div>
+                <div class="report-icon"><img src="{{ asset('icons/figma/user-filled.svg') }}" alt="" aria-hidden="true" class="report-icon-img report-icon-img-1"></div>
                 <div class="report-info">
                     <h5>Absensi Santri</h5>
                     <p>Kelola dan Lihat Data Kehadiran Santri</p>
@@ -119,7 +138,7 @@
 
         <a href="{{ url('/admin/absensi-guru') }}" class="report-card">
             <div class="left">
-                <div class="report-icon"><i class="fa-solid fa-chalkboard-user"></i></div>
+                <div class="report-icon"><img src="{{ asset('icons/figma/laporan-buku.svg') }}" alt="" aria-hidden="true" class="report-icon-img report-icon-img-2"></div>
                 <div class="report-info">
                     <h5>Absensi Guru</h5>
                     <p>Kelola dan Lihat Data Kehadiran Guru</p>
@@ -130,7 +149,7 @@
 
         <a href="{{ route('admin.nilai') }}" class="report-card">
             <div class="left">
-                <div class="report-icon"><i class="fa-solid fa-file-lines"></i></div>
+                <div class="report-icon"><img src="{{ asset('icons/figma/laporan-dokumen.svg') }}" alt="" aria-hidden="true" class="report-icon-img report-icon-img-3"></div>
                 <div class="report-info">
                     <h5>Nilai</h5>
                     <p>Kelola dan Lihat Data Nilai</p>

@@ -8,11 +8,9 @@
         background: #005C4B;
         transition: transform .25s ease;
     }
-    .guru-dashboard-page .sidebar-toggle {
-        position: fixed;
-        z-index: 1101;
-        top: 16px;
-        left: 16px;
+
+    /* ---------- Page Header ---------- */
+    .dash-header {
         display: flex;
         width: 38px;
         height: 38px;
@@ -101,11 +99,7 @@
         display: flex;
         align-items: center;
         gap: 12px;
-        padding: 0;
-        border: 0;
-        background: transparent;
-        color: #111;
-        text-align: left;
+        margin-bottom: 22px;
     }
     .guru-dashboard-page .topbar-avatar {
         display: flex;
@@ -178,8 +172,65 @@
     .guru-dashboard-page .stat-icon {
         position: relative;
         display: flex;
-        width: 62px;
-        height: 62px;
+        width: 52px;
+        height: 52px;
+        flex: 0 0 52px;
+        align-items: center;
+        justify-content: center;
+    }
+    .dash-header .icon-box::before {
+        content: '';
+        position: absolute;
+        inset: 5px;
+        border-radius: 50%;
+        background: var(--green-light);
+    }
+    .dash-header .icon-box img {
+        position: relative;
+        z-index: 1;
+        display: block;
+        max-height: 30px;
+        width: auto;
+    }
+    .dash-header h2 {
+        margin: 0;
+        color: var(--ink);
+        font-size: 1.4rem;
+        font-weight: 700;
+        line-height: 1.2;
+    }
+    .dash-header p {
+        margin: 2px 0 0;
+        color: var(--ink);
+        font-size: .85rem;
+        font-weight: 600;
+    }
+
+    /* ---------- Stat Cards Grid ---------- */
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+        margin-bottom: 24px;
+    }
+    .stat-card {
+        position: relative;
+        min-height: 100px;
+        padding: 12px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        overflow: hidden;
+        border-radius: 8px;
+        background: #fff;
+        box-shadow: 0 3px 4px rgba(0, 100, 60, .35);
+    }
+    .stat-icon {
+        position: relative;
+        display: flex;
+        width: 54px;
+        height: 54px;
+        flex: 0 0 54px;
         align-items: center;
         justify-content: center;
         border-radius: 50%;
@@ -205,19 +256,16 @@
     }
     .guru-dashboard-page .table-card {
         overflow: hidden;
-        margin: 0 -5px;
-        border: 1px solid #d5efdc;
-        border-radius: 8px;
+        border-radius: 12px;
         background: #fff;
         box-shadow: 0 3px 6px rgba(0, 100, 60, .12);
     }
-    .guru-dashboard-page .table-heading {
+    .table-card .header-table {
         display: flex;
-        min-height: 59px;
+        min-height: 56px;
         align-items: center;
         justify-content: space-between;
-        gap: 12px;
-        padding: 12px 22px;
+        padding: 0 16px;
     }
     .guru-dashboard-page .table-heading h5 { margin: 0; color: #111; font-size: 18px; font-weight: 700; }
     .guru-dashboard-page .table-date { color: #111; font-size: 14px; font-weight: 700; }
@@ -226,81 +274,254 @@
     .guru-dashboard-page .dashboard-table thead th {
         padding: 20px 12px;
         border: 0;
-        background: #E7EFEB;
-        color: #111;
-        font-size: 14px;
+        background-color: var(--table-head-bg);
+        color: var(--green);
+        font-size: .8rem;
         font-weight: 700;
         text-align: center;
         white-space: nowrap;
     }
-    .guru-dashboard-page .dashboard-table tbody td {
-        padding: 19px 12px;
-        border-top: 1px solid #c9c9c9;
-        color: #111;
-        font-size: 13px;
+    .schedule-table td {
+        height: 56px;
+        padding: 8px;
+        border: 0;
+        border-bottom: 2px solid var(--table-line);
+        color: var(--ink);
+        font-size: .8rem;
         font-weight: 600;
         text-align: center;
         vertical-align: middle;
         white-space: nowrap;
     }
-    .guru-dashboard-page .room-cell span,
-    .guru-dashboard-page .room-cell small { display: block; }
-    .guru-dashboard-page .room-cell small { font-size: 10px; font-style: italic; }
-    .guru-dashboard-page .badge-status {
+    .schedule-cell { display: inline-block; overflow: hidden; text-overflow: ellipsis; vertical-align: middle; }
+    .room-cell { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+    .room-cell .room-name { font-weight: 600; }
+    .room-cell .room-detail { font-size: .7rem; color: #666; font-style: italic; }
+    .schedule-status {
         display: inline-flex;
-        width: 100%;
-        max-width: 180px;
-        min-height: 44px;
+        min-height: 40px;
         align-items: center;
         justify-content: center;
-        padding: 10px 12px;
-        border-radius: 6px;
-        font-size: 13px;
-        font-weight: 700;
+        padding: 6px 10px;
+        border-radius: 5px;
+        font-size: .78rem;
+        font-weight: 600;
+        white-space: nowrap;
     }
     .guru-dashboard-page .status-running { background: #DCFCE7; color: #005C4B; }
     .guru-dashboard-page .status-pending { background: #FEE2E2; color: #dc2626; }
     .guru-dashboard-page .status-finished { background: #d1d5d4; color: #777; }
     .guru-dashboard-page .empty-schedule { padding: 24px; color: #666; text-align: center !important; }
 
-    .guru-dashboard-page.sidebar-collapsed .sidebar { transform: translateX(-100%); }
-    .guru-dashboard-page.sidebar-collapsed .main-content { margin-left: 0; }
-    .guru-dashboard-page.sidebar-collapsed .sidebar-toggle { border-radius: 7px; background: #005C4B; }
-    @media (max-width: 1000px) {
-        .guru-dashboard-page .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-        .guru-dashboard-page .stat-card:last-child { grid-column: 1 / -1; }
-    }
-    @media (max-width: 767.98px) {
-        .guru-dashboard-page .sidebar { transform: translateX(-100%); }
-        .guru-dashboard-page.sidebar-collapsed .sidebar { transform: translateX(0); }
-        .guru-dashboard-page .main-content { margin-left: 0; }
-        .guru-dashboard-page .sidebar-toggle {
-            top: 12px;
-            left: 12px;
-            width: 40px;
-            height: 40px;
-            border-radius: 7px;
-            background: #005C4B;
+    /* ==================== Figma 1440px Scale (Desktop) ==================== */
+    @media (min-width: 992px) {
+        /* Header: icon 99x99 at x=388, text 487 wide at x=497 */
+        .dash-header {
+            height: calc(99 * var(--u-figma));
+            align-items: flex-start;
+            gap: calc(10 * var(--u-figma));
+            margin: 0 0 calc(23 * var(--u-figma)) calc(-27 * var(--u-figma));
         }
-        .guru-dashboard-page .topbar { height: 68px; min-height: 68px; padding: 0 14px 0 64px; }
-        .guru-dashboard-page .topbar .date { font-size: 13px; }
-        .guru-dashboard-page .topbar-actions { gap: 8px; }
-        .guru-dashboard-page .topbar-avatar { width: 34px; height: 34px; font-size: 17px; }
-        .guru-dashboard-page .topbar-name { font-size: 13px; }
-        .guru-dashboard-page .topbar-email,
-        .guru-dashboard-page .topbar-chevron { display: none; }
-        .guru-dashboard-page .content-area { padding: 18px 16px; }
-        .guru-dashboard-page .page-header { gap: 12px; }
-        .guru-dashboard-page .page-header .icon-box { width: 50px; height: 50px; flex-basis: 50px; font-size: 22px; }
-        .guru-dashboard-page .page-header h2 { font-size: 21px; }
-        .guru-dashboard-page .page-header p { font-size: 12px; }
-        .guru-dashboard-page .stat-grid { grid-template-columns: 1fr; gap: 12px; margin: 0 0 24px; }
-        .guru-dashboard-page .stat-card:last-child { grid-column: auto; }
-        .guru-dashboard-page .table-card { margin: 0; }
-        .guru-dashboard-page .table-heading { align-items: flex-start; flex-direction: column; padding: 14px; }
-        .guru-dashboard-page .table-heading h5 { font-size: 16px; }
-        .guru-dashboard-page .table-date { font-size: 12px; }
+        .dash-header .icon-box {
+            width: calc(99 * var(--u-figma));
+            height: calc(99 * var(--u-figma));
+            flex: 0 0 calc(99 * var(--u-figma));
+        }
+        .dash-header .icon-box::before { inset: calc(8.25 * var(--u-figma)); }
+        .dash-header .icon-box img { max-height: calc(57 * var(--u-figma)); }
+        .dash-header > div:last-child {
+            width: calc(487 * var(--u-figma));
+            padding-top: calc(10 * var(--u-figma));
+        }
+        .dash-header h2 {
+            font-size: calc(32 * var(--u-figma));
+            line-height: 1;
+        }
+        .dash-header p {
+            margin-top: calc(8 * var(--u-figma));
+            font-size: calc(20 * var(--u-figma));
+            line-height: 1.2;
+        }
+
+        /* 3 stat cards: 313x151, gap 20, start x=398 (content at 415 -> margin -17) */
+        .stats-grid {
+            grid-template-columns: repeat(3, calc(313 * var(--u-figma)));
+            gap: calc(20 * var(--u-figma));
+            margin: 0 0 0 calc(-17 * var(--u-figma));
+        }
+        .stat-card {
+            display: flex;
+            flex-direction: row;
+            height: calc(151 * var(--u-figma));
+            min-height: calc(151 * var(--u-figma));
+            padding: 0;
+            border-radius: calc(10 * var(--u-figma));
+            background: #FFFFFF;
+            box-shadow: var(--card-shadow);
+        }
+        .stat-icon {
+            position: relative;
+            top: auto;
+            left: auto;
+            width: calc(99 * var(--u-figma));
+            height: calc(99 * var(--u-figma));
+            flex: 0 0 calc(99 * var(--u-figma));
+            margin: calc(26 * var(--u-figma)) 0 calc(26 * var(--u-figma)) calc(7 * var(--u-figma));
+            background-color: transparent;
+            color: var(--green);
+        }
+        .stat-icon::before {
+            content: '';
+            position: absolute;
+            inset: calc(8.25 * var(--u-figma));
+            border-radius: 50%;
+            background-color: var(--green-light);
+        }
+        .stat-icon img { max-height: calc(55 * var(--u-figma)); }
+        
+        /* Content area: flex column, centered vertically, with right padding */
+        .stat-content {
+            position: static;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            gap: calc(6 * var(--u-figma));
+            padding-right: calc(24 * var(--u-figma));
+            min-width: 0;
+            text-align: left;
+        }
+        .stat-card h5 {
+            position: static;
+            top: auto;
+            left: auto;
+            width: auto;
+            margin: 0;
+            font-size: calc(18 * var(--u-figma));
+            font-weight: 600;
+            line-height: 1.3;
+            white-space: nowrap;
+        }
+        .stat-card h3 {
+            position: static;
+            top: auto;
+            left: auto;
+            margin: 0;
+            font-size: calc(32 * var(--u-figma));
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        /* Card 3: two-line title */
+        .stats-grid .stat-card:nth-child(3) .stat-content {
+            align-items: flex-start;
+        }
+        .stats-grid .stat-card:nth-child(3) h5 {
+            white-space: normal;
+            line-height: 1.3;
+        }
+
+        /* Table card: 1011x501 at x=389 (content at 415 -> margin -26) */
+        .table-card {
+            width: calc(1011 * var(--u-figma));
+            margin: calc(60 * var(--u-figma)) 0 0 calc(-26 * var(--u-figma));
+            padding: 0 0 calc(26 * var(--u-figma));
+            border-radius: calc(10 * var(--u-figma));
+            background: #FFFFFF;
+            box-shadow: var(--card-shadow);
+        }
+        .table-card .header-table {
+            position: static;
+            display: flex;
+            height: calc(79 * var(--u-figma));
+            min-height: 0;
+            padding: 0 calc(24 * var(--u-figma)) 0 calc(29 * var(--u-figma));
+            align-items: center;
+            justify-content: space-between;
+        }
+        .table-card h4 {
+            position: static;
+            top: auto;
+            left: auto;
+            font-size: calc(25 * var(--u-figma));
+            font-weight: 700;
+            line-height: normal;
+            white-space: nowrap;
+            min-width: 0;
+        }
+        .table-card .header-table .date {
+            position: static;
+            top: auto;
+            right: auto;
+            width: auto;
+            text-align: right;
+            font-size: calc(20 * var(--u-figma));
+            font-weight: 600;
+            line-height: normal;
+            white-space: nowrap;
+            flex-shrink: 0;
+            margin-left: calc(24 * var(--u-figma));
+        }
+        .table-scroll { overflow: visible; }
+        .schedule-table {
+            width: calc(1011 * var(--u-figma));
+            min-width: 0;
+            table-layout: fixed;
+            border-collapse: collapse;
+        }
+        .schedule-table th {
+            box-sizing: border-box;
+            height: calc(77 * var(--u-figma));
+            padding: 0;
+            border: 0;
+            border-top: calc(2 * var(--u-figma)) solid var(--table-line);
+            background-color: var(--table-head-bg);
+            color: var(--green);
+            font-size: calc(19 * var(--u-figma));
+            font-weight: 700;
+            text-align: left;
+            vertical-align: middle;
+            white-space: nowrap;
+        }
+        /* Figma-derived column widths (sum=1011): No=84, Waktu=119, Kelas=164, Ruangan=174, Mapel=194, Status=278 */
+        .schedule-table th:nth-child(1) { width: calc(84 * var(--u-figma)); padding-left: calc(12 * var(--u-figma)); }
+        .schedule-table th:nth-child(2) { width: calc(119 * var(--u-figma)); }
+        .schedule-table th:nth-child(3) { width: calc(164 * var(--u-figma)); }
+        .schedule-table th:nth-child(4) { width: calc(174 * var(--u-figma)); }
+        .schedule-table th:nth-child(5) { width: calc(194 * var(--u-figma)); }
+        .schedule-table th:nth-child(6) { width: calc(278 * var(--u-figma)); }
+        .schedule-table td {
+            box-sizing: border-box;
+            height: calc(66 * var(--u-figma));
+            padding: 0;
+            border: 0;
+            border-bottom: calc(2 * var(--u-figma)) solid var(--table-line);
+            font-size: calc(16 * var(--u-figma));
+            font-weight: 600;
+            text-align: left;
+            vertical-align: middle;
+            white-space: nowrap;
+        }
+        .schedule-table tr:last-child td { height: calc(66 * var(--u-figma)); }
+        .schedule-table td:nth-child(1) .schedule-cell { margin-left: calc(4 * var(--u-figma)); max-width: calc(80 * var(--u-figma)); text-align: center; }
+        .schedule-table td:nth-child(2) .schedule-cell { margin-left: calc(4 * var(--u-figma)); max-width: calc(110 * var(--u-figma)); }
+        .schedule-table td:nth-child(3) .schedule-cell { margin-left: calc(4 * var(--u-figma)); max-width: calc(156 * var(--u-figma)); }
+        .schedule-table td:nth-child(4) .room-cell { margin-left: calc(4 * var(--u-figma)); max-width: calc(166 * var(--u-figma)); }
+        .schedule-table td:nth-child(5) .schedule-cell { margin-left: calc(4 * var(--u-figma)); max-width: calc(186 * var(--u-figma)); }
+        .schedule-table td:nth-child(6) .schedule-status {
+            width: calc(221 * var(--u-figma));
+            height: calc(58 * var(--u-figma));
+            min-height: 0;
+            margin-left: calc(28 * var(--u-figma));
+            padding: 0;
+            border-radius: calc(5 * var(--u-figma));
+            font-size: calc(18 * var(--u-figma));
+        }
     }
+
+    /* Empty state */
+    .empty-schedule { padding: 24px; color: #666; text-align: center !important; }
 </style>
 
 <!-- Header -->
@@ -317,7 +538,6 @@
         <h2>Dashboard Guru</h2>
         <p>Selamat datang, Guru...</p>
     </div>
-</div>
 
 <!-- Statistik -->
 <div class="stat-grid">
@@ -370,52 +590,83 @@
     </div>
 </div>
 
-<!-- Tabel Jadwal Hari Ini -->
-<div class="table-card">
-    <div class="table-heading">
-        <h5>Jadwal Hari ini</h5>
-        <span class="table-date">{{ $hariIni }}, {{ \Carbon\Carbon::now()->isoFormat('D MMMM Y') }}</span>
+        <!-- Card 2: Total Mata Pelajaran -->
+        <div class="stat-card">
+            <div class="stat-icon">
+                <img src="{{ asset('icons/figma/mata-pelajaran.svg') }}" alt="" aria-hidden="true" style="width: 100%; height: 100%;">
+            </div>
+            <div class="stat-content">
+                <h5>Total Mata Pelajaran</h5>
+                <h3>{{ $totalMapel }}</h3>
+            </div>
+        </div>
+
+        <!-- Card 3: Jadwal yang sudah selesai -->
+        <div class="stat-card">
+            <div class="stat-icon">
+                <img src="{{ asset('icons/figma/calendar-check.svg') }}" alt="" aria-hidden="true" style="width: 100%; height: 100%;">
+            </div>
+            <div class="stat-content">
+                <h5>Jadwal yang sudah<br>selesai</h5>
+                <h3>{{ $jadwalSelesai }}</h3>
+            </div>
+        </div>
     </div>
-    <div class="table-responsive">
-        <table class="table dashboard-table align-middle">
-            <thead>
-                <tr>
-                    <th>No</th>
-                    <th>Waktu</th>
-                    <th>Kelas</th>
-                    <th>Ruangan</th>
-                    <th>Mata Pelajaran</th>
-                    <th>Status</th>
-                </tr>
-            </thead>
-            <tbody>
-                @forelse($jadwalHariIni as $index => $j)
-                    @php
-                        $roomParts = explode(' - ', (string) ($j->ruangan ?? 'R1 - Dalam Masjid'), 2);
-                    @endphp
+
+    <!-- Table Card -->
+    <div class="table-card">
+        <div class="header-table">
+            <h4>Jadwal Hari ini</h4>
+            <span class="date">{{ $hariIni }}, {{ \Carbon\Carbon::now()->locale('id')->isoFormat('D MMMM Y') }}</span>
+        </div>
+        <div class="table-scroll">
+            <table class="schedule-table">
+                <thead>
                     <tr>
-                        <td>{{ $index + 1 }}</td>
-                        <td>{{ \Carbon\Carbon::parse($j->waktu_mulai)->format('H.i') }} - {{ \Carbon\Carbon::parse($j->waktu_selesai)->format('H.i') }}</td>
-                        <td>{{ mb_strtoupper($j->kelas) }}</td>
-                        <td class="room-cell">
-                            <span>{{ $roomParts[0] }}</span>
-                            @if (isset($roomParts[1]))
-                                <small>({{ $roomParts[1] }})</small>
-                            @endif
-                        </td>
-                        <td>{{ $j->mata_pelajaran }}</td>
-                        <td>
-                            <span class="badge-status {{ $j->status === 'Berlangsung' ? 'status-running' : ($j->status === 'Belum' ? 'status-pending' : 'status-finished') }}">{{ $j->status }}</span>
-                        </td>
+                        <th>No</th>
+                        <th>Waktu</th>
+                        <th>Kelas</th>
+                        <th>Ruangan</th>
+                        <th>Mata Pelajaran</th>
+                        <th>Status</th>
                     </tr>
-                @empty
-                <tr>
-                    <td colspan="6" class="empty-schedule">Tidak ada jadwal mengajar hari ini.</td>
-                </tr>
-                @endforelse
-            </tbody>
-        </table>
+                </thead>
+                <tbody>
+                    @forelse($jadwalHariIni as $index => $j)
+                        @php
+                            $mulai = \Carbon\Carbon::parse($j->waktu_mulai);
+                            $selesai = \Carbon\Carbon::parse($j->waktu_selesai);
+                            $sekarang = \Carbon\Carbon::now();
+                            $statusJadwal = $sekarang->lt($mulai)
+                                ? ['Belum', 'badge-pending']
+                                : ($sekarang->lte($selesai)
+                                    ? ['Berlangsung', 'badge-running']
+                                    : ['Selesai', 'badge-finished']);
+                            $roomParts = explode(' - ', (string) ($j->ruangan ?? 'R1 - Dalam Masjid'), 2);
+                        @endphp
+                        <tr>
+                            <td><span class="schedule-cell">{{ $index + 1 }}</span></td>
+                            <td><span class="schedule-cell">{{ $mulai->format('H.i') }} - {{ $selesai->format('H.i') }}</span></td>
+                            <td><span class="schedule-cell">{{ mb_strtoupper($j->kelas) }}</span></td>
+                            <td>
+                                <div class="room-cell">
+                                    <span class="room-name">{{ $roomParts[0] }}</span>
+                                    @if (isset($roomParts[1]))
+                                        <span class="room-detail">({{ $roomParts[1] }})</span>
+                                    @endif
+                                </div>
+                            </td>
+                            <td><span class="schedule-cell">{{ $j->mata_pelajaran }}</span></td>
+                            <td><span class="schedule-status {{ $statusJadwal[1] }}">{{ $statusJadwal[0] }}</span></td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="6" class="empty-schedule">Tidak ada jadwal mengajar hari ini.</td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
     </div>
 </div>
-
 @endsection

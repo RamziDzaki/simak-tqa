@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar - TQA Darussalam</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --green: #005c4b;
+            --border: #b2b2b2;
+            --muted: #777171;
+            --link: #005ce6;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #fff;
+            color: var(--green);
+            min-height: 100vh;
+        }
+        .page { display: flex; min-height: 100vh; }
+
+        /* ===== Panel kiri (gambar masjid + logo) ===== */
+        .hero {
+            position: relative;
+            flex: 0 0 50%;
+            background: url('{{ asset('images/register/masjid-bg.png') }}') center / cover no-repeat;
+            overflow: hidden;
+        }
+        .hero-brand {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 323px;
+            max-width: 70%;
+            text-align: center;
+        }
+        .hero-brand img { display: block; width: 100%; height: auto; }
+        .hero-tagline {
+            margin-top: -52px;
+            font-weight: 600;
+            font-size: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            align-items: center;
+        }
+        .hero-tagline .dot { font-weight: 800; font-size: 24px; line-height: 1; }
+
+        /* ===== Panel kanan (form) ===== */
+        .panel {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 89px 40px 40px;
+        }
+        .form-wrap { width: 100%; max-width: 568px; }
+        h1 { font-weight: 700; font-size: 50px; line-height: normal; }
+        .subtitle { margin-top: 28px; font-weight: 600; font-size: 20px; line-height: normal; }
+
+        .field { margin-top: 24px; }
+        .field:first-of-type { margin-top: 64px; }
+        label { display: block; font-weight: 500; font-size: 20px; margin-bottom: 8px; }
+
+        .input-box {
+            position: relative;
+            height: 79px;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+        }
+        .input-box:focus-within { border-color: var(--green); box-shadow: 0 0 0 3px rgba(0, 92, 75, .15); }
+        .input-box .icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 43px; height: 43px; pointer-events: none; }
+        .input-box .icon.sm { width: 51px; height: 51px; left: 8px; }
+        .input-box input {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            outline: 0;
+            background: transparent;
+            padding: 0 70px 0 98px;
+            font-family: inherit;
+            font-weight: 500;
+            font-size: 16px;
+            color: #222;
+        }
+        .input-box input::placeholder { color: var(--muted); }
+        .toggle {
+            position: absolute;
+            right: 22px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 41px;
+            height: 41px;
+            border: 0;
+            background: none;
+            cursor: pointer;
+            padding: 0;
+        }
+        .toggle img { width: 100%; height: 100%; display: block; }
+        .toggle[aria-pressed="true"] { opacity: .45; }
+
+        .error { margin-top: 6px; font-size: 13px; font-weight: 500; color: #c62828; }
+
+        .terms { margin-top: 18px; display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 11px; font-weight: 500; }
+        .terms input[type="checkbox"] {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 23px;
+            height: 21px;
+            flex: none;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 2px;
+            cursor: pointer;
+            position: relative;
+        }
+        .terms input[type="checkbox"]:checked { background: var(--green); border-color: var(--green); }
+        .terms input[type="checkbox"]:checked::after {
+            content: '';
+            position: absolute;
+            left: 7px; top: 2px;
+            width: 6px; height: 11px;
+            border: solid #fff;
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg);
+        }
+        a { color: var(--link); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+
+        .btn {
+            margin-top: 24px;
+            width: 100%;
+            height: 65px;
+            border: 0;
+            border-radius: 5px;
+            background: var(--green);
+            color: #fff;
+            font-family: inherit;
+            font-weight: 500;
+            font-size: 25px;
+            cursor: pointer;
+            transition: filter .15s;
+        }
+        .btn:hover { filter: brightness(1.12); }
+        .login-link { margin-top: 20px; text-align: center; font-weight: 500; font-size: 15px; color: #000; }
+
+        /* ===== Responsif ===== */
+        @media (max-width: 1100px) {
+            h1 { font-size: 40px; }
+            label, .subtitle { font-size: 18px; }
+        }
+        @media (max-width: 860px) {
+            .hero { display: none; }
+            .panel { padding: 48px 20px 40px; }
+            h1 { font-size: 34px; }
+            .input-box { height: 64px; }
+            .input-box .icon { width: 34px; height: 34px; }
+            .input-box .icon.sm { width: 40px; height: 40px; }
+            .input-box input { padding-left: 70px; }
+            .btn { height: 56px; font-size: 20px; }
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+
+    {{-- Panel kiri --}}
+    <aside class="hero">
+        <div class="hero-brand">
+            <img src="{{ asset('images/register/logo-tqa.png') }}" alt="TQA Darussalam">
+            <div class="hero-tagline">
+                <span>Ilmu</span><span class="dot">.</span>
+                <span>Akhlak</span><span class="dot">.</span>
+                <span>Prestasi</span>
+            </div>
+        </div>
+    </aside>
+
+    {{-- Panel kanan --}}
+    <main class="panel">
+        <div class="form-wrap">
+            <h1>Selamat Datang</h1>
+            <p class="subtitle">
+                Silahkan Daftar untuk mengakses<br>
+                Sistem Informasi Akademik TQA Darussalam
+            </p>
+
+            <form method="POST" action="{{ route('register') }}" novalidate>
+                @csrf
+
+                <div class="field">
+                    <label for="name">Nama Lengkap</label>
+                    <div class="input-box">
+                        <img class="icon sm" src="{{ asset('images/register/icon-person.svg') }}" alt="">
+                        <input id="name" type="text" name="name" value="{{ old('name') }}" placeholder="Masukkan Nama Lengkap..." autocomplete="name" required autofocus>
+                    </div>
+                    @error('name') <p class="error">{{ $message }}</p> @enderror
+                </div>
+
+                <div class="field">
+                    <label for="email">Email</label>
+                    <div class="input-box">
+                        <img class="icon" src="{{ asset('images/register/icon-email.svg') }}" alt="">
+                        <input id="email" type="email" name="email" value="{{ old('email') }}" placeholder="Masukkan Email..." autocomplete="email" required>
+                    </div>
+                    @error('email') <p class="error">{{ $message }}</p> @enderror
+                </div>
+
+                <div class="field">
+                    <label for="password">Password</label>
+                    <div class="input-box">
+                        <img class="icon" src="{{ asset('images/register/icon-key.svg') }}" alt="">
+                        <input id="password" type="password" name="password" placeholder="Masukkan Password..." autocomplete="new-password" required>
+                        <button type="button" class="toggle" data-target="password" aria-label="Tampilkan password" aria-pressed="false">
+                            <img src="{{ asset('images/register/icon-eye-closed.svg') }}" alt="">
+                        </button>
+                    </div>
+                    @error('password') <p class="error">{{ $message }}</p> @enderror
+                </div>
+
+                <div class="field">
+                    <label for="password_confirmation">Konfirmasi Password</label>
+                    <div class="input-box">
+                        <img class="icon" src="{{ asset('images/register/icon-key.svg') }}" alt="">
+                        <input id="password_confirmation" type="password" name="password_confirmation" placeholder="Masukkan Password..." autocomplete="new-password" required>
+                        <button type="button" class="toggle" data-target="password_confirmation" aria-label="Tampilkan password" aria-pressed="false">
+                            <img src="{{ asset('images/register/icon-eye-closed.svg') }}" alt="">
+                        </button>
+                    </div>
+                </div>
+
+                <label class="terms" for="terms" style="font-size:11px;margin-bottom:0;font-weight:500;">
+                    <input id="terms" type="checkbox" name="terms" required>
+                    <span>Saya setuju dengan <a href="#">Syarat &amp; Ketentuan</a> dan <a href="#">Kebijakan Privasi</a></span>
+                </label>
+
+                <button type="submit" class="btn">Daftar</button>
+
+                <p class="login-link">Sudah punya Akun? <a href="{{ route('login') }}">Login disini</a></p>
+            </form>
+        </div>
+    </main>
+</div>
+
+<script>
+    document.querySelectorAll('.toggle').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var input = document.getElementById(btn.dataset.target);
+            var show = input.type === 'password';
+            input.type = show ? 'text' : 'password';
+            btn.setAttribute('aria-pressed', show ? 'true' : 'false');
+        });
+    });
+</script>
+</body>
+</html>

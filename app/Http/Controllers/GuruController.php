@@ -323,15 +323,6 @@ class GuruController extends Controller
             $pertemuan->qr_token = Str::random(40);
         }
 
-        $pertemuan->qr_token_expires_at = Carbon::parse($pertemuan->tanggal)->endOfDay();
-        $pertemuan->save();
-
-        $qrSesi = QrCode::format('svg')
-            ->size(320)
-            ->margin(4)
-            ->errorCorrection('M')
-            ->generate(route('absensi.scan', $pertemuan->qr_token));
-
         return view('guru.scan_absensi', compact(
             'guru',
             'jadwal',

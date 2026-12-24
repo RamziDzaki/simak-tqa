@@ -4,6 +4,7 @@ namespace Tests\Feature\Admin;
 
 use App\Models\AbsensiGuru;
 use App\Models\Jadwal;
+use App\Models\Pertemuan;
 use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -78,6 +79,15 @@ class AbsensiGuruTest extends TestCase
         $this->travelTo(Carbon::parse('2026-12-10 08:00:00', 'Asia/Jakarta'));
     }
 
+    private function pertemuan(Jadwal $jadwal, int $ke, string $tanggal): Pertemuan
+    {
+        return Pertemuan::create([
+            'jadwal_id' => $jadwal->id,
+            'tanggal' => $tanggal,
+            'pertemuan_ke' => $ke,
+        ]);
+    }
+
     // ---------------------------------------------------------
     // Keadaan kosong & nilai bawaan
     // ---------------------------------------------------------
@@ -115,6 +125,88 @@ class AbsensiGuruTest extends TestCase
             ->assertDontSee('200617724682')
             ->assertDontSee('Mutawassit A')
             ->assertDontSee('14.00');
+    }
+
+    public function test_daftar_guru_menampilkan_semua_jadwal_dan_atribut_filter_json(): void
+    {
+        $this->waktuUji();
+        $admin = $this->admin();
+        $guru = $this->guru('Guru Dua Jadwal');
+
+        $this->jadwal($guru, 'Senin', '08:00', '09:00', 'Mubtadi A', 'Tahsin');
+        $this->jadwal($guru, 'Selasa', '10:15', '11:30', 'Mubtadi B', 'Tahfiz');
+        $this->guru('Guru Tanpa Jadwal');
+
+        $this->actingAs($admin)
+            ->get('/admin/absensi-guru')
+            ->assertOk()
+            ->assertSee('Guru Dua Jadwal')
+            ->assertSee('Guru Tanpa Jadwal')
+            ->assertSee('Mubtadi A')
+            ->assertSee('Mubtadi B')
+            ->assertSee('Tahsin')
+            ->assertSee('Tahfiz')
+            ->assertSee('Senin')
+            ->assertSee('Selasa')
+            ->assertSee('08.00 - 09.00')
+            ->assertSee('10.15 - 11.30')
+            ->assertSee('Belum ada jadwal')
+            ->assertSee('data-kelas="[&quot;Mubtadi A&quot;,&quot;Mubtadi B&quot;]"', false)
+            ->assertSee('data-mapel="[&quot;Tahsin&quot;,&quot;Tahfiz&quot;]"', false)
+            ->assertSee('data-hari="[&quot;Senin&quot;,&quot;Selasa&quot;]"', false)
+            ->assertSee('data-kelas="[]"', false);
+    }
+
+    public function test_detail_menampilkan_semua_pertemuan_dengan_status_kehadiran(): void
+    {
+        $this->waktuUji();
+        $admin = $this->admin();
+        $guru = $this->guru('Guru Banyak Jadwal');
+
+        $jadwalA = $this->jadwal($guru, 'Kamis', '08:00', '09:00', 'Mubtadi A', 'Tahsin');
+        $jadwalB = $this->jadwal($guru, 'Jumat', '10:15', '11:30', 'Mubtadi B', 'Tahfiz');
+
+        $this->pertemuan($jadwalA, 1, '2026-12-03');
+        $this->pertemuan($jadwalA, 2, '2026-12-08');
+        $this->pertemuan($jadwalB, 5, '2026-12-09');
+        $this->pertemuan($jadwalB, 7, '2026-12-11');
+
+        AbsensiGuru::create([
+            'user_id' => $guru->id,
+            'jadwal_id' => $jadwalA->id,
+            'tanggal' => '2026-12-03',
+            'status' => 'Hadir',
+        ]);
+        AbsensiGuru::create([
+            'user_id' => $guru->id,
+            'jadwal_id' => $jadwalB->id,
+            'tanggal' => '2026-12-09',
+            'status' => 'Sakit',
+        ]);
+
+        $this->actingAs($admin)
+            ->get('/admin/absensi-guru/'.$guru->id.'/detail')
+            ->assertOk()
+            ->assertDontSee('<td>4</td>', false)
+            ->assertSee('08.00 - 09.00')
+            ->assertSee('10.15 - 11.30')
+            ->assertSee('11 Des 2026')
+            ->assertSee('9 Des 2026')
+            ->assertSee('8 Des 2026')
+            ->assertSee('3 Des 2026')
+            ->assertSee('data-status="Belum Absen"', false)
+            ->assertSee('data-status="Tidak Hadir"', false)
+            ->assertSee('data-status="Hadir"', false)
+            ->assertSeeInOrder([
+                '<td>7</td>',
+                '<span class="badge-belum">Belum Absen</span>',
+                '<td>5</td>',
+                '<span class="badge-tidak">Tidak Hadir</span>',
+                '<td>2</td>',
+                '<span class="badge-tidak">Tidak Hadir</span>',
+                '<td>1</td>',
+                '<span class="badge-hadir">Hadir</span>',
+            ], false);
     }
 
     // ---------------------------------------------------------

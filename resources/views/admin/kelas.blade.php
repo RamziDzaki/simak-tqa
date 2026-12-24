@@ -1,296 +1,321 @@
-
 @extends('layouts.app')
 
 @section('content')
-
 <style>
-    :root {
-        --simak-green: #005C4B;
-        --simak-light: #E7EFEB;
-        --simak-soft: #DCFCE7;
-        --simak-dark: #004B3D;
-    }
-
     .kelas-page {
-        padding-bottom: 30px;
+        color: #182433;
+        padding-bottom: calc(24 * var(--u-figma));
     }
 
-    .page-header {
-        display: flex;
-        align-items: center;
-        gap: 14px;
-        margin: 27px 0 30px 32px;
+    /* ==================== HEADER (selaras .admin-page-head) ==================== */
+    .kelas-page .admin-page-head .icon-box svg {
+        position: relative;
+        z-index: 1;
+        display: block;
+        width: calc(44 * var(--u-figma));
+        height: calc(44 * var(--u-figma));
+        color: #0c6b53;
     }
 
-    .page-header .icon-box {
-        background: var(--simak-soft);
-        color: var(--simak-green);
-        width: 66px;
-        height: 66px;
-        flex: 0 0 66px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        border-radius: 50%;
-        font-size: 1.8rem;
-        flex-shrink: 0;
+    .kelas-page .admin-page-head > div:last-child {
+        width: auto;
+        max-width: 100%;
     }
 
-    .page-header h2 {
-        font-weight: 700;
-        margin: 0;
-        font-size: 30px;
-        line-height: 1.2;
-        color: #111;
+    .kelas-page .admin-page-head p {
+        margin-top: calc(6 * var(--u-figma));
+        line-height: 1.3;
     }
 
-    .page-header p {
-        margin: 2px 0 0;
-        color: #111;
-        font-size: 16px;
-        font-weight: 600;
-    }
-
-    .tabs {
-        display: flex;
-        gap: 0;
-        margin: 0 0 24px 48px;
-    }
-
-    .tab-btn {
-        width: 130px;
-        height: 46px;
-        padding: 0 16px;
-        border-radius: 6px;
-        font-weight: 600;
-        border: none;
-        text-decoration: none;
+    /* ==================== TABS ==================== */
+    .kelas-page .tabs {
         display: inline-flex;
         align-items: center;
+        margin: 0 0 calc(24 * var(--u-figma));
+        border-radius: calc(8 * var(--u-figma));
+        background: #ffffff;
+        box-shadow: 0 calc(1 * var(--u-figma)) calc(3 * var(--u-figma)) rgba(0, 0, 0, 0.06);
+        overflow: hidden;
+    }
+
+    .kelas-page .tab-btn {
+        display: inline-flex;
+        width: calc(154 * var(--u-figma));
+        height: calc(50 * var(--u-figma));
+        padding: 0 calc(18 * var(--u-figma));
+        align-items: center;
         justify-content: center;
-        gap: 8px;
-        transition: .2s;
+        border: 0;
+        border-radius: calc(8 * var(--u-figma));
+        font-size: calc(16 * var(--u-figma));
+        font-weight: 600;
+        text-decoration: none;
+        transition: background-color .18s ease, color .18s ease;
     }
 
-    .tab-btn.active {
-        background: #005C4B;
-        color: white;
+    .kelas-page .tab-btn.active {
+        background: #0c6b53;
+        color: #ffffff;
     }
 
-    .tab-btn.inactive {
-        background: #DCFCE7;
-        color: #005C4B;
+    .kelas-page .tab-btn.inactive {
+        background: #ffffff;
+        color: #374151;
     }
 
-    .tab-btn.inactive:hover {
-        background: var(--simak-soft);
-        color: var(--simak-green);
+    .kelas-page .tab-btn.inactive:hover {
+        background: #f3f7f5;
+        color: #0c6b53;
     }
 
-    .top-actions {
+    /* ==================== SEARCH & TAMBAH ==================== */
+    .kelas-page .top-actions {
         display: flex;
         align-items: center;
-        gap: 26px;
-        margin: 0 24px 17px 48px;
+        gap: calc(30 * var(--u-figma));
+        margin: 0 0 calc(26 * var(--u-figma));
     }
 
-    .search-box {
+    .kelas-page .search-box {
         position: relative;
         flex: 1 1 auto;
         min-width: 0;
     }
 
-    .search-box i {
+    .kelas-page .search-box-icon {
         position: absolute;
-        left: 12px;
+        left: calc(20 * var(--u-figma));
         top: 50%;
         transform: translateY(-50%);
-        color: #777171;
-        font-size: 21px;
+        display: flex;
+        width: calc(24 * var(--u-figma));
+        height: calc(24 * var(--u-figma));
+        align-items: center;
+        justify-content: center;
+        color: #374151;
         pointer-events: none;
     }
 
-    .search-box input {
+    .kelas-page .search-box-icon svg {
         width: 100%;
-        height: 46px;
-        padding: 0 14px 0 50px;
-        border-radius: 8px;
-        border: 1px solid #ddd;
-        background: #fff;
-        color: #111;
-        font: inherit;
-        font-size: 14px;
+        height: 100%;
+        display: block;
+    }
+
+    .kelas-page .search-box input {
+        width: 100%;
+        padding: 0 calc(18 * var(--u-figma)) 0 calc(64 * var(--u-figma));
+        border: 1px solid #d1d5db;
+        background: #ffffff;
+        color: #182433;
+        font-weight: 500;
         outline: none;
-        transition: .2s;
+        transition: border-color .18s ease, box-shadow .18s ease;
     }
 
-    .search-box input:focus {
-        border-color: #9fd8c8;
-        box-shadow: 0 0 0 3px rgba(36, 184, 150, .15);
+    .kelas-page .search-box input::placeholder {
+        color: #6b7280;
+        font-weight: 400;
     }
 
-    .btn-tambah {
-        flex: 0 0 276px;
-        height: 46px;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 8px;
-        background: #005C4B;
-        color: #fff;
-        padding: 0 20px;
-        border-radius: 6px;
-        font-weight: 600;
-        border: none;
-        text-decoration: none;
-        font-size: 15px;
-        white-space: nowrap;
-        transition: background-color .2s;
+    .kelas-page .search-box input:focus {
+        border-color: #0c6b53;
+        box-shadow: 0 0 0 3px rgba(12, 107, 83, 0.12);
     }
 
-    .btn-tambah:hover {
-        background: var(--simak-dark);
-        color: #fff;
+    .kelas-page .btn-tambah {
+        flex: 0 0 calc(324 * var(--u-figma));
+        padding: 0 calc(22 * var(--u-figma));
     }
 
-    .table-container {
-        margin: 0 18px 0 45px;
-        padding: 0;
+    /* ==================== TABEL ==================== */
+    .kelas-page .table-container {
         overflow: hidden;
-        border-radius: 10px;
-        background: #fff;
-        box-shadow: 0 3px 5px rgba(0, 100, 60, .32);
+        padding-bottom: calc(18 * var(--u-figma));
+        border: 1px solid #e5ece9;
     }
 
-    .table {
+    .kelas-page .table {
         width: 100%;
+        min-width: calc(760 * var(--u-figma));
         margin-bottom: 0;
-        min-width: 800px;
         table-layout: fixed;
         border-collapse: collapse;
     }
 
-    .table thead th {
-        background: #E7EFEB;
-        color: #111;
-        font-weight: 700;
-        text-align: center;
-        padding: 20px 10px;
+    .kelas-page .table > :not(caption) > * > * {
+        background-color: transparent;
+        box-shadow: none;
+    }
+
+    .kelas-page .table thead > tr > th {
+        padding: calc(20 * var(--u-figma)) calc(14 * var(--u-figma));
         border: 0;
-        font-size: 14px;
-        line-height: 1.4;
+        border-bottom: 1px solid #e5ece9;
+        background-color: #f1f7f5;
+        color: #0c6b53;
+        font-weight: 700;
+        line-height: 1.3;
+        text-align: center;
         white-space: nowrap;
     }
 
-    .table tbody td {
+    .kelas-page .table tbody > tr > td {
+        padding: calc(12 * var(--u-figma)) calc(14 * var(--u-figma));
+        border: 0;
+        border-top: 1px solid #eceff2;
+        background-color: #ffffff;
+        color: #182433;
+        font-weight: 600;
+        line-height: 1.3;
         text-align: center;
         vertical-align: middle;
-        padding: 8px 10px;
-        height: 53px;
-        border-bottom: 1px solid #bcbcbc;
-        font-size: 13px;
-        color: #334155;
-        line-height: 1.2;
     }
 
-    .table tbody tr:hover {
-        background: #f8fcfa;
+    .kelas-page .table tbody tr:first-child td {
+        border-top: 0;
     }
 
-    .table th:nth-child(1) { width: 9%; }
-    .table th:nth-child(2) { width: 19%; }
-    .table th:nth-child(3) { width: 14%; }
-    .table th:nth-child(4) { width: 11%; }
-    .table th:nth-child(5) { width: 17%; }
-    .table th:nth-child(6) { width: 13%; }
-    .table th:nth-child(7) { width: 17%; }
-    .table.ruangan-table th:nth-child(1) { width: 10%; }
-    .table.ruangan-table th:nth-child(2) { width: 27%; }
-    .table.ruangan-table th:nth-child(3) { width: 28%; }
-    .table.ruangan-table th:nth-child(4) { width: 20%; }
-    .table.ruangan-table th:nth-child(5) { width: 15%; }
-    .room-name { display: block; color: #111; font-weight: 600; }
-    .room-type { display: block; margin-top: 2px; color: #111; font-size: 11px; font-style: italic; }
+    .kelas-page .table tbody tr:hover > td {
+        background-color: #f8fcfa;
+    }
 
+    /* Kolom Tab Kelas */
+    .kelas-page .table th:nth-child(1) { width: 8%; }
+    .kelas-page .table th:nth-child(2) { width: 20%; }
+    .kelas-page .table th:nth-child(3) { width: 16%; }
+    .kelas-page .table th:nth-child(4) { width: 11%; }
+    .kelas-page .table th:nth-child(5) { width: 15%; }
+    .kelas-page .table th:nth-child(6) { width: 14%; }
+    .kelas-page .table th:nth-child(7) { width: 16%; }
+
+    /* Kolom Tab Ruangan */
+    .kelas-page .table.ruangan-table th:nth-child(1) { width: 9%; }
+    .kelas-page .table.ruangan-table th:nth-child(2) { width: 25%; }
+    .kelas-page .table.ruangan-table th:nth-child(3),
+    .kelas-page .table.ruangan-table td:nth-child(3) {
+        width: 28%;
+        text-align: left;
+        padding-left: calc(20 * var(--u-figma));
+    }
+    .kelas-page .table.ruangan-table th:nth-child(4) { width: 20%; }
+    .kelas-page .table.ruangan-table th:nth-child(5) { width: 18%; }
+
+    .room-name {
+        display: block;
+        color: #182433;
+        font-weight: 600;
+    }
+
+    .room-type {
+        display: block;
+        margin-top: calc(2 * var(--u-figma));
+        color: #6b7280;
+        font-size: calc(12 * var(--u-figma));
+        font-style: italic;
+        font-weight: 500;
+    }
+
+    /* ==================== BADGE STATUS ==================== */
     .badge-tersedia,
     .badge-tidak {
-        width: 92px;
-        min-height: 34px;
         display: inline-flex;
+        width: calc(114 * var(--u-figma));
+        min-height: calc(36 * var(--u-figma));
         align-items: center;
         justify-content: center;
-        padding: 6px 8px;
-        border-radius: 6px;
-        font-size: 13px;
+        padding: calc(5 * var(--u-figma)) calc(8 * var(--u-figma));
+        border-radius: calc(6 * var(--u-figma));
+        font-size: calc(14.5 * var(--u-figma));
         font-weight: 600;
         line-height: 1.15;
+        text-align: center;
     }
 
     .badge-tersedia {
-        background: #DCFCE7;
-        color: #005C4B;
+        background: #E2F6E9;
+        color: #16803C;
     }
 
     .badge-tidak {
-        background: #FEE2E2;
-        color: #B91C1C;
+        background: #FDE2E1;
+        color: #DC2626;
+    }
+
+    /* ==================== AKSI BUTTONS ==================== */
+    .aksi-group {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: calc(10 * var(--u-figma));
+    }
+
+    .aksi-group form {
+        margin: 0;
+        display: inline-flex;
     }
 
     .btn-icon {
-        width: 44px;
-        height: 35px;
-        border-radius: 4px;
         display: inline-flex;
+        width: calc(50 * var(--u-figma));
+        height: calc(40 * var(--u-figma));
         align-items: center;
         justify-content: center;
-        border: none;
-        cursor: pointer;
+        border: 0;
+        border-radius: calc(6 * var(--u-figma));
         text-decoration: none;
-        font-size: 18px;
-        transition: filter .2s;
+        cursor: pointer;
+        transition: filter .15s ease;
     }
 
     .btn-icon:hover {
         filter: brightness(.95);
     }
 
+    .btn-icon svg {
+        width: calc(22 * var(--u-figma));
+        height: calc(22 * var(--u-figma));
+        display: block;
+    }
+
     .btn-edit {
-        background: #FEEDCF;
-        color: #E98800;
+        background: #FEF3C7;
+        color: #EAB308;
     }
 
     .btn-delete {
-        background: #FEE2E2;
+        background: #FDE2E1;
         color: #B91C1C;
     }
 
     .empty-state {
-        padding: 40px 15px !important;
+        padding: calc(36 * var(--u-figma)) calc(16 * var(--u-figma)) !important;
         color: #94a3b8 !important;
     }
 
     .empty-state i {
         display: block;
-        font-size: 2rem;
-        margin-bottom: 10px;
+        font-size: calc(30 * var(--u-figma));
+        margin-bottom: calc(10 * var(--u-figma));
         color: #b8c9c1;
     }
 
+    /* ==================== MODAL ==================== */
     .modal-content {
-        border: none;
+        border: 0;
         border-radius: 14px;
         overflow: hidden;
     }
 
     .modal-header {
-        background: var(--simak-light);
+        background: #EFF6F3;
         border-bottom: 1px solid #d9ebe3;
         padding: 18px 22px;
     }
 
     .modal-title {
         font-weight: 700;
-        color: var(--simak-dark);
+        color: #0c6b53;
     }
 
     .modal-body {
@@ -317,63 +342,56 @@
 
     .form-control:focus,
     .form-select:focus {
-        border-color: var(--simak-green);
-        box-shadow: 0 0 0 3px rgba(11, 107, 79, .09);
+        border-color: #0c6b53;
+        box-shadow: 0 0 0 3px rgba(12, 107, 83, .12);
     }
 
     .btn-simpan {
-        background: var(--simak-green);
-        color: white;
-        border: none;
+        background: #0c6b53;
+        color: #ffffff;
+        border: 0;
         border-radius: 8px;
         padding: 9px 18px;
         font-weight: 600;
     }
 
     .btn-simpan:hover {
-        background: var(--simak-dark);
-        color: white;
+        background: #095642;
+        color: #ffffff;
     }
 
     .alert {
         border-radius: 9px;
     }
 
-    @media (max-width: 767.98px) {
-        .page-header h2 {
-            font-size: 1.4rem;
-        }
+    /* ==================== RESPONSIVE ==================== */
+    @media (max-width: 991.98px) {
+        .kelas-page { padding-bottom: 24px; }
+        .kelas-page .admin-page-head .icon-box svg { width: 24px; height: 24px; }
+        .kelas-page .admin-page-head p { margin-top: 3px; }
+        .kelas-page .tabs { margin-bottom: 18px; border-radius: 8px; }
+        .kelas-page .tab-btn { width: 130px; height: 42px; font-size: 14px; border-radius: 8px; }
+        .kelas-page .top-actions { gap: 14px; margin-bottom: 18px; }
+        .kelas-page .search-box-icon { left: 14px; width: 18px; height: 18px; }
+        .kelas-page .search-box input { height: 44px; padding: 10px 14px 10px 42px; border-radius: 8px; font-size: 14px; }
+        .kelas-page .btn-tambah { flex-basis: 210px; height: 44px; font-size: 14px; border-radius: 8px; padding: 0 16px; }
+        .kelas-page .table-container { padding-bottom: 12px; border-radius: 8px; }
+        .kelas-page .table { min-width: 680px; }
+        .kelas-page .table thead > tr > th { padding: 14px 10px; font-size: 14px; }
+        .kelas-page .table tbody > tr > td { padding: 10px; font-size: 13px; }
+        .kelas-page .table.ruangan-table th:nth-child(3),
+        .kelas-page .table.ruangan-table td:nth-child(3) { padding-left: 14px; }
+        .badge-tersedia, .badge-tidak { width: 96px; min-height: 30px; font-size: 12px; border-radius: 5px; }
+        .aksi-group { gap: 8px; }
+        .btn-icon { width: 40px; height: 34px; border-radius: 5px; }
+        .btn-icon svg { width: 18px; height: 18px; }
+    }
 
-        .page-header { margin: 8px 0 22px; }
-        .page-header .icon-box {
-            width: 50px;
-            height: 50px;
-            flex-basis: 50px;
-            font-size: 1.35rem;
-        }
-
-        .top-actions {
-            flex-direction: column;
-            align-items: stretch;
-            gap: 12px;
-            margin: 0 0 22px;
-        }
-
-        .tabs { margin: 0 0 18px; }
-        .tab-btn { flex: 1; width: auto; }
-        .search-box { width: 100%; }
-
-        .btn-tambah {
-            flex: 0 0 44px;
-            width: 100%;
-        }
-
-        .table-container { margin: 0; }
-        .table { min-width: 800px; }
-        .table thead th { padding: 14px 8px; font-size: .8rem; }
-        .table tbody td { padding: 8px; font-size: .8rem; }
-        .badge-tersedia, .badge-tidak { width: 82px; font-size: .75rem; }
-        .btn-icon { width: 38px; }
+    @media (max-width: 650px) {
+        .kelas-page .tabs { display: flex; width: 100%; }
+        .kelas-page .tab-btn { flex: 1; width: auto; }
+        .kelas-page .top-actions { flex-direction: column; align-items: stretch; gap: 12px; }
+        .kelas-page .btn-tambah { flex: 0 0 44px; width: 100%; }
     }
 </style>
 
@@ -383,9 +401,12 @@
 
 <div class="kelas-page">
     <!-- Header -->
-    <div class="page-header">
+    <div class="admin-page-head">
         <div class="icon-box">
-            <i class="fa-solid fa-door-open"></i>
+            <svg viewBox="0 0 28 28" fill="currentColor" aria-hidden="true">
+                <path d="M5 4.2A1.2 1.2 0 0 1 6.2 3h8.8v22H6.2A1.2 1.2 0 0 1 5 23.8V4.2Zm12-1.2 5.4 1.5a1 1 0 0 1 .6.95v17.1a1 1 0 0 1-.6.95L17 25V3Z"/>
+                <circle cx="12" cy="14" r="1.2" fill="#e5f4f1"/>
+            </svg>
         </div>
         <div>
             <h2>Kelola Kelas</h2>
@@ -399,39 +420,45 @@
     <!-- Tabs -->
     <div class="tabs">
         <a href="{{ url('/admin/kelas') }}" class="tab-btn {{ $activeTab === 'kelas' ? 'active' : 'inactive' }}">
-            <i class="fa-solid fa-users"></i> Kelas
+            Kelas
         </a>
 
         <a href="{{ url('/admin/kelas?tab=ruangan') }}" class="tab-btn {{ $activeTab === 'ruangan' ? 'active' : 'inactive' }}">
-            <i class="fa-solid fa-building"></i> Ruangan
+            Ruangan
         </a>
     </div>
 
     <!-- Search dan Tambah -->
     <div class="top-actions">
         <div class="search-box">
-            <i class="fa-solid fa-magnifying-glass"></i>
+            <span class="search-box-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="7"/>
+                    <path d="m20 20-3.5-3.5"/>
+                </svg>
+            </span>
             <input
                 type="text"
                 id="searchKelas"
+                class="admin-field"
                 placeholder="Cari Kelas..."
             >
         </div>
 
         <button
-            class="btn-tambah"
+            class="admin-btn btn-tambah"
             type="button"
             data-bs-toggle="modal"
             data-bs-target="{{ $activeTab === 'ruangan' ? '#tambahRuanganModal' : '#tambahKelasModal' }}"
         >
-            <i class="fa-solid fa-plus me-1"></i> Tambah {{ $activeTab === 'ruangan' ? 'Ruangan' : 'kelas' }}
+            + Tambah {{ $activeTab === 'ruangan' ? 'Ruangan' : 'Kelas' }}
         </button>
     </div>
 
     <!-- Tabel Kelas atau Ruangan -->
-    <div class="table-container">
+    <div class="admin-card table-container">
         <div class="table-responsive">
-            <table class="table table-hover {{ $activeTab === 'ruangan' ? 'ruangan-table' : '' }}" id="tabel{{ ucfirst($activeTab) }}">
+            <table class="table admin-table table-hover {{ $activeTab === 'ruangan' ? 'ruangan-table' : '' }}" id="tabel{{ ucfirst($activeTab) }}">
                 <thead>
                     @if($activeTab === 'ruangan')
                         <tr>
@@ -444,7 +471,7 @@
                     @else
                         <tr>
                             <th>NO</th>
-                            <th>Nama kelas</th>
+                            <th>Nama Kelas</th>
                             <th>Ruangan</th>
                             <th>Kapasitas</th>
                             <th>Jumlah Santri</th>
@@ -459,7 +486,7 @@
                         @forelse($ruangans as $index => $item)
                             <tr class="baris-ruangan">
                                 <td>{{ $index + 1 }}</td>
-                                <td class="fw-semibold">{{ $item->nama_ruangan }}</td>
+                                <td>{{ $item->nama_ruangan }}</td>
                                 <td>{{ $item->keterangan ?: '-' }}</td>
                                 <td>
                                     <span class="{{ $item->status === 'Tersedia' ? 'badge-tersedia' : 'badge-tidak' }}">
@@ -467,14 +494,17 @@
                                     </span>
                                 </td>
                                 <td>
-                                    <div class="d-flex justify-content-center gap-2">
+                                    <div class="aksi-group">
                                         <a
                                             href="{{ url('/admin/ruangan/'.$item->id.'/edit') }}"
                                             class="btn-icon btn-edit"
                                             title="Edit ruangan"
                                             aria-label="Edit ruangan"
                                         >
-                                            <i class="fa-solid fa-pencil"></i>
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                <path d="M12 20h9"/>
+                                                <path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4 12.5-12.5Z"/>
+                                            </svg>
                                         </a>
 
                                         <form
@@ -491,7 +521,9 @@
                                                 title="Hapus ruangan"
                                                 aria-label="Hapus ruangan"
                                             >
-                                                <i class="fa-solid fa-trash"></i>
+                                                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                                    <path d="M9 3h6l1 2h4v2H4V5h4l1-2Zm-3 6h12l-1 11a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L6 9Zm3.5 2.5v7h1.5v-7H9.5Zm4 0v7H15v-7h-1.5Z"/>
+                                                </svg>
                                             </button>
                                         </form>
                                     </div>
@@ -517,7 +549,7 @@
                             <tr class="baris-kelas">
                                 <td>{{ $index + 1 }}</td>
 
-                                <td class="fw-semibold">
+                                <td>
                                     {{ $item->nama_kelas }}
                                 </td>
 
@@ -543,13 +575,17 @@
                                 </td>
 
                                 <td>
-                                    <div class="d-flex justify-content-center gap-2">
+                                    <div class="aksi-group">
                                         <a
                                             href="{{ url('/admin/kelas/'.$item->id.'/edit') }}"
                                             class="btn-icon btn-edit"
                                             title="Edit kelas"
+                                            aria-label="Edit kelas"
                                         >
-                                            <i class="fa-solid fa-pencil"></i>
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                <path d="M12 20h9"/>
+                                                <path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4 12.5-12.5Z"/>
+                                            </svg>
                                         </a>
 
                                         <form
@@ -564,8 +600,11 @@
                                                 type="submit"
                                                 class="btn-icon btn-delete"
                                                 title="Hapus kelas"
+                                                aria-label="Hapus kelas"
                                             >
-                                                <i class="fa-solid fa-trash"></i>
+                                                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                                    <path d="M9 3h6l1 2h4v2H4V5h4l1-2Zm-3 6h12l-1 11a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L6 9Zm3.5 2.5v7h1.5v-7H9.5Zm4 0v7H15v-7h-1.5Z"/>
+                                                </svg>
                                             </button>
                                         </form>
                                     </div>

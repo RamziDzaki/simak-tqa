@@ -1,7 +1,6 @@
 <?php
 
 use App\Http\Controllers\AbsensiGuruController;
-use App\Http\Controllers\AbsensiSantriController;
 use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\GoogleAuthController;
@@ -50,16 +49,7 @@ Route::post('/reset-password', [PasswordResetController::class, 'resetPassword']
     ->middleware('throttle:6,1')
     ->name('password.store');
 
-// RUTE ABSENSI MANDIRI SANTRI (TANPA LOGIN).
-// Guru menampilkan QR pertemuan di halaman scan; santri memindainya lewat
-// kamera HP, memilih namanya, lalu kehadiran tercatat tanpa perlu akun.
-// Token QR acak 40 karakter dan kedaluwarsa di akhir tanggal pertemuan.
-Route::get('/absensi/scan/{qr_code}', [AbsensiSantriController::class, 'scan'])
-    ->middleware('throttle:60,1')
-    ->name('absensi.scan');
-Route::post('/absensi/scan/{qr_code}', [AbsensiSantriController::class, 'simpan'])
-    ->middleware('throttle:60,1')
-    ->name('absensi.simpan');
+
 
 // ============================================================
 // AREA ADMIN — hanya untuk role admin

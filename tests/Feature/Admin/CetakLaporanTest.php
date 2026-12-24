@@ -198,9 +198,9 @@ class CetakLaporanTest extends TestCase
         $this->actingAs($admin)
             ->get('/admin/absensi-santri')
             ->assertOk()
-            ->assertSee('Cari Kelas...')
-            ->assertSee('KELAS A - TAHSIN')
-            ->assertSee('KELAS A - AQIDAH')
+            ->assertSee('Cari Kelas..')
+            ->assertSee('TAHSIN')
+            ->assertSee('AQIDAH')
             ->assertSee('name="semester"', false)
             ->assertDontSee('Cari Nama Santri...')
             ->assertDontSee('Export');
@@ -208,9 +208,9 @@ class CetakLaporanTest extends TestCase
         $this->actingAs($admin)
             ->get('/admin/absensi-santri?semester=Genap')
             ->assertOk()
-            ->assertSee('KELAS A - AQIDAH')
-            ->assertDontSee('KELAS A - TAHSIN')
-            ->assertDontSee('KELAS A - FIQIH');
+            ->assertSee('AQIDAH')
+            ->assertDontSee('TAHSIN')
+            ->assertDontSee('FIQIH');
 
         $detailResponse = $this->actingAs($admin)
             ->get('/admin/absensi-santri/'.$jadwalGenap->id.'?'.http_build_query([

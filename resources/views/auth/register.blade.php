@@ -4,603 +4,364 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Daftar - TQA Darussalam</title>
-
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
     <style>
-        /*
-         * Desain acuan: 1158 x 823 px (sama seperti halaman login).
-         * --u adalah "1 px desain" yang diskalakan dengan clamp().
-         */
         :root {
-            --hijau: #005C4B;
-            --hijau-gelap: #0F6B53;
-            --biru: #005CE6;
-            --border-input: #C5C5C5;
-            --ikon: #505050;
-            --teks-abu: #777171;
-            --merah: #C0392B;
-
-            --u: clamp(0.6px, min(0.08636vw, 0.1215vh), 1.75px);
+            --u: calc(100vh / 1024);
+            --green: #0c6b53;
+            --border: #dce2e7;
+            --muted: #647182;
+            --link: #1d4ed8;
         }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
+        * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
             font-family: 'Poppins', sans-serif;
             background: #fff;
-            color: #000;
-            -webkit-font-smoothing: antialiased;
-        }
-
-        .login-container {
-            display: flex;
-            width: 100%;
+            color: var(--green);
             min-height: 100vh;
         }
+        .page { display: flex; min-height: 100vh; }
 
-        /* =========================
-           PANEL KIRI (FOTO)
-        ========================= */
-
-        .login-left {
+        /* ===== Panel kiri (gambar masjid + logo) ===== */
+        .hero {
             position: relative;
-            flex: 0 0 50%;
-            max-width: 50%;
-            min-height: 100vh;
+            flex: 0 0 min(50%, calc(100vh * 0.703));
+            background: url('{{ asset('icons/figma/background.png') }}') center bottom / cover no-repeat;
             overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            isolation: isolate;
         }
-
-        .login-left::before {
-            content: "";
+        .hero-brand {
             position: absolute;
-            inset: 0;
-            z-index: -2;
-            background-image: url('{{ asset('images/masjid.png') }}');
-            background-size: cover;
-            background-position: right center;
-            background-repeat: no-repeat;
-        }
-
-        .login-left::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            z-index: -1;
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(0, 60, 45, 0.05));
-        }
-
-        .logo {
-            display: block;
-            width: calc(259 * var(--u));
-            height: auto;
-            margin: calc(-20 * var(--u)) auto 0;
-            position: relative;
-            z-index: 1;
-        }
-
-        .tagline {
-            position: relative;
-            z-index: 1;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: calc(12.5 * var(--u));
-            margin-top: calc(-22 * var(--u));
-            font-size: calc(15.2 * var(--u));
-            font-weight: 600;
-            letter-spacing: 0.01em;
-            color: var(--hijau);
-            white-space: nowrap;
-        }
-
-        .tagline .dot {
-            font-size: calc(12 * var(--u));
-            line-height: 1;
-        }
-
-        .arch {
-            position: absolute;
-            right: 0;
-            bottom: 0;
-            width: calc(196 * var(--u));
-            height: calc(196 * var(--u));
-            z-index: 1;
-            pointer-events: none;
-        }
-
-        /* =========================
-           PANEL KANAN (FORM)
-        ========================= */
-
-        .login-right {
-            flex: 1 1 50%;
-            min-height: 100vh;
-            background: #fff;
-            display: flex;
-            justify-content: center;
-        }
-
-        .form-wrap {
-            width: calc(451 * var(--u));
-            max-width: 100%;
-            display: flex;
-            flex-direction: column;
-            padding-top: calc(74 * var(--u));
-            padding-bottom: calc(13 * var(--u));
-        }
-
-        .form-wrap h1 {
-            font-size: calc(40.4 * var(--u));
-            line-height: 1.15;
-            font-weight: 800;
-            letter-spacing: calc(-0.4 * var(--u));
-            color: var(--hijau);
-        }
-
-        .subtitle {
-            margin-top: calc(14 * var(--u));
-            font-size: calc(16.2 * var(--u));
-            line-height: calc(24 * var(--u));
-            font-weight: 600;
-            color: var(--hijau);
-        }
-
-        form {
-            margin-top: calc(54 * var(--u));
-        }
-
-        .form-group {
-            margin: 0;
-        }
-
-        .form-group + .form-group {
-            margin-top: calc(21 * var(--u));
-        }
-
-        .form-label {
-            display: block;
-            font-size: calc(16 * var(--u));
-            line-height: 1;
-            font-weight: 600;
-            color: var(--hijau);
-            margin-bottom: calc(10 * var(--u));
-        }
-
-        .field {
-            display: flex;
-            align-items: center;
-            gap: calc(18 * var(--u));
-            height: calc(64 * var(--u));
-            padding: 0 calc(18 * var(--u));
-            background: #fff;
-            border: 1px solid var(--border-input);
-            border-radius: calc(8 * var(--u));
-            transition: border-color 0.2s, box-shadow 0.2s;
-        }
-
-        .field:focus-within {
-            border-color: var(--hijau);
-            box-shadow: 0 0 0 calc(3 * var(--u)) rgba(0, 92, 75, 0.08);
-        }
-
-        .field .icon {
-            flex: 0 0 auto;
-            width: calc(28 * var(--u));
+            top: calc(-24 * var(--u));
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(323 * var(--u));
+            max-width: 70%;
             text-align: center;
-            font-size: calc(25 * var(--u));
-            color: var(--ikon);
         }
+        .hero-brand img { display: block; width: 100%; height: auto; }
+        .hero-tagline {
+            margin-top: calc(-4 * var(--u));
+            font-weight: 600;
+            font-size: 20px;
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            align-items: center;
+        }
+        .hero-tagline .dot { font-weight: 800; font-size: 24px; line-height: 1; }
 
-        .field input {
+        /* ===== Panel kanan (form) ===== */
+        .panel {
             flex: 1;
-            min-width: 0;
-            border: none;
-            outline: none;
+            display: flex;
+            justify-content: flex-start;
+            align-items: flex-start;
+            padding-top: calc(89 * var(--u));
+            padding-left: calc(70 * var(--u));
+            padding-right: calc(40 * var(--u));
+            padding-bottom: calc(40 * var(--u));
+        }
+        .form-wrap { width: calc(568 * var(--u)); max-width: 100%; }
+        h1 {
+            font-weight: 700;
+            font-size: max(30px, calc(50 * var(--u)));
+            line-height: max(45px, calc(75 * var(--u)));
+        }
+        .subtitle {
+            margin-top: max(6px, calc(9 * var(--u)));
+            font-weight: 600;
+            font-size: max(14px, calc(20 * var(--u)));
+            line-height: max(21px, calc(30 * var(--u)));
+        }
+
+        .field { margin-top: 0; }
+        .field:nth-of-type(1) { margin-top: calc(59 * var(--u)); }
+        .field:nth-of-type(2) { margin-top: calc(21 * var(--u)); }
+        .field:nth-of-type(3) { margin-top: calc(31 * var(--u)); }
+        .field:nth-of-type(4) { margin-top: calc(14 * var(--u)); }
+        label {
+            display: block;
+            font-weight: 500;
+            font-size: max(14px, calc(20 * var(--u)));
+            line-height: max(21px, calc(30 * var(--u)));
+            margin-bottom: calc(8 * var(--u));
+        }
+        .field:nth-of-type(1) label { margin-bottom: calc(11 * var(--u)); }
+        .field:nth-of-type(2) label { margin-bottom: calc(6 * var(--u)); }
+        .field:nth-of-type(3) label { margin-bottom: calc(4 * var(--u)); }
+        .field:nth-of-type(4) label { margin-bottom: calc(11 * var(--u)); }
+
+        .input-box {
+            position: relative;
+            width: calc(559 * var(--u));
+            max-width: 100%;
+            height: max(54px, calc(79 * var(--u)));
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: max(8px, calc(10 * var(--u)));
+            display: flex;
+            align-items: center;
+        }
+        .input-box:focus-within {
+            border-color: var(--green);
+            box-shadow: 0 0 0 max(2px, calc(3 * var(--u))) rgba(0, 92, 75, .15);
+        }
+        .input-box .icon { position: absolute; top: 50%; transform: translateY(-50%); display: block; pointer-events: none; }
+        .input-box .icon-person {
+            left: calc(19 * var(--u));
+            width: max(24px, calc(34 * var(--u)));
+            height: max(24px, calc(34 * var(--u)));
+        }
+        .input-box .icon-email {
+            left: calc(20 * var(--u));
+            width: max(28px, calc(40 * var(--u)));
+            height: max(22px, calc(32 * var(--u)));
+        }
+        .input-box .icon-key {
+            left: calc(23 * var(--u));
+            width: max(26px, calc(36 * var(--u)));
+            height: max(26px, calc(36 * var(--u)));
+        }
+        .input-box input {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            outline: 0;
             background: transparent;
+            padding: 0 max(52px, calc(70 * var(--u))) 0 max(70px, calc(98 * var(--u)));
             font-family: inherit;
-            font-size: calc(15 * var(--u));
             font-weight: 500;
-            color: #1a1a1a;
+            font-size: max(12px, calc(16 * var(--u)));
+            line-height: 1.5;
+            color: #222;
         }
-
-        .field input::placeholder {
-            color: var(--teks-abu);
-            opacity: 1;
-        }
-
-        .field .toggle {
-            flex: 0 0 auto;
-            margin-left: calc(6 * var(--u));
-            font-size: calc(20 * var(--u));
-            line-height: 1;
-            color: var(--ikon);
+        .input-box input::placeholder { color: var(--muted); }
+        .toggle {
+            position: absolute;
+            right: calc(21 * var(--u));
+            top: 50%;
+            transform: translateY(-50%);
+            width: max(28px, calc(41 * var(--u)));
+            height: max(28px, calc(41 * var(--u)));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 0;
+            background: none;
             cursor: pointer;
+            padding: 0;
         }
+        .toggle img {
+            width: max(22px, calc(32 * var(--u)));
+            height: max(20px, calc(30 * var(--u)));
+            display: block;
+        }
+        .toggle[aria-pressed="true"] { opacity: .45; }
 
-        .error-text {
-            margin-top: calc(6 * var(--u));
-            font-size: calc(11.5 * var(--u));
+        .error {
+            margin-top: max(4px, calc(6 * var(--u)));
+            font-size: max(11px, calc(13 * var(--u)));
             font-weight: 500;
-            line-height: 1.35;
-            color: var(--merah);
+            color: #c62828;
         }
 
         .terms {
+            margin-top: calc(7 * var(--u));
+            margin-bottom: 0;
+            padding-left: calc(17 * var(--u));
             display: flex;
-            align-items: flex-start;
-            gap: calc(5 * var(--u));
-            margin-top: calc(6 * var(--u));
-            color: var(--teks-abu);
-            font-size: calc(9 * var(--u));
-            font-weight: 400;
-            line-height: 1.4;
+            align-items: center;
+            gap: max(4px, calc(6 * var(--u)));
+            color: #182433;
+            font-size: max(9px, calc(11 * var(--u)));
+            line-height: max(14px, calc(17 * var(--u)));
+            font-weight: 500;
         }
-
-        .terms input {
-            flex: 0 0 auto;
-            width: calc(18 * var(--u));
-            height: calc(18 * var(--u));
-            margin: 0;
-            accent-color: var(--hijau);
-        }
-
-        .terms label {
+        .terms input[type="checkbox"] {
+            appearance: none;
+            -webkit-appearance: none;
+            width: max(16px, calc(23 * var(--u)));
+            height: max(15px, calc(21 * var(--u)));
+            flex: none;
+            background: #fff;
+            border: 1px solid #000000;
+            border-radius: 2px;
             cursor: pointer;
+            position: relative;
         }
-
-        .terms-link {
-            color: var(--biru);
+        .terms input[type="checkbox"]:checked { background: var(--green); border-color: var(--green); }
+        .terms input[type="checkbox"]:checked::after {
+            content: '';
+            position: absolute;
+            left: calc(7 * var(--u));
+            top: calc(2 * var(--u));
+            width: max(4px, calc(6 * var(--u)));
+            height: max(8px, calc(11 * var(--u)));
+            border: solid #fff;
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg);
         }
+        a { color: var(--link); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .terms a { color: inherit; }
 
-        .btn-daftar {
-            display: block;
-            width: 100%;
+        .btn {
+            margin-top: calc(28 * var(--u));
+            width: calc(568 * var(--u));
             max-width: 100%;
-            height: calc(52 * var(--u));
-            margin: calc(25 * var(--u)) auto 0;
+            height: max(48px, calc(65 * var(--u)));
+            display: flex;
+            align-items: center;
+            justify-content: center;
             border: 0;
-            border-radius: calc(3 * var(--u));
-            background: var(--hijau);
+            border-radius: max(3px, calc(5 * var(--u)));
+            background: var(--green);
             color: #fff;
             font-family: inherit;
-            font-size: calc(17 * var(--u));
             font-weight: 500;
-            line-height: 1;
+            font-size: max(16px, calc(25 * var(--u)));
+            line-height: 1.2;
             cursor: pointer;
-            transition: background-color 0.2s;
+            transition: filter .15s;
         }
-
-        .btn-daftar:hover {
-            background: #004b3d;
-        }
-
+        .btn:hover { filter: brightness(1.12); }
         .login-link {
-            margin-top: calc(12 * var(--u));
-            font-size: calc(13.5 * var(--u));
-            font-weight: 400;
-            line-height: 1.3;
+            margin-top: max(7px, calc(10 * var(--u)));
             text-align: center;
+            font-weight: 500;
+            font-size: max(12px, calc(15 * var(--u)));
+            line-height: max(18px, calc(23 * var(--u)));
             color: #000;
         }
 
-        .login-link a {
-            color: var(--biru);
-            font-weight: 600;
-            text-decoration: none;
-        }
-
-        .login-link a:hover {
-            text-decoration: underline;
-        }
-
-        /* =========================
-           TAMPILAN HP
-        ========================= */
-
-        @media (max-width: 900px) {
-            :root {
-                --u: clamp(0.55px, 0.21vw, 0.95px);
+        /* ===== Responsif ===== */
+        @media (max-width: 860px) {
+            .hero { display: none; }
+            .panel {
+                justify-content: center;
+                padding: 48px 20px 40px;
             }
-
-            .login-container {
-                display: block;
-            }
-
-            .login-left {
-                display: none;
-            }
-
-            .login-right {
-                min-height: 100vh;
-                padding: calc(46 * var(--u)) 6vw calc(34 * var(--u));
-            }
-
-            .form-wrap {
-                width: 100%;
-                padding: 0;
-            }
-
-            .form-wrap h1 {
-                font-size: clamp(1.6rem, 8vw, 2.2rem);
-            }
-
-            .subtitle {
-                font-size: clamp(0.85rem, 4.2vw, 1rem);
-                line-height: 1.45;
-            }
-
-            .form-label {
-                font-size: 0.875rem;
-                margin-bottom: 0.4rem;
-            }
-
-            .field {
-                height: 3rem;
-                gap: 0.75rem;
-                padding: 0 0.9rem;
-                border-radius: 0.5rem;
-            }
-
-            .field .icon {
-                width: 1.25rem;
-                font-size: 1.05rem;
-            }
-
-            .field input {
-                font-size: 0.9rem;
-            }
-
-            .field .toggle {
-                font-size: 1rem;
-            }
-
-            .error-text {
-                font-size: 0.75rem;
-            }
-
-            .terms {
-                gap: 0.3rem;
-                margin-top: 0.4rem;
-                font-size: 0.62rem;
-            }
-
-            .terms input {
-                width: 1rem;
-                height: 1rem;
-            }
-
-            .btn-daftar {
-                width: 100%;
-                height: 2.9rem;
-                margin-top: 1rem;
-                font-size: 1rem;
-            }
-
-            .login-link {
-                font-size: 0.85rem;
-                margin-top: 0.9rem;
-            }
-
+            .form-wrap { width: 100%; max-width: 568px; }
+            h1 { font-size: 34px; line-height: 1.2; }
+            .subtitle { margin-top: 12px; font-size: 16px; line-height: 1.5; }
+            .field:nth-of-type(1) { margin-top: 32px; }
+            .field:nth-of-type(2),
+            .field:nth-of-type(3),
+            .field:nth-of-type(4) { margin-top: 20px; }
+            label { font-size: 16px; line-height: 24px; margin-bottom: 8px; }
+            .field:nth-of-type(1) label,
+            .field:nth-of-type(2) label,
+            .field:nth-of-type(3) label,
+            .field:nth-of-type(4) label { margin-bottom: 8px; }
+            .input-box { width: 100%; height: 60px; border-radius: 8px; }
+            .input-box .icon-person { left: 16px; width: 26px; height: 26px; }
+            .input-box .icon-email { left: 16px; width: 30px; height: 24px; }
+            .input-box .icon-key { left: 18px; width: 27px; height: 27px; }
+            .input-box input { padding: 0 52px 0 60px; font-size: 16px; }
+            .toggle { right: 12px; width: 36px; height: 36px; }
+            .toggle img { width: 28px; height: 26px; }
+            .error { margin-top: 6px; font-size: 12px; }
+            .terms { margin-top: 14px; font-size: 12px; line-height: 18px; gap: 6px; }
+            .terms input[type="checkbox"] { width: 20px; height: 18px; }
+            .terms input[type="checkbox"]:checked::after { left: 6px; top: 2px; width: 5px; height: 9px; }
+            .btn { margin-top: 20px; width: 100%; height: 56px; border-radius: 5px; font-size: 20px; line-height: 1.2; }
+            .login-link { margin-top: 16px; font-size: 14px; line-height: 20px; }
         }
     </style>
 </head>
 <body>
+<div class="page">
 
-    <div class="login-container">
-
-        <!-- PANEL KIRI -->
-        <div class="login-left">
-            <img
-                src="{{ asset('images/logo-tqa.png') }}"
-                alt="Logo TQA Darussalam"
-                class="logo"
-            >
-
-            <p class="tagline">
-                <span>Ilmu</span>
-                <span class="dot">&bull;</span>
-                <span>Akhlak</span>
-                <span class="dot">&bull;</span>
+    {{-- Panel kiri --}}
+    <aside class="hero">
+        <div class="hero-brand">
+            <img src="{{ asset('icons/figma/logo.png') }}" alt="TQA Darussalam">
+            <div class="hero-tagline">
+                <span>Ilmu</span><span class="dot">.</span>
+                <span>Akhlak</span><span class="dot">.</span>
                 <span>Prestasi</span>
-            </p>
-
-            <!-- Ornamen lengkung hijau di pojok kanan bawah -->
-            <svg class="arch" viewBox="0 0 196 196" aria-hidden="true" focusable="false">
-                <path
-                    d="M -4 200 C 0 156 20 124 52 107 C 75 95 96 91 106 91 C 110 91 112 88 112 84 C 112 75 114 63 122 51 C 136 29 152 10 164 0 C 178 12 190 28 196 46 L 200 50"
-                    fill="none"
-                    stroke="#ffffff"
-                    stroke-width="16"
-                    stroke-linecap="butt"
-                    stroke-linejoin="round"
-                />
-                <path
-                    d="M 0 196 C 0 156 20 124 52 107 C 75 95 96 91 106 91 C 110 91 112 88 112 84 C 112 75 114 63 122 51 C 136 29 152 10 164 0 C 178 12 190 28 196 46 L 196 196 Z"
-                    fill="#0F6B53"
-                />
-                <path
-                    d="M -4 200 C 0 156 20 124 52 107 C 75 95 96 91 106 91 C 110 91 112 88 112 84 C 112 75 114 63 122 51 C 136 29 152 10 164 0 C 178 12 190 28 196 46 L 200 50"
-                    fill="none"
-                    stroke="rgba(255, 255, 255, 0.55)"
-                    stroke-width="1.6"
-                    stroke-linecap="butt"
-                    transform="translate(196 196) scale(0.93) translate(-196 -196)"
-                />
-            </svg>
-        </div>
-
-        <!-- PANEL KANAN -->
-        <div class="login-right">
-            <div class="form-wrap">
-
-                <h1>Selamat Datang</h1>
-
-                <p class="subtitle">
-                    Silahkan Daftar untuk mengakses<br>
-                    Sistem Informasi Akademik TQA Darussalam
-                </p>
-
-                <form method="POST" action="{{ route('register') }}">
-                    @csrf
-
-                    <div class="form-group">
-                        <label for="name" class="form-label">
-                            Nama Lengkap
-                        </label>
-
-                        <div class="field">
-                            <i class="fa-solid fa-user icon" aria-hidden="true"></i>
-
-                            <input
-                                type="text"
-                                name="name"
-                                id="name"
-                                placeholder="Masukkan Nama Lengkap..."
-                                value="{{ old('name') }}"
-                                autocomplete="name"
-                                required
-                            >
-                        </div>
-
-                        @error('name')
-                            <p class="error-text">{{ $message }}</p>
-                        @enderror
-                    </div>
-
-                    <div class="form-group">
-                        <label for="email" class="form-label">
-                            Email
-                        </label>
-
-                        <div class="field">
-                            <i class="fa-solid fa-envelope icon" aria-hidden="true"></i>
-
-                            <input
-                                type="email"
-                                name="email"
-                                id="email"
-                                placeholder="Masukkan Email..."
-                                value="{{ old('email') }}"
-                                autocomplete="email"
-                                required
-                            >
-                        </div>
-
-                        @error('email')
-                            <p class="error-text">{{ $message }}</p>
-                        @enderror
-                    </div>
-
-                    <div class="form-group">
-                        <label for="password" class="form-label">
-                            Password
-                        </label>
-
-                        <div class="field">
-                            <i class="fa-solid fa-key icon" aria-hidden="true"></i>
-
-                            <input
-                                type="password"
-                                name="password"
-                                id="password"
-                                placeholder="Masukkan Password..."
-                                autocomplete="new-password"
-                                required
-                            >
-
-                            <i
-                                class="fa-solid fa-eye-slash toggle"
-                                id="eyeIcon"
-                                onclick="togglePassword('password', 'eyeIcon')"
-                                title="Tampilkan password"
-                            ></i>
-                        </div>
-
-                        @error('password')
-                            <p class="error-text">{{ $message }}</p>
-                        @enderror
-                    </div>
-
-                    <div class="form-group">
-                        <label for="password_confirmation" class="form-label">
-                            Konfirmasi Password
-                        </label>
-
-                        <div class="field">
-                            <i class="fa-solid fa-key icon" aria-hidden="true"></i>
-
-                            <input
-                                type="password"
-                                name="password_confirmation"
-                                id="password_confirmation"
-                                placeholder="Masukkan Password..."
-                                autocomplete="new-password"
-                                required
-                            >
-
-                            <i
-                                class="fa-solid fa-eye-slash toggle"
-                                id="eyeIconConfirm"
-                                onclick="togglePassword('password_confirmation', 'eyeIconConfirm')"
-                                title="Tampilkan password"
-                            ></i>
-                        </div>
-
-                        @error('password_confirmation')
-                            <p class="error-text">{{ $message }}</p>
-                        @enderror
-                    </div>
-
-                    <div class="terms">
-                        <input type="checkbox" id="terms" name="terms" required>
-                        <label for="terms">
-                            Saya setuju dengan <span class="terms-link">Syarat &amp; Ketentuan</span> dan
-                            <span class="terms-link">Kebijakan Privasi</span>
-                        </label>
-                    </div>
-
-                    <button type="submit" class="btn-daftar">
-                        Daftar
-                    </button>
-                </form>
-
-                <p class="login-link">
-                    Sudah punya Akun? <a href="{{ route('login') }}">Login</a>
-                </p>
-
             </div>
         </div>
+    </aside>
 
-    </div>
+    {{-- Panel kanan --}}
+    <main class="panel">
+        <div class="form-wrap">
+            <h1>Selamat Datang</h1>
+            <p class="subtitle">
+                Silahkan Daftar untuk mengakses<br>
+                Sistem Informasi Akademik TQA Darussalam
+            </p>
 
-    <script>
-        function togglePassword(inputId, iconId) {
-            const input = document.getElementById(inputId);
-            const icon = document.getElementById(iconId);
+            <form method="POST" action="{{ route('register') }}" novalidate>
+                @csrf
 
-            if (input.type === 'password') {
-                input.type = 'text';
+                <div class="field">
+                    <label for="name">Nama Lengkap</label>
+                    <div class="input-box">
+                        <img class="icon icon-person" src="{{ asset('icons/figma/person.svg') }}" alt="">
+                        <input id="name" type="text" name="name" value="{{ old('name') }}" placeholder="Masukkan Nama Lengkap..." autocomplete="name" required autofocus>
+                    </div>
+                    @error('name') <p class="error">{{ $message }}</p> @enderror
+                </div>
 
-                icon.classList.remove('fa-eye-slash');
-                icon.classList.add('fa-eye');
-            } else {
-                input.type = 'password';
+                <div class="field">
+                    <label for="email">Email</label>
+                    <div class="input-box">
+                        <img class="icon icon-email" src="{{ asset('icons/figma/email.svg') }}" alt="">
+                        <input id="email" type="email" name="email" value="{{ old('email') }}" placeholder="Masukkan Email..." autocomplete="email" required>
+                    </div>
+                    @error('email') <p class="error">{{ $message }}</p> @enderror
+                </div>
 
-                icon.classList.remove('fa-eye');
-                icon.classList.add('fa-eye-slash');
-            }
-        }
-    </script>
+                <div class="field">
+                    <label for="password">Password</label>
+                    <div class="input-box">
+                        <img class="icon icon-key" src="{{ asset('icons/figma/key.svg') }}" alt="">
+                        <input id="password" type="password" name="password" placeholder="Masukkan Password..." autocomplete="new-password" required>
+                        <button type="button" class="toggle" data-target="password" aria-label="Tampilkan password" aria-pressed="false">
+                            <img src="{{ asset('icons/figma/eye-closed.svg') }}" alt="">
+                        </button>
+                    </div>
+                    @error('password') <p class="error">{{ $message }}</p> @enderror
+                </div>
 
+                <div class="field">
+                    <label for="password_confirmation">Konfirmasi Password</label>
+                    <div class="input-box">
+                        <img class="icon icon-key" src="{{ asset('icons/figma/key.svg') }}" alt="">
+                        <input id="password_confirmation" type="password" name="password_confirmation" placeholder="Masukkan Password..." autocomplete="new-password" required>
+                        <button type="button" class="toggle" data-target="password_confirmation" aria-label="Tampilkan password" aria-pressed="false">
+                            <img src="{{ asset('icons/figma/eye-closed.svg') }}" alt="">
+                        </button>
+                    </div>
+                </div>
+
+                <label class="terms" for="terms">
+                    <input id="terms" type="checkbox" name="terms" required>
+                    <span>Saya setuju dengan <a href="#">Syarat &amp; Ketentuan</a> dan <a href="#">Kebijakan Privasi</a></span>
+                </label>
+
+                <button type="submit" class="btn">Daftar</button>
+
+                <p class="login-link">Sudah punya Akun? <a href="{{ route('login') }}">Login disini</a></p>
+            </form>
+        </div>
+    </main>
+</div>
+
+<script>
+    document.querySelectorAll('.toggle').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var input = document.getElementById(btn.dataset.target);
+            var show = input.type === 'password';
+            input.type = show ? 'text' : 'password';
+            btn.setAttribute('aria-pressed', show ? 'true' : 'false');
+        });
+    });
+</script>
 </body>
 </html>

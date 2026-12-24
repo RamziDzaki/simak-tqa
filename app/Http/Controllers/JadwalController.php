@@ -9,6 +9,7 @@ use App\Models\Kelas;
 use App\Models\MataPelajaran;
 use App\Models\Nilai;
 use App\Models\Pertemuan;
+use App\Models\Santri;
 use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
@@ -21,16 +22,40 @@ class JadwalController extends Controller
 {
     private const HARI = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'];
 
-    public function index()
+    public function index(Request $request)
     {
-        $kelas = Kelas::all();
+        $q = $request->query('q');
+        $mapel = $request->query('mapel');
 
-        foreach ($kelas as $k) {
-            $jadwalIds = Jadwal::where('kelas', $k->nama_kelas)->pluck('id');
-            $k->jumlah_pertemuan = Pertemuan::whereIn('jadwal_id', $jadwalIds)->count();
+        $query = Kelas::query();
+
+        if ($q) {
+            $query->where('nama_kelas', 'like', '%'.$q.'%');
         }
 
-        return view('admin.jadwal', compact('kelas'));
+        if ($mapel) {
+            $query->whereIn('nama_kelas', Jadwal::where('mata_pelajaran', $mapel)->select('kelas'));
+        }
+
+        $kelas = $query->get();
+
+        $ringkasanJadwal = Jadwal::query()
+            ->get(['kelas', 'mata_pelajaran', 'guru'])
+            ->groupBy('kelas');
+
+        foreach ($kelas as $k) {
+            $k->jumlah_santri = Santri::where('kelas', $k->nama_kelas)->count();
+            $jadwalIds = Jadwal::where('kelas', $k->nama_kelas)->pluck('id');
+            $k->jumlah_pertemuan = Pertemuan::whereIn('jadwal_id', $jadwalIds)->count();
+
+            $jadwalKelas = $ringkasanJadwal->get($k->nama_kelas);
+            $k->mata_pelajaran = $jadwalKelas?->pluck('mata_pelajaran')->filter()->unique()->implode(', ') ?: '-';
+            $k->guru = $jadwalKelas?->pluck('guru')->filter()->unique()->implode(', ') ?: '-';
+        }
+
+        $mapelList = MataPelajaran::orderBy('nama')->pluck('nama');
+
+        return view('admin.jadwal', compact('kelas', 'mapelList'));
     }
 
     public function create($id)

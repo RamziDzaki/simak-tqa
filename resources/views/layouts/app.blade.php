@@ -17,26 +17,11 @@
         :root {
             --font-family-base: 'Poppins', sans-serif;
             --font-weight-semibold: 600;
-            --u-figma: clamp(0.65px, 0.06944vw, 1.25px);
-
-            --color-sidebar-bg: #005C4B;
-            --color-sidebar-text: #FFFFFF;
-            --color-sidebar-active: #24B896;
-            --color-white-a12: rgba(255, 255, 255, .12);
-
-            --font-size-brand: calc(25 * var(--u-figma));
-            --font-size-sidebar-account-name: calc(23 * var(--u-figma));
-            --font-size-sidebar-account-email: calc(17 * var(--u-figma));
-            --font-size-menu: calc(21 * var(--u-figma));
-
-            --sidebar-width: calc(358 * var(--u-figma));
-            --sidebar-toggle-size: calc(54 * var(--u-figma));
-            --brand-icon-size: calc(69 * var(--u-figma));
-            --brand-image-width: calc(98 * var(--u-figma));
-            --brand-image-height: calc(63 * var(--u-figma));
-            --account-avatar-width: calc(61 * var(--u-figma));
-            --account-avatar-height: calc(55 * var(--u-figma));
-            --menu-item-height: calc(71 * var(--u-figma));
+            --u-figma: max(0.65px, calc(100vw / 1440));
+            --u-layout: 1px;
+        }
+        @media (min-width: 1024px) {
+            :root { --u-layout: var(--u-figma); }
         }
         * { box-sizing: border-box; }
         html, body { width: 100%; min-height: 100%; margin: 0; }
@@ -45,110 +30,119 @@
             background: #FFFFFF;
             font-family: var(--font-family-base);
         }
-        .sidebar-toggle {
-            position: absolute;
-            width: 1px;
-            height: 1px;
-            overflow: hidden;
-            clip: rect(0, 0, 0, 0);
-            white-space: nowrap;
-            clip-path: inset(50%);
-        }
         .admin-layout { display: flex; width: 100%; height: 100vh; min-height: 100vh; }
+
+        /* ==================== SIDEBAR ==================== */
         .sidebar {
+            position: sticky;
+            top: 0;
             z-index: 1000;
             display: flex;
-            width: var(--sidebar-width);
+            width: calc(358 * var(--u-layout));
             height: 100vh;
             min-height: 100vh;
-            flex: 0 0 var(--sidebar-width);
+            flex: 0 0 calc(358 * var(--u-layout));
             flex-direction: column;
             overflow-y: auto;
             overflow-x: hidden;
-            background-color: var(--color-sidebar-bg);
-            color: var(--color-sidebar-text);
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            background-color: #0c6b53;
+            color: #FFFFFF;
         }
         .sidebar-toggle-button {
+            position: absolute;
+            top: calc(26 * var(--u-layout));
+            left: calc(20 * var(--u-layout));
             display: flex;
-            width: var(--sidebar-toggle-size);
-            height: var(--sidebar-toggle-size);
-            flex: 0 0 var(--sidebar-toggle-size);
+            width: calc(54 * var(--u-layout));
+            height: calc(54 * var(--u-layout));
             align-items: center;
             justify-content: center;
-            margin: calc(26 * var(--u-figma)) 0 0 calc(20 * var(--u-figma));
-            border-radius: calc(8 * var(--u-figma));
-            color: var(--color-sidebar-text);
+            padding: 0;
+            border: 0;
+            border-radius: calc(8 * var(--u-layout));
+            background: transparent;
+            color: #FFFFFF;
             cursor: pointer;
         }
-        .sidebar-toggle-button:hover { background: var(--color-white-a12); }
-        .sidebar-toggle-button svg,
+        .sidebar-toggle-button:hover { background: rgba(255, 255, 255, .12); }
         .sidebar-toggle-button img {
             display: block;
-            width: var(--sidebar-toggle-size);
-            height: var(--sidebar-toggle-size);
+            width: calc(54 * var(--u-layout));
+            height: calc(54 * var(--u-layout));
+            object-fit: contain;
         }
-        .mobile-sidebar-toggle-button { display: none; }
         .sidebar .brand {
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: calc(10 * var(--u-figma));
-            padding: calc(26 * var(--u-figma)) calc(18 * var(--u-figma)) calc(18 * var(--u-figma));
-            color: var(--color-sidebar-text);
-            font-size: var(--font-size-brand);
-            font-weight: var(--font-weight-semibold);
+            gap: calc(2 * var(--u-layout));
+            padding: calc(106 * var(--u-layout)) calc(20 * var(--u-layout)) 0;
+            color: #FFFFFF;
             text-align: center;
-            white-space: nowrap;
         }
         .sidebar .brand-logo {
             position: relative;
-            display: block;
-            width: var(--brand-icon-size);
-            height: var(--brand-icon-size);
-            flex: 0 0 var(--brand-icon-size);
-            border-radius: 50%;
-            background: var(--color-sidebar-text);
+            display: flex;
+            width: calc(69 * var(--u-layout));
+            height: calc(69 * var(--u-layout));
+            flex: 0 0 calc(69 * var(--u-layout));
+            align-items: center;
+            justify-content: center;
         }
-        .sidebar .brand-logo-crop {
+        .sidebar .brand-logo::before {
+            content: '';
             position: absolute;
-            top: calc(-6 * var(--u-figma));
-            left: calc(-14 * var(--u-figma));
-            width: var(--brand-image-width);
-            height: var(--brand-image-height);
-            overflow: hidden;
-            pointer-events: none;
+            inset: calc(5.75 * var(--u-layout));
+            border-radius: 50%;
+            background: #FFFFFF;
         }
-        .sidebar .brand-logo-crop img {
+        .sidebar .brand-logo img {
+            position: relative;
+            z-index: 1;
             display: block;
-            width: 100%;
-            height: auto;
+            width: auto;
+            height: calc(63 * var(--u-layout));
+            max-width: 100%;
+            object-fit: contain;
+        }
+        .sidebar .brand-name {
+            color: #FFFFFF;
+            font-size: calc(25 * var(--u-layout));
+            font-weight: 600;
+            line-height: 1.3;
+            white-space: nowrap;
         }
         .sidebar-account {
             display: flex;
             align-items: center;
-            gap: calc(19 * var(--u-figma));
-            margin: 0 calc(16 * var(--u-figma)) calc(10 * var(--u-figma));
-            padding: calc(4 * var(--u-figma));
-            color: var(--color-sidebar-text);
-            overflow: visible;
-            min-height: var(--account-avatar-height);
+            gap: calc(17 * var(--u-layout));
+            margin-top: calc(38 * var(--u-layout));
+            padding: 0 calc(20 * var(--u-layout));
+            color: #FFFFFF;
+            min-width: 0;
             flex-shrink: 0;
         }
         .sidebar-account .account-avatar {
             display: flex;
-            width: var(--account-avatar-width);
-            height: var(--account-avatar-height);
-            flex: 0 0 var(--account-avatar-width);
+            width: calc(60 * var(--u-layout));
+            height: calc(60 * var(--u-layout));
+            flex: 0 0 calc(60 * var(--u-layout));
             align-items: center;
             justify-content: center;
-            overflow: visible;
         }
-        .sidebar-account .account-avatar svg,
         .sidebar-account .account-avatar img {
             display: block;
             width: 100%;
             height: 100%;
+            object-fit: contain;
+        }
+        .sidebar-account .account-meta {
+            display: block;
+            min-width: 0;
+            overflow: hidden;
         }
         .sidebar-account strong,
         .sidebar-account small {
@@ -158,399 +152,429 @@
             white-space: nowrap;
         }
         .sidebar-account strong {
-            font-size: var(--font-size-sidebar-account-name);
-            font-weight: var(--font-weight-semibold);
+            color: #FFFFFF;
+            font-size: calc(24 * var(--u-layout));
+            font-weight: 600;
             line-height: 1.3;
         }
         .sidebar-account small {
-            margin-top: calc(4 * var(--u-figma));
-            font-size: var(--font-size-sidebar-account-email);
-            font-weight: var(--font-weight-semibold);
+            margin-top: calc(4 * var(--u-layout));
+            color: #FFFFFF;
+            font-size: calc(18 * var(--u-layout));
+            font-weight: 500;
+            line-height: 1.35;
         }
-
-        /* ==== MENU SIDEBAR: jarak antar item ==== */
         .sidebar .menu {
             display: flex;
             flex-direction: column;
-            gap: calc(6 * var(--u-figma));
-            margin: calc(13 * var(--u-figma)) 0 0;
-            padding: 0 calc(22 * var(--u-figma)) calc(20 * var(--u-figma)) 0;
+            gap: calc(4 * var(--u-layout));
+            margin: calc(22 * var(--u-layout)) 0 0;
+            padding: 0 0 calc(24 * var(--u-layout));
             list-style: none;
         }
         .sidebar .menu li { width: 100%; }
         .sidebar .menu li a,
         .sidebar .menu li button {
-            display: flex;
-            width: 100%;
-            height: var(--menu-item-height);
+            display: grid;
+            grid-template-columns: calc(40 * var(--u-layout)) minmax(0, 1fr);
+            column-gap: calc(29 * var(--u-layout));
             align-items: center;
-            gap: calc(28 * var(--u-figma));
-            padding: 0 calc(14 * var(--u-figma)) 0 calc(34 * var(--u-figma));
+            width: calc(100% - 13 * var(--u-layout));
+            height: calc(70 * var(--u-layout));
+            padding: 0 calc(14 * var(--u-layout)) 0 calc(40 * var(--u-layout));
             border: 0;
-            border-radius: 0 calc(5 * var(--u-figma)) calc(5 * var(--u-figma)) 0;
-            background: none;
-            color: var(--color-sidebar-text);
+            border-radius: 0 calc(5 * var(--u-layout)) calc(5 * var(--u-layout)) 0;
+            background: transparent;
+            color: #FFFFFF;
             cursor: pointer;
             font-family: inherit;
-            font-size: var(--font-size-menu);
-            font-weight: var(--font-weight-semibold);
+            font-size: calc(21 * var(--u-layout));
+            font-weight: 600;
+            line-height: 1.2;
             text-align: left;
             text-decoration: none;
             transition: background-color .2s;
         }
-        .sidebar .menu .menu-dashboard { padding-left: calc(34 * var(--u-figma)); gap: calc(28 * var(--u-figma)); }
-        .sidebar .menu .menu-user { padding-left: calc(37 * var(--u-figma)); gap: calc(27 * var(--u-figma)); }
-        .sidebar .menu .menu-mapel { padding-left: calc(39 * var(--u-figma)); gap: calc(32 * var(--u-figma)); }
-        .sidebar .menu .menu-kelas { padding-left: calc(42 * var(--u-figma)); gap: calc(30 * var(--u-figma)); }
-        .sidebar .menu .menu-jadwal { padding-left: calc(43 * var(--u-figma)); gap: calc(29 * var(--u-figma)); }
-        .sidebar .menu .menu-laporan { padding-left: calc(51 * var(--u-figma)); gap: calc(28 * var(--u-figma)); }
-        .sidebar .menu .menu-logout { padding-left: calc(43 * var(--u-figma)); gap: calc(30 * var(--u-figma)); }
-        .sidebar .menu .menu-icon {
-            flex: 0 0 auto;
-            color: var(--color-sidebar-text);
-            line-height: 1;
-            text-align: center;
-        }
-        .sidebar .menu svg.menu-icon,
-        .sidebar .menu img.menu-icon { display: block; }
-        .sidebar .menu .menu-icon-dashboard {
-            width: calc(46 * var(--u-figma));
-            height: calc(46 * var(--u-figma));
-        }
-        .sidebar .menu .menu-icon-user {
-            width: calc(46 * var(--u-figma));
-            height: calc(35 * var(--u-figma));
-        }
-        .sidebar .menu .menu-icon-book {
-            width: calc(41 * var(--u-figma));
-            height: calc(41 * var(--u-figma));
-        }
-        .sidebar .menu .menu-icon-kelas {
-            width: calc(36 * var(--u-figma));
-            height: calc(36 * var(--u-figma));
-        }
-        .sidebar .menu .menu-icon-jadwal {
-            width: calc(36 * var(--u-figma));
-            height: calc(36 * var(--u-figma));
-        }
-        .sidebar .menu .menu-icon-laporan {
-            width: calc(29 * var(--u-figma));
-            height: calc(29 * var(--u-figma));
-        }
-        .sidebar .menu .menu-icon-logout {
-            width: calc(37 * var(--u-figma));
-            height: calc(37 * var(--u-figma));
-        }
         .sidebar .menu li a:hover,
-        .sidebar .menu li button:hover,
-        .sidebar .menu li a.active {
-            background: var(--color-sidebar-active);
-            color: var(--color-sidebar-text);
-            border-radius: 0 calc(5 * var(--u-figma)) calc(5 * var(--u-figma)) 0;
+        .sidebar .menu li button:hover {
+            background-color: #22b494;
+            color: #FFFFFF;
+        }
+        .sidebar .menu li a.active,
+        .sidebar .menu li button.is-active {
+            background-color: #2dd4c0;
+            color: #FFFFFF;
+        }
+        .sidebar .menu li a.active .menu-icon,
+        .sidebar .menu li button.is-active .menu-icon {
+            filter: brightness(0) invert(1);
+        }
+        .sidebar .menu .menu-icon {
+            display: block;
+            width: calc(40 * var(--u-layout));
+            height: calc(40 * var(--u-layout));
+            max-width: calc(40 * var(--u-layout));
+            max-height: calc(40 * var(--u-layout));
+            flex: 0 0 calc(40 * var(--u-layout));
+            object-fit: contain;
+            justify-self: center;
         }
         .sidebar-backdrop { display: none; }
+
+        /* ==================== TOPBAR & KONTEN ==================== */
         .main-content {
             display: flex;
             min-width: 0;
             height: 100vh;
             flex: 1;
             flex-direction: column;
-            overflow-y: auto;
-            background-color: rgba(244, 244, 244, 0.58);
+            overflow: hidden;
+            background-color: #FFFFFF;
         }
         .topbar {
             display: flex;
-            height: 93px;
-            min-height: 93px;
-            flex: 0 0 93px;
+            height: calc(117 * var(--u-layout));
+            min-height: calc(117 * var(--u-layout));
+            flex: 0 0 calc(117 * var(--u-layout));
             align-items: center;
             justify-content: space-between;
-            padding: 0 30px;
-            border-bottom: 1px solid #bcbcbc;
-            background-color: transparent;
+            gap: calc(24 * var(--u-layout));
+            padding: 0 calc(34 * var(--u-layout));
+            border-bottom: calc(2 * var(--u-layout)) solid #dce2e7;
+            background-color: #f9fafc;
         }
-        .topbar .date { color: #111; font-size: 20px; font-weight: 700; }
-        .topbar-actions { display: flex; align-items: center; gap: 17px; }
-        .topbar .notification-icon { color: #111; font-size: 22px; }
-        .topbar-profile-avatar {
+        .topbar-left {
             display: flex;
+            align-items: center;
+            gap: calc(16 * var(--u-layout));
+            min-width: 0;
+        }
+        .topbar .date {
+            color: #182433;
+            font-size: calc(24 * var(--u-layout));
+            font-weight: 600;
+            line-height: 1.3;
+            white-space: nowrap;
+        }
+        .topbar-actions {
+            display: flex;
+            align-items: center;
+            gap: calc(24 * var(--u-layout));
+            min-width: 0;
+        }
+        .mobile-sidebar-toggle-button {
+            display: none;
             width: 42px;
             height: 42px;
+            flex: 0 0 42px;
             align-items: center;
             justify-content: center;
-            border: 2px solid #005C4B;
+            padding: 0;
+            border: 0;
+            border-radius: 10px;
+            background: #0c6b53;
+            cursor: pointer;
+        }
+        .mobile-sidebar-toggle-button img {
+            display: block;
+            width: 24px;
+            height: 24px;
+            object-fit: contain;
+        }
+        .topbar-profile-avatar {
+            display: flex;
+            width: calc(51 * var(--u-layout));
+            height: calc(51 * var(--u-layout));
+            flex: 0 0 calc(51 * var(--u-layout));
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border: 0;
             border-radius: 50%;
-            color: #005C4B;
-            font-size: 23px;
+            background: transparent;
         }
         .topbar-profile-avatar img {
             display: block;
             width: 100%;
             height: 100%;
+            object-fit: contain;
         }
-        .topbar-account { display: flex; min-width: 0; flex-direction: column; line-height: 1.2; }
-        .topbar-account strong { color: #111; font-size: 17px; font-weight: 700; }
-        .topbar-account small { margin-top: 3px; color: #111; font-size: 12px; font-weight: 600; }
-        .topbar-chevron { margin-left: 5px; color: #111; font-size: 18px; }
-        img.topbar-chevron {
-            width: 1em;
-            height: auto;
+        .topbar-account {
+            display: flex;
+            min-width: 0;
+            max-width: calc(260 * var(--u-layout));
+            flex-direction: column;
+            justify-content: center;
+            line-height: 1.25;
+        }
+        .topbar-account strong,
+        .topbar-account small {
+            display: block;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .topbar-account strong {
+            color: #182433;
+            font-size: calc(20 * var(--u-layout));
+            font-weight: 700;
+            line-height: 1.3;
+        }
+        .topbar-account small {
+            margin-top: calc(2 * var(--u-layout));
+            color: #182433;
+            font-size: calc(16 * var(--u-layout));
+            font-weight: 500;
+            line-height: 1.3;
         }
         .topbar-account-button {
             display: flex;
             align-items: center;
-            gap: 17px;
+            gap: calc(24 * var(--u-layout));
+            min-width: 0;
             padding: 0;
             border: 0;
             background: transparent;
             text-align: left;
             cursor: pointer;
         }
-        .content-area { width: 100%; flex: 1; padding: 30px; }
-        @media (min-width: 992px) {
-            .topbar {
-                position: relative;
-                display: block;
-                height: calc(117 * var(--u-figma));
-                min-height: calc(117 * var(--u-figma));
-                flex: 0 0 calc(117 * var(--u-figma));
-                padding: 0;
-                border-bottom: calc(2 * var(--u-figma)) solid #B2B2B2;
-                background-color: transparent;
-            }
-            .topbar .date {
-                position: absolute;
-                left: calc(35 * var(--u-figma));
-                top: calc(47 * var(--u-figma));
-                display: flex;
-                width: calc(297 * var(--u-figma));
-                height: calc(38 * var(--u-figma));
-                align-items: center;
-                color: #000000;
-                font-size: calc(24 * var(--u-figma));
-                font-weight: 600;
-                line-height: normal;
-                white-space: nowrap;
-            }
-            .topbar-actions {
-                position: absolute;
-                left: calc(652 * var(--u-figma));
-                top: 0;
-                display: block;
-                width: calc(415 * var(--u-figma));
-                height: 100%;
-            }
-            .topbar .notif-dropdown {
-                position: absolute;
-                left: 0;
-                top: calc(38 * var(--u-figma));
-                width: calc(40 * var(--u-figma));
-                height: calc(40 * var(--u-figma));
-            }
-            .topbar .notif-btn {
-                width: calc(40 * var(--u-figma));
-                height: calc(40 * var(--u-figma));
-                color: #000000;
-                font-size: calc(34 * var(--u-figma));
-            }
-            .topbar .notif-btn img {
-                display: block;
-                width: calc(40 * var(--u-figma));
-                height: calc(40 * var(--u-figma));
-            }
-            .topbar-account-dropdown {
-                position: absolute;
-                left: calc(74 * var(--u-figma));
-                top: 0;
-                width: calc(341 * var(--u-figma));
-                height: 100%;
-            }
-            .topbar-account-button {
-                position: absolute;
-                inset: 0;
-                display: block;
-                width: 100%;
-                height: 100%;
-                padding: 0;
-                border: 0;
-                background: transparent;
-                text-align: left;
-                cursor: pointer;
-            }
-            .topbar-profile-avatar {
-                position: absolute;
-                left: 0;
-                top: calc(33 * var(--u-figma));
-                display: flex;
-                width: calc(49 * var(--u-figma));
-                height: calc(48 * var(--u-figma));
-                align-items: center;
-                justify-content: center;
-                border: 0;
-                border-radius: 0;
-                color: #005C4B;
-                font-size: calc(48 * var(--u-figma));
-                line-height: 1;
-            }
-            .topbar-account {
-                position: absolute;
-                left: calc(68 * var(--u-figma));
-                top: calc(26 * var(--u-figma));
-                display: flex;
-                width: calc(218 * var(--u-figma));
-                height: calc(79 * var(--u-figma));
-                flex-direction: column;
-                line-height: normal;
-            }
-            .topbar-account strong {
-                color: #000000;
-                font-size: calc(23 * var(--u-figma));
-                font-weight: 600;
-                line-height: normal;
-            }
-            .topbar-account small {
-                margin-top: 0;
-                color: #000000;
-                font-size: calc(17 * var(--u-figma));
-                font-weight: 600;
-                line-height: normal;
-            }
-            .topbar-chevron {
-                position: absolute;
-                left: calc(295 * var(--u-figma));
-                top: calc(48 * var(--u-figma));
-                display: inline-flex;
-                width: calc(46 * var(--u-figma));
-                height: calc(23 * var(--u-figma));
-                align-items: center;
-                justify-content: center;
-                margin-left: 0;
-                color: #000000;
-                font-size: calc(23 * var(--u-figma));
-            }
-            img.topbar-chevron {
-                width: calc(46 * var(--u-figma));
-                height: calc(23 * var(--u-figma));
-            }
-            .content-area {
-                padding: calc(8 * var(--u-figma)) calc(30 * var(--u-figma)) calc(30 * var(--u-figma));
-            }
+        img.topbar-chevron {
+            display: block;
+            width: calc(46 * var(--u-layout));
+            height: calc(23 * var(--u-layout));
+            flex: 0 0 auto;
+            margin-left: 0;
+            align-self: center;
+            object-fit: contain;
         }
+        .content-area {
+            width: 100%;
+            flex: 1;
+            min-height: 0;
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding: calc(8 * var(--u-layout)) calc(57 * var(--u-layout)) calc(30 * var(--u-layout));
+            background-color: #f9fafc;
+        }
+
+        /* ==================== GAYA BERSAMA HALAMAN ADMIN (patokan: Dashboard Admin) ==================== */
+        .admin-page-head {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+        .admin-page-head .icon-box {
+            position: relative;
+            display: flex;
+            width: 52px;
+            height: 52px;
+            flex: 0 0 52px;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+        }
+        .admin-page-head .icon-box::before {
+            content: '';
+            position: absolute;
+            inset: 5px;
+            border-radius: 50%;
+            background: #e5f4f1;
+        }
+        .admin-page-head .icon-box img,
+        .admin-page-head .icon-box i {
+            position: relative;
+            z-index: 1;
+            display: block;
+            width: auto;
+            max-height: 30px;
+            color: #0c6b53;
+            font-size: 1.5rem;
+        }
+        .admin-page-head h2 {
+            margin: 0;
+            color: #182433;
+            font-size: 1.4rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+        .admin-page-head p {
+            margin: 2px 0 0;
+            color: #182433;
+            font-size: .85rem;
+            font-weight: 600;
+        }
+
+        .admin-field {
+            height: 57px;
+            border: 1px solid #dce2e7;
+            border-radius: 10px;
+            background: #fff;
+            color: #182433;
+            font-family: var(--font-family-base);
+            font-size: 16px;
+        }
+        .admin-field:focus { outline: none; box-shadow: none; }
+        .admin-btn {
+            display: inline-flex;
+            height: 57px;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 0 16px;
+            border: none;
+            border-radius: 7px;
+            background-color: #0c6b53;
+            color: #fff;
+            font-family: var(--font-family-base);
+            font-size: 17px;
+            font-weight: 600;
+            white-space: nowrap;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background-color .2s;
+        }
+        .admin-btn:hover { background-color: #0a5a46; color: #fff; }
+
+        .admin-card {
+            border-radius: 10px;
+            background: #fff;
+            box-shadow: 0 4px 4px rgba(97, 181, 92, .5);
+        }
+        .admin-table { width: 100%; margin: 0; border-collapse: collapse; }
+        .admin-table thead > tr > th {
+            background-color: #f1f7f5;
+            color: #0c6b53;
+            font-family: var(--font-family-base);
+            font-size: 15px;
+            font-weight: 700;
+        }
+        .admin-table tbody > tr > td {
+            color: #182433;
+            font-family: var(--font-family-base);
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        @media (min-width: 992px) {
+            .admin-page-head {
+                height: calc(99 * var(--u-figma));
+                gap: calc(10 * var(--u-figma));
+                margin: calc(5 * var(--u-figma)) 0 calc(40 * var(--u-figma)) calc(-22 * var(--u-figma));
+            }
+            .admin-page-head .icon-box {
+                width: calc(99 * var(--u-figma));
+                height: calc(99 * var(--u-figma));
+                flex: 0 0 calc(99 * var(--u-figma));
+            }
+            .admin-page-head .icon-box::before { inset: calc(8.25 * var(--u-figma)); }
+            .admin-page-head .icon-box img,
+            .admin-page-head .icon-box i {
+                max-height: calc(57 * var(--u-figma));
+                font-size: calc(40 * var(--u-figma));
+            }
+            .admin-page-head > div:last-child {
+                width: calc(487 * var(--u-figma));
+                padding-top: calc(7 * var(--u-figma));
+            }
+            .admin-page-head h2 { font-size: calc(32 * var(--u-figma)); line-height: 1; }
+            .admin-page-head p { margin: 0; font-size: calc(20 * var(--u-figma)); line-height: 1; }
+
+            .admin-field {
+                height: calc(57 * var(--u-figma));
+                border-radius: calc(10 * var(--u-figma));
+                font-size: calc(16 * var(--u-figma));
+            }
+            .admin-btn {
+                height: calc(57 * var(--u-figma));
+                border-radius: calc(7 * var(--u-figma));
+                font-size: calc(17 * var(--u-figma));
+            }
+            .admin-card {
+                border-radius: calc(10 * var(--u-figma));
+                box-shadow: 0 calc(4 * var(--u-figma)) calc(4 * var(--u-figma)) rgba(97, 181, 92, .5);
+            }
+            .admin-table thead > tr > th { font-size: calc(19 * var(--u-figma)); }
+            .admin-table tbody > tr > td { font-size: calc(16 * var(--u-figma)); }
+        }
+
+        /* ==================== MODAL LOGOUT ==================== */
         .modal-content { border: 2px solid #005C4B; border-radius: 15px; }
         .modal-header { justify-content: center; border-bottom: none; }
         .modal-footer { justify-content: center; gap: 10px; border-top: none; }
         .btn-tidak { padding: 8px 30px; border: none; border-radius: 8px; background-color: #fce4c4; color: #333; font-weight: 600; }
         .btn-ya { padding: 8px 30px; border: none; border-radius: 8px; background-color: #2563eb; color: white; font-weight: 600; }
-        #logoutModal .modal-dialog { width: calc(100% - 32px); max-width: 404px; }
+        #logoutModal .modal-dialog { width: calc(100% - 32px); max-width: 454px; }
         #logoutModal .modal-content {
             overflow: hidden;
-            border: 4px solid #005C4B;
+            min-height: 214px;
+            border: 2px solid #0c6b53;
             border-radius: 20px;
-            box-shadow: 0 4px 8px rgba(0, 92, 75, .2);
+            background: #ffffff;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, .18);
         }
-        #logoutModal .modal-body { padding: 36px 24px; }
-        #logoutModal .modal-body h5 { margin-bottom: 30px !important; font-size: 17px; font-weight: 700; }
-        #logoutModal .logout-actions { display: flex; justify-content: center; gap: 38px; }
+        #logoutModal .modal-body { padding: 34px 28px; }
+        #logoutModal .modal-body h5 {
+            margin-bottom: 28px !important;
+            color: #182433;
+            font-size: 18px;
+            font-weight: 700;
+        }
+        #logoutModal .logout-actions { display: flex; justify-content: center; gap: 36px; }
         #logoutModal .logout-actions form { margin: 0; }
         #logoutModal .btn-tidak,
         #logoutModal .btn-ya {
-            width: 90px;
-            height: 50px;
+            width: 102px;
+            height: 52px;
             padding: 0;
             border: 0;
             border-radius: 8px;
             font-size: 16px;
             font-weight: 700;
         }
-        #logoutModal .btn-tidak { background: #FFD83D; color: #111; }
-        #logoutModal .btn-ya { background: #0866E8; color: #fff; }
+        #logoutModal .btn-tidak { background: #facc16; color: #182433; }
+        #logoutModal .btn-ya { background: #1d4ed7; color: #fff; }
         #logoutModal .btn-tidak:hover { background: #f2ca2f; }
         #logoutModal .btn-ya:hover { background: #0758c9; }
-        .modal-backdrop.logout-modal-backdrop { opacity: .35; backdrop-filter: blur(4px); }
+        .modal-backdrop.logout-modal-backdrop { opacity: .4; backdrop-filter: blur(4px); }
 
-        @media (max-width: 767.98px) {
-            .sidebar {
-                position: fixed;
-                top: 0;
-                bottom: 0;
-                left: 0;
-                width: min(287px, 82vw);
-                flex-basis: min(287px, 82vw);
-                transform: translateX(-100%);
-                transition: transform .25s ease;
-            }
-            .sidebar-toggle:checked ~ .admin-layout .sidebar { transform: translateX(0); }
-            .sidebar-backdrop {
-                position: fixed;
-                z-index: 999;
-                inset: 0;
-                background: rgba(0, 0, 0, .35);
-            }
-            .sidebar-toggle:checked ~ .admin-layout .sidebar-backdrop { display: block; }
-            .mobile-sidebar-toggle-button {
-                position: fixed;
-                z-index: 900;
-                top: 12px;
-                left: 12px;
-                display: flex;
-                width: 40px;
-                height: 40px;
-                align-items: center;
-                justify-content: center;
-                border-radius: 8px;
-                background: #005C4B;
-                box-shadow: 0 2px 8px rgba(0, 0, 0, .2);
-                color: #fff;
-                cursor: pointer;
-            }
-            .topbar { height: 68px; min-height: 68px; flex-basis: 68px; padding: 0 18px 0 64px; }
-            .topbar .date { font-size: 14px; line-height: 1.35; }
-            .topbar .notification-icon { font-size: 19px; }
-            .topbar-actions { gap: 10px; }
-            .topbar-profile-avatar { width: 34px; height: 34px; font-size: 18px; }
-            .topbar-account strong { font-size: 13px; }
-            .topbar-account small,
-            .topbar-chevron { display: none; }
-            .content-area { padding: 20px 16px; }
-        }
-        @media (max-width: 380px) {
-            .topbar-account { display: none; }
-        }
-        /* Dropdown Notifikasi */
+        /* ==================== DROPDOWN NOTIFIKASI ==================== */
         .notif-btn {
             position: relative;
             display: flex;
-            width: 38px;
-            height: 38px;
+            width: calc(40 * var(--u-layout));
+            height: calc(40 * var(--u-layout));
             align-items: center;
             justify-content: center;
+            padding: 0;
             border: 0;
             border-radius: 50%;
             background: transparent;
             color: #111;
-            font-size: 22px;
+            font-size: calc(22 * var(--u-layout));
             cursor: pointer;
             transition: background .15s;
         }
         .notif-btn:hover { background: rgba(0,0,0,.06); }
         .notif-btn img {
             display: block;
-            width: 1em;
-            height: 1em;
+            width: calc(40 * var(--u-layout));
+            height: calc(40 * var(--u-layout));
+            object-fit: contain;
         }
         .notif-badge {
             position: absolute;
-            top: 2px;
-            right: 2px;
-            min-width: 18px;
-            height: 18px;
-            padding: 0 5px;
+            top: calc(2 * var(--u-layout));
+            right: calc(2 * var(--u-layout));
+            min-width: calc(18 * var(--u-layout));
+            height: calc(18 * var(--u-layout));
+            padding: 0 calc(5 * var(--u-layout));
             border-radius: 999px;
             background: #dc2626;
             color: #fff;
-            font-size: 11px;
+            font-size: calc(11 * var(--u-layout));
             font-weight: 700;
-            line-height: 18px;
+            line-height: calc(18 * var(--u-layout));
             text-align: center;
         }
         .notif-menu {
@@ -614,6 +638,86 @@
         .notif-desc { font-size: 12px; color: #444; margin-top: 2px; line-height: 1.35; }
         .notif-time { font-size: 11px; color: #888; margin-top: 4px; }
         .notif-empty { padding: 24px 16px; text-align: center; font-size: 13px; color: #777; }
+
+        /* ==================== RESPONSIF ==================== */
+        @media (max-width: 1279.98px) and (min-width: 1024px) {
+            .topbar { padding: 0 20px; gap: 12px; }
+            .topbar-left { gap: 10px; }
+            .topbar .date { font-size: 16px; }
+            .topbar-actions { gap: 12px; }
+            .topbar-account-button { gap: 12px; }
+            .topbar-profile-avatar { width: 40px; height: 40px; flex-basis: 40px; }
+            .topbar-account strong { font-size: 15px; }
+            .topbar-account small { font-size: 12px; }
+            img.topbar-chevron { width: 26px; height: 13px; }
+            .notif-btn,
+            .notif-btn img { width: 32px; height: 32px; }
+        }
+        @media (max-width: 1023.98px) {
+            .sidebar {
+                position: fixed;
+                top: 0;
+                bottom: 0;
+                left: 0;
+                z-index: 1100;
+                width: min(358px, 86vw);
+                height: 100vh;
+                flex-basis: min(358px, 86vw);
+                transform: translateX(-100%);
+                transition: transform .25s ease;
+                box-shadow: 8px 0 24px rgba(0, 0, 0, .18);
+            }
+            .sidebar.is-open { transform: translateX(0); }
+            .sidebar-backdrop {
+                position: fixed;
+                z-index: 1050;
+                inset: 0;
+                display: block;
+                background: rgba(0, 0, 0, .35);
+                opacity: 0;
+                visibility: hidden;
+                transition: opacity .25s ease, visibility .25s ease;
+            }
+            .sidebar-backdrop.is-open { opacity: 1; visibility: visible; }
+            .mobile-sidebar-toggle-button { display: flex; }
+            .main-content { width: 100%; height: 100vh; }
+            .topbar {
+                height: 80px;
+                min-height: 80px;
+                flex-basis: 80px;
+                padding: 0 18px;
+                gap: 12px;
+            }
+            .topbar .date { font-size: 15px; }
+            .topbar-actions { gap: 12px; }
+            .topbar-account-button { gap: 12px; }
+            .topbar-profile-avatar { width: 42px; height: 42px; flex-basis: 42px; }
+            .topbar-account strong { font-size: 14px; }
+            .topbar-account small { font-size: 11px; }
+            img.topbar-chevron { width: 26px; height: 13px; }
+            .notif-btn,
+            .notif-btn img { width: 32px; height: 32px; }
+            .content-area { padding: 20px 18px 24px; }
+        }
+        @media (max-width: 640px) {
+            .topbar {
+                height: 68px;
+                min-height: 68px;
+                flex-basis: 68px;
+                padding: 0 14px;
+            }
+            .topbar-left { gap: 10px; }
+            .topbar .date { font-size: 12.5px; }
+            .topbar-account small { display: none; }
+            img.topbar-chevron { display: none; }
+            .topbar-profile-avatar { width: 36px; height: 36px; flex-basis: 36px; }
+            .topbar-account strong { font-size: 13px; }
+            .mobile-sidebar-toggle-button { width: 36px; height: 36px; flex-basis: 36px; }
+            .mobile-sidebar-toggle-button img { width: 20px; height: 20px; }
+        }
+        @media (max-width: 420px) {
+            .topbar-account { display: none; }
+        }
     </style>
 </head>
 <body>
@@ -630,28 +734,22 @@
         };
     @endphp
 
-    <input type="checkbox" id="adminSidebarToggle" class="sidebar-toggle" aria-label="Buka menu">
-    <label for="adminSidebarToggle" class="mobile-sidebar-toggle-button" aria-label="Buka menu">
-        <i class="fa-solid fa-bars"></i>
-    </label>
     <div class="admin-layout">
-        <aside class="sidebar">
-            <label for="adminSidebarToggle" class="sidebar-toggle-button" aria-label="Buka menu">
+        <aside class="sidebar" id="adminSidebar">
+            <button type="button" class="sidebar-toggle-button" id="sidebarToggle" aria-label="Buka atau tutup menu">
                 <img src="{{ asset('icons/figma/hamburger.svg') }}" alt="" aria-hidden="true">
-            </label>
+            </button>
             <div class="brand">
                 <span class="brand-logo">
-                    <span class="brand-logo-crop">
-                        <img src="{{ asset('images/logo-tqa.png') }}" alt="">
-                    </span>
+                    <img src="{{ asset('images/logo-tqa.png') }}" alt="Logo TQA Darussalam">
                 </span>
-                <span>TQA Darussalam</span>
+                <span class="brand-name">TQA Darussalam</span>
             </div>
             <div class="sidebar-account">
                 <span class="account-avatar">
                     <img src="{{ asset('icons/figma/avatar-sidebar.svg') }}" alt="" aria-hidden="true">
                 </span>
-                <span>
+                <span class="account-meta">
                     <strong>{{ Auth::user()->name }}</strong>
                     <small>{{ Auth::user()->email }}</small>
                 </span>
@@ -660,7 +758,7 @@
                 <li><a href="{{ url('/admin/dashboard') }}" class="menu-dashboard {{ $activeAdminMenu === 'dashboard' ? 'active' : '' }}"><img class="menu-icon menu-icon-dashboard" src="{{ asset('icons/figma/dashboard.svg') }}" alt="" aria-hidden="true"> Dashboard</a></li>
                 <li><a href="{{ url('/admin/user') }}" class="menu-user {{ $activeAdminMenu === 'user' ? 'active' : '' }}"><img class="menu-icon menu-icon-user" src="{{ asset('icons/figma/kelola-user.svg') }}" alt="" aria-hidden="true"> Kelola User</a></li>
                 <li><a href="{{ url('/admin/mata-pelajaran') }}" class="menu-mapel {{ $activeAdminMenu === 'mata-pelajaran' ? 'active' : '' }}"><img class="menu-icon menu-icon-book" src="{{ asset('icons/figma/mata-pelajaran.svg') }}" alt="" aria-hidden="true"> Mata Pelajaran</a></li>
-                <li><a href="{{ url('/admin/kelas') }}" class="menu-kelas {{ $activeAdminMenu === 'kelas' ? 'active' : '' }}"><img class="menu-icon menu-icon-kelas" src="{{ asset('icons/figma/kelola-kelas.svg') }}" alt="" aria-hidden="true"> Kelola Kelas</a></li>
+                <li><a href="{{ url('/admin/kelas') }}" class="menu-kelas {{ $activeAdminMenu === 'kelas' ? 'active' : '' }}"><img class="menu-icon menu-icon-kelas" src="{{ asset('icons/figma/kelola-kelas.svg') }}" alt="" aria-hidden="true"> Kelola kelas</a></li>
                 <li><a href="{{ url('/admin/jadwal') }}" class="menu-jadwal {{ $activeAdminMenu === 'jadwal' ? 'active' : '' }}"><img class="menu-icon menu-icon-jadwal" src="{{ asset('icons/figma/kelola-jadwal.svg') }}" alt="" aria-hidden="true"> Kelola Jadwal</a></li>
                 <li><a href="{{ url('/admin/laporan') }}" class="menu-laporan {{ $activeAdminMenu === 'laporan' ? 'active' : '' }}"><img class="menu-icon menu-icon-laporan" src="{{ asset('icons/figma/laporan.svg') }}" alt="" aria-hidden="true"> Laporan</a></li>
                 <li>
@@ -670,11 +768,16 @@
                 </li>
             </ul>
         </aside>
-        <label for="adminSidebarToggle" class="sidebar-backdrop" aria-hidden="true"></label>
+        <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
 
         <main class="main-content">
             <header class="topbar">
-                <div class="date">{{ \Carbon\Carbon::now()->locale('id')->translatedFormat('l, d F Y') }}</div>
+                <div class="topbar-left">
+                    <button type="button" class="mobile-sidebar-toggle-button" id="mobileSidebarToggle" aria-label="Buka menu" aria-controls="adminSidebar" aria-expanded="false">
+                        <img src="{{ asset('icons/figma/hamburger.svg') }}" alt="" aria-hidden="true">
+                    </button>
+                    <div class="date">{{ \Carbon\Carbon::now()->locale('id')->translatedFormat('l, d F Y') }}</div>
+                </div>
                 <div class="topbar-actions">
                     @php
                         $notifList = [];
@@ -829,7 +932,56 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script>
         (() => {
+            const sidebar = document.getElementById('adminSidebar');
+            const backdrop = document.getElementById('sidebarBackdrop');
+            const mobileToggle = document.getElementById('mobileSidebarToggle');
+            const sidebarToggle = document.getElementById('sidebarToggle');
+            const mobileQuery = window.matchMedia('(max-width: 1023.98px)');
+
+            if (!sidebar || !backdrop || !mobileToggle) {
+                return;
+            }
+
+            const setSidebarOpen = (open) => {
+                const shouldOpen = open && mobileQuery.matches;
+                sidebar.classList.toggle('is-open', shouldOpen);
+                backdrop.classList.toggle('is-open', shouldOpen);
+                mobileToggle.setAttribute('aria-expanded', String(shouldOpen));
+            };
+
+            mobileToggle.addEventListener('click', () => {
+                setSidebarOpen(!sidebar.classList.contains('is-open'));
+            });
+
+            if (sidebarToggle) {
+                sidebarToggle.addEventListener('click', () => {
+                    setSidebarOpen(false);
+                });
+            }
+
+            backdrop.addEventListener('click', () => {
+                setSidebarOpen(false);
+            });
+
+            document.addEventListener('keydown', (event) => {
+                if (event.key === 'Escape') {
+                    setSidebarOpen(false);
+                }
+            });
+
+            mobileQuery.addEventListener('change', () => {
+                setSidebarOpen(false);
+            });
+        })();
+    </script>
+    <script>
+        (() => {
             const logoutModal = document.getElementById('logoutModal');
+            const logoutTrigger = document.querySelector('.sidebar .menu .menu-logout');
+
+            logoutModal.addEventListener('show.bs.modal', () => {
+                if (logoutTrigger) logoutTrigger.classList.add('is-active');
+            });
 
             logoutModal.addEventListener('shown.bs.modal', () => {
                 document.querySelectorAll('.modal-backdrop').forEach((backdrop) => {
@@ -841,6 +993,7 @@
                 document.querySelectorAll('.modal-backdrop.logout-modal-backdrop').forEach((backdrop) => {
                     backdrop.classList.remove('logout-modal-backdrop');
                 });
+                if (logoutTrigger) logoutTrigger.classList.remove('is-active');
             });
         })();
     </script>

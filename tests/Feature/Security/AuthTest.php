@@ -33,20 +33,50 @@ class AuthTest extends TestCase
             ->assertDontSee('Pembuatan akun hanya dapat dilakukan oleh Admin TQA.');
     }
 
-    public function test_public_registration_creates_active_teacher_and_logs_them_in(): void
+    public function test_public_registration_creates_active_teacher_and_redirects_to_login(): void
     {
         $this->post('/register', [
             'name' => 'Guru Baru',
             'email' => 'guru.baru@example.com',
             'password' => 'password123',
             'password_confirmation' => 'password123',
-        ])->assertRedirect('/guru/dashboard');
+            'terms' => '1',
+        ])->assertRedirect('/login')
+            ->assertSessionHas('status', 'Registrasi berhasil, silakan login');
 
         $guru = User::where('email', 'guru.baru@example.com')->firstOrFail();
 
         $this->assertSame('guru', $guru->role);
         $this->assertSame('Aktif', $guru->status);
-        $this->assertAuthenticatedAs($guru);
+        $this->assertGuest();
+    }
+
+    public function test_registration_requires_terms_accepted(): void
+    {
+        $this->from('/register')->post('/register', [
+            'name' => 'Guru Baru',
+            'email' => 'guru.baru@example.com',
+            'password' => 'password123',
+            'password_confirmation' => 'password123',
+            // terms tidak dikirim
+        ])->assertRedirect('/register')
+            ->assertSessionHasErrors('terms');
+
+        $this->assertDatabaseMissing('users', ['email' => 'guru.baru@example.com']);
+    }
+
+    public function test_registration_with_terms_rejected_when_not_accepted(): void
+    {
+        $this->from('/register')->post('/register', [
+            'name' => 'Guru Baru',
+            'email' => 'guru.baru@example.com',
+            'password' => 'password123',
+            'password_confirmation' => 'password123',
+            'terms' => '0', // tidak accepted
+        ])->assertRedirect('/register')
+            ->assertSessionHasErrors('terms');
+
+        $this->assertDatabaseMissing('users', ['email' => 'guru.baru@example.com']);
     }
 
     public function test_registration_validates_email_and_password_and_ignores_role_input(): void
@@ -58,6 +88,7 @@ class AuthTest extends TestCase
             'email' => 'sudah-ada@example.com',
             'password' => 'password123',
             'password_confirmation' => 'password123',
+            'terms' => '1',
         ])->assertRedirect('/register')->assertSessionHasErrors('email');
 
         $this->from('/register')->post('/register', [
@@ -65,23 +96,25 @@ class AuthTest extends TestCase
             'email' => 'konfirmasi@example.com',
             'password' => 'password123',
             'password_confirmation' => 'password-tidak-sama',
+            'terms' => '1',
         ])->assertRedirect('/register')->assertSessionHasErrors('password');
 
         $this->assertDatabaseMissing('users', ['email' => 'konfirmasi@example.com']);
 
-        $this->post('/register', [
+        $this->from('/register')->post('/register', [
             'name' => 'Guru Tidak Bisa Admin',
             'email' => 'role-injection@example.com',
             'password' => 'password123',
             'password_confirmation' => 'password123',
             'role' => 'admin',
-        ])->assertRedirect('/guru/dashboard');
+            'terms' => '1',
+        ])->assertRedirect('/login');
 
         $this->assertDatabaseHas('users', [
             'email' => 'role-injection@example.com',
             'role' => 'guru',
         ]);
-        $this->assertAuthenticatedAs(User::where('email', 'role-injection@example.com')->firstOrFail());
+        $this->assertGuest();
     }
 
     // ---------------------------------------------------------
