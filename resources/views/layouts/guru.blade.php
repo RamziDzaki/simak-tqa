@@ -722,7 +722,13 @@
             .scan-absensi-page .sidebar { transform: translateX(0); }
             .scan-absensi-page .main-content { margin-left: 0; }
         }
-    </style>
+.user-actions .bell-icon {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    vertical-align: middle;
+}    
+</style>
 </head>
 <body class="{{ $isScanAbsensi ? 'scan-absensi-page' : '' }}">
 
@@ -840,7 +846,7 @@
                         </ul>
                     </div>
                 @elseif($isScanAbsensi)
-                    <div class="user-actions"><i class="fa-regular fa-bell"></i> <span class="fw-bold ms-2">{{ Auth::user()->name }}</span></div>
+                    <div class="user-actions"><img src="{{ asset('icons/figma/bell.svg') }}" alt="" aria-hidden="true" class="bell-icon"> <span class="fw-bold ms-2">{{ Auth::user()->name }}</span></div>
                 @endif
             </div>
         </div>
