@@ -50,7 +50,7 @@ class UserController extends Controller
             $query->where('status', $status);
         }
 
-        $data = $query->get();
+        $data = $query->orderBy('id')->paginate(6)->withQueryString();
 
         $kelasList = Kelas::orderBy('nama_kelas')->get()->unique('nama_kelas');
 
