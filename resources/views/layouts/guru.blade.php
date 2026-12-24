@@ -13,7 +13,6 @@
         default => '',
     };
 
-    // Data Notifikasi Guru
     $notifList = [];
     $namaGuru = Auth::user()->name ?? 'Guru';
 
@@ -90,27 +89,49 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <style>
-        :root {
-            --font-family-base: 'Poppins', sans-serif;
-            --u-figma: max(0.65px, calc(100vw / 1440));
-            --u-layout: 1px;
-        }
-        @media (min-width: 1024px) {
-            :root { --u-layout: var(--u-figma); }
-        }
-        * { box-sizing: border-box; }
-        html, body { width: 100%; min-height: 100%; margin: 0; }
-        body {
-            font-family: var(--font-family-base);
-            background: #f9fafc;
-        }
+        body { font-family: 'Poppins', sans-serif; background-color: #f5f7f6; margin: 0; overflow-x: hidden; }
+        .sidebar { width: 260px; height: 100vh; background-color: #005C4B; color: white; position: fixed; top: 0; left: 0; display: flex; flex-direction: column; z-index: 1000; }
+        .sidebar .brand { padding: 20px; display: flex; align-items: center; gap: 15px; font-weight: 600; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .sidebar .brand img { width: 32px; height: 32px; object-fit: contain; }
+        .sidebar .menu { list-style: none; padding: 0; margin-top: 10px; }
+        .sidebar .menu li a, .sidebar .menu li button { display: flex; align-items: center; gap: 15px; padding: 15px 20px; color: white; text-decoration: none; font-weight: 500; transition: 0.3s; background: none; border: none; width: 100%; text-align: left; }
+        .sidebar .menu li a:hover, .sidebar .menu li a.active { background-color: #129b74; border-left: 4px solid #fff; }
+        .main-content { margin-left: 260px; min-height: 100vh; display: flex; flex-direction: column; }
+        .topbar { background-color: #f5f7f6; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e5e7eb; }
+        .content-area { padding: 30px; flex: 1; }
 
-        /* ==================== SIDEBAR ==================== */
-        .sidebar {
-            position: fixed;
-            top: 0;
-            left: 0;
-            z-index: 1000;
+        .guru-shell-page { min-height: 100vh; background: #f5f7f6; }
+        .guru-shell-page .sidebar { width: 268px; background: #005C4B; }
+        .guru-shell-page .sidebar-toggle {
+            position: fixed; z-index: 1101; top: 16px; left: 16px; display: flex;
+            width: 38px; height: 38px; align-items: center; justify-content: center;
+            padding: 0; border: 0; background: transparent; color: #fff; font-size: 25px;
+        }
+        .guru-shell-page .sidebar .brand {
+            gap: 14px; margin-top: 86px; padding: 0 21px; border: 0;
+            font-size: 16px; white-space: nowrap;
+        }
+        .guru-shell-page .sidebar .brand img {
+            width: 45px; height: 45px; padding: 4px; border-radius: 50%; background: #fff;
+        }
+        .guru-shell-page .brand-icon {
+            display: flex; width: 45px; height: 45px; flex: 0 0 45px; align-items: center;
+            justify-content: center; border-radius: 50%; background: #fff; color: #005C4B; font-size: 24px;
+        }
+        .guru-shell-page .sidebar-profile {
+            display: flex; align-items: center; gap: 10px; margin: 24px 20px 0; padding: 0; color: #fff;
+        }
+        .guru-shell-page .sidebar-avatar {
+            display: flex; width: 46px; height: 46px; flex: 0 0 46px; align-items: center;
+            justify-content: center; border: 2px solid #fff; border-radius: 50%; font-size: 23px;
+        }
+        .guru-shell-page .sidebar-user { min-width: 0; }
+        .guru-shell-page .sidebar-name,
+        .guru-shell-page .sidebar-email { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .guru-shell-page .sidebar-name { font-size: 16px; font-weight: 700; }
+        .guru-shell-page .sidebar-email { font-size: 12px; font-weight: 600; }
+
+        .guru-shell-page .sidebar .menu {
             display: flex;
             flex-direction: column;
             width: calc(358 * var(--u-layout));
@@ -562,8 +583,51 @@
             font-size: 18px;
             font-weight: 700;
         }
-        #logoutModal .logout-actions { display: flex; justify-content: center; gap: 36px; }
-        #logoutModal .logout-actions form { margin: 0; }
+        .guru-shell-page .topbar-avatar {
+            display: flex; width: 40px; height: 40px; align-items: center; justify-content: center;
+            border: 2px solid #005C4B; border-radius: 50%; color: #005C4B; font-size: 21px;
+        }
+        .guru-shell-page .topbar-user { display: flex; flex-direction: column; line-height: 1.2; }
+        .guru-shell-page .topbar-name { font-size: 16px; font-weight: 700; }
+        .guru-shell-page .topbar-email { margin-top: 3px; font-size: 11px; font-weight: 600; }
+        .guru-shell-page .topbar-chevron { margin-left: 3px; font-size: 17px; }
+        .guru-shell-page .content-area { padding: 30px; }
+        .guru-shell-page.sidebar-collapsed .sidebar { transform: translateX(-100%); }
+        .guru-shell-page.sidebar-collapsed .main-content { margin-left: 0; }
+        .guru-shell-page.sidebar-collapsed .sidebar-toggle { border-radius: 7px; background: #005C4B; }
+
+        @media (max-width: 767.98px) {
+            .guru-shell-page .sidebar { transform: translateX(-100%); }
+            .guru-shell-page.sidebar-collapsed .sidebar { transform: translateX(0); }
+            .guru-shell-page .main-content { margin-left: 0; }
+            .guru-shell-page .sidebar-toggle {
+                top: 12px; left: 12px; width: 40px; height: 40px;
+                border-radius: 7px; background: #005C4B;
+            }
+            .guru-shell-page .topbar { height: 68px; min-height: 68px; padding: 0 14px 0 64px; }
+            .guru-shell-page .topbar .date { font-size: 13px; }
+            .guru-shell-page .topbar-actions { gap: 8px; }
+            .guru-shell-page .topbar-avatar { width: 34px; height: 34px; font-size: 17px; }
+            .guru-shell-page .topbar-name { font-size: 13px; }
+            .guru-shell-page .topbar-email,
+            .guru-shell-page .topbar-chevron { display: none; }
+            .guru-shell-page .content-area { padding: 18px 16px; }
+        }
+        .guru-jadwal-page .content-area { padding-top: 16px; }
+
+        .modal-content { border-radius: 15px; border: 2px solid #0b6b4f; }
+        .modal-header { border-bottom: none; justify-content: center; }
+        .modal-footer { border-top: none; justify-content: center; gap: 10px; }
+        .btn-tidak { background-color: #fce4c4; color: #333; font-weight: 600; padding: 8px 30px; border-radius: 8px; border: none; }
+        .btn-ya { background-color: #2563eb; color: white; font-weight: 600; padding: 8px 30px; border-radius: 8px; border: none; }
+
+        #logoutModal { backdrop-filter: blur(6px); background: rgba(255,255,255,.35); }
+        body:has(#logoutModal.show) .modal-backdrop.show { opacity: 0; }
+        #logoutModal .modal-content { border: 3px solid #005C4B; border-radius: 18px; box-shadow: 0 4px 0 rgba(34,139,74,.3); }
+        #logoutModal .modal-body { padding: 40px 24px 36px !important; }
+        #logoutModal h5 { font-size: 1.1rem; margin-bottom: 42px !important; }
+        #logoutModal .d-flex { gap: 38px !important; }
+        #logoutModal form { margin: 0; }
         #logoutModal .btn-tidak,
         #logoutModal .btn-ya {
             width: 102px;
@@ -580,19 +644,10 @@
         #logoutModal .btn-ya:hover { background: #0758c9; }
         .modal-backdrop.logout-modal-backdrop { opacity: .4; backdrop-filter: blur(4px); }
 
-        /* ==================== RESPONSIVE ==================== */
-        @media (max-width: 1279.98px) and (min-width: 1024px) {
-            .topbar { padding: 0 20px; gap: 12px; }
-            .topbar-left { gap: 10px; }
-            .topbar .date { font-size: 16px; }
-            .topbar-actions { gap: 12px; }
-            .topbar-account-button { gap: 12px; }
-            .topbar-profile-avatar { width: 40px; height: 40px; flex-basis: 40px; }
-            .topbar-account strong { font-size: 15px; }
-            .topbar-account small { font-size: 12px; }
-            img.topbar-chevron { width: 26px; height: 13px; }
-            .notif-btn,
-            .notif-btn img { width: 32px; height: 32px; }
+        .guru-notif-btn {
+            position: relative; display: flex; width: 38px; height: 38px; align-items: center;
+            justify-content: center; padding: 0; border: 0; border-radius: 50%;
+            background: transparent; color: #111; font-size: 21px; cursor: pointer;
         }
         @media (max-width: 1023.98px) {
             .sidebar {
@@ -800,7 +855,6 @@
         </div>
     </div>
 
-    <!-- MODAL KONFIRMASI LOGOUT -->
     <div class="modal fade" id="logoutModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">

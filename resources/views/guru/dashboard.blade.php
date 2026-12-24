@@ -2,31 +2,174 @@
 
 @section('content')
 <style>
-    /* ==================== DASHBOARD GURU - Figma Desktop - 19 (107:71) ==================== */
-    .dashboard-guru-page {
-        color: #182433;
-        --ink: #182433;
-        --green: #0c6b53;
-        --green-light: #e5f4f1;
-        --card-shadow: 0 calc(4 * var(--u-figma)) calc(4 * var(--u-figma)) rgba(97, 181, 92, .5);
-        --table-head-bg: #f1f7f5;
-        --table-line: #e9edf0;
-        --status-running-bg: #ecfff2;
-        --status-running-fg: #0c6b53;
-        --status-pending-bg: #fee2e2;
-        --status-pending-fg: #ea4335;
-        --status-finished-bg: #eef1f4;
-        --status-finished-fg: #465362;
+    .guru-dashboard-page { min-height: 100vh; background: #f5f7f6; }
+    .guru-dashboard-page .sidebar {
+        width: 268px;
+        background: #005C4B;
+        transition: transform .25s ease;
     }
 
     /* ---------- Page Header ---------- */
     .dash-header {
         display: flex;
-        align-items: flex-start;
+        width: 38px;
+        height: 38px;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: #fff;
+        font-size: 25px;
+    }
+    .guru-dashboard-page .sidebar .brand {
+        gap: 14px;
+        margin-top: 86px;
+        padding: 0 21px;
+        border: 0;
+        font-size: 16px;
+        white-space: nowrap;
+    }
+    .guru-dashboard-page .brand-icon {
+        display: flex;
+        width: 45px;
+        height: 45px;
+        flex: 0 0 45px;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: #fff;
+        color: #005C4B;
+        font-size: 24px;
+    }
+    .guru-dashboard-page .sidebar-profile {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 24px 20px 0;
+        padding: 0;
+        color: #fff;
+    }
+    .guru-dashboard-page .sidebar-avatar {
+        display: flex;
+        width: 46px;
+        height: 46px;
+        flex: 0 0 46px;
+        align-items: center;
+        justify-content: center;
+        border: 2px solid #fff;
+        border-radius: 50%;
+        font-size: 23px;
+    }
+    .guru-dashboard-page .sidebar-user { min-width: 0; }
+    .guru-dashboard-page .sidebar-name,
+    .guru-dashboard-page .sidebar-email { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .guru-dashboard-page .sidebar-name { font-size: 16px; font-weight: 700; }
+    .guru-dashboard-page .sidebar-email { font-size: 12px; font-weight: 600; }
+    .guru-dashboard-page .sidebar .menu { margin: 45px 0 0; padding: 0 15px 20px 0; }
+    .guru-dashboard-page .sidebar .menu li a,
+    .guru-dashboard-page .sidebar .menu li button {
+        min-height: 55px;
+        gap: 25px;
+        padding: 0 20px 0 29px;
+        border: 0;
+        border-radius: 0 5px 5px 0;
+        font-size: 16px;
+    }
+    .guru-dashboard-page .sidebar .menu li a i,
+    .guru-dashboard-page .sidebar .menu li button i {
+        width: 23px;
+        text-align: center;
+        font-size: 22px;
+    }
+    .guru-dashboard-page .sidebar .menu li a.active { border-left: 0; background: #22b99a; }
+    .guru-dashboard-page .main-content { margin-left: 268px; }
+    .guru-dashboard-page .topbar {
+        height: 88px;
+        min-height: 88px;
+        align-items: center;
+        padding: 0 24px 0 26px;
+        background: #fff;
+        border-bottom-color: #e5e7eb;
+    }
+    .guru-dashboard-page .topbar .date { color: #111; font-size: 16px; font-weight: 700; }
+    .guru-dashboard-page .topbar-actions { display: flex; align-items: center; gap: 16px; }
+    .guru-dashboard-page .topbar-bell { color: #111; font-size: 21px; }
+    .guru-dashboard-page .topbar-profile-btn {
+        display: flex;
+        align-items: center;
         gap: 12px;
         margin-bottom: 22px;
     }
-    .dash-header .icon-box {
+    .guru-dashboard-page .topbar-avatar {
+        display: flex;
+        width: 40px;
+        height: 40px;
+        align-items: center;
+        justify-content: center;
+        border: 2px solid #005C4B;
+        border-radius: 50%;
+        color: #005C4B;
+        font-size: 21px;
+    }
+    .guru-dashboard-page .topbar-user { display: flex; flex-direction: column; line-height: 1.2; }
+    .guru-dashboard-page .topbar-name { font-size: 16px; font-weight: 700; }
+    .guru-dashboard-page .topbar-email { margin-top: 3px; font-size: 11px; font-weight: 600; }
+    .guru-dashboard-page .topbar-chevron { margin-left: 3px; font-size: 17px; }
+    .guru-dashboard-page .content-area { padding: 12px 30px 30px; background: #f5f7f6; }
+    .guru-dashboard-page .page-header {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin: 0 0 20px;
+    }
+    .guru-dashboard-page .page-header .icon-box {
+        display: flex;
+        width: 62px;
+        height: 62px;
+        flex: 0 0 62px;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: #DCFCE7;
+        color: #000;
+        font-size: 27px;
+    }
+    .guru-dashboard-page .page-header h2 {
+        margin: 0;
+        font-family: 'Poppins', sans-serif;
+        font-size: 26px;
+        font-weight: 700;
+        line-height: 1.1;
+        color: #000;
+    }
+    .guru-dashboard-page .page-header p {
+        margin: 2px 0 0;
+        color: #000;
+        font-family: 'Poppins', sans-serif;
+        font-size: 15px;
+        font-weight: 600;
+        line-height: 1.1;
+    }
+    .guru-dashboard-page .stat-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 15px;
+        margin: 0 14px 45px 2px;
+    }
+    .guru-dashboard-page .stat-card {
+        display: grid;
+        min-height: 115px;
+        grid-template-columns: 62px minmax(0, 1fr);
+        align-items: center;
+        gap: 10px;
+        padding: 10px 8px;
+        border: 1px solid #d5efdc;
+        border-radius: 10px;
+        background: #fff;
+        box-shadow: 0 3px 6px rgba(0, 100, 60, .15);
+    }
+    .guru-dashboard-page .stat-icon {
         position: relative;
         display: flex;
         width: 52px;
@@ -91,28 +234,31 @@
         align-items: center;
         justify-content: center;
         border-radius: 50%;
-        background-color: var(--green-light);
-        color: var(--green);
+        background: #DCFCE7;
+        color: #000;
+        font-size: 26px;
     }
-    .stat-icon img { display: block; max-height: 28px; width: auto; }
-    .stat-icon::before {
-        content: '';
-        position: absolute;
-        inset: 4px;
-        border-radius: 50%;
-        background: var(--green-light);
-        z-index: -1;
+    .guru-dashboard-page .stat-icon svg { display: block; }
+    .guru-dashboard-page .stat-info { min-width: 0; text-align: center; }
+    .guru-dashboard-page .stat-label {
+        margin: 0 0 4px;
+        color: #111;
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 1.3;
     }
-    .stat-content { flex: 1; min-width: 0; text-align: center; }
-    .stat-card h5 { margin: 0; color: var(--ink); font-size: .85rem; font-weight: 600; line-height: 1.35; }
-    .stat-card h3 { margin: 4px 0 0; color: var(--ink); font-size: 1.5rem; font-weight: 700; line-height: 1.1; }
-
-    /* ---------- Table Card ---------- */
-    .table-card {
+    .guru-dashboard-page .stat-value {
+        margin: 0;
+        color: #111;
+        font-size: 26px;
+        font-weight: 700;
+        line-height: 1.2;
+    }
+    .guru-dashboard-page .table-card {
         overflow: hidden;
         border-radius: 12px;
         background: #fff;
-        box-shadow: 0 3px 5px rgba(0, 100, 60, .35);
+        box-shadow: 0 3px 6px rgba(0, 100, 60, .12);
     }
     .table-card .header-table {
         display: flex;
@@ -121,23 +267,12 @@
         justify-content: space-between;
         padding: 0 16px;
     }
-    .table-card h4 { margin: 0; color: var(--ink); font-size: 1rem; font-weight: 700; }
-    .table-card .header-table .date {
-        color: var(--ink);
-        font-size: .85rem;
-        font-weight: 600;
-        white-space: nowrap;
-    }
-    .table-scroll { overflow-x: auto; }
-    .schedule-table {
-        width: 100%;
-        min-width: 700px;
-        margin: 0;
-        border-collapse: collapse;
-        table-layout: fixed;
-    }
-    .schedule-table th {
-        padding: 14px 8px;
+    .guru-dashboard-page .table-heading h5 { margin: 0; color: #111; font-size: 18px; font-weight: 700; }
+    .guru-dashboard-page .table-date { color: #111; font-size: 14px; font-weight: 700; }
+    .guru-dashboard-page .table-responsive { overflow-x: auto; padding-bottom: 20px; }
+    .guru-dashboard-page .dashboard-table { min-width: 740px; margin: 0; }
+    .guru-dashboard-page .dashboard-table thead th {
+        padding: 20px 12px;
         border: 0;
         background-color: var(--table-head-bg);
         color: var(--green);
@@ -173,9 +308,10 @@
         font-weight: 600;
         white-space: nowrap;
     }
-    .badge-running { background-color: var(--status-running-bg); color: var(--status-running-fg); }
-    .badge-pending { background-color: var(--status-pending-bg); color: var(--status-pending-fg); }
-    .badge-finished { background-color: var(--status-finished-bg); color: var(--status-finished-fg); }
+    .guru-dashboard-page .status-running { background: #DCFCE7; color: #005C4B; }
+    .guru-dashboard-page .status-pending { background: #FEE2E2; color: #dc2626; }
+    .guru-dashboard-page .status-finished { background: #d1d5d4; color: #777; }
+    .guru-dashboard-page .empty-schedule { padding: 24px; color: #666; text-align: center !important; }
 
     /* ==================== Figma 1440px Scale (Desktop) ==================== */
     @media (min-width: 992px) {
@@ -388,30 +524,71 @@
     .empty-schedule { padding: 24px; color: #666; text-align: center !important; }
 </style>
 
-<div class="dashboard-guru-page">
-    <!-- Header -->
-    <div class="dash-header">
-        <div class="icon-box">
-            <img src="{{ asset('icons/figma/dashboard-header.svg') }}" alt="" aria-hidden="true">
+<!-- Header -->
+<div class="page-header">
+    <div class="icon-box">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="#000" aria-hidden="true">
+            <rect x="3" y="3" width="8" height="8" rx="1"/>
+            <rect x="13" y="3" width="8" height="8" rx="1"/>
+            <rect x="3" y="13" width="8" height="8" rx="1"/>
+            <rect x="13" y="13" width="8" height="8" rx="1"/>
+        </svg>
+    </div>
+    <div>
+        <h2>Dashboard Guru</h2>
+        <p>Selamat datang, Guru...</p>
+    </div>
+
+<!-- Statistik -->
+<div class="stat-grid">
+    <!-- Jadwal Hari Ini: kalender + jam -->
+    <div class="stat-card">
+        <div class="stat-icon">
+            <svg width="38" height="40" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <g transform="translate(0 0) scale(0.88)">
+                    <path d="M33.0712 32.9437V34.9838C33.0712 35.5575 33.0713 35.8338 33.1988 36.0463C33.3263 36.3013 33.56 36.4712 34.0275 36.7687L35.43 37.7037M39 22.1913V21.32C38.9788 13.33 38.9575 9.335 36.4712 6.84875C33.985 4.3625 29.99 4.3625 22 4.3625H17.75C9.76 4.3625 5.74375 4.3625 3.2575 6.84875C0.77125 9.335 0.75 13.3725 0.75 21.3625V25.5488C0.75 33.56 0.75 37.5763 3.23625 40.0625C5.7225 42.5487 9.73875 42.5488 17.75 42.5488H19.195M10.695 0.75V7.975M29.14 0.75V7.975M38.065 15.4975H2.51375"
+                          stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                </g>
+                <circle cx="37" cy="37" r="10.5" fill="#DCFCE7"/>
+                <g transform="translate(26.5 26.5) scale(1.05)">
+                    <path d="M17.665 9.2075C17.665 13.8784 13.8784 17.665 9.2075 17.665C4.53655 17.665 0.75 13.8784 0.75 9.2075C0.75 4.53655 4.53655 0.75 9.2075 0.75C13.8784 0.75 17.665 4.53655 17.665 9.2075Z"
+                          stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </g>
+            </svg>
         </div>
-        <div>
-            <h2>Dashboard Guru</h2>
-            <p>Selamat datang, Guru...</p>
+        <div class="stat-info">
+            <p class="stat-label">Jadwal Hari Ini</p>
+            <p class="stat-value">{{ $jadwalHariIni->count() }}</p>
         </div>
     </div>
 
-    <!-- Stat Cards -->
-    <div class="stats-grid">
-        <!-- Card 1: Jadwal Hari Ini -->
-        <div class="stat-card">
-            <div class="stat-icon">
-                <img src="{{ asset('icons/figma/calendar-clock.svg') }}" alt="" aria-hidden="true" style="width: 100%; height: 100%;">
-            </div>
-            <div class="stat-content">
-                <h5>Jadwal Hari ini</h5>
-                <h3>{{ $jadwalHariIni->count() }}</h3>
-            </div>
+    <!-- Total Mata Pelajaran: pakai SVG 55x55 yang baru -->
+    <div class="stat-card">
+        <div class="stat-icon">
+            <svg width="38" height="38" viewBox="0 0 55 55" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M47 11H7V19H47V11ZM15 17H11V13H15V17ZM44.2 32.6C43.8183 32.1131 43.3332 31.717 42.7798 31.4403C42.2265 31.1636 41.6186 31.0133 41 31H26.996C26.467 31.0011 25.9599 31.2117 25.5858 31.5858C25.2117 31.9599 25.0011 32.467 25 32.996V45.004C25.0011 45.5331 25.2117 46.0401 25.5858 46.4142C25.9599 46.7883 26.467 46.9989 26.996 47H41C41.626 47.0314 42.2495 46.9006 42.8101 46.6203C43.3708 46.34 43.8495 45.9196 44.2 45.4L49 39L44.2 32.6ZM26.996 27H41C42.1387 27.019 43.2609 27.2762 44.2942 27.755C45.3276 28.2338 46.2493 28.9236 47 29.78V23H7V31H21.368C21.7774 29.8332 22.5385 28.822 23.5464 28.1057C24.5543 27.3893 25.7595 27.003 26.996 27ZM11 29V25H15V29H11ZM21 35H7V43H21V35ZM11 41V37H15V41H11Z" fill="currentColor"/>
+            </svg>
         </div>
+        <div class="stat-info">
+            <p class="stat-label">Total Mata Pelajaran</p>
+            <p class="stat-value">{{ $totalMapel }}</p>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="16" rx="2"/>
+                <path d="M3 10h18M8 3v4M16 3v4"/>
+                <path d="M9 15l2 2 4-4"/>
+            </svg>
+        </div>
+        <div class="stat-info">
+            <p class="stat-label">Jadwal yang sudah selesai</p>
+            <p class="stat-value">{{ $jadwalSelesai }}</p>
+        </div>
+    </div>
+</div>
 
         <!-- Card 2: Total Mata Pelajaran -->
         <div class="stat-card">

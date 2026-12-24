@@ -29,6 +29,4 @@ Thumbs.db
 figma-desktop-*.json
 figma-desktop-*-ringkas.txt
 
-.specify-backup/
-
-opencode.jsonc
+/storage/framework/views/*.php

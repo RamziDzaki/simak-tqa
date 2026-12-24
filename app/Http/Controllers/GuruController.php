@@ -72,10 +72,6 @@ class GuruController extends Controller
             $jadwal->ruangan = $ruanganByKelas->get($jadwal->kelas);
             $riwayatPertemuan = $pertemuansByJadwal->get($jadwal->id, collect());
 
-            // Prioritaskan jadwal yang memang berlangsung hari ini, walau belum
-            // punya baris pertemuan bertanggal hari ini. Tanpa ini, kartu jatuh
-            // ke pertemuan terakhir (masa lalu) dan tampil "Selesai" padahal
-            // jam mengajarnya sedang berlangsung.
             $pertemuanHariIni = $riwayatPertemuan->first(
                 fn (Pertemuan $item): bool => Carbon::parse($item->tanggal)->isSameDay($sekarang)
             );
@@ -157,8 +153,6 @@ class GuruController extends Controller
             fn (Pertemuan $pertemuan) => Carbon::parse($pertemuan->tanggal)->isToday()
         );
 
-        // Jadwal yang memang jatuh pada hari ini boleh memulai pertemuan baru
-        // walau admin belum men-generate baris pertemuan untuk tanggal ini.
         $hariIni = mb_strtolower($sekarang->locale('id')->isoFormat('dddd'));
         $bisaMulaiHariIni = ! $pertemuanHariIni
             && mb_strtolower(trim($jadwal->hari)) === $hariIni;
@@ -191,10 +185,6 @@ class GuruController extends Controller
         ));
     }
 
-    /**
-     * Buat (atau pakai ulang) pertemuan bertanggal hari ini untuk jadwal yang
-     * sedang berjalan, lalu arahkan guru ke pilihan metode absensi.
-     */
     public function mulaiPertemuanHariIni($id)
     {
         $jadwal = $this->jadwalMilikGuru($id);
@@ -221,11 +211,6 @@ class GuruController extends Controller
             ->with('success', 'Pertemuan hari ini siap. Silakan pilih metode absensi.');
     }
 
-    /**
-     * Status pertemuan dihitung dari tanggal pertemuan dan jam jadwal.
-     *
-     * @return array{0: string, 1: string} [label, kelas warna badge]
-     */
     private function statusPertemuan(string $tanggal, string $mulai, string $selesai, Carbon $sekarang): array
     {
         $awal = Carbon::parse($tanggal.' '.$mulai);
@@ -297,13 +282,11 @@ class GuruController extends Controller
         $jadwal = Jadwal::findOrFail($id);
         $pertemuan = Pertemuan::findOrFail($pertemuan_id);
 
-        // Pastikan guru hanya mengakses jadwal miliknya
         if ($jadwal->guru !== $guru->name || $pertemuan->jadwal_id != $jadwal->id) {
             return redirect('/guru/jadwal')
                 ->with('error', 'Anda tidak berhak mengakses jadwal ini.');
         }
 
-        // Pastikan absensi hanya dilakukan pada tanggal pertemuan (WIB).
         $tanggalPertemuan = Carbon::parse($pertemuan->tanggal)->toDateString();
         $hariIni = Carbon::now('Asia/Jakarta')->toDateString();
 
@@ -312,7 +295,6 @@ class GuruController extends Controller
                 ->with('error', 'Absensi hanya bisa dilakukan pada tanggal pertemuan.');
         }
 
-        // Ambil santri aktif dan data absensi.
         $santris = Santri::where('kelas', $jadwal->kelas)
             ->where('status', 'Aktif')
             ->orderBy('nama')
@@ -322,12 +304,23 @@ class GuruController extends Controller
             ->with('santri')
             ->get();
 
-        // Pastikan semua santri punya QR code (SANTRI-XXXXX) untuk referensi visual di UI
-        foreach ($santris as $santri) {
-            if (blank($santri->qr_code)) {
-                $santri->qr_code = 'SANTRI-' . str_pad($santri->id, 5, '0', STR_PAD_LEFT);
-                $santri->save();
-            }
+        // Santri yang sudah Hadir
+        $hadir = $absensi->where('status', 'Hadir')
+            ->map(fn ($a) => $a->santri)
+            ->filter()
+            ->values();
+
+        // Santri yang tidak hadir hari ini
+        $idHadir = $hadir->pluck('id')->all();
+        $tidakHadir = $santris->whereNotIn('id', $idHadir)
+            ->map(fn ($s) => (object) [
+                'nama' => $s->nama,
+                'status' => optional($absensi->firstWhere('santri_id', $s->id))->status ?? 'Belum Absen',
+            ])
+            ->values();
+
+        if (blank($pertemuan->qr_token)) {
+            $pertemuan->qr_token = Str::random(40);
         }
 
         return view('guru.scan_absensi', compact(
@@ -335,13 +328,13 @@ class GuruController extends Controller
             'jadwal',
             'pertemuan',
             'santris',
-            'absensi'
+            'absensi',
+            'qrSesi',
+            'hadir',
+            'tidakHadir'
         ));
     }
 
-    /**
-     * Simpan absensi dari hasil scan QR santri oleh guru pemilik jadwal.
-     */
     public function simpanScanSantri(Request $request, $id, $pertemuan_id)
     {
         $jadwal = $this->jadwalMilikGuru($id);
@@ -400,7 +393,6 @@ class GuruController extends Controller
                 ['status' => 'Hadir', 'keterangan' => 'Scan QR Santri']
             );
         } catch (QueryException $e) {
-            // Konflik dengan proses lain (mis. scan bersamaan).
             if ((int) ($e->errorInfo[1] ?? 0) !== 1062) {
                 throw $e;
             }
@@ -455,10 +447,6 @@ class GuruController extends Controller
         ], 201);
     }
 
-    /**
-     * Simpan absensi pertemuan: santri aktif yang belum punya data ditandai Alfa.
-     * Data absensi yang sudah ada tidak ditimpa.
-     */
     public function simpanAbsensiPertemuan($id, $pertemuan_id)
     {
         $jadwal = $this->jadwalMilikGuru($id);
@@ -505,10 +493,6 @@ class GuruController extends Controller
             ->with('success', $pesan);
     }
 
-    /**
-     * Halaman cetak rekap absensi satu pertemuan (bisa disimpan sebagai PDF).
-     * Hanya untuk guru pemilik jadwal.
-     */
     public function exportAbsensiPertemuan($id, $pertemuan_id)
     {
         $guru = Auth::user();
@@ -549,10 +533,6 @@ class GuruController extends Controller
         ]);
     }
 
-    /**
-     * Ambil kode santri dari isi QR. QR lama berisi URL, QR baru boleh berisi
-     * kode mentah. Host tidak dipakai agar QR lama tetap terbaca.
-     */
     private function kodeSantriDariQr(string $isi): string
     {
         $isi = trim($isi);
@@ -570,7 +550,6 @@ class GuruController extends Controller
         $jadwal = $this->jadwalMilikGuru($id);
         $pertemuan = $this->pertemuanMilikJadwal($jadwal, $pertemuan_id);
 
-        // Validasi: Absensi hanya bisa dilakukan pada tanggal pertemuan
         $tanggalPertemuan = Carbon::parse($pertemuan->tanggal)->toDateString();
         $hariIni = Carbon::now()->toDateString();
 
@@ -594,7 +573,6 @@ class GuruController extends Controller
             'status.*' => 'in:Hadir,Izin,Sakit,Alfa',
         ]);
 
-        // Tolak santri yang bukan anggota kelas jadwal ini.
         $this->pastikanSantriKelas($jadwal, array_keys($validated['status']));
 
         try {
@@ -611,7 +589,6 @@ class GuruController extends Controller
                 }
             });
         } catch (QueryException $e) {
-            // Konflik dengan proses lain (mis. QR menyisip bersamaan).
             if ((int) ($e->errorInfo[1] ?? 0) === 1062) {
                 return redirect('/guru/jadwal/'.$jadwal->id.'/absensi/'.$pertemuan->id.'/manual')
                     ->with('error', 'Terjadi konflik absensi. Silakan muat ulang halaman dan coba lagi.');
@@ -624,10 +601,6 @@ class GuruController extends Controller
             ->with('success', 'Absensi berhasil disimpan!');
     }
 
-    /**
-     * Cetak rekap kehadiran santri untuk satu pertemuan.
-     * Hanya jadwal milik guru yang sedang login.
-     */
     public function cetakAbsensiPertemuan($id, $pertemuan_id)
     {
         $guru = Auth::user();
@@ -683,8 +656,6 @@ class GuruController extends Controller
 
             [$j->status, $j->warna] = $this->statusJadwalHariIni($j, $sekarang);
 
-            // Tampilkan tanggal jadwal yang benar: hari ini untuk jadwal hari
-            // ini, atau tanggal berikutnya untuk jadwal di hari lain.
             $hariIni = mb_strtolower($sekarang->locale('id')->isoFormat('dddd'));
             $jadwalHariIni = mb_strtolower(trim($j->hari)) === $hariIni;
 
@@ -768,12 +739,6 @@ class GuruController extends Controller
         ));
     }
 
-    /**
-     * Status kehadiran guru pada satu pertemuan: "Hadir" bila absensi
-     * tercatat, "Tidak Hadir" bila pertemuan sudah berlalu tanpa absensi.
-     *
-     * @return array{0: string, 1: string}
-     */
     private function statusKehadiranPertemuan(string $tanggal, string $mulai, string $selesai, Carbon $sekarang, bool $sudahAbsen): array
     {
         if ($sudahAbsen) {
@@ -794,12 +759,6 @@ class GuruController extends Controller
         return ['Tidak Hadir', 'bg-danger-subtle text-danger'];
     }
 
-    /**
-     * Status jadwal pada hari ini; jadwal di hari lain tidak boleh tampil
-     * "Sedang Berlangsung" hanya karena jamnya kebetulan sama.
-     *
-     * @return array{0: string, 1: string}
-     */
     private function statusJadwalHariIni(Jadwal $jadwal, Carbon $sekarang): array
     {
         $hariIni = mb_strtolower($sekarang->locale('id')->isoFormat('dddd'));
@@ -845,7 +804,6 @@ class GuruController extends Controller
             'nilai.*' => 'nullable|integer|min:0|max:100',
         ]);
 
-        // Tolak santri yang bukan anggota kelas jadwal ini.
         $this->pastikanSantriKelas($jadwal, array_keys($validated['nilai']));
 
         DB::transaction(function () use ($jadwal, $validated) {
@@ -889,9 +847,6 @@ class GuruController extends Controller
 
     // --- HELPER OTORISASI DATA GURU ---
 
-    /**
-     * Pastikan jadwal adalah milik guru yang sedang login.
-     */
     private function jadwalMilikGuru($id): Jadwal
     {
         $jadwal = Jadwal::findOrFail($id);
@@ -902,9 +857,6 @@ class GuruController extends Controller
         return $jadwal;
     }
 
-    /**
-     * Pastikan pertemuan benar-benar bagian dari jadwal tersebut.
-     */
     private function pertemuanMilikJadwal(Jadwal $jadwal, $pertemuan_id): Pertemuan
     {
         $pertemuan = Pertemuan::findOrFail($pertemuan_id);
@@ -914,9 +866,6 @@ class GuruController extends Controller
         return $pertemuan;
     }
 
-    /**
-     * Daftar ID santri (sebagai string) yang berada di kelas jadwal.
-     */
     private function santriIdsKelas(Jadwal $jadwal): array
     {
         return Santri::where('kelas', $jadwal->kelas)
@@ -925,9 +874,6 @@ class GuruController extends Controller
             ->all();
     }
 
-    /**
-     * Tolak (422) jika ada santri di payload yang bukan anggota kelas jadwal.
-     */
     private function pastikanSantriKelas(Jadwal $jadwal, array $santriIds): void
     {
         $allowed = $this->santriIdsKelas($jadwal);
@@ -939,9 +885,6 @@ class GuruController extends Controller
         }
     }
 
-    /**
-     * Ambil santri yang berada di kelas jadwal (404 jika tidak sesuai).
-     */
     private function santriKelas(Jadwal $jadwal, $santri_id): Santri
     {
         return Santri::where('id', $santri_id)
