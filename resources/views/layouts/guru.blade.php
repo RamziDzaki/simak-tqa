@@ -176,14 +176,18 @@
             border-radius: 50%;
             background: #FFFFFF;
         }
+        /* Figma: hanya lambang (tanpa teks) di dalam lingkaran putih */
+        .sidebar .brand-logo { clip-path: circle(calc(29.75 * var(--u-layout)) at 50% 50%); }
         .sidebar .brand-logo img {
-            position: relative;
+            position: absolute;
             z-index: 1;
             display: block;
-            width: auto;
-            height: calc(63 * var(--u-layout));
-            max-width: 100%;
-            object-fit: contain;
+            left: calc(-11.5 * var(--u-layout));
+            top: calc(-2.2 * var(--u-layout));
+            width: calc(92 * var(--u-layout));
+            height: calc(92 * var(--u-layout));
+            max-width: none;
+            clip-path: inset(0 0 35% 0);
         }
         .sidebar .brand-name {
             color: #FFFFFF;
