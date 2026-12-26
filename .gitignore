@@ -44,3 +44,5 @@ CLAUDE.md
 boost.json
 _kirim/
 *.patch
+
+.github/skills/
