@@ -30,3 +30,17 @@ figma-desktop-*.json
 figma-desktop-*-ringkas.txt
 
 /storage/framework/views/*.php
+
+# AI agent dan file sementara
+.claude/
+.kilo/
+.opencode/
+.specify/
+.specify-backup/
+.mcp.json
+opencode.jsonc
+AGENTS.md
+CLAUDE.md
+boost.json
+_kirim/
+*.patch
