@@ -107,6 +107,9 @@
         .kelola-user-page .table-container { width:100%; }
         .kelola-user-page .user-table { min-width:760px; }
     }
+    .kelola-user-page .btn-qr { position:relative; width:calc(51 * var(--u)); height:calc(51 * var(--u)); margin:calc(-5 * var(--u)); }
+    .kelola-user-page .btn-qr::before { content:''; position:absolute; inset:0; background:rgba(255,255,255,.2); backdrop-filter:blur(calc(1 * var(--u))); }
+    .kelola-user-page .btn-qr svg { position:relative; }
 </style>
 
 @php

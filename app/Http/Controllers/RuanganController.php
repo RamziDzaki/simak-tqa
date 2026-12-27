@@ -11,8 +11,11 @@ class RuanganController extends Controller
 {
     public function index()
     {
-        $ruangans = Ruangan::all();
-        return view('admin.ruangan', compact('ruangans'));
+        // Daftar ruangan sekarang ada di tab Ruangan pada halaman Kelola Kelas.
+        // reflash() menjaga pesan sukses/error tetap tampil setelah dialihkan.
+        session()->reflash();
+
+        return redirect('/admin/kelas?tab=ruangan');
     }
 
     public function store(Request $request)
@@ -36,13 +39,13 @@ class RuanganController extends Controller
         return redirect('/admin/ruangan')->with('success', 'Ruangan berhasil ditambahkan!');
     }
 
-    public function edit($id)
+    public function edit(string $id)
     {
         $ruangan = Ruangan::findOrFail($id);
         return view('admin.edit_ruangan', compact('ruangan'));
     }
 
-    public function update(Request $request, $id)
+    public function update(Request $request, string $id)
     {
         $validated = $request->validate([
             'nama_ruangan' => ['required', 'string', 'max:255', Rule::unique('ruangans', 'nama_ruangan')->ignore($id)],
@@ -78,7 +81,7 @@ class RuanganController extends Controller
         return redirect('/admin/ruangan')->with('success', 'Ruangan berhasil diupdate!');
     }
 
-    public function destroy($id)
+    public function destroy(string $id)
     {
         $ruangan = Ruangan::findOrFail($id);
 

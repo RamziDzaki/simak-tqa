@@ -116,8 +116,8 @@
 </style>
 
 <div class="laporan-page">
-    <div class="page-header">
-        <div class="icon-box"><img src="{{ asset('icons/figma/laporan-buku.svg') }}" alt="" aria-hidden="true" class="report-icon-img" style="width:calc(44 * var(--u-figma));height:calc(44 * var(--u-figma));"></div>
+        <div class="page-header">
+        <div class="icon-box"><svg viewBox="421 161 41.25 41.25" fill="#0C6B53" aria-hidden="true" style="position:relative;z-index:1;width:calc(41.25 * var(--u-figma));height:calc(41.25 * var(--u-figma));"><path d="M454 194H445.75V169.25H454V194ZM448.5 172V191.25H451.25V172H448.5ZM443 194H434.75V174.75H443V194ZM437.5 177.5V191.25H440.25V177.5H437.5ZM423.75 161H462.25V202.25H423.75V194H421V191.25H423.75V174.75H421V172H423.75V161ZM459.5 199.5V163.75H426.5V172H429.25V174.75H426.5V191.25H429.25V194H426.5V199.5H459.5Z"/></svg></div>
         <div>
             <h2>Kelola Laporan</h2>
             <p>Kelola Semua laporan TQA Darussalam</p>
@@ -138,9 +138,9 @@
 
         <a href="{{ url('/admin/absensi-guru') }}" class="report-card">
             <div class="left">
-                <div class="report-icon"><img src="{{ asset('icons/figma/laporan-buku.svg') }}" alt="" aria-hidden="true" class="report-icon-img report-icon-img-2"></div>
-                <div class="report-info">
-                    <h5>Absensi Guru</h5>
+                <div class="report-icon"><i class="fa-solid fa-chalkboard-user" style="width:auto;height:auto;font-size:calc(45 * var(--u-figma));"></i></div>
+                <div class="report-info">    
+                <h5>Absensi Guru</h5>
                     <p>Kelola dan Lihat Data Kehadiran Guru</p>
                 </div>
             </div>
