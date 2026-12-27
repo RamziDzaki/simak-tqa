@@ -718,6 +718,8 @@
         @media (max-width: 420px) {
             .topbar-account { display: none; }
         }
+            .sidebar .brand-logo { clip-path: circle(calc(29.75 * var(--u-layout)) at 50% 50%); }
+        .sidebar .brand-logo img { position:absolute; z-index:1; left:calc(-11.5 * var(--u-layout)); top:calc(-2.2 * var(--u-layout)); width:calc(92 * var(--u-layout)); height:calc(92 * var(--u-layout)); max-width:none; clip-path:inset(0 0 35% 0); }
     </style>
 </head>
 <body>
