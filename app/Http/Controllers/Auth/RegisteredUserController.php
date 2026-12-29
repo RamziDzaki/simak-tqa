@@ -32,9 +32,9 @@ class RegisteredUserController extends Controller
             'email' => $validated['email'],
             'password' => $validated['password'],
             'role' => 'guru',
-            'status' => 'Aktif',
+            'status' => 'Nonaktif',
         ]);
 
-        return redirect()->route('login')->with('status', 'Registrasi berhasil, silakan login');
+        return redirect()->route('login')->with('status', 'Registrasi berhasil. Akun Anda menunggu persetujuan admin.');
     }
 }

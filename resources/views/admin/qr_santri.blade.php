@@ -16,4 +16,21 @@
         <i class="fa-solid fa-print"></i> Cetak QR
     </a>
 </div>
+
+<style>
+    @media print {
+        .sidebar, .sidebar-backdrop, .topbar,
+        .content-area h3, .content-area .btn, .content-area .alert { display: none !important; }
+        html, body, .admin-layout, .main-content, .content-area {
+            display: block !important;
+            height: auto !important;
+            min-height: 0 !important;
+            overflow: visible !important;
+            padding: 0 !important;
+            background: #fff !important;
+        }
+        .content-area .container { margin-top: 0 !important; }
+        .content-area .card { box-shadow: none !important; }
+    }
+</style>
 @endsection

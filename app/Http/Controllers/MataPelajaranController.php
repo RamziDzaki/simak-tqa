@@ -42,7 +42,7 @@ class MataPelajaranController extends Controller
     }
 
     // TAMBAHAN: FUNGSI UNTUK MENAMPILKAN HALAMAN EDIT
-    public function edit($id)
+    public function edit(string $id)
     {
         $mapel = MataPelajaran::findOrFail($id);
 
@@ -50,7 +50,7 @@ class MataPelajaranController extends Controller
     }
 
     // TAMBAHAN: FUNGSI UNTUK MENYIMPAN PERUBAHAN (UPDATE)
-    public function update(Request $request, $id)
+    public function update(Request $request, string $id)
     {
         $validated = $request->validate([
             'nama' => ['required', 'string', 'max:255', Rule::unique('mata_pelajarans', 'nama')->ignore($id)],
@@ -89,7 +89,7 @@ class MataPelajaranController extends Controller
         return redirect('/admin/mata-pelajaran')->with('success', 'Mata Pelajaran berhasil diupdate!');
     }
 
-    public function destroy($id)
+    public function destroy(string $id)
     {
         $mapel = MataPelajaran::findOrFail($id);
 
