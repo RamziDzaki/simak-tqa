@@ -672,6 +672,22 @@
             .scan-absensi-page .main-content { margin-left: 0; }
         }
     </style>
+
+    <script>
+    (function () {
+        function aturUkuran() {
+            var lebar = window.outerWidth;
+            var root = document.documentElement;
+            if (window.innerWidth >= 1024 && lebar >= 1024) {
+                root.style.setProperty('--u-figma', (lebar / 1440) + 'px');
+            } else {
+                root.style.removeProperty('--u-figma');
+            }
+        }
+        aturUkuran();
+        window.addEventListener('resize', aturUkuran);
+    })();
+    </script>
 </head>
 <body class="{{ $isScanAbsensi ? 'scan-absensi-page' : '' }}">
 

@@ -721,6 +721,22 @@
             .sidebar .brand-logo { clip-path: circle(calc(29.75 * var(--u-layout)) at 50% 50%); }
         .sidebar .brand-logo img { position:absolute; z-index:1; left:calc(-11.5 * var(--u-layout)); top:calc(-2.2 * var(--u-layout)); width:calc(92 * var(--u-layout)); height:calc(92 * var(--u-layout)); max-width:none; clip-path:inset(0 0 35% 0); }
     </style>
+
+    <script>
+    (function () {
+        function aturUkuran() {
+            var lebar = window.outerWidth;
+            var root = document.documentElement;
+            if (window.innerWidth >= 1024 && lebar >= 1024) {
+                root.style.setProperty('--u-figma', (lebar / 1440) + 'px');
+            } else {
+                root.style.removeProperty('--u-figma');
+            }
+        }
+        aturUkuran();
+        window.addEventListener('resize', aturUkuran);
+    })();
+    </script>
 </head>
 <body>
 
